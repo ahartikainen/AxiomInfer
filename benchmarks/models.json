@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "baseline": {"repository": "https://github.com/pymc-devs/nuts-rs", "revision": null},
+  "models": [
+    {"id":"normal_iid","dimensions":[1,10,100,1000],"reference":"analytic"},
+    {"id":"normal_correlated","dimensions":[10,100],"condition_numbers":[1,100,10000],"reference":"analytic"},
+    {"id":"bernoulli_beta","prior_alpha":2,"prior_beta":3,"observations":[10,100,1000],"reference":"analytic_beta_posterior"},
+    {"id":"gaussian_glm","observations":[100,1000],"predictors":[5,20],"reference":"analytic_known_noise"},
+    {"id":"bernoulli_glm","observations":[100,1000],"predictors":[5,20],"reference":"independent_high_accuracy"},
+    {"id":"poisson_glm","observations":[100,1000],"predictors":[5,20],"reference":"independent_high_accuracy"},
+    {"id":"gp_rbf_fixed","observations":[32,128,512],"reference":"analytic_gaussian"},
+    {"id":"gp_rbf_hyperparameters","observations":[32,128,512],"reference":"independent_high_accuracy"},
+    {"id":"funnel","dimensions":[10,50],"reference":"analytic_moments"}
+  ],
+  "seeds":[1729,2027,6067,8917],
+  "chains":[1,4,8,16],
+  "warmup":1000,
+  "draws":2000,
+  "precisions":["binary32","binary64","binary128"],
+  "backends":["cpu_serial","cpu_parallel","gpu_parallel","hybrid"],
+  "notes":"Proposed design only. Exact model parameters, data and baseline revision must be frozen before benchmark execution."
+}

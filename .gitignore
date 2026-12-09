@@ -1,0 +1,7 @@
+.lake/
+.build/
+__pycache__/
+*.pyc
+verification/local/
+benchmarks/results/
+target/
