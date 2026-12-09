@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "policy": "Reviewed scoped claims; valid only with successful audit of the same source hashes. A lower-level component does not promote an enclosing sampler.",
+  "components": [
+    {
+      "id": "finite_mh",
+      "level": "L1",
+      "scope": "Finite-state mathematical transition and balance.",
+      "limits": "Real weights; no executable finite RNG or numerical transition.",
+      "required_theorems": [
+        "AxiomInfer.Finite.acceptance_nonneg",
+        "AxiomInfer.Finite.acceptance_le_one",
+        "AxiomInfer.Finite.accepted_flux",
+        "AxiomInfer.Finite.accepted_flux_symmetric",
+        "AxiomInfer.Finite.offDiag_nonneg",
+        "AxiomInfer.Finite.offDiag_le_proposal",
+        "AxiomInfer.Finite.offDiag_sum_le_one",
+        "AxiomInfer.Finite.metropolis_balance",
+        "AxiomInfer.Finite.metropolis_invariant",
+        "AxiomInfer.Finite.balance_implies_invariant",
+        "AxiomInfer.Finite.compose_invariant",
+        "AxiomInfer.Finite.mixture_invariant"
+      ]
+    },
+    {
+      "id": "continuous_mh",
+      "level": "L1",
+      "scope": "Continuous involutive Metropolis correction.",
+      "limits": "Explicit measurable volume-preserving involution and finite weights; no general proposal MH.",
+      "required_theorems": [
+        "AxiomInfer.Continuous.involutive_acceptance_le_one",
+        "AxiomInfer.Continuous.involutive_acceptance_measurable",
+        "AxiomInfer.Continuous.involutive_accepted_flux",
+        "AxiomInfer.Continuous.move_or_hold_markov",
+        "AxiomInfer.Continuous.move_or_hold_apply",
+        "AxiomInfer.Continuous.move_or_hold_flow",
+        "AxiomInfer.Continuous.move_or_hold_reversible",
+        "AxiomInfer.Continuous.involutive_mh_markov",
+        "AxiomInfer.Continuous.involutive_mh_reversible",
+        "AxiomInfer.Continuous.involutive_mh_invariant"
+      ]
+    },
+    {
+      "id": "hmc_exact",
+      "level": "L1",
+      "scope": "Exact static HMC; diagonal normalized Gaussian momentum; symplectic derivative under symmetric Jacobians.",
+      "limits": "Target probability normalization, measurability and derivative symmetry assumptions; dense mass, ergodicity and finite implementation unresolved.",
+      "required_theorems": [
+        "AxiomInfer.HMC.boltzmann_measurable",
+        "AxiomInfer.HMC.boltzmann_finite",
+        "AxiomInfer.HMC.boltzmann_acceptance_log",
+        "AxiomInfer.HMC.energy_measurable",
+        "AxiomInfer.HMC.phase_kernel_markov",
+        "AxiomInfer.HMC.phase_kernel_reversible",
+        "AxiomInfer.HMC.phase_kernel_invariant",
+        "AxiomInfer.HMC.refresh_product",
+        "AxiomInfer.HMC.position_kernel_markov",
+        "AxiomInfer.HMC.position_kernel_invariant",
+        "AxiomInfer.HMC.position_kernel_apply",
+        "AxiomInfer.HMC.position_kernel_reversible",
+        "AxiomInfer.HMC.boltzmann_product",
+        "AxiomInfer.HMC.kinetic_measurable",
+        "AxiomInfer.HMC.phase_law_factor",
+        "AxiomInfer.HMC.hmc_kernel_markov",
+        "AxiomInfer.HMC.hmc_kernel_reversible",
+        "AxiomInfer.HMC.hmc_kernel_invariant",
+        "AxiomInfer.HMC.diagonal_velocity_measurable",
+        "AxiomInfer.HMC.diagonal_velocity_odd",
+        "AxiomInfer.HMC.diagonal_normalizer_positive",
+        "AxiomInfer.HMC.diagonal_kinetic_positive",
+        "AxiomInfer.HMC.diagonal_density_factor",
+        "AxiomInfer.HMC.diagonal_momentum_product",
+        "AxiomInfer.HMC.diagonal_momentum_probability",
+        "AxiomInfer.HMC.diagonal_hmc_invariant",
+        "AxiomInfer.HMC.diagonal_hmc_reversible",
+        "AxiomInfer.HMC.kick_preserves",
+        "AxiomInfer.HMC.drift_preserves",
+        "AxiomInfer.HMC.flip_preserves",
+        "AxiomInfer.HMC.leapfrog_preserves",
+        "AxiomInfer.HMC.integrate_preserves",
+        "AxiomInfer.HMC.trajectory_preserves_volume",
+        "AxiomInfer.HMC.dot_add_left",
+        "AxiomInfer.HMC.dot_add_right",
+        "AxiomInfer.HMC.dot_comm",
+        "AxiomInfer.HMC.kick_derivative_apply",
+        "AxiomInfer.HMC.drift_derivative_apply",
+        "AxiomInfer.HMC.kick_symplectic",
+        "AxiomInfer.HMC.drift_symplectic",
+        "AxiomInfer.HMC.omega_comp",
+        "AxiomInfer.HMC.kick_hasFDerivAt",
+        "AxiomInfer.HMC.drift_hasFDerivAt",
+        "AxiomInfer.HMC.leapfrog_symplectic",
+        "AxiomInfer.HMC.integrate_symplectic"
+      ]
+    },
+    {
+      "id": "hmc_cache",
+      "level": "L2",
+      "scope": "Generic executable cached reference trajectory equals uncached exact shears.",
+      "limits": "Pure oracle, exact additive group; logical cost, not native runtime.",
+      "required_theorems": [
+        "AxiomInfer.HMC.initialize_valid",
+        "AxiomInfer.HMC.cached_step_valid",
+        "AxiomInfer.HMC.cached_step_eq",
+        "AxiomInfer.HMC.cached_integrate_valid",
+        "AxiomInfer.HMC.cached_integrate_eq",
+        "AxiomInfer.HMC.cached_integrate_count",
+        "AxiomInfer.HMC.initialized_integrate_count"
+      ]
+    },
+    {
+      "id": "hmc_error",
+      "level": "L1",
+      "scope": "Local-defect and accumulated trajectory error under Lipschitz bounds.",
+      "limits": "Numerical implementation must discharge local defect and energy bounds; no approximate-kernel invariance.",
+      "required_theorems": [
+        "AxiomInfer.HMC.kick_lipschitz",
+        "AxiomInfer.HMC.drift_lipschitz",
+        "AxiomInfer.HMC.leapfrog_lipschitz",
+        "AxiomInfer.HMC.leapfrog_local_defect",
+        "AxiomInfer.HMC.trajectory_defect",
+        "AxiomInfer.HMC.energy_error_from_state"
+      ]
+    },
+    {
+      "id": "categorical_rank",
+      "level": "L2",
+      "scope": "Executable exact integer-rank categorical selection and count law.",
+      "limits": "Uniform integer rank is an input contract; weight quantization and finite RNG are not discharged.",
+      "required_theorems": [
+        "AxiomInfer.Probability.select_rank_none",
+        "AxiomInfer.Probability.select_rank_interval",
+        "AxiomInfer.Probability.prefix_weight_bound",
+        "AxiomInfer.Probability.select_rank_zero_impossible",
+        "AxiomInfer.Probability.select_rank_preimage",
+        "AxiomInfer.Probability.select_rank_count",
+        "AxiomInfer.Probability.select_rank_total"
+      ]
+    },
+    {
+      "id": "grid_mh",
+      "level": "L3",
+      "scope": "Executable exact rational outward rounding onto binary integer grid and acceptance/refusal comparison.",
+      "limits": "Exact rational endpoint inputs, common scale, certified enclosures of one fixed real transition. Not IEEE float arithmetic; no proposal correctness.",
+      "required_theorems": [
+        "AxiomInfer.Numerics.grid_scale_pos",
+        "AxiomInfer.Numerics.grid_value_mono",
+        "AxiomInfer.Numerics.grid_value_strict",
+        "AxiomInfer.Numerics.round_down_le",
+        "AxiomInfer.Numerics.round_up_ge",
+        "AxiomInfer.Numerics.round_down_error",
+        "AxiomInfer.Numerics.round_up_error",
+        "AxiomInfer.Numerics.outward_sound",
+        "AxiomInfer.Numerics.grid_accept_sound",
+        "AxiomInfer.Numerics.grid_reject_sound",
+        "AxiomInfer.Numerics.grid_value_sub",
+        "AxiomInfer.Numerics.grid_subtract_sound",
+        "AxiomInfer.Numerics.grid_value_min_zero",
+        "AxiomInfer.Numerics.grid_clamp_sound",
+        "AxiomInfer.Numerics.grid_mh_accept_sound",
+        "AxiomInfer.Numerics.grid_mh_reject_sound"
+      ]
+    },
+    {
+      "id": "word64_mh",
+      "level": "L3",
+      "scope": "Signed 64-bit fixed-grid compare/subtract with checked overflow, exact fallback and same-address escalation.",
+      "limits": "Input intervals must be valid; arbitrary-precision fallback is exact; exhaustion is unresolved, not rejection. No Rust/compiler/IEEE elementary-function refinement.",
+      "required_theorems": [
+        "AxiomInfer.Numerics.grid_scale_pos",
+        "AxiomInfer.Numerics.grid_value_mono",
+        "AxiomInfer.Numerics.grid_value_strict",
+        "AxiomInfer.Numerics.round_down_le",
+        "AxiomInfer.Numerics.round_up_ge",
+        "AxiomInfer.Numerics.round_down_error",
+        "AxiomInfer.Numerics.round_up_error",
+        "AxiomInfer.Numerics.outward_sound",
+        "AxiomInfer.Numerics.grid_accept_sound",
+        "AxiomInfer.Numerics.grid_reject_sound",
+        "AxiomInfer.Numerics.grid_value_sub",
+        "AxiomInfer.Numerics.grid_subtract_sound",
+        "AxiomInfer.Numerics.grid_value_min_zero",
+        "AxiomInfer.Numerics.grid_clamp_sound",
+        "AxiomInfer.Numerics.grid_mh_accept_sound",
+        "AxiomInfer.Numerics.grid_mh_reject_sound",
+        "AxiomInfer.Numerics.narrow64_some",
+        "AxiomInfer.Numerics.narrow64_none",
+        "AxiomInfer.Numerics.sub_fits64_iff",
+        "AxiomInfer.Numerics.checked_sub64_some",
+        "AxiomInfer.Numerics.checked_sub64_none",
+        "AxiomInfer.Numerics.subtract64_refines",
+        "AxiomInfer.Numerics.min_zero64_refines",
+        "AxiomInfer.Numerics.clamp64_refines",
+        "AxiomInfer.Numerics.compare64_refines",
+        "AxiomInfer.Numerics.mh64_refines",
+        "AxiomInfer.Numerics.mh64_accept_sound",
+        "AxiomInfer.Numerics.mh64_reject_sound",
+        "AxiomInfer.Numerics.mh_fallback_refines",
+        "AxiomInfer.Numerics.decisive_selected",
+        "AxiomInfer.Numerics.decisive_none_iff",
+        "AxiomInfer.Numerics.escalation_accept_sound",
+        "AxiomInfer.Numerics.escalation_reject_sound",
+        "AxiomInfer.Numerics.escalation_exhausted"
+      ]
+    },
+    {
+      "id": "independent_schedule",
+      "level": "L2",
+      "scope": "Pure independent-chain schedule equivalence and product-law preservation.",
+      "limits": "No native races, AD workspace or RNG implementation proof.",
+      "required_theorems": [
+        "AxiomInfer.Execution.scheduled_round_eq_serial",
+        "AxiomInfer.Execution.scheduled_rounds_eq_serial",
+        "AxiomInfer.Execution.independent_product_invariant"
+      ]
+    },
+    {
+      "id": "ad_tape",
+      "level": "L1",
+      "scope": "Abstract tape identity, invalidation and reuse.",
+      "limits": "Actual AxiomAD revision and lifetime/ownership refinement open.",
+      "required_theorems": [
+        "AxiomInfer.Execution.different_chain_not_reusable",
+        "AxiomInfer.Execution.stale_generation_not_reusable",
+        "AxiomInfer.Execution.changed_position_not_reusable",
+        "AxiomInfer.Execution.changed_precision_not_reusable",
+        "AxiomInfer.Execution.certified_reuse"
+      ]
+    },
+    {
+      "id": "nuts",
+      "level": "L0",
+      "scope": "Dynamic NUTS specification and exact weight-merging lemmas.",
+      "limits": "No complete dynamic tree or invariant selection rule.",
+      "required_theorems": [
+        "AxiomInfer.NUTS.capacity_doubles",
+        "AxiomInfer.NUTS.capacity_positive",
+        "AxiomInfer.NUTS.merge_left_probability",
+        "AxiomInfer.NUTS.merge_right_probability",
+        "AxiomInfer.NUTS.merge_probabilities_sum_one",
+        "AxiomInfer.NUTS.zero_left_probability"
+      ]
+    },
+    {
+      "id": "softabs_rmhmc",
+      "level": "L0",
+      "scope": "RMHMC energy contract; exact SoftAbs scalar positivity/evenness and SPD metric for invertible basis.",
+      "limits": "No spectral differentiation, implicit trajectory or transition invariance.",
+      "required_theorems": [
+        "AxiomInfer.RMHMC.softAbs_zero",
+        "AxiomInfer.RMHMC.softAbs_positive",
+        "AxiomInfer.RMHMC.softAbs_diagonal_positive",
+        "AxiomInfer.RMHMC.softAbs_even",
+        "AxiomInfer.RMHMC.softAbs_diagonal_spd",
+        "AxiomInfer.RMHMC.softAbs_metric_spd",
+        "AxiomInfer.RMHMC.softAbs_metric_inverse_spd"
+      ]
+    },
+    {
+      "id": "optimization",
+      "level": "L0",
+      "scope": "Optimization design and descent identities.",
+      "limits": "No complete optimizer convergence algorithm.",
+      "required_theorems": [
+        "AxiomInfer.Optimization.armijo_strict_descent",
+        "AxiomInfer.Optimization.gradient_step_descent",
+        "AxiomInfer.Optimization.bfgs_quadratic_nonneg"
+      ]
+    },
+    {
+      "id": "vi",
+      "level": "L0",
+      "scope": "VI design and foundational identities.",
+      "limits": "No complete stochastic optimizer or measure-level VI proof.",
+      "required_theorems": [
+        "AxiomInfer.Variational.elbo_plus_kl",
+        "AxiomInfer.Variational.reparameterize_zero_noise"
+      ]
+    },
+    {
+      "id": "smc",
+      "level": "L0",
+      "scope": "SMC weight identities and executable integer categorical rank selection.",
+      "limits": "No complete particle transition or evidence estimator.",
+      "required_theorems": [
+        "AxiomInfer.SMC.normalize_nonneg",
+        "AxiomInfer.SMC.normalize_sum_one",
+        "AxiomInfer.SMC.normalized_expectation",
+        "AxiomInfer.SMC.incremental_weight_identity",
+        "AxiomInfer.SMC.resampled_average_unbiased",
+        "AxiomInfer.Probability.select_rank_none",
+        "AxiomInfer.Probability.select_rank_interval",
+        "AxiomInfer.Probability.prefix_weight_bound",
+        "AxiomInfer.Probability.select_rank_zero_impossible",
+        "AxiomInfer.Probability.select_rank_preimage",
+        "AxiomInfer.Probability.select_rank_count",
+        "AxiomInfer.Probability.select_rank_total"
+      ]
+    }
+  ],
+  "native_l4": []
+}

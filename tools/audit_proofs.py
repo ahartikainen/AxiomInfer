@@ -12,6 +12,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / 'verification/proofs.json'
+LEVELS = ROOT / 'verification/levels.json'
+SMOKE = ROOT / 'tests/PrecisionSmoke.lean'
 LOCAL = ROOT / 'verification/local'
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
@@ -67,6 +69,19 @@ def main() -> int:
     names = [e['theorem'] for e in current]
     if len(set(names)) != len(names):
         raise ValueError('Duplicate theorem names')
+    levels = json.loads(LEVELS.read_text(encoding='utf-8'))
+    components = levels['components']
+    ids = [row['id'] for row in components]
+    if len(set(ids)) != len(ids):
+        raise ValueError('Duplicate scoped component ID')
+    if levels['native_l4']:
+        raise ValueError('Native L4 claims require a separately implemented native refinement audit')
+    for row in components:
+        if row['level'] not in {'L0','L1','L2','L3'} or not row['scope'] or not row['limits']:
+            raise ValueError(f'Invalid scoped level entry: {row}')
+        required = set(row['required_theorems'])
+        if not required or not required.issubset(names):
+            raise ValueError(f'Unknown or missing scoped theorem requirements: {row["id"]}')
     print(f'Static inventory: {len(names)} theorem scripts; no kernel status implied.')
     if args.inventory_only:
         return 0
@@ -80,7 +95,7 @@ def main() -> int:
               'input_sha256':{p.relative_to(ROOT).as_posix():digest(p) for p in
                               [ROOT/'lean-toolchain', ROOT/'lakefile.lean', ROOT/'lake-manifest.json',
                                ROOT/'tools/audit_proofs.py', ROOT/'AxiomInfer.lean', REGISTRY,
-                               ROOT/'verification/obligations.json', *sorted((ROOT/'AxiomInfer').rglob('*.lean'))]},
+                               ROOT/'verification/obligations.json', LEVELS, SMOKE, *sorted((ROOT/'AxiomInfer').rglob('*.lean'))]},
               'allowed_axioms':sorted(ALLOWED), 'theorems':[]}
     report_path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     try:
@@ -111,10 +126,17 @@ def main() -> int:
             report['theorems'].append({'theorem':name,'axioms':sorted(found[name]),'unexpected_axioms':sorted(unexpected)})
             if unexpected:
                 raise RuntimeError(f'Unexpected axioms for {name}: {unexpected}')
+        smoke = run('lake','env','lean',str(SMOKE))
+        (LOCAL/'precision-smoke.log').write_text(smoke.stdout,encoding='utf-8')
+        if smoke.returncode:
+            raise RuntimeError(f'Lean executable regression checks failed: {smoke.stdout}')
+        report['lean_executable_guards'] = len(re.findall(r'^#guard ', SMOKE.read_text(encoding='utf-8'), re.M))
         # Check no source changed while the audit ran.
         for path, expected in report['input_sha256'].items():
             if digest(ROOT/path)!=expected:
                 raise RuntimeError(f'Source changed during audit: {path}')
+        report['reviewed_scoped_levels'] = components
+        report['native_l4'] = []
         report['status']='lean_checked_allowed_axioms_only'
         print(f'Checked {len(names)} theorem declarations; all axioms within allowlist.')
         return 0

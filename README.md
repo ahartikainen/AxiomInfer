@@ -65,3 +65,11 @@ no external AxiomAD dependency is silently fabricated. Pin the actual AxiomAD
 revision when the integration API and repository are available.
 
 License: Apache-2.0.
+
+### Scoped verification levels
+
+See [the level inventory](verification/levels.json) and
+[verification policy](docs/verification.md). The first L3 components are
+fixed-point outward rounding and checked signed-64-bit log-MH decision,
+not full floating-point samplers. Exact HMC with diagonal Gaussian momentum
+has a mathematical invariance theorem. The native L4 registry is empty.

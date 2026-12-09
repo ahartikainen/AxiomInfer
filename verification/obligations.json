@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "exact_hmc_kernel_with_explicit_normalization_and_measurability_premises",
+  "proof_status": "scoped_L3_integer_grid_and_word64; exact_diagonal_hmc_and_symplecticity; integer_categorical; softabs_spd",
   "obligations": [
     {
       "id": "P01",
@@ -49,9 +49,13 @@
         "AxiomInfer.HMC.phase_law_factor",
         "AxiomInfer.HMC.hmc_kernel_markov",
         "AxiomInfer.HMC.hmc_kernel_reversible",
-        "AxiomInfer.HMC.hmc_kernel_invariant"
+        "AxiomInfer.HMC.hmc_kernel_invariant",
+        "AxiomInfer.HMC.diagonal_momentum_product",
+        "AxiomInfer.HMC.diagonal_momentum_probability",
+        "AxiomInfer.HMC.diagonal_hmc_invariant",
+        "AxiomInfer.HMC.diagonal_hmc_reversible"
       ],
-      "remaining": "Discharge normalization and SPD mass/Gaussian momentum identification and RNG realization; support and finite-precision transition semantics remain separate. Conditional exact target and kinetic probability laws already give actual position-kernel detailed balance."
+      "remaining": "Diagonal Gaussian law and exact kernel proven. Dense SPD momentum and executable RNG realization, target support and numerical implementation still open."
     },
     {
       "id": "H03",
@@ -65,9 +69,14 @@
         "AxiomInfer.HMC.cached_integrate_eq",
         "AxiomInfer.HMC.cached_integrate_valid",
         "AxiomInfer.HMC.cached_integrate_count",
-        "AxiomInfer.HMC.initialized_integrate_count"
+        "AxiomInfer.HMC.initialized_integrate_count",
+        "AxiomInfer.HMC.leapfrog_symplectic",
+        "AxiomInfer.HMC.integrate_symplectic",
+        "AxiomInfer.HMC.leapfrog_local_defect",
+        "AxiomInfer.HMC.trajectory_defect",
+        "AxiomInfer.HMC.energy_error_from_state"
       ],
-      "remaining": "Symplecticity and local/global error; actual oracle call count and native refinement. Cached exact state and logical evaluation count proved."
+      "remaining": "Symplecticity under symmetric Jacobian premises and local-to-global numerical trajectory defect under Lipschitz/defect assumptions proven. Hamiltonian flow truncation error and actual numerical primitive certificates, native oracle counts remain open."
     },
     {
       "id": "H04",
@@ -99,8 +108,14 @@
     {
       "id": "R01",
       "area": "softabs_rmhmc",
-      "status": "open",
-      "goal": "SoftAbs zero limit, evenness, derivatives, orthogonal eigendecomposition SPD and repeated-eigenvalue handling."
+      "status": "partial",
+      "goal": "SoftAbs zero limit, evenness, derivatives, orthogonal eigendecomposition SPD and repeated-eigenvalue handling.",
+      "proved_subclaims": [
+        "AxiomInfer.RMHMC.softAbs_even",
+        "AxiomInfer.RMHMC.softAbs_metric_spd",
+        "AxiomInfer.RMHMC.softAbs_metric_inverse_spd"
+      ],
+      "remaining": "Exact positivity/evenness and SPD congruence proven; zero limit and smooth/repeated eigenvalue differentiation and spectral identification remain open."
     },
     {
       "id": "R02",
@@ -177,8 +192,14 @@
     {
       "id": "S01",
       "area": "smc",
-      "status": "open",
-      "goal": "Executable multinomial resampling and correct conditional offspring law, finite RNG mapping."
+      "status": "partial",
+      "goal": "Executable multinomial resampling and correct conditional offspring law, finite RNG mapping.",
+      "proved_subclaims": [
+        "AxiomInfer.Probability.select_rank_interval",
+        "AxiomInfer.Probability.select_rank_count",
+        "AxiomInfer.Probability.select_rank_total"
+      ],
+      "remaining": "Exact integer rank selection proven; uniform finite RNG and quantized weight error, independent draws and full resampling estimator remain open."
     },
     {
       "id": "S02",
@@ -255,24 +276,38 @@
     {
       "id": "F01",
       "area": "numerics",
-      "status": "open",
-      "goal": "FloatSpec and AxiomAD operation-level binary32/64/128 error bounds, special values, elementary functions, reduction and mixed precision."
+      "status": "partial",
+      "goal": "FloatSpec and AxiomAD operation-level binary32/64/128 error bounds, special values, elementary functions, reduction and mixed precision.",
+      "proved_subclaims": [
+        "AxiomInfer.Numerics.round_down_error",
+        "AxiomInfer.Numerics.round_up_error",
+        "AxiomInfer.Numerics.sub_fits64_iff",
+        "AxiomInfer.Numerics.mh64_refines"
+      ],
+      "remaining": "L3 fixed-grid exact rational outward rounding and checked signed 64-bit arithmetic proven. IEEE binary32/64/128 operation/elementary function certificates, model errors, reductions and float special values not proven."
     },
     {
       "id": "F02",
       "area": "numerics",
-      "status": "open",
+      "status": "partial",
       "goal": "Per-algorithm model-dependent precision certificates, same-draw escalation and valid failure policy.",
       "depends": [
         "F01",
         "E01",
         "H03"
-      ]
+      ],
+      "proved_subclaims": [
+        "AxiomInfer.Numerics.mh_fallback_refines",
+        "AxiomInfer.Numerics.escalation_accept_sound",
+        "AxiomInfer.Numerics.escalation_reject_sound",
+        "AxiomInfer.Numerics.escalation_exhausted"
+      ],
+      "remaining": "Certified same-address fixed-grid decision, overflow fallback and unresolved exhaustion proven under valid enclosures of one fixed ideal proposal and random variate. Actual enclosure generation, finite-precision proposal invariant law, RNG and per-model precision budgets open."
     },
     {
       "id": "L201",
       "area": "reference",
-      "status": "open",
+      "status": "partial",
       "goal": "Executable Lean reference transitions and semantic refinement for each algorithm.",
       "depends": [
         "H02",
@@ -281,7 +316,13 @@
         "O02",
         "V02",
         "S02"
-      ]
+      ],
+      "proved_subclaims": [
+        "AxiomInfer.Probability.select_rank_count",
+        "AxiomInfer.Numerics.mh64_refines",
+        "AxiomInfer.HMC.cached_integrate_eq"
+      ],
+      "remaining": "Some executable component refinements are complete, but no complete numerical sampler transition yet."
     },
     {
       "id": "L401",
