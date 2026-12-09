@@ -50,6 +50,7 @@ import AxiomInfer.MCMC.RMHMC.GeneralizedLeapfrog
 import AxiomInfer.MCMC.RMHMC.ImplicitResidual
 import AxiomInfer.MCMC.RMHMC.LocalCertificate
 import AxiomInfer.MCMC.RMHMC.LocalImplicitStep
+import AxiomInfer.MCMC.RMHMC.MatrixCertificate
 import AxiomInfer.MCMC.RMHMC.NumericalSoftAbs
 import AxiomInfer.MCMC.RMHMC.NumericalTrajectory
 import AxiomInfer.MCMC.RMHMC.SoftAbs
@@ -79,6 +80,7 @@ import AxiomInfer.Numerics.Precision
 import AxiomInfer.Numerics.RationalInterval
 import AxiomInfer.Numerics.VectorInterval
 import AxiomInfer.Numerics.Word64
+import AxiomInfer.Optimization.AdaptiveDriver
 import AxiomInfer.Optimization.CertifiedRun
 import AxiomInfer.Optimization.Descent
 import AxiomInfer.Optimization.DiagonalConvergence
@@ -95,6 +97,7 @@ import AxiomInfer.Probability.GaussianRejection
 import AxiomInfer.Probability.GaussianVector
 import AxiomInfer.Probability.InvolutiveMH
 import AxiomInfer.Probability.RealCategorical
+import AxiomInfer.SMC.ContinuousParticle
 import AxiomInfer.SMC.Extinction
 import AxiomInfer.SMC.FeynmanKac
 import AxiomInfer.SMC.Multistage
@@ -106,6 +109,7 @@ import AxiomInfer.SMC.Weights
 import AxiomInfer.Variational.CertifiedEstimator
 import AxiomInfer.Variational.ELBO
 import AxiomInfer.Variational.ExpectedGradient
+import AxiomInfer.Variational.GeneratedADVI
 import AxiomInfer.Variational.NumericalAffine
 import AxiomInfer.Variational.NumericalGradient
 import AxiomInfer.Variational.PathwiseGradient

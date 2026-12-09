@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts; round14_scoped_contracts; later_scoped_advi_smc_spectral_root_and_optimizer_contracts",
+  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts; round14_scoped_contracts; later_scoped_advi_smc_spectral_root_and_optimizer_contracts; integrated_reference_contracts_and_retained_evidence_audit",
   "obligations": [
     {
       "id": "P01",
@@ -646,9 +646,18 @@
         "AxiomInfer.RMHMC.dense_joint_law",
         "AxiomInfer.RMHMC.dense_riemannian_position_invariant",
         "AxiomInfer.RMHMC.box_dense_force_sound",
-        "AxiomInfer.RMHMC.dense_force_from_derivative_contract"
+        "AxiomInfer.RMHMC.dense_force_from_derivative_contract",
+        "AxiomInfer.RMHMC.determinant_box_sound",
+        "AxiomInfer.RMHMC.adjugate_box_sound",
+        "AxiomInfer.RMHMC.positive_recip_domain",
+        "AxiomInfer.RMHMC.inverse_logdet_box_sound",
+        "AxiomInfer.RMHMC.matrix_abs_budget_nonneg",
+        "AxiomInfer.RMHMC.matrix_abs_budget_sound",
+        "AxiomInfer.RMHMC.softabs_differential_norm",
+        "AxiomInfer.RMHMC.coarse_metric_derivative_box_sound",
+        "AxiomInfer.RMHMC.approximate_force_box_sound"
       ],
-      "remaining": "Dense rotated Gaussian generator and metric factor identity proved; dense Lebesgue-density normalization, position measurability and actual model derivative oracles remain."
+      "remaining": "Dense rotated Gaussian generator and metric factor identity proved; dense Lebesgue-density normalization, position measurability and actual model derivative oracles remain. Direct interval determinant/adjugate/inverse/logdet and coarse basis-independent force certificate from approximate metric; actual metric-path derivative and model oracle contracts remain."
     },
     {
       "id": "R03",
@@ -948,9 +957,17 @@
         "AxiomInfer.Optimization.gradient_fallback_progress",
         "AxiomInfer.Optimization.gradient_fallback_exact_check",
         "AxiomInfer.Optimization.prefer_progress_sound",
-        "AxiomInfer.Optimization.update_radius_bounds"
+        "AxiomInfer.Optimization.update_radius_bounds",
+        "AxiomInfer.Optimization.adaptive_progress_radius",
+        "AxiomInfer.Optimization.adaptive_step_stationary",
+        "AxiomInfer.Optimization.adaptive_step_progress",
+        "AxiomInfer.Optimization.adaptive_exact_not_unresolved",
+        "AxiomInfer.Optimization.adaptive_path_nonempty",
+        "AxiomInfer.Optimization.adaptive_path_length",
+        "AxiomInfer.Optimization.adaptive_accepted_budget",
+        "AxiomInfer.Optimization.adaptive_run_budget"
       ],
-      "remaining": "Bounded truncated CG candidate generation, feasibility and nonincrease, certified true objective descent and finite accepted-run stationarity proved. General guaranteed progress, radius adaptation, full subproblem optimum and automatic numerical oracle discharge remain."
+      "remaining": "Bounded truncated CG candidate generation, feasibility and nonincrease, certified true objective descent and finite accepted-run stationarity proved. General guaranteed progress, radius adaptation, full subproblem optimum and automatic numerical oracle discharge remain. Integrated adaptive bounded driver and exact-point progress-or-stationary; general interval resolution and L-BFGS convergence open."
     },
     {
       "id": "V01",
@@ -1048,9 +1065,14 @@
         "AxiomInfer.Variational.expected_inexact_ascent",
         "AxiomInfer.Variational.mean_direction_from_coordinates",
         "AxiomInfer.Variational.stochastic_stationarity_budget",
-        "AxiomInfer.Variational.stochastic_weighted_stationarity"
+        "AxiomInfer.Variational.stochastic_weighted_stationarity",
+        "AxiomInfer.Variational.generated_batch_box_sound",
+        "AxiomInfer.Variational.generated_advi_success",
+        "AxiomInfer.Variational.generated_advi_exhaustion",
+        "AxiomInfer.Variational.batch_gaussian_success_law",
+        "AxiomInfer.Variational.capped_ascent_bound"
       ],
-      "remaining": "Complete per-draw full-rank gradient enclosure, batch-coordinate numerical tolerance and Monte Carlo variance. Full stochastic optimization and convergence remain."
+      "remaining": "Complete per-draw full-rank gradient enclosure, batch-coordinate numerical tolerance and Monte Carlo variance. Full stochastic optimization and convergence remain. Capped joint Gaussian batch law and all-or-nothing generated updates; full stochastic-process convergence open."
     },
     {
       "id": "S01",
@@ -1120,9 +1142,16 @@
         "AxiomInfer.SMC.collapsed_population_law",
         "AxiomInfer.SMC.collapsed_box_sound",
         "AxiomInfer.SMC.box_real_stage_sound",
-        "AxiomInfer.SMC.box_real_run_sound"
+        "AxiomInfer.SMC.box_real_run_sound",
+        "AxiomInfer.SMC.weighted_mutation_lintegral",
+        "AxiomInfer.SMC.weighted_mutation_mass",
+        "AxiomInfer.SMC.continuous_offspring_probability",
+        "AxiomInfer.SMC.continuous_population_lintegral",
+        "AxiomInfer.SMC.continuous_stage_project",
+        "AxiomInfer.SMC.continuous_stage_box_success",
+        "AxiomInfer.SMC.continuous_stage_box_extinction"
       ],
-      "remaining": "Real-weight resampling marginals and finite-state abstract independent population law with zero-total extinction convention. Complete executable real-weight joint law, actual RNG and continuous/adaptive filtering remain."
+      "remaining": "Real-weight resampling marginals and finite-state abstract independent population law with zero-total extinction convention. Complete executable real-weight joint law, actual RNG and continuous/adaptive filtering remain. Arbitrary-state one-stage normalized independent offspring mixture and executable ancestor/mutation-oracle refinement; full multistage continuous/adaptive kernel and mutation realization open."
     },
     {
       "id": "S02",

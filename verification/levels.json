@@ -472,8 +472,8 @@
     {
       "id": "softabs_rmhmc",
       "level": "L0",
-      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds. Local implicit generalized step certificates and rotated dense Gaussian refresh. Executable rational spectral candidate search and whole-Hessian residual certification. Normalized dense position-dependent Gaussian momentum and position-space invariance under exact integrator contracts. Certified algebraic force and velocity enclosure conditional on matrix derivative inputs. Automatic bounded root-plan search with checked reverse-domain inclusion.",
-      "limits": "Full family remains open: model force/Jacobian and metric inverse/derivative oracle discharge, existence of certifiable roots for arbitrary states, global branch selection and complete numerical transition law. A failed search is not an MH rejection.",
+      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds. Local implicit generalized step certificates and rotated dense Gaussian refresh. Executable rational spectral candidate search and whole-Hessian residual certification. Normalized dense position-dependent Gaussian momentum and position-space invariance under exact integrator contracts. Certified algebraic force and velocity enclosure conditional on matrix derivative inputs. Automatic bounded root-plan search with checked reverse-domain inclusion. Direct approximate-metric inverse/logdet and conservative spectral derivative/force enclosures.",
+      "limits": "Model force/Jacobian and actual metric path derivative contracts, sharp certified domains, globally valid root selection and complete numerical transition law remain open. No automatic rejection on failed certification.",
       "required_theorems": [
         "AxiomInfer.RMHMC.softAbs_zero",
         "AxiomInfer.RMHMC.softAbs_positive",
@@ -663,14 +663,23 @@
         "AxiomInfer.RMHMC.search_root_plan_sound",
         "AxiomInfer.RMHMC.automatic_root_sound",
         "AxiomInfer.RMHMC.box_subset_sound",
-        "AxiomInfer.RMHMC.reverse_domain_check_sound"
+        "AxiomInfer.RMHMC.reverse_domain_check_sound",
+        "AxiomInfer.RMHMC.determinant_box_sound",
+        "AxiomInfer.RMHMC.adjugate_box_sound",
+        "AxiomInfer.RMHMC.positive_recip_domain",
+        "AxiomInfer.RMHMC.inverse_logdet_box_sound",
+        "AxiomInfer.RMHMC.matrix_abs_budget_nonneg",
+        "AxiomInfer.RMHMC.matrix_abs_budget_sound",
+        "AxiomInfer.RMHMC.softabs_differential_norm",
+        "AxiomInfer.RMHMC.coarse_metric_derivative_box_sound",
+        "AxiomInfer.RMHMC.approximate_force_box_sound"
       ]
     },
     {
       "id": "optimization",
       "level": "L0",
-      "scope": "Optimization family; checked Armijo and bounded L-BFGS iteration, diagonal quadratic convergence, exact Cauchy-ray maximizer and trust-region acceptance certificate. Executable truncated Newton-CG with HVPs, quantitative accepted outer iteration and finite-run stationarity guarantee. Executable certified gradient fallback, quantified descent, preference combinator and clamped radius update.",
-      "limits": "General guaranteed progress for arbitrary admissible models, integrated adaptive trust-region driver and general L-BFGS convergence remain open; require model-specific smoothness and numerical oracle contracts.",
+      "scope": "Optimization family; checked Armijo and bounded L-BFGS iteration, diagonal quadratic convergence, exact Cauchy-ray maximizer and trust-region acceptance certificate. Executable truncated Newton-CG with HVPs, quantitative accepted outer iteration and finite-run stationarity guarantee. Executable certified gradient fallback, quantified descent, preference combinator and clamped radius update. Integrated adaptive Newton-CG with certified fallback, bounded run and exact-point totality under an exact norm computation.",
+      "limits": "Progress for general certified interval inputs and general L-BFGS convergence remain open. Exact-point and smoothness assumptions must hold; rescue may leave trust region.",
       "required_theorems": [
         "AxiomInfer.Optimization.armijo_strict_descent",
         "AxiomInfer.Optimization.gradient_step_descent",
@@ -735,14 +744,22 @@
         "AxiomInfer.Optimization.gradient_fallback_progress",
         "AxiomInfer.Optimization.gradient_fallback_exact_check",
         "AxiomInfer.Optimization.prefer_progress_sound",
-        "AxiomInfer.Optimization.update_radius_bounds"
+        "AxiomInfer.Optimization.update_radius_bounds",
+        "AxiomInfer.Optimization.adaptive_progress_radius",
+        "AxiomInfer.Optimization.adaptive_step_stationary",
+        "AxiomInfer.Optimization.adaptive_step_progress",
+        "AxiomInfer.Optimization.adaptive_exact_not_unresolved",
+        "AxiomInfer.Optimization.adaptive_path_nonempty",
+        "AxiomInfer.Optimization.adaptive_path_length",
+        "AxiomInfer.Optimization.adaptive_accepted_budget",
+        "AxiomInfer.Optimization.adaptive_run_budget"
       ]
     },
     {
       "id": "vi",
       "level": "L0",
-      "scope": "VI family; ELBO identity, executable interval affine maps, full-rank and mean-field pathwise gradient enclosures, conditional expected gradient, unbiased averaging and variance identities. Executable stochastic parameter updates for both Gaussian parameterizations. Expected inexact ascent and weighted finite-horizon stationarity under explicit assumptions.",
-      "limits": "Full family remains open: model-specific domination, actual Gaussian source and numerical success almost everywhere, unconditional process convergence and approximation quality.",
+      "scope": "VI family; ELBO identity, executable interval affine maps, full-rank and mean-field pathwise gradient enclosures, conditional expected gradient, unbiased averaging and variance identities. Executable stochastic parameter updates for both Gaussian parameterizations. Expected inexact ascent and weighted finite-horizon stationarity under explicit assumptions. Gaussian-driven all-or-nothing batch and capped product source law, composed with executable parameter updates.",
+      "limits": "Actual independent source realization, numerical success almost everywhere, unconditional process convergence and approximation quality remain open.",
       "required_theorems": [
         "AxiomInfer.Variational.elbo_plus_kl",
         "AxiomInfer.Variational.reparameterize_zero_noise",
@@ -794,14 +811,19 @@
         "AxiomInfer.Variational.expected_inexact_ascent",
         "AxiomInfer.Variational.mean_direction_from_coordinates",
         "AxiomInfer.Variational.stochastic_stationarity_budget",
-        "AxiomInfer.Variational.stochastic_weighted_stationarity"
+        "AxiomInfer.Variational.stochastic_weighted_stationarity",
+        "AxiomInfer.Variational.generated_batch_box_sound",
+        "AxiomInfer.Variational.generated_advi_success",
+        "AxiomInfer.Variational.generated_advi_exhaustion",
+        "AxiomInfer.Variational.batch_gaussian_success_law",
+        "AxiomInfer.Variational.capped_ascent_bound"
       ]
     },
     {
       "id": "smc",
       "level": "L0",
-      "scope": "SMC family; finite-state multistage evidence expectation including real nonnegative potentials and extinction, exact rank resampling and real-weight marginal selection. Executable finite-state real-weight multistage population/evidence refinement and collapsed offspring product law.",
-      "limits": "Continuous/adaptive SMC, bootstrap filtering, adaptive schedules and variance/convergence remain open; finite reference assumes correct enclosures and ideal fresh independent uniform source, no guarantee every comparison resolves.",
+      "scope": "SMC family; finite-state multistage evidence expectation including real nonnegative potentials and extinction, exact rank resampling and real-weight marginal selection. Executable finite-state real-weight multistage population/evidence refinement and collapsed offspring product law. Continuous-state conditional offspring measure and one-step empirical expectation, with executable mutation-oracle stage and distinct extinction.",
+      "limits": "Measurable population-dependent mutation kernel, actual mutation-source law, continuous multistage/adaptive schedules, bootstrap filtering and variance/convergence remain open.",
       "required_theorems": [
         "AxiomInfer.SMC.normalize_nonneg",
         "AxiomInfer.SMC.normalize_sum_one",
@@ -856,7 +878,14 @@
         "AxiomInfer.SMC.collapsed_population_law",
         "AxiomInfer.SMC.collapsed_box_sound",
         "AxiomInfer.SMC.box_real_stage_sound",
-        "AxiomInfer.SMC.box_real_run_sound"
+        "AxiomInfer.SMC.box_real_run_sound",
+        "AxiomInfer.SMC.weighted_mutation_lintegral",
+        "AxiomInfer.SMC.weighted_mutation_mass",
+        "AxiomInfer.SMC.continuous_offspring_probability",
+        "AxiomInfer.SMC.continuous_population_lintegral",
+        "AxiomInfer.SMC.continuous_stage_project",
+        "AxiomInfer.SMC.continuous_stage_box_success",
+        "AxiomInfer.SMC.continuous_stage_box_extinction"
       ]
     },
     {
@@ -1440,8 +1469,8 @@
     {
       "id": "vi_gradient_enclosure",
       "level": "L3",
-      "scope": "Executable mean-field and full-rank fixed-noise pathwise gradient enclosure, batch-coordinate tolerance and separate sampling/numerical errors. All-or-nothing mean-field/full-rank stochastic updates, coordinate error and finite successful-run trace. Expected ascent with biased numerical gradient error and finite-horizon stationarity budget.",
-      "limits": "Requires ideal conditional mean and second moment, integrability, smooth lower model, and a valid numerical error bound almost everywhere; no conditioning on success. Actual Gaussian-source and all-success driver contracts and general asymptotic convergence remain open.",
+      "scope": "Executable mean-field and full-rank fixed-noise pathwise gradient enclosure, batch-coordinate tolerance and separate sampling/numerical errors. All-or-nothing mean-field/full-rank stochastic updates, coordinate error and finite successful-run trace. Expected ascent with biased numerical gradient error and finite-horizon stationarity budget. All-or-nothing generated Gaussian batch; exact capped joint success law and numerical generation/update composition.",
+      "limits": "Model-specific conditional moments, integrability, smoothness and certified numerical error required. Ideal independent trial-pair sources; numerical failure distinct from genuine exhaustion, no almost-sure resolution or unconditional process convergence.",
       "required_theorems": [
         "AxiomInfer.Variational.scale_boxes_sound",
         "AxiomInfer.Variational.log_scale_gradient_sound",
@@ -1468,7 +1497,12 @@
         "AxiomInfer.Variational.expected_inexact_ascent",
         "AxiomInfer.Variational.mean_direction_from_coordinates",
         "AxiomInfer.Variational.stochastic_stationarity_budget",
-        "AxiomInfer.Variational.stochastic_weighted_stationarity"
+        "AxiomInfer.Variational.stochastic_weighted_stationarity",
+        "AxiomInfer.Variational.generated_batch_box_sound",
+        "AxiomInfer.Variational.generated_advi_success",
+        "AxiomInfer.Variational.generated_advi_exhaustion",
+        "AxiomInfer.Variational.batch_gaussian_success_law",
+        "AxiomInfer.Variational.capped_ascent_bound"
       ]
     },
     {
@@ -1617,8 +1651,8 @@
     {
       "id": "smc_real_resampling",
       "level": "L3",
-      "scope": "Executable batched interval ancestor selection for unquantized real potentials; exact marginal selection probabilities. Finite-state real-weight collapsed multinomial resample/mutate population product law and executable fixed-stage multistage refinement.",
-      "limits": "Nonempty population for the positive-weight probability law; valid real nonnegative potential, Markov mutation and original uniform enclosures. Genuine extinction carries zero evidence; unresolved arithmetic invalidates run. Continuous/adaptive SMC, actual PRNG and termination remain open.",
+      "scope": "Executable batched interval ancestor selection for unquantized real potentials; exact marginal selection probabilities. Finite-state real-weight collapsed multinomial resample/mutate population product law and executable fixed-stage multistage refinement. Arbitrary-state offspring mixture and empirical-test identity, including extinction; executable continuous ancestor/mutation step refinement.",
+      "limits": "Fixed population, independent offspring measures, finite nonnegative weight total and valid numerical mutation oracle. Actual mutation sampling law and multistage continuous/adaptive process not discharged; no guaranteed resolution.",
       "required_theorems": [
         "AxiomInfer.SMC.box_real_resample_sound",
         "AxiomInfer.SMC.real_resample_marginal",
@@ -1636,7 +1670,14 @@
         "AxiomInfer.SMC.collapsed_population_law",
         "AxiomInfer.SMC.collapsed_box_sound",
         "AxiomInfer.SMC.box_real_stage_sound",
-        "AxiomInfer.SMC.box_real_run_sound"
+        "AxiomInfer.SMC.box_real_run_sound",
+        "AxiomInfer.SMC.weighted_mutation_lintegral",
+        "AxiomInfer.SMC.weighted_mutation_mass",
+        "AxiomInfer.SMC.continuous_offspring_probability",
+        "AxiomInfer.SMC.continuous_population_lintegral",
+        "AxiomInfer.SMC.continuous_stage_project",
+        "AxiomInfer.SMC.continuous_stage_box_success",
+        "AxiomInfer.SMC.continuous_stage_box_extinction"
       ]
     },
     {
@@ -1696,8 +1737,8 @@
     {
       "id": "dense_softabs_metric",
       "level": "L3",
-      "scope": "General symmetric-matrix Frechet differentiability of the SoftAbs functional calculus, including repeated eigenvalues and crossings; exact rational spectral witness checker, interval spectral derivative, scalar divided-difference bound and matrix backward-error bound. Existing dense inverse, solve and log determinant retained. Dense momentum factor product, transformed Gaussian product law and numerical rotated refresh. Bounded rational plane-rotation search with exact orthogonality, monotone off-diagonal score, whole-box backward residual and certified approximate SoftAbs metric. Dense conditional momentum density and joint law under measurable spectral witness. Interval evaluation of the force/velocity formula from supplied inverse and directional metric derivative enclosures.",
-      "limits": "The actual logdet and inverse-derivative contracts and model-specific whole-box AxiomAD Hessian/third derivative oracle discharge remain. Approximate spectral metric alone does not provide inverse/derivative bounds.",
+      "scope": "General symmetric-matrix Frechet differentiability of the SoftAbs functional calculus, including repeated eigenvalues and crossings; exact rational spectral witness checker, interval spectral derivative, scalar divided-difference bound and matrix backward-error bound. Existing dense inverse, solve and log determinant retained. Dense momentum factor product, transformed Gaussian product law and numerical rotated refresh. Bounded rational plane-rotation search with exact orthogonality, monotone off-diagonal score, whole-box backward residual and certified approximate SoftAbs metric. Dense conditional momentum density and joint law under measurable spectral witness. Interval evaluation of the force/velocity formula from supplied inverse and directional metric derivative enclosures. Direct interval determinant, adjugate, inverse and logdet from the approximate metric enclosure; basis-independent coarse spectral derivative and force enclosure.",
+      "limits": "Model-specific Hessian/third derivative enclosures, actual logdet/inverse derivative identities on the model path, sharp enough bounds for implicit certification and efficient factorization remain. Determinant certificate may fail; no singularity inference.",
       "required_theorems": [
         "AxiomInfer.RMHMC.spectral_inverse_product",
         "AxiomInfer.RMHMC.spectral_det",
@@ -1779,14 +1820,23 @@
         "AxiomInfer.RMHMC.dense_joint_law",
         "AxiomInfer.RMHMC.dense_riemannian_position_invariant",
         "AxiomInfer.RMHMC.box_dense_force_sound",
-        "AxiomInfer.RMHMC.dense_force_from_derivative_contract"
+        "AxiomInfer.RMHMC.dense_force_from_derivative_contract",
+        "AxiomInfer.RMHMC.determinant_box_sound",
+        "AxiomInfer.RMHMC.adjugate_box_sound",
+        "AxiomInfer.RMHMC.positive_recip_domain",
+        "AxiomInfer.RMHMC.inverse_logdet_box_sound",
+        "AxiomInfer.RMHMC.matrix_abs_budget_nonneg",
+        "AxiomInfer.RMHMC.matrix_abs_budget_sound",
+        "AxiomInfer.RMHMC.softabs_differential_norm",
+        "AxiomInfer.RMHMC.coarse_metric_derivative_box_sound",
+        "AxiomInfer.RMHMC.approximate_force_box_sound"
       ]
     },
     {
       "id": "trust_region_certificate",
       "level": "L3",
-      "scope": "Exact rational Cauchy-ray and bounded truncated Newton-CG HVP iteration; returned step preserves trust radius and non-increase of rational model; executable outer quantitative acceptance, stationary output bound and accepted-run stationarity budget. Certified relative-descent gradient fallback and bounded radius updates.",
-      "limits": "Correct gradient and smooth upper model on actual segments; HVP candidate generation bounded and may fail. Radius clamp and fallback certificate do not prove all steps accept, general L-BFGS convergence or exact subproblem optimality.",
+      "scope": "Exact rational Cauchy-ray and bounded truncated Newton-CG HVP iteration; returned step preserves trust radius and non-increase of rational model; executable outer quantitative acceptance, stationary output bound and accepted-run stationarity budget. Certified relative-descent gradient fallback and bounded radius updates. Integrated bounded adaptive Newton-CG driver with gradient rescue, certified radius bounds, exact-point progress-or-stationarity and accepted-iteration descent budget.",
+      "limits": "Valid smoothness and numerical oracle contracts required. Gradient rescue may leave the current trust region, with subsequent radius shrinkage; exact-point totality requires exact computed squared-norm interval. General L-BFGS convergence and arbitrary interval progress remain open.",
       "required_theorems": [
         "AxiomInfer.Optimization.cauchy_scale_feasible",
         "AxiomInfer.Optimization.cauchy_scale_optimal",
@@ -1829,7 +1879,15 @@
         "AxiomInfer.Optimization.gradient_fallback_progress",
         "AxiomInfer.Optimization.gradient_fallback_exact_check",
         "AxiomInfer.Optimization.prefer_progress_sound",
-        "AxiomInfer.Optimization.update_radius_bounds"
+        "AxiomInfer.Optimization.update_radius_bounds",
+        "AxiomInfer.Optimization.adaptive_progress_radius",
+        "AxiomInfer.Optimization.adaptive_step_stationary",
+        "AxiomInfer.Optimization.adaptive_step_progress",
+        "AxiomInfer.Optimization.adaptive_exact_not_unresolved",
+        "AxiomInfer.Optimization.adaptive_path_nonempty",
+        "AxiomInfer.Optimization.adaptive_path_length",
+        "AxiomInfer.Optimization.adaptive_accepted_budget",
+        "AxiomInfer.Optimization.adaptive_run_budget"
       ]
     }
   ],

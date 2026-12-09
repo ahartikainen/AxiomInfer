@@ -2318,6 +2318,60 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.determinant_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCertificate.lean",
+      "source_sha256": "67c85b73faf2d99111fc2c01ef3848e8f54bfc306697f7856cd8b8ef2113a59f",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.adjugate_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCertificate.lean",
+      "source_sha256": "67c85b73faf2d99111fc2c01ef3848e8f54bfc306697f7856cd8b8ef2113a59f",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.positive_recip_domain",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCertificate.lean",
+      "source_sha256": "67c85b73faf2d99111fc2c01ef3848e8f54bfc306697f7856cd8b8ef2113a59f",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.inverse_logdet_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCertificate.lean",
+      "source_sha256": "67c85b73faf2d99111fc2c01ef3848e8f54bfc306697f7856cd8b8ef2113a59f",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.matrix_abs_budget_nonneg",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCertificate.lean",
+      "source_sha256": "67c85b73faf2d99111fc2c01ef3848e8f54bfc306697f7856cd8b8ef2113a59f",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.matrix_abs_budget_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCertificate.lean",
+      "source_sha256": "67c85b73faf2d99111fc2c01ef3848e8f54bfc306697f7856cd8b8ef2113a59f",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_differential_norm",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCertificate.lean",
+      "source_sha256": "67c85b73faf2d99111fc2c01ef3848e8f54bfc306697f7856cd8b8ef2113a59f",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coarse_metric_derivative_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCertificate.lean",
+      "source_sha256": "67c85b73faf2d99111fc2c01ef3848e8f54bfc306697f7856cd8b8ef2113a59f",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.approximate_force_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCertificate.lean",
+      "source_sha256": "67c85b73faf2d99111fc2c01ef3848e8f54bfc306697f7856cd8b8ef2113a59f",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.softAbs_stable_positive",
       "source": "AxiomInfer/MCMC/RMHMC/NumericalSoftAbs.lean",
       "source_sha256": "d0d0c404226c060c0702ea1d90f09c029c09bc14b5fbab1e25941c3c7495d753",
@@ -3560,6 +3614,54 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.Optimization.adaptive_progress_radius",
+      "source": "AxiomInfer/Optimization/AdaptiveDriver.lean",
+      "source_sha256": "0d9195801be0e4e21b36c3bdec7e6b55a3023db24aad779e0723577582476064",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.adaptive_step_stationary",
+      "source": "AxiomInfer/Optimization/AdaptiveDriver.lean",
+      "source_sha256": "0d9195801be0e4e21b36c3bdec7e6b55a3023db24aad779e0723577582476064",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.adaptive_step_progress",
+      "source": "AxiomInfer/Optimization/AdaptiveDriver.lean",
+      "source_sha256": "0d9195801be0e4e21b36c3bdec7e6b55a3023db24aad779e0723577582476064",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.adaptive_exact_not_unresolved",
+      "source": "AxiomInfer/Optimization/AdaptiveDriver.lean",
+      "source_sha256": "0d9195801be0e4e21b36c3bdec7e6b55a3023db24aad779e0723577582476064",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.adaptive_path_nonempty",
+      "source": "AxiomInfer/Optimization/AdaptiveDriver.lean",
+      "source_sha256": "0d9195801be0e4e21b36c3bdec7e6b55a3023db24aad779e0723577582476064",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.adaptive_path_length",
+      "source": "AxiomInfer/Optimization/AdaptiveDriver.lean",
+      "source_sha256": "0d9195801be0e4e21b36c3bdec7e6b55a3023db24aad779e0723577582476064",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.adaptive_accepted_budget",
+      "source": "AxiomInfer/Optimization/AdaptiveDriver.lean",
+      "source_sha256": "0d9195801be0e4e21b36c3bdec7e6b55a3023db24aad779e0723577582476064",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.adaptive_run_budget",
+      "source": "AxiomInfer/Optimization/AdaptiveDriver.lean",
+      "source_sha256": "0d9195801be0e4e21b36c3bdec7e6b55a3023db24aad779e0723577582476064",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.Optimization.point_boxes_sound",
       "source": "AxiomInfer/Optimization/CertifiedRun.lean",
       "source_sha256": "7365c010b7986782306d1236b00dcec8016d46fc7ed0235f1edef4011963612a",
@@ -4472,6 +4574,48 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.SMC.weighted_mutation_lintegral",
+      "source": "AxiomInfer/SMC/ContinuousParticle.lean",
+      "source_sha256": "2cc4b6bfb1a6ed91e1d6faf071c53fce58965d07c19682b4b3bbb28c3f3d401a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.weighted_mutation_mass",
+      "source": "AxiomInfer/SMC/ContinuousParticle.lean",
+      "source_sha256": "2cc4b6bfb1a6ed91e1d6faf071c53fce58965d07c19682b4b3bbb28c3f3d401a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_offspring_probability",
+      "source": "AxiomInfer/SMC/ContinuousParticle.lean",
+      "source_sha256": "2cc4b6bfb1a6ed91e1d6faf071c53fce58965d07c19682b4b3bbb28c3f3d401a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_population_lintegral",
+      "source": "AxiomInfer/SMC/ContinuousParticle.lean",
+      "source_sha256": "2cc4b6bfb1a6ed91e1d6faf071c53fce58965d07c19682b4b3bbb28c3f3d401a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_stage_project",
+      "source": "AxiomInfer/SMC/ContinuousParticle.lean",
+      "source_sha256": "2cc4b6bfb1a6ed91e1d6faf071c53fce58965d07c19682b4b3bbb28c3f3d401a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_stage_box_success",
+      "source": "AxiomInfer/SMC/ContinuousParticle.lean",
+      "source_sha256": "2cc4b6bfb1a6ed91e1d6faf071c53fce58965d07c19682b4b3bbb28c3f3d401a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_stage_box_extinction",
+      "source": "AxiomInfer/SMC/ContinuousParticle.lean",
+      "source_sha256": "2cc4b6bfb1a6ed91e1d6faf071c53fce58965d07c19682b4b3bbb28c3f3d401a",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.SMC.real_factor_nonneg",
       "source": "AxiomInfer/SMC/Extinction.lean",
       "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
@@ -5009,6 +5153,36 @@
       "theorem": "AxiomInfer.Variational.marginal_average_unbiased",
       "source": "AxiomInfer/Variational/ExpectedGradient.lean",
       "source_sha256": "d47d0480ebf0f98db95057c079faece93a50d47359a83e3c0055a30c10be0e38",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.generated_batch_box_sound",
+      "source": "AxiomInfer/Variational/GeneratedADVI.lean",
+      "source_sha256": "22cf93279eff1d18cc204e9fd673528943c1e2e5a0f6461b24a9640097aa3827",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.generated_advi_success",
+      "source": "AxiomInfer/Variational/GeneratedADVI.lean",
+      "source_sha256": "22cf93279eff1d18cc204e9fd673528943c1e2e5a0f6461b24a9640097aa3827",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.generated_advi_exhaustion",
+      "source": "AxiomInfer/Variational/GeneratedADVI.lean",
+      "source_sha256": "22cf93279eff1d18cc204e9fd673528943c1e2e5a0f6461b24a9640097aa3827",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.batch_gaussian_success_law",
+      "source": "AxiomInfer/Variational/GeneratedADVI.lean",
+      "source_sha256": "22cf93279eff1d18cc204e9fd673528943c1e2e5a0f6461b24a9640097aa3827",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.capped_ascent_bound",
+      "source": "AxiomInfer/Variational/GeneratedADVI.lean",
+      "source_sha256": "22cf93279eff1d18cc204e9fd673528943c1e2e5a0f6461b24a9640097aa3827",
       "status": "authored_unchecked"
     },
     {

@@ -564,3 +564,55 @@ def bforce := boxDenseForce (d := 1) 16 (fun _ => RatInterval.point 1) (fun _ _ 
 #guard (bforce.1 0).hi == -7/4
 #guard (bforce.2 0).lo == 1
 end Round18ForceSmoke
+
+namespace Round22MatrixSmoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics
+
+def mat : RatMat 2 := Matrix.of fun i j => if i = j then (if i = 0 then 3 else 2) else 1
+#guard (determinantBox 16 2 (pointMatrix mat)).lo == 5
+#guard (determinantBox 16 2 (pointMatrix mat)).hi == 5
+#guard (adjugateBox 16 (pointMatrix mat) 0 1).lo == -1
+#guard (adjugateBox 16 (pointMatrix mat) 0 0).hi == 2
+#guard (inverseLogdetBox 16 0 1 0 (pointMatrix (1 : RatMat 1))).isSome
+#guard (inverseLogdetBox 16 0 1 0 (pointMatrix (0 : RatMat 1))).isNone
+#guard matrixAbsBudget (pointMatrix mat) == 7
+end Round22MatrixSmoke
+
+namespace Round23OptSmoke
+open AxiomInfer.Optimization AxiomInfer.Numerics
+
+def cfg : AdaptiveConfig := {precision := 16, bits := 16, inner := 0, tol := 0, ratio := 1/2, rate := 1/32, smoothness := 1, rescueStep := 1/2, floor := 1/8, cap := 4, shrink := 1/2, grow := 2}
+def init : AdaptiveState 1 := ⟨fun _ => 4,1⟩
+def step := adaptiveStep cfg (fun x : QPoint 1 => RatInterval.point ((x 0)^2/2)) (fun x i => RatInterval.point (x i)) (fun _ _ => RatInterval.point 0) (fun _ v => v)
+#guard match step init with | .progress s => s.point 0 == 2 && s.radius == 1/2 | _ => false
+#guard (acceptedStates step 3 init).length == 3
+#guard (adaptiveFinal step 3 init).point 0 == 1/2
+#guard (adaptiveFinal step 3 init).radius == 1/8
+#guard match step {init with point := fun _ => 0} with | .stationary => true | _ => false
+end Round23OptSmoke
+
+namespace Round24VISmoke
+open AxiomInfer.Variational AxiomInfer.Numerics AxiomInfer.Probability
+
+def accepted : List (GaussianDraw RatInterval) := [⟨false,RatInterval.point (1/2),RatInterval.point (1/2)⟩]
+def exhausted : List (GaussianDraw RatInterval) := [⟨false,RatInterval.point 1,RatInterval.point 1⟩]
+def uncertain : List (GaussianDraw RatInterval) := [⟨false,RatInterval.point 1,{lo := 1/2,hi := 1,ordered := by norm_num}⟩]
+#guard (generatedBatchBox (n := 2) (d := 1) 0 1 0 (fun _ _ => accepted)).map Option.isSome == some true
+#guard (generatedBatchBox (n := 2) (d := 1) 0 1 0 (fun j _ => if j = 0 then exhausted else accepted)).map Option.isNone == some true
+#guard (generatedBatchBox (n := 2) (d := 1) 0 1 0 (fun j _ => if j = 0 then exhausted else uncertain)).isNone
+#guard generatedADVIStep (n := 1) (d := 1) 0 1 0 (fun (s : Nat) _ => some (s+1)) 3 (fun _ _ => accepted) == some (some 4)
+#guard generatedADVIStep (n := 1) (d := 1) 0 1 0 (fun (s : Nat) _ => some (s+1)) 3 (fun _ _ => exhausted) == some none
+#guard (generatedADVIStep (n := 1) (d := 1) 0 1 0 (fun (_ : Nat) _ => none) 3 (fun _ _ => accepted)).isNone
+end Round24VISmoke
+
+namespace Round25SMCSmoke
+open AxiomInfer.SMC AxiomInfer.Numerics
+
+def w : Fin 2 → RatInterval := fun i => RatInterval.point (if i = 0 then 1 else 2)
+def u : Fin 2 → RatInterval := fun i => RatInterval.point (if i = 0 then 0 else 1/2)
+#guard (continuousStageBox 16 w u (fun j i => some (j.val+i.val))).map (Option.map (fun p => (p.1 0,p.1 1,p.2.lo,p.2.hi))) == some (some (0,2,3/2,3/2))
+#guard (continuousStageBox 16 (fun _ => RatInterval.point 0) u (fun _ i => some i.val)).map Option.isNone == some true
+#guard (continuousStageBox 16 (fun _ => {lo := 0,hi := 1,ordered := by norm_num}) u (fun _ i => some i.val)).isNone
+#guard (continuousStageBox 16 w u (fun j i => if j = 1 then none else some i.val)).isNone
+#guard (continuousStageBox 16 w (fun _ => RatInterval.point 1) (fun _ i => some i.val)).isNone
+end Round25SMCSmoke
