@@ -275,3 +275,40 @@ def swap7 (i : Fin 2) : Fin 2 := if i=0 then 1 else 0
 #guard AxiomInfer.Finite.checkedRationalMH rationalW7 rationalQ7 0 27 (fun _ => 0) == some 1
 #guard (AxiomInfer.Finite.checkedRationalMH (fun _ => -1) rationalQ7 0 27 (fun _ => 0)).isNone
 #guard (AxiomInfer.Finite.checkedRationalMH (fun _ => 0) rationalQ7 0 27 (fun _ => 0)).isNone
+
+-- Round 8: conservative dyadic NUTS and RMHMC numerical trajectories.
+def node8 (d k : Nat) : Bool := !(d == 1 && k == 1)
+def check8 (d k : Nat) : Option Bool := some (node8 d k)
+#guard AxiomInfer.NUTS.growDepth node8 0 3 == 1
+#guard AxiomInfer.NUTS.growDepth node8 1 3 == 1
+#guard AxiomInfer.NUTS.growDepth node8 2 3 == 0
+#guard AxiomInfer.NUTS.growDepth node8 3 3 == 0
+#guard AxiomInfer.NUTS.growDepth node8 4 3 == 2
+#guard AxiomInfer.NUTS.growDepth node8 7 3 == 2
+#guard AxiomInfer.NUTS.growDepth (fun _ _ => true) 4 3 == 3
+#guard AxiomInfer.NUTS.growDepth (fun _ _ => false) 4 3 == 0
+#guard AxiomInfer.NUTS.sameStopped node8 3 0 1
+#guard !AxiomInfer.NUTS.sameStopped node8 3 0 2
+#guard AxiomInfer.NUTS.sameStopped node8 3 4 7
+#guard AxiomInfer.NUTS.stoppedSelect (D:=3) node8 (fun i => i.val+1) 0 0 == some 0
+#guard AxiomInfer.NUTS.stoppedSelect (D:=3) node8 (fun i => i.val+1) 0 2 == some 1
+#guard AxiomInfer.NUTS.stoppedSelect (D:=3) node8 (fun i => i.val+1) 1 3 == none
+#guard AxiomInfer.NUTS.checkedGrow check8 0 3 == some 1
+#guard AxiomInfer.NUTS.checkedGrow (fun _ _ => none) 0 3 == none
+#guard AxiomInfer.NUTS.checkedGrow (fun d _ => if d == 1 then some false else none) 0 3 == some 0
+#guard AxiomInfer.NUTS.checkedStoppedSelect (D:=3) check8 (fun i => i.val+1) 0 2 == some 1
+#guard AxiomInfer.NUTS.checkedNode (point (-1)) (point 1) == some false
+#guard AxiomInfer.NUTS.checkedNode (point 0) (point 1) == some true
+#guard AxiomInfer.NUTS.checkedNode (ri (-1) 1 (by decide)) (point 1) == none
+
+def boxImplicit8 : AxiomInfer.RMHMC.BoxImplicitOps 1 :=
+  ⟨fun _ p => some p, fun q p => some (AxiomInfer.HMC.boxAdd 8 q p), fun _ _ => some (fun _ => point 0)⟩
+def boxPhase8 : AxiomInfer.HMC.Phase (AxiomInfer.HMC.BoxVec 1) := (fun _ => point 1, fun _ => point 2)
+#guard (AxiomInfer.RMHMC.boxGeneralizedStep 8 1 boxImplicit8 boxPhase8).map (fun z => (endpoints (z.1 0),endpoints (z.2 0))) == some ((3,3),(2,2))
+#guard (AxiomInfer.RMHMC.boxGeneralizedRun 8 1 boxImplicit8 2 boxPhase8).map (fun z => (endpoints (z.1 0),endpoints (z.2 0))) == some ((5,5),(2,2))
+#guard (AxiomInfer.RMHMC.boxGeneralizedStep 8 1 {boxImplicit8 with kick := fun _ _ => none} boxPhase8).isNone
+#guard (AxiomInfer.RMHMC.boxGeneralizedStep 8 1 {boxImplicit8 with drift := fun _ _ => none} boxPhase8).isNone
+#guard (AxiomInfer.RMHMC.boxGeneralizedStep 8 1 {boxImplicit8 with force := fun _ _ => none} boxPhase8).isNone
+#guard (AxiomInfer.RMHMC.boxRiemannianTransition 8 2 1 boxImplicit8 (fun _ => point 0) boxPhase8 (point (-1))).map (fun z => (endpoints (z.1 0),endpoints (z.2 0))) == some ((5,5),(-2,-2))
+#guard (AxiomInfer.RMHMC.boxRiemannianTransition 8 2 1 boxImplicit8 (fun _ => point 0) boxPhase8 (ri (-1) 1 (by decide))).isNone
+#guard (AxiomInfer.RMHMC.boxRiemannianTransition 8 2 1 {boxImplicit8 with drift := fun _ _ => none} (fun _ => point 0) boxPhase8 (point (-1))).isNone

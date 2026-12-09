@@ -289,9 +289,9 @@
     },
     {
       "id": "nuts",
-      "level": "L0",
-      "scope": "Dynamic NUTS specification and exact weight-merging lemmas; certified numerical boundary tests and integer rank merge.",
-      "limits": "No complete dynamic tree or invariant selection rule; local tests alone are insufficient, and actual continuous Boltzmann weights need a certified categorical draw. Finite reroot table certificate is a sufficient law, not proof that the dynamic builder satisfies it.",
+      "level": "L1",
+      "scope": "Exact conservative stopped-dyadic multinomial NUTS: uniform window offset, hereditary validity, rerooting, continuous weighted phase kernel and diagonal Gaussian position refresh.",
+      "limits": "Positive finite target weights, measurable model and gradient, normalized target; conservative whole-block stopping, fixed maximum depth, not optimized progressive Stan/nuts-rs NUTS. Real selection and rounded transition implementation, divergence policy, ergodicity and adaptation remain open.",
       "required_theorems": [
         "AxiomInfer.NUTS.capacity_doubles",
         "AxiomInfer.NUTS.capacity_positive",
@@ -303,14 +303,54 @@
         "AxiomInfer.NUTS.continue_decision_sound",
         "AxiomInfer.NUTS.box_uturn_stop_sound",
         "AxiomInfer.NUTS.box_uturn_continue_sound",
-        "AxiomInfer.NUTS.merge_rank_eq_flat"
+        "AxiomInfer.NUTS.merge_rank_eq_flat",
+        "AxiomInfer.NUTS.ancestor_parent",
+        "AxiomInfer.NUTS.same_ancestor_up",
+        "AxiomInfer.NUTS.admissible_child",
+        "AxiomInfer.NUTS.admissible_ancestor_child",
+        "AxiomInfer.NUTS.stop_depth_le",
+        "AxiomInfer.NUTS.stop_depth_valid",
+        "AxiomInfer.NUTS.stop_depth_maximal",
+        "AxiomInfer.NUTS.grow_depth_eq_stop",
+        "AxiomInfer.NUTS.stop_depth_reroot",
+        "AxiomInfer.NUTS.same_stopped_refl",
+        "AxiomInfer.NUTS.same_stopped_row",
+        "AxiomInfer.NUTS.same_stopped_symm",
+        "AxiomInfer.NUTS.stopped_weights_reroot",
+        "AxiomInfer.NUTS.stopped_select_reroot",
+        "AxiomInfer.NUTS.stopped_select_count",
+        "AxiomInfer.NUTS.window_weight_nonneg",
+        "AxiomInfer.NUTS.window_total_positive",
+        "AxiomInfer.NUTS.window_mass_nonneg",
+        "AxiomInfer.NUTS.window_mass_total",
+        "AxiomInfer.NUTS.window_weight_measurable",
+        "AxiomInfer.NUTS.window_mass_measurable",
+        "AxiomInfer.NUTS.window_flux",
+        "AxiomInfer.NUTS.dynamic_kernel_apply",
+        "AxiomInfer.NUTS.dynamic_kernel_markov",
+        "AxiomInfer.NUTS.pair_flow_measurable",
+        "AxiomInfer.NUTS.pair_flow_swap",
+        "AxiomInfer.NUTS.dynamic_flow_sum",
+        "AxiomInfer.NUTS.dynamic_kernel_reversible",
+        "AxiomInfer.NUTS.dynamic_kernel_invariant",
+        "AxiomInfer.NUTS.admissible_measurable",
+        "AxiomInfer.NUTS.stop_depth_measurable",
+        "AxiomInfer.NUTS.stopped_block_measurable",
+        "AxiomInfer.NUTS.shift_power_preserves",
+        "AxiomInfer.NUTS.node_momentum_measurable",
+        "AxiomInfer.NUTS.node_test_measurable",
+        "AxiomInfer.NUTS.conservative_nuts_markov",
+        "AxiomInfer.NUTS.conservative_nuts_phase_reversible",
+        "AxiomInfer.NUTS.conservative_nuts_phase_invariant",
+        "AxiomInfer.NUTS.conservative_nuts_position_reversible",
+        "AxiomInfer.NUTS.conservative_nuts_position_invariant"
       ]
     },
     {
       "id": "softabs_rmhmc",
       "level": "L0",
-      "scope": "RMHMC energy contract; exact SPD/evenness, scalar numerical SoftAbs enclosure and scalar contraction residual certificate.",
-      "limits": "Matrix eigenvalue and repeated-eigenvalue differentiation, vector implicit trajectory existence/volume preservation and transition invariance unresolved.",
+      "scope": "RMHMC family; SoftAbs positivity, scalar enclosure and nonzero derivative; diagonal metric and generalized leapfrog phase kernel verified separately.",
+      "limits": "Dense eigenderivatives including repeated eigenvalues, zero smoothness, actual SoftAbs implicit roots and Hessian contracts, conditional momentum kernel and complete numerical RMHMC remain open.",
       "required_theorems": [
         "AxiomInfer.RMHMC.softAbs_zero",
         "AxiomInfer.RMHMC.softAbs_positive",
@@ -326,7 +366,30 @@
         "AxiomInfer.RMHMC.contraction_fixed_point_unique",
         "AxiomInfer.RMHMC.residual_radius_nonneg",
         "AxiomInfer.RMHMC.residual_radius_sound",
-        "AxiomInfer.RMHMC.root_enclosure_sound"
+        "AxiomInfer.RMHMC.root_enclosure_sound",
+        "AxiomInfer.RMHMC.softAbs_denominator_ne",
+        "AxiomInfer.RMHMC.softAbs_hasDerivAt_nonzero",
+        "AxiomInfer.RMHMC.softAbs_deriv_nonzero",
+        "AxiomInfer.RMHMC.diagonal_softabs_variance",
+        "AxiomInfer.RMHMC.diagonal_softabs_solve",
+        "AxiomInfer.RMHMC.diagonal_softabs_logdet",
+        "AxiomInfer.RMHMC.diagonal_softabs_energy_even",
+        "AxiomInfer.RMHMC.diagonal_softabs_momentum_probability",
+        "AxiomInfer.RMHMC.diagonal_kinetic_hasDerivAt",
+        "AxiomInfer.RMHMC.dot_scale_left",
+        "AxiomInfer.RMHMC.dot_scale_right",
+        "AxiomInfer.RMHMC.dot_sub_left",
+        "AxiomInfer.RMHMC.dot_sub_right",
+        "AxiomInfer.RMHMC.generalized_tangent_symplectic",
+        "AxiomInfer.RMHMC.generalized_derivative_symplectic",
+        "AxiomInfer.RMHMC.phase_matrix_inl",
+        "AxiomInfer.RMHMC.phase_matrix_inr",
+        "AxiomInfer.RMHMC.phase_basis_omega",
+        "AxiomInfer.RMHMC.phase_matrix_omega",
+        "AxiomInfer.RMHMC.symplectic_det_one",
+        "AxiomInfer.RMHMC.generalized_preserves_volume",
+        "AxiomInfer.RMHMC.riemannian_phase_invariant",
+        "AxiomInfer.RMHMC.generalized_step_symplectic"
       ]
     },
     {
@@ -576,7 +639,7 @@
       "id": "nuts_local_numeric",
       "level": "L3",
       "scope": "Executable local boundary sign tests with certified stop/continue, and exact integer subtree selection equivalent to flat selection.",
-      "limits": "No full recursive direction/stopping/tree selection algorithm. Integer masses are already supplied; continuous-weight sampling and U-turn ambiguity resolution open.",
+      "limits": "No full recursive direction/stopping/tree selection algorithm. Integer masses are already supplied; continuous-weight sampling and U-turn ambiguity resolution open. Exact conservative dyadic kernel is now verified separately; these do not certify its full numerical implementation or optimized NUTS.",
       "required_theorems": [
         "AxiomInfer.NUTS.stop_decision_sound",
         "AxiomInfer.NUTS.continue_decision_sound",
@@ -824,7 +887,7 @@
       "id": "nuts_ordered_tree",
       "level": "L3",
       "scope": "Executable fixed-depth ordered doubling tree and interval refinement, with sound continuation predicate under node-test contracts.",
-      "limits": "Not full adaptive root expansion, stopping law, actual cross-subtree tests, multinomial real weights, divergence policy or NUTS stationarity.",
+      "limits": "Not full adaptive root expansion, stopping law, actual cross-subtree tests, multinomial real weights, divergence policy or NUTS stationarity. Exact conservative dyadic kernel is now verified separately; these do not certify its full numerical implementation or optimized NUTS.",
       "required_theorems": [
         "AxiomInfer.NUTS.advance_add",
         "AxiomInfer.NUTS.orbit_add",
@@ -845,8 +908,8 @@
     {
       "id": "rmhmc_generalized_inverse",
       "level": "L1",
-      "scope": "Exact generalized leapfrog inverse and momentum-flip involution.",
-      "limits": "Assumes unique exact implicit roots, force even and velocity odd for involution; no metric derivative, volume preservation or actual numerical integrator proof.",
+      "scope": "Exact generalized leapfrog inverse, derivative symplecticity via implicit equations, determinant +1, volume preservation and one-step phase-space MH invariance.",
+      "limits": "Exact unique-root and parity contracts, differentiability of implicit roots, Hamiltonian derivative symmetry, measurability and joint density normalization assumptions. Not discharged for a general SoftAbs metric; no numerical stationarity.",
       "required_theorems": [
         "AxiomInfer.RMHMC.generalized_reverse_kick",
         "AxiomInfer.RMHMC.generalized_reverse_drift",
@@ -854,19 +917,36 @@
         "AxiomInfer.RMHMC.generalized_flip_kick",
         "AxiomInfer.RMHMC.generalized_flip_drift",
         "AxiomInfer.RMHMC.generalized_flip_step",
-        "AxiomInfer.RMHMC.generalized_proposal_involutive"
+        "AxiomInfer.RMHMC.generalized_proposal_involutive",
+        "AxiomInfer.RMHMC.dot_scale_left",
+        "AxiomInfer.RMHMC.dot_scale_right",
+        "AxiomInfer.RMHMC.dot_sub_left",
+        "AxiomInfer.RMHMC.dot_sub_right",
+        "AxiomInfer.RMHMC.generalized_tangent_symplectic",
+        "AxiomInfer.RMHMC.generalized_derivative_symplectic",
+        "AxiomInfer.RMHMC.phase_matrix_inl",
+        "AxiomInfer.RMHMC.phase_matrix_inr",
+        "AxiomInfer.RMHMC.phase_basis_omega",
+        "AxiomInfer.RMHMC.phase_matrix_omega",
+        "AxiomInfer.RMHMC.symplectic_det_one",
+        "AxiomInfer.RMHMC.generalized_preserves_volume",
+        "AxiomInfer.RMHMC.riemannian_phase_invariant",
+        "AxiomInfer.RMHMC.generalized_step_symplectic"
       ]
     },
     {
       "id": "rmhmc_vector_residual",
       "level": "L3",
-      "scope": "Executable rational vector residual enclosure and existence/uniqueness for globally contracting maps.",
-      "limits": "Requires certified contraction constant below one and function enclosure; not a SoftAbs-specific domain/solver/integrator certificate.",
+      "scope": "Executable rational vector residual enclosure, with existence and uniqueness on a certified complete forward-invariant contraction domain (including global contraction case).",
+      "limits": "Contraction and forward invariance supplied; local uniqueness does not imply the same forward/backward branch. No general SoftAbs contraction claim.",
       "required_theorems": [
         "AxiomInfer.RMHMC.vector_residual_nonneg",
         "AxiomInfer.RMHMC.vector_residual_sound",
         "AxiomInfer.RMHMC.vector_root_exists_unique",
-        "AxiomInfer.RMHMC.vector_root_box_sound"
+        "AxiomInfer.RMHMC.vector_root_box_sound",
+        "AxiomInfer.RMHMC.local_root_exists_unique",
+        "AxiomInfer.RMHMC.local_root_residual_bound",
+        "AxiomInfer.RMHMC.local_vector_root_box_sound"
       ]
     },
     {
@@ -962,7 +1042,7 @@
       "id": "finite_reroot_checker",
       "level": "L3",
       "scope": "Executable finite rational reroot-law validation with normalized conditional candidate selection and detailed balance/invariance of the resulting mathematical kernel.",
-      "limits": "Finite root and tree sets, positive weights and accepted root-independent reroot certificate. Does not verify actual dynamic NUTS tree generation, stopping, continuous Boltzmann selection or RNG realization.",
+      "limits": "Finite root and tree sets, positive weights and accepted root-independent reroot certificate. Does not verify actual dynamic NUTS tree generation, stopping, continuous Boltzmann selection or RNG realization. Exact conservative dyadic kernel is now verified separately; these do not certify its full numerical implementation or optimized NUTS.",
       "required_theorems": [
         "AxiomInfer.NUTS.tree_select_nonneg",
         "AxiomInfer.NUTS.tree_select_total",
@@ -985,6 +1065,46 @@
         "AxiomInfer.Optimization.diagonal_center_optimal",
         "AxiomInfer.Optimization.diagonal_run_objective",
         "AxiomInfer.Optimization.diagonal_accuracy_sound"
+      ]
+    },
+    {
+      "id": "nuts_certified_stopping",
+      "level": "L3",
+      "scope": "Executable fallible dyadic admissibility, stopping and integer-weight selection refine the exact conservative stopping law.",
+      "limits": "Requires valid interval node-dot-product enclosures and exact integer weights; no complete continuous Boltzmann selection or numerical NUTS kernel.",
+      "required_theorems": [
+        "AxiomInfer.NUTS.checked_node_sound",
+        "AxiomInfer.NUTS.checked_admissible_sound",
+        "AxiomInfer.NUTS.checked_grow_sound",
+        "AxiomInfer.NUTS.checked_stopped_select_sound"
+      ]
+    },
+    {
+      "id": "rmhmc_box_run",
+      "level": "L3",
+      "scope": "Executable rational interval generalized leapfrog step, repeated run and MH phase transition enclosure.",
+      "limits": "Certified root/force/energy oracles and a valid exact ImplicitOps reference are supplied; ambiguity returns none, not rejection. No unconditional solver success or rounded-point stationarity.",
+      "required_theorems": [
+        "AxiomInfer.RMHMC.box_generalized_step_sound",
+        "AxiomInfer.RMHMC.box_generalized_run_sound",
+        "AxiomInfer.RMHMC.box_riemannian_transition_sound"
+      ]
+    },
+    {
+      "id": "softabs_diagonal_geometry",
+      "level": "L1",
+      "scope": "Exact positive diagonal SoftAbs mass, consistent logdet and solve, conditional Gaussian normalization, even energy and derivative of diagonal kinetic energy; scalar derivative away from zero.",
+      "limits": "Exact diagonal Hessian in fixed basis only; no dense spectral derivative, zero smoothness, full joint normalization or numerical matrix proof.",
+      "required_theorems": [
+        "AxiomInfer.RMHMC.softAbs_denominator_ne",
+        "AxiomInfer.RMHMC.softAbs_hasDerivAt_nonzero",
+        "AxiomInfer.RMHMC.softAbs_deriv_nonzero",
+        "AxiomInfer.RMHMC.diagonal_softabs_variance",
+        "AxiomInfer.RMHMC.diagonal_softabs_solve",
+        "AxiomInfer.RMHMC.diagonal_softabs_logdet",
+        "AxiomInfer.RMHMC.diagonal_softabs_energy_even",
+        "AxiomInfer.RMHMC.diagonal_softabs_momentum_probability",
+        "AxiomInfer.RMHMC.diagonal_kinetic_hasDerivAt"
       ]
     }
   ],

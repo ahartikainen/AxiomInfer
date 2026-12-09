@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_rational_mh_repeated_quadratic_hmc_reroot_certificates_finite_multistage_smc_diagonal_descent_batch_and_cache; full_algorithm_and_native_obligations_open",
+  "proof_status": "scoped_L3_conservative_nuts_stopping_and_rmhmc_interval_trajectory; exact_conservative_nuts_position_and_conditional_generalized_phase_invariance; full_algorithm_and_native_obligations_open",
   "obligations": [
     {
       "id": "P01",
@@ -164,9 +164,53 @@
         "AxiomInfer.NUTS.build_tree_rel",
         "AxiomInfer.NUTS.branch_check_continue",
         "AxiomInfer.NUTS.branch_checks_refine",
-        "AxiomInfer.NUTS.box_tree_refines"
+        "AxiomInfer.NUTS.box_tree_refines",
+        "AxiomInfer.NUTS.ancestor_parent",
+        "AxiomInfer.NUTS.same_ancestor_up",
+        "AxiomInfer.NUTS.admissible_child",
+        "AxiomInfer.NUTS.admissible_ancestor_child",
+        "AxiomInfer.NUTS.stop_depth_le",
+        "AxiomInfer.NUTS.stop_depth_valid",
+        "AxiomInfer.NUTS.stop_depth_maximal",
+        "AxiomInfer.NUTS.grow_depth_eq_stop",
+        "AxiomInfer.NUTS.stop_depth_reroot",
+        "AxiomInfer.NUTS.same_stopped_refl",
+        "AxiomInfer.NUTS.same_stopped_row",
+        "AxiomInfer.NUTS.same_stopped_symm",
+        "AxiomInfer.NUTS.stopped_weights_reroot",
+        "AxiomInfer.NUTS.stopped_select_reroot",
+        "AxiomInfer.NUTS.stopped_select_count",
+        "AxiomInfer.NUTS.window_weight_nonneg",
+        "AxiomInfer.NUTS.window_total_positive",
+        "AxiomInfer.NUTS.window_mass_nonneg",
+        "AxiomInfer.NUTS.window_mass_total",
+        "AxiomInfer.NUTS.window_weight_measurable",
+        "AxiomInfer.NUTS.window_mass_measurable",
+        "AxiomInfer.NUTS.window_flux",
+        "AxiomInfer.NUTS.dynamic_kernel_apply",
+        "AxiomInfer.NUTS.dynamic_kernel_markov",
+        "AxiomInfer.NUTS.pair_flow_measurable",
+        "AxiomInfer.NUTS.pair_flow_swap",
+        "AxiomInfer.NUTS.dynamic_flow_sum",
+        "AxiomInfer.NUTS.dynamic_kernel_reversible",
+        "AxiomInfer.NUTS.dynamic_kernel_invariant",
+        "AxiomInfer.NUTS.admissible_measurable",
+        "AxiomInfer.NUTS.stop_depth_measurable",
+        "AxiomInfer.NUTS.stopped_block_measurable",
+        "AxiomInfer.NUTS.shift_power_preserves",
+        "AxiomInfer.NUTS.node_momentum_measurable",
+        "AxiomInfer.NUTS.node_test_measurable",
+        "AxiomInfer.NUTS.conservative_nuts_markov",
+        "AxiomInfer.NUTS.conservative_nuts_phase_reversible",
+        "AxiomInfer.NUTS.conservative_nuts_phase_invariant",
+        "AxiomInfer.NUTS.conservative_nuts_position_reversible",
+        "AxiomInfer.NUTS.conservative_nuts_position_invariant",
+        "AxiomInfer.NUTS.checked_node_sound",
+        "AxiomInfer.NUTS.checked_admissible_sound",
+        "AxiomInfer.NUTS.checked_grow_sound",
+        "AxiomInfer.NUTS.checked_stopped_select_sound"
       ],
-      "remaining": "Fixed-depth ordered tree and branch continuation contracts checked; dynamic direction/expansion, cross-subtree checks, divergence/budget policy still open."
+      "remaining": "Conservative dyadic whole-block construction, generalized endpoint U-turn at every internal node and fixed depth bound proved. Optimized incremental direction/progressive selection, divergence/root-energy policy, real-weight numerical selection and adaptation remain."
     },
     {
       "id": "N02",
@@ -201,9 +245,49 @@
         "AxiomInfer.NUTS.tree_event_balance",
         "AxiomInfer.NUTS.reroot_kernel_balance",
         "AxiomInfer.NUTS.reroot_kernel_invariant",
-        "AxiomInfer.NUTS.checked_reroot_invariant"
+        "AxiomInfer.NUTS.checked_reroot_invariant",
+        "AxiomInfer.NUTS.ancestor_parent",
+        "AxiomInfer.NUTS.same_ancestor_up",
+        "AxiomInfer.NUTS.admissible_child",
+        "AxiomInfer.NUTS.admissible_ancestor_child",
+        "AxiomInfer.NUTS.stop_depth_le",
+        "AxiomInfer.NUTS.stop_depth_valid",
+        "AxiomInfer.NUTS.stop_depth_maximal",
+        "AxiomInfer.NUTS.grow_depth_eq_stop",
+        "AxiomInfer.NUTS.stop_depth_reroot",
+        "AxiomInfer.NUTS.same_stopped_refl",
+        "AxiomInfer.NUTS.same_stopped_row",
+        "AxiomInfer.NUTS.same_stopped_symm",
+        "AxiomInfer.NUTS.stopped_weights_reroot",
+        "AxiomInfer.NUTS.stopped_select_reroot",
+        "AxiomInfer.NUTS.stopped_select_count",
+        "AxiomInfer.NUTS.window_weight_nonneg",
+        "AxiomInfer.NUTS.window_total_positive",
+        "AxiomInfer.NUTS.window_mass_nonneg",
+        "AxiomInfer.NUTS.window_mass_total",
+        "AxiomInfer.NUTS.window_weight_measurable",
+        "AxiomInfer.NUTS.window_mass_measurable",
+        "AxiomInfer.NUTS.window_flux",
+        "AxiomInfer.NUTS.dynamic_kernel_apply",
+        "AxiomInfer.NUTS.dynamic_kernel_markov",
+        "AxiomInfer.NUTS.pair_flow_measurable",
+        "AxiomInfer.NUTS.pair_flow_swap",
+        "AxiomInfer.NUTS.dynamic_flow_sum",
+        "AxiomInfer.NUTS.dynamic_kernel_reversible",
+        "AxiomInfer.NUTS.dynamic_kernel_invariant",
+        "AxiomInfer.NUTS.admissible_measurable",
+        "AxiomInfer.NUTS.stop_depth_measurable",
+        "AxiomInfer.NUTS.stopped_block_measurable",
+        "AxiomInfer.NUTS.shift_power_preserves",
+        "AxiomInfer.NUTS.node_momentum_measurable",
+        "AxiomInfer.NUTS.node_test_measurable",
+        "AxiomInfer.NUTS.conservative_nuts_markov",
+        "AxiomInfer.NUTS.conservative_nuts_phase_reversible",
+        "AxiomInfer.NUTS.conservative_nuts_phase_invariant",
+        "AxiomInfer.NUTS.conservative_nuts_position_reversible",
+        "AxiomInfer.NUTS.conservative_nuts_position_invariant"
       ],
-      "remaining": "Finite reroot certificate implies invariant kernel. Prove actual dynamic tree generation, stopping, divergence, truncation and continuous candidate law satisfy suitable reroot law."
+      "remaining": "Actual conservative exact position/phase invariance proved. Full optimized NUTS selection/truncation, floating-point kernel, random realization and mixing remain."
     },
     {
       "id": "R01",
@@ -216,19 +300,31 @@
         "AxiomInfer.RMHMC.softAbs_metric_inverse_spd",
         "AxiomInfer.RMHMC.softAbs_stable_positive",
         "AxiomInfer.RMHMC.softAbs_abs",
-        "AxiomInfer.RMHMC.softAbs_enclose_sound"
+        "AxiomInfer.RMHMC.softAbs_enclose_sound",
+        "AxiomInfer.RMHMC.softAbs_denominator_ne",
+        "AxiomInfer.RMHMC.softAbs_hasDerivAt_nonzero",
+        "AxiomInfer.RMHMC.softAbs_deriv_nonzero"
       ],
-      "remaining": "Scalar stable numerical evaluator and exact evenness/SPD; zero limit and smooth/repeated eigenvalue matrix differentiation remain open."
+      "remaining": "Nonzero scalar derivative proved. Zero limit/smoothness and dense repeated-eigenvalue matrix derivatives remain."
     },
     {
       "id": "R02",
       "area": "softabs_rmhmc",
-      "status": "open",
+      "status": "partial",
       "goal": "Metric logdet/solve consistency, derivative of Hessian, Gaussian conditional momentum and energy.",
       "depends": [
         "R01",
         "AD01"
-      ]
+      ],
+      "proved_subclaims": [
+        "AxiomInfer.RMHMC.diagonal_softabs_variance",
+        "AxiomInfer.RMHMC.diagonal_softabs_solve",
+        "AxiomInfer.RMHMC.diagonal_softabs_logdet",
+        "AxiomInfer.RMHMC.diagonal_softabs_energy_even",
+        "AxiomInfer.RMHMC.diagonal_softabs_momentum_probability",
+        "AxiomInfer.RMHMC.diagonal_kinetic_hasDerivAt"
+      ],
+      "remaining": "Diagonal SoftAbs mass, logdet/solve, even energy, per-position normalized Gaussian and diagonal kinetic derivative proved. Full joint/marginal refresh, dense derivative and AxiomAD Hessian contracts remain."
     },
     {
       "id": "R03",
@@ -255,9 +351,26 @@
         "AxiomInfer.RMHMC.vector_residual_nonneg",
         "AxiomInfer.RMHMC.vector_residual_sound",
         "AxiomInfer.RMHMC.vector_root_exists_unique",
-        "AxiomInfer.RMHMC.vector_root_box_sound"
+        "AxiomInfer.RMHMC.vector_root_box_sound",
+        "AxiomInfer.RMHMC.dot_scale_left",
+        "AxiomInfer.RMHMC.dot_scale_right",
+        "AxiomInfer.RMHMC.dot_sub_left",
+        "AxiomInfer.RMHMC.dot_sub_right",
+        "AxiomInfer.RMHMC.generalized_tangent_symplectic",
+        "AxiomInfer.RMHMC.generalized_derivative_symplectic",
+        "AxiomInfer.RMHMC.phase_matrix_inl",
+        "AxiomInfer.RMHMC.phase_matrix_inr",
+        "AxiomInfer.RMHMC.phase_basis_omega",
+        "AxiomInfer.RMHMC.phase_matrix_omega",
+        "AxiomInfer.RMHMC.symplectic_det_one",
+        "AxiomInfer.RMHMC.generalized_preserves_volume",
+        "AxiomInfer.RMHMC.riemannian_phase_invariant",
+        "AxiomInfer.RMHMC.generalized_step_symplectic",
+        "AxiomInfer.RMHMC.local_root_exists_unique",
+        "AxiomInfer.RMHMC.local_root_residual_bound",
+        "AxiomInfer.RMHMC.local_vector_root_box_sound"
       ],
-      "remaining": "Exact generalized inverse and involution under unique roots/parity; globally contracting vector residual certificate. SoftAbs-specific roots, volume preservation and MH kernel open."
+      "remaining": "Generalized symplectic derivative, determinant +1, volume and phase MH invariance under exact root and derivative hypotheses; local contraction existence. Actual SoftAbs branch-specific root existence/reversibility, global domain, full position kernel remain."
     },
     {
       "id": "R04",
@@ -280,9 +393,15 @@
         "AxiomInfer.RMHMC.vector_residual_nonneg",
         "AxiomInfer.RMHMC.vector_residual_sound",
         "AxiomInfer.RMHMC.vector_root_exists_unique",
-        "AxiomInfer.RMHMC.vector_root_box_sound"
+        "AxiomInfer.RMHMC.vector_root_box_sound",
+        "AxiomInfer.RMHMC.local_root_exists_unique",
+        "AxiomInfer.RMHMC.local_root_residual_bound",
+        "AxiomInfer.RMHMC.local_vector_root_box_sound",
+        "AxiomInfer.RMHMC.box_generalized_step_sound",
+        "AxiomInfer.RMHMC.box_generalized_run_sound",
+        "AxiomInfer.RMHMC.box_riemannian_transition_sound"
       ],
-      "remaining": "Scalar SoftAbs and vector residual enclosures; actual approximate integrator and kernel validity open."
+      "remaining": "Conditional interval trajectory and acceptance enclosure, with unresolved failure explicit. Actual certified SoftAbs root/force/energy oracle, successful completion, rounded-state invariance/perturbation remain."
     },
     {
       "id": "O01",
