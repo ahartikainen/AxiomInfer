@@ -1,8 +1,6 @@
-import Mathlib
+import Mathlib.Tactic.Abel
 
 set_option autoImplicit false
-
-open scoped BigOperators
 
 namespace AxiomInfer.HMC
 

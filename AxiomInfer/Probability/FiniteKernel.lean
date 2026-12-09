@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
 
 set_option autoImplicit false
 
@@ -66,7 +72,11 @@ theorem compose_invariant {S : Type*} [Fintype S] (w : S → ℝ)
       apply Finset.sum_congr rfl
       intro z _
       rw [Finset.sum_mul]
-    _ = w y := by simp_rw [hK]; exact hL y
+    _ = ∑ z, w z * L.mass z y := by
+      apply Finset.sum_congr rfl
+      intro z _
+      rw [hK z]
+    _ = w y := hL y
 
 /-- State-independent convex mixture. A state-dependent selector needs a
 separate invariance argument. -/
@@ -86,12 +96,12 @@ theorem mixture_invariant {S : Type*} [Fintype S] (w : S → ℝ)
   change (∑ x, w x * (a * K.mass x y + (1-a) * L.mass x y)) = w y
   calc
     (∑ x, w x * (a * K.mass x y + (1-a) * L.mass x y)) =
-      ∑ x, a * (w x * K.mass x y) + (1-a) * (w x * L.mass x y) := by
+      ∑ x, (a * (w x * K.mass x y) + (1-a) * (w x * L.mass x y)) := by
         apply Finset.sum_congr rfl
         intro x _
         ring
     _ = w y := by
-      rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hK, hL]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hK y, hL y]
       ring
 
 end AxiomInfer.Finite

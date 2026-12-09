@@ -1,38 +1,291 @@
 {
   "schema_version": 1,
-  "proof_status": "bootstrap_authored_unchecked",
+  "proof_status": "bootstrap_kernel_checked_open_algorithm_obligations",
   "obligations": [
-    {"id":"P01","area":"probability","status":"open","goal":"Continuous density/support normalization, general MH kernel with measurable proposals and reverse flux, invariant probability."},
-    {"id":"P02","area":"probability","status":"open","goal":"Ergodicity, irreducibility, aperiodicity and quantitative mixing under explicit assumptions.","depends":["P01"]},
-    {"id":"H01","area":"hmc","status":"open","goal":"Shears preserve Lebesgue measure; exact Hamiltonian proposal measurable, reversible and volume preserving.","depends":["P01"]},
-    {"id":"H02","area":"hmc","status":"open","goal":"Gaussian momentum refresh, phase-space MH acceptance and marginal position kernel invariance.","depends":["H01"]},
-    {"id":"H03","area":"hmc","status":"open","goal":"Symplecticity, local/global integration error, gradient caching and cost count.","depends":["H01"]},
-    {"id":"H04","area":"hmc","status":"open","goal":"Dual averaging, mass adaptation and frozen warmup/sample boundary.","depends":["H02"]},
-    {"id":"N01","area":"nuts","status":"open","goal":"Specify exact dynamic multinomial tree construction, valid subtrees, direction law, U-turn/cross-subtree tests, divergence and budget.","depends":["H02"]},
-    {"id":"N02","area":"nuts","status":"open","goal":"Prove actual trajectory-selection invariance and candidate distribution, including stopping and truncation.","depends":["N01"]},
-    {"id":"R01","area":"softabs_rmhmc","status":"open","goal":"SoftAbs zero limit, evenness, derivatives, orthogonal eigendecomposition SPD and repeated-eigenvalue handling."},
-    {"id":"R02","area":"softabs_rmhmc","status":"open","goal":"Metric logdet/solve consistency, derivative of Hessian, Gaussian conditional momentum and energy.","depends":["R01","AD01"]},
-    {"id":"R03","area":"softabs_rmhmc","status":"open","goal":"Implicit generalized leapfrog existence, branch uniqueness, reversibility, volume preservation and MH kernel.","depends":["R02","H02"]},
-    {"id":"R04","area":"softabs_rmhmc","status":"open","goal":"Finite solver residual, stable SoftAbs, approximate transition validity and failure semantics.","depends":["R03","F01"]},
-    {"id":"O01","area":"optimization","status":"open","goal":"Full gradient descent with bounded Armijo search, convergence under smoothness and lower bound."},
-    {"id":"O02","area":"optimization","status":"open","goal":"L-BFGS two-loop equivalence, SPD curvature, line search and convergence.","depends":["O01"]},
-    {"id":"O03","area":"optimization","status":"open","goal":"Trust-region Newton-CG, negative curvature, sufficient decrease and convergence.","depends":["O01","AD01"]},
-    {"id":"V01","area":"vi","status":"open","goal":"Measure-level Gaussian reparameterization, entropy/ELBO/KL, unbiased gradient conditions."},
-    {"id":"V02","area":"vi","status":"open","goal":"Mean-field/full-rank ADVI, stochastic optimization assumptions, error diagnostics.","depends":["V01","O01","AD01"]},
-    {"id":"S01","area":"smc","status":"open","goal":"Executable multinomial resampling and correct conditional offspring law, finite RNG mapping."},
-    {"id":"S02","area":"smc","status":"open","goal":"Annealed SMC and bootstrap filter Feynman-Kac law, evidence estimator and convergence.","depends":["S01","H02"]},
-    {"id":"S03","area":"smc","status":"open","goal":"Parallel resampling, synchronized snapshots, ancestry and adaptive schedule validity.","depends":["S02","E02"]},
-    {"id":"AD01","area":"axiomad","status":"open","goal":"Bind actual AxiomAD revision and prove primal/gradient/HVP/Hessian/metric derivative oracle contracts."},
-    {"id":"AD02","area":"axiomad","status":"open","goal":"Native tape lifetime, immutable graph sharing, mutable buffers, resets, cache and batched trace refinement.","depends":["AD01"]},
-    {"id":"E01","area":"execution","status":"open","goal":"Counter-based RNG address packing and variate law, bounded counters, checkpoint replay."},
-    {"id":"E02","area":"execution","status":"open","goal":"CPU serial/parallel native work ownership, no races, barriers, schedule and reduction refinement.","depends":["E01","AD02"]},
-    {"id":"E03","area":"execution","status":"open","goal":"GPU and hybrid memory/transfer/masking/reduction/exception refinement.","depends":["E02","F01"]},
-    {"id":"E04","area":"execution","status":"open","goal":"Certified planner admissibility and any adaptive kernel-selection correctness.","depends":["E02","E03","P02"]},
-    {"id":"F01","area":"numerics","status":"open","goal":"FloatSpec and AxiomAD operation-level binary32/64/128 error bounds, special values, elementary functions, reduction and mixed precision."},
-    {"id":"F02","area":"numerics","status":"open","goal":"Per-algorithm model-dependent precision certificates, same-draw escalation and valid failure policy.","depends":["F01","E01","H03"]},
-    {"id":"L201","area":"reference","status":"open","goal":"Executable Lean reference transitions and semantic refinement for each algorithm.","depends":["H02","N02","R03","O02","V02","S02"]},
-    {"id":"L401","area":"native","status":"open","goal":"Individual Rust implementations, source/IR binding, extraction and refinement; no native code in initial patch.","depends":["L201","F02","AD02","E02"]},
-    {"id":"B01","area":"validation","status":"open","goal":"Freeze model fixtures, nuts-rs baseline, SBC/analytic reference tests and benchmark protocol.","depends":[]},
-    {"id":"B02","area":"validation","status":"open","goal":"Compare native algorithms and backends on benchmark suite after proof/accuracy gates.","depends":["L401","B01"]}
+    {
+      "id": "P01",
+      "area": "probability",
+      "status": "open",
+      "goal": "Continuous density/support normalization, general MH kernel with measurable proposals and reverse flux, invariant probability."
+    },
+    {
+      "id": "P02",
+      "area": "probability",
+      "status": "open",
+      "goal": "Ergodicity, irreducibility, aperiodicity and quantitative mixing under explicit assumptions.",
+      "depends": [
+        "P01"
+      ]
+    },
+    {
+      "id": "H01",
+      "area": "hmc",
+      "status": "open",
+      "goal": "Shears preserve Lebesgue measure; exact Hamiltonian proposal measurable, reversible and volume preserving.",
+      "depends": [
+        "P01"
+      ]
+    },
+    {
+      "id": "H02",
+      "area": "hmc",
+      "status": "open",
+      "goal": "Gaussian momentum refresh, phase-space MH acceptance and marginal position kernel invariance.",
+      "depends": [
+        "H01"
+      ]
+    },
+    {
+      "id": "H03",
+      "area": "hmc",
+      "status": "open",
+      "goal": "Symplecticity, local/global integration error, gradient caching and cost count.",
+      "depends": [
+        "H01"
+      ]
+    },
+    {
+      "id": "H04",
+      "area": "hmc",
+      "status": "open",
+      "goal": "Dual averaging, mass adaptation and frozen warmup/sample boundary.",
+      "depends": [
+        "H02"
+      ]
+    },
+    {
+      "id": "N01",
+      "area": "nuts",
+      "status": "open",
+      "goal": "Specify exact dynamic multinomial tree construction, valid subtrees, direction law, U-turn/cross-subtree tests, divergence and budget.",
+      "depends": [
+        "H02"
+      ]
+    },
+    {
+      "id": "N02",
+      "area": "nuts",
+      "status": "open",
+      "goal": "Prove actual trajectory-selection invariance and candidate distribution, including stopping and truncation.",
+      "depends": [
+        "N01"
+      ]
+    },
+    {
+      "id": "R01",
+      "area": "softabs_rmhmc",
+      "status": "open",
+      "goal": "SoftAbs zero limit, evenness, derivatives, orthogonal eigendecomposition SPD and repeated-eigenvalue handling."
+    },
+    {
+      "id": "R02",
+      "area": "softabs_rmhmc",
+      "status": "open",
+      "goal": "Metric logdet/solve consistency, derivative of Hessian, Gaussian conditional momentum and energy.",
+      "depends": [
+        "R01",
+        "AD01"
+      ]
+    },
+    {
+      "id": "R03",
+      "area": "softabs_rmhmc",
+      "status": "open",
+      "goal": "Implicit generalized leapfrog existence, branch uniqueness, reversibility, volume preservation and MH kernel.",
+      "depends": [
+        "R02",
+        "H02"
+      ]
+    },
+    {
+      "id": "R04",
+      "area": "softabs_rmhmc",
+      "status": "open",
+      "goal": "Finite solver residual, stable SoftAbs, approximate transition validity and failure semantics.",
+      "depends": [
+        "R03",
+        "F01"
+      ]
+    },
+    {
+      "id": "O01",
+      "area": "optimization",
+      "status": "open",
+      "goal": "Full gradient descent with bounded Armijo search, convergence under smoothness and lower bound."
+    },
+    {
+      "id": "O02",
+      "area": "optimization",
+      "status": "open",
+      "goal": "L-BFGS two-loop equivalence, SPD curvature, line search and convergence.",
+      "depends": [
+        "O01"
+      ]
+    },
+    {
+      "id": "O03",
+      "area": "optimization",
+      "status": "open",
+      "goal": "Trust-region Newton-CG, negative curvature, sufficient decrease and convergence.",
+      "depends": [
+        "O01",
+        "AD01"
+      ]
+    },
+    {
+      "id": "V01",
+      "area": "vi",
+      "status": "open",
+      "goal": "Measure-level Gaussian reparameterization, entropy/ELBO/KL, unbiased gradient conditions."
+    },
+    {
+      "id": "V02",
+      "area": "vi",
+      "status": "open",
+      "goal": "Mean-field/full-rank ADVI, stochastic optimization assumptions, error diagnostics.",
+      "depends": [
+        "V01",
+        "O01",
+        "AD01"
+      ]
+    },
+    {
+      "id": "S01",
+      "area": "smc",
+      "status": "open",
+      "goal": "Executable multinomial resampling and correct conditional offspring law, finite RNG mapping."
+    },
+    {
+      "id": "S02",
+      "area": "smc",
+      "status": "open",
+      "goal": "Annealed SMC and bootstrap filter Feynman-Kac law, evidence estimator and convergence.",
+      "depends": [
+        "S01",
+        "H02"
+      ]
+    },
+    {
+      "id": "S03",
+      "area": "smc",
+      "status": "open",
+      "goal": "Parallel resampling, synchronized snapshots, ancestry and adaptive schedule validity.",
+      "depends": [
+        "S02",
+        "E02"
+      ]
+    },
+    {
+      "id": "AD01",
+      "area": "axiomad",
+      "status": "open",
+      "goal": "Bind actual AxiomAD revision and prove primal/gradient/HVP/Hessian/metric derivative oracle contracts."
+    },
+    {
+      "id": "AD02",
+      "area": "axiomad",
+      "status": "open",
+      "goal": "Native tape lifetime, immutable graph sharing, mutable buffers, resets, cache and batched trace refinement.",
+      "depends": [
+        "AD01"
+      ]
+    },
+    {
+      "id": "E01",
+      "area": "execution",
+      "status": "open",
+      "goal": "Counter-based RNG address packing and variate law, bounded counters, checkpoint replay."
+    },
+    {
+      "id": "E02",
+      "area": "execution",
+      "status": "open",
+      "goal": "CPU serial/parallel native work ownership, no races, barriers, schedule and reduction refinement.",
+      "depends": [
+        "E01",
+        "AD02"
+      ]
+    },
+    {
+      "id": "E03",
+      "area": "execution",
+      "status": "open",
+      "goal": "GPU and hybrid memory/transfer/masking/reduction/exception refinement.",
+      "depends": [
+        "E02",
+        "F01"
+      ]
+    },
+    {
+      "id": "E04",
+      "area": "execution",
+      "status": "open",
+      "goal": "Certified planner admissibility and any adaptive kernel-selection correctness.",
+      "depends": [
+        "E02",
+        "E03",
+        "P02"
+      ]
+    },
+    {
+      "id": "F01",
+      "area": "numerics",
+      "status": "open",
+      "goal": "FloatSpec and AxiomAD operation-level binary32/64/128 error bounds, special values, elementary functions, reduction and mixed precision."
+    },
+    {
+      "id": "F02",
+      "area": "numerics",
+      "status": "open",
+      "goal": "Per-algorithm model-dependent precision certificates, same-draw escalation and valid failure policy.",
+      "depends": [
+        "F01",
+        "E01",
+        "H03"
+      ]
+    },
+    {
+      "id": "L201",
+      "area": "reference",
+      "status": "open",
+      "goal": "Executable Lean reference transitions and semantic refinement for each algorithm.",
+      "depends": [
+        "H02",
+        "N02",
+        "R03",
+        "O02",
+        "V02",
+        "S02"
+      ]
+    },
+    {
+      "id": "L401",
+      "area": "native",
+      "status": "open",
+      "goal": "Individual Rust implementations, source/IR binding, extraction and refinement; no native code in initial patch.",
+      "depends": [
+        "L201",
+        "F02",
+        "AD02",
+        "E02"
+      ]
+    },
+    {
+      "id": "B01",
+      "area": "validation",
+      "status": "open",
+      "goal": "Freeze model fixtures, nuts-rs baseline, SBC/analytic reference tests and benchmark protocol.",
+      "depends": []
+    },
+    {
+      "id": "B02",
+      "area": "validation",
+      "status": "open",
+      "goal": "Compare native algorithms and backends on benchmark suite after proof/accuracy gates.",
+      "depends": [
+        "L401",
+        "B01"
+      ]
+    }
   ]
 }

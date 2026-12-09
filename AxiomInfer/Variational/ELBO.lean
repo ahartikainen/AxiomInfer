@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
 
 set_option autoImplicit false
 

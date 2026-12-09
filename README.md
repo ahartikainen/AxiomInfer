@@ -3,7 +3,8 @@
 Lean-first statistical inference, using AxiomAD for automatic differentiation and
 Rust for future native CPU/GPU execution. **Initial research scaffold; no sampler
 is released or fully verified yet.** The source contains exact-real proof scripts;
-the bootstrap patch was not built by Lean because the toolchain was unavailable.
+the initial 68 theorem declarations have now been built and axiom-audited with
+Lean 4.36.0 and the pinned Mathlib cache. This is not a full sampler certificate.
 
 ## Build and audit
 
@@ -13,19 +14,17 @@ Install Elan and use the repository's `lean-toolchain` file. From the repository
 
 ```sh
 lean --version
-lake update
 lake exe cache get
 lake build
 python tools/audit_proofs.py
 python -m unittest discover -s tests -v
 ```
 
-On Windows use `py -3` in place of `python` if necessary. Commit the generated
-`lake-manifest.json` after the first successful resolution; subsequent builds
-should use that lock rather than update dependencies. The Mathlib pin is explicit;
-this bootstrap does not invent a transitive lockfile. CI runs the same checks.
+On Windows use `py -3` in place of `python` if necessary. The committed `lake-manifest.json` locks the transitive dependency revisions from
+the matching Mathlib checkout. Use `lake update` only for intentional dependency
+changes. CI runs the same checks.
 `verification/local/audit.json` records actual theorem audit results and source
-fingerprints for the checked checkout. No successful Lean audit is bundled.
+fingerprints for the checked checkout. The static inventory itself is not a proof certificate.
 
 ## Initial algorithm targets
 

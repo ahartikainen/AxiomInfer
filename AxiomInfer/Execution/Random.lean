@@ -1,8 +1,6 @@
-import Mathlib
+import Mathlib.Data.Fintype.Basic
 
 set_option autoImplicit false
-
-open scoped BigOperators
 
 namespace AxiomInfer.Execution
 

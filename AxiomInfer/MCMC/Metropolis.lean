@@ -54,9 +54,10 @@ theorem offDiag_nonneg {S : Type*} [Fintype S] [DecidableEq S]
   unfold offDiag
   split
   next => exact le_rfl
-  next => exact mul_nonneg (Q.nonneg x y)
-    (acceptance_nonneg (mul_nonneg (hw x) (Q.nonneg x y))
-      (mul_nonneg (hw y) (Q.nonneg y x)))
+  next =>
+    exact mul_nonneg (Q.nonneg x y)
+      (acceptance_nonneg (mul_nonneg (hw x) (Q.nonneg x y))
+        (mul_nonneg (hw y) (Q.nonneg y x)))
 
 theorem offDiag_le_proposal {S : Type*} [Fintype S] [DecidableEq S]
     (w : S → ℝ) (Q : Kernel S) (x y : S) : offDiag w Q x y ≤ Q.mass x y := by
