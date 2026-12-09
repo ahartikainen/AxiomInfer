@@ -85,3 +85,7 @@ multistage SMC, repeated quadratic HMC readout, finite reroot certificates,
 diagonal quadratic descent convergence and certified pure batch/cache paths.
 See [Round 7 contracts and native refinement gate](docs/round7.md). No native
 L4 is claimed.
+
+Round 11 extends Gaussian rejection to independent vector refresh and
+connects the capped static-HMC reference to the invariant ideal kernel.
+See [Round 11 contracts and limitations](docs/round11.md).

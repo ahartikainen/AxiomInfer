@@ -377,3 +377,30 @@ def weight9 (j : Nat) : RatInterval := point (if j=0 then 2 else if j=1 then 0 e
 #guard AxiomInfer.Optimization.trustCertificate 1 (1/2) 2 (point 2) (point 5) (point 4) == false
 #guard AxiomInfer.Optimization.trustCertificate 1 (1/2) 1 (ri 0 2 (by norm_num)) (point 5) (point 4) == false
 #guard AxiomInfer.Optimization.trustCertificate 1 (1/2) 1 (point 2) (point 5) (point (9/2)) == false
+
+-- Round 11: joint Gaussian refresh and end-to-end fixed-length HMC.
+open AxiomInfer.HMC
+
+def acceptedTrial11 (negative : Bool) : List (GaussianDraw RatInterval) :=
+  [⟨negative,point (1/2),point (1/2)⟩]
+def exhaustedTrial11 : List (GaussianDraw RatInterval) := [⟨false,point 1,point 1⟩]
+def uncertainTrial11 : List (GaussianDraw RatInterval) := [⟨false,point 1,ri (1/2) 1 (by norm_num)⟩]
+
+#guard (gatherOptions (fun _ : Fin 0 => (none : Option Nat))).isSome
+#guard (gatherOptions (fun i : Fin 2 => some i.val)).map (fun f => (f 0,f 1)) == some (0,1)
+#guard (gatherOptions (fun i : Fin 2 => if i=0 then some 0 else (none : Option Nat))).isNone
+#guard (scaledGaussianBox 0 1 0 (point 1) exhaustedTrial11).map Option.isNone == some true
+#guard (scaledGaussianBox 0 1 0 (point 1) uncertainTrial11).isNone
+#guard (scaledGaussianBox 0 1 0 (point (-1)) (acceptedTrial11 false)).isNone
+#guard (momentumBox (d := 0) 0 1 0 (fun _ => point 1) (fun _ => [])).map Option.isSome == some true
+#guard (momentumBox (d := 2) 0 1 0 (fun _ => point 1) (fun i => acceptedTrial11 (i=1))).map Option.isSome == some true
+#guard (momentumBox (d := 2) 0 1 0 (fun _ => point 1) (fun i => if i=0 then exhaustedTrial11 else acceptedTrial11 true)).map Option.isNone == some true
+#guard (momentumBox (d := 2) 0 1 0 (fun _ => point 1) (fun i => if i=0 then exhaustedTrial11 else uncertainTrial11)).isNone
+#guard (generatedPositionBox (d := 1) 8 0 0 1 0 (fun _ _ => point 0) (fun _ _ => point 0) (fun _ => point 0)
+  (fun _ => point 7) (fun _ => point 1) (fun _ => exhaustedTrial11) (point 0)).map (fun q => endpoints (q 0)) == some (7,7)
+#guard (generatedPositionBox (d := 1) 8 0 0 1 0 (fun _ _ => point 0) (fun _ _ => point 0) (fun _ => point 0)
+  (fun _ => point 7) (fun _ => point 1) (fun _ => uncertainTrial11) (point 1)).isNone
+#guard (generatedPositionBox (d := 1) 8 0 0 1 0 (fun _ _ => point 0) (fun _ _ => point 0) (fun _ => point 0)
+  (fun _ => point 7) (fun _ => point 1) (fun _ => acceptedTrial11 false) (point 0)).isNone
+#guard (generatedPositionBox (d := 1) 8 0 0 1 0 (fun _ _ => point 0) (fun _ _ => point 0) (fun _ => point 0)
+  (fun _ => point 7) (fun _ => point 1) (fun _ => acceptedTrial11 false) (point 1)).map (fun q => endpoints (q 0)) == some (7,7)

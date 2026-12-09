@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open",
+  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source",
   "obligations": [
     {
       "id": "P01",
@@ -129,9 +129,58 @@
         "AxiomInfer.Probability.gaussian_trial_accept_iff",
         "AxiomInfer.Probability.gaussian_run_box_sound",
         "AxiomInfer.Probability.gaussian_variance_scale",
-        "AxiomInfer.Probability.gaussian_scale_box_sound"
+        "AxiomInfer.Probability.gaussian_scale_box_sound",
+        "AxiomInfer.HMC.retry_success_complement",
+        "AxiomInfer.HMC.retry_success_pow_le_one",
+        "AxiomInfer.HMC.all_gaussian_success_measurable",
+        "AxiomInfer.HMC.all_gaussian_success_mass",
+        "AxiomInfer.HMC.pair_momentum_measurable",
+        "AxiomInfer.HMC.success_pair_momentum_law",
+        "AxiomInfer.HMC.capped_pair_position_measurable",
+        "AxiomInfer.HMC.capped_pair_position_law",
+        "AxiomInfer.HMC.capped_hmc_invariant",
+        "AxiomInfer.HMC.uniform_threshold_mass",
+        "AxiomInfer.HMC.uniform_branch_law",
+        "AxiomInfer.HMC.log_uniform_branch_ae",
+        "AxiomInfer.HMC.reference_uniform_phase_law",
+        "AxiomInfer.HMC.uniform_position_measurable",
+        "AxiomInfer.HMC.reference_uniform_position_law",
+        "AxiomInfer.HMC.lazy_kernel_markov",
+        "AxiomInfer.HMC.lazy_kernel_invariant",
+        "AxiomInfer.HMC.gather_options_some",
+        "AxiomInfer.HMC.gather_options_none",
+        "AxiomInfer.HMC.gather_options_rel",
+        "AxiomInfer.HMC.scaled_gaussian_box_sound",
+        "AxiomInfer.HMC.momentum_box_sound",
+        "AxiomInfer.HMC.generated_momentum_law",
+        "AxiomInfer.HMC.generated_position_box_sound",
+        "AxiomInfer.HMC.raw_trial_pair_eq",
+        "AxiomInfer.HMC.raw_run_pair_eq",
+        "AxiomInfer.HMC.all_success_iff",
+        "AxiomInfer.HMC.raw_momentum_pair_eq",
+        "AxiomInfer.HMC.raw_position_pair_eq",
+        "AxiomInfer.HMC.raw_position_box_capped_sound",
+        "AxiomInfer.Probability.accepted_in_measurable",
+        "AxiomInfer.Probability.rejected_measurable",
+        "AxiomInfer.Probability.rejected_eq_compl",
+        "AxiomInfer.Probability.accepted_rejected_disjoint",
+        "AxiomInfer.Probability.trial_accepted_mass",
+        "AxiomInfer.Probability.trial_rejected_mass",
+        "AxiomInfer.Probability.trial_split_apply",
+        "AxiomInfer.Probability.retry_event_succ",
+        "AxiomInfer.Probability.retry_event_measurable",
+        "AxiomInfer.Probability.retry_success_le_one",
+        "AxiomInfer.Probability.retry_event_mass",
+        "AxiomInfer.Probability.retry_success_positive",
+        "AxiomInfer.Probability.joint_retry_event_mass",
+        "AxiomInfer.Probability.joint_gaussian_scale_law",
+        "AxiomInfer.Probability.first_value_success_preimage",
+        "AxiomInfer.Probability.first_value_measurable",
+        "AxiomInfer.Probability.success_source_map",
+        "AxiomInfer.Probability.success_vector_source_product",
+        "AxiomInfer.Probability.joint_gaussian_success_law"
       ],
-      "remaining": "Scalar Gaussian rejection accepted-event density, interval retry and variance scaling; diagonal HMC exact invariance and generic numerical phase path separately checked. Actual independent vector momentum generation and end-to-end numerical refresh/transition, dense mass and rounded-state guarantees remain."
+      "remaining": "Exact fixed-length diagonal HMC capped independent refresh law and successful numerical refinement proved. Need dense-mass momentum, model-specific numerical oracles, numerical totality, rounded-state stationarity, adaptation and actual random-bit realization."
     },
     {
       "id": "H03",
@@ -485,7 +534,7 @@
         "AxiomInfer.Probability.gaussian_variance_scale",
         "AxiomInfer.Probability.gaussian_scale_box_sound"
       ],
-      "remaining": "Dense spectral solve/logdet exact and interval arithmetic given valid basis and eigenvalue enclosures; scalar Gaussian refresh law available. Actual Hessian eigensolver, spectral derivative and force, vector Gaussian generation remain."
+      "remaining": "Dense spectral solve/logdet exact and interval arithmetic given valid basis and eigenvalue enclosures; scalar Gaussian refresh law available. Actual Hessian eigensolver, spectral derivative and force, conditional integration of the now-proved joint Gaussian source law remain."
     },
     {
       "id": "R03",
@@ -726,7 +775,7 @@
         "AxiomInfer.Probability.gaussian_variance_scale",
         "AxiomInfer.Probability.gaussian_scale_box_sound"
       ],
-      "remaining": "Full-rank numerical gradient and unbiased averaging with variance law, scalar Gaussian source law. Joint Gaussian noise, concrete domination, numerical totality, and convergence remain."
+      "remaining": "Full-rank numerical gradient and unbiased averaging with variance law, scalar Gaussian source law. Joint Gaussian source law now available; integration into the stochastic estimator, concrete domination, numerical totality, and convergence remain."
     },
     {
       "id": "V02",
@@ -991,9 +1040,34 @@
         "AxiomInfer.Probability.gaussian_trial_accept_iff",
         "AxiomInfer.Probability.gaussian_run_box_sound",
         "AxiomInfer.Probability.gaussian_variance_scale",
-        "AxiomInfer.Probability.gaussian_scale_box_sound"
+        "AxiomInfer.Probability.gaussian_scale_box_sound",
+        "AxiomInfer.HMC.gather_options_some",
+        "AxiomInfer.HMC.gather_options_none",
+        "AxiomInfer.HMC.gather_options_rel",
+        "AxiomInfer.HMC.scaled_gaussian_box_sound",
+        "AxiomInfer.HMC.momentum_box_sound",
+        "AxiomInfer.HMC.generated_momentum_law",
+        "AxiomInfer.Probability.accepted_in_measurable",
+        "AxiomInfer.Probability.rejected_measurable",
+        "AxiomInfer.Probability.rejected_eq_compl",
+        "AxiomInfer.Probability.accepted_rejected_disjoint",
+        "AxiomInfer.Probability.trial_accepted_mass",
+        "AxiomInfer.Probability.trial_rejected_mass",
+        "AxiomInfer.Probability.trial_split_apply",
+        "AxiomInfer.Probability.retry_event_succ",
+        "AxiomInfer.Probability.retry_event_measurable",
+        "AxiomInfer.Probability.retry_success_le_one",
+        "AxiomInfer.Probability.retry_event_mass",
+        "AxiomInfer.Probability.retry_success_positive",
+        "AxiomInfer.Probability.joint_retry_event_mass",
+        "AxiomInfer.Probability.joint_gaussian_scale_law",
+        "AxiomInfer.Probability.first_value_success_preimage",
+        "AxiomInfer.Probability.first_value_measurable",
+        "AxiomInfer.Probability.success_source_map",
+        "AxiomInfer.Probability.success_vector_source_product",
+        "AxiomInfer.Probability.joint_gaussian_success_law"
       ],
-      "remaining": "Standard-normal accepted-event measure and executable certified trials with bounded retry and scaling. Ideal independent uniform and sign inputs remain assumptions; finite-word/lazy-bit source, random stream independence, numerical refinement termination and schedule-independent native realization remain."
+      "remaining": "Independent finite product source, vector success submeasure and executable bounded trial/scale/collection checked. Ideal independent uniform and sign inputs remain assumptions; finite-word/lazy-bit source, random stream independence, numerical refinement termination and schedule-independent native realization remain."
     },
     {
       "id": "E02",
@@ -1399,9 +1473,10 @@
         "AxiomInfer.Optimization.diagonal_objective_nonneg",
         "AxiomInfer.Optimization.diagonal_center_optimal",
         "AxiomInfer.Optimization.diagonal_run_objective",
-        "AxiomInfer.Optimization.diagonal_accuracy_sound"
+        "AxiomInfer.Optimization.diagonal_accuracy_sound",
+        "AxiomInfer.HMC.raw_position_box_capped_sound"
       ],
-      "remaining": "Additional executable finite and quadratic references verified; full principal inference families remain incomplete."
+      "remaining": "Fixed-length diagonal HMC executable reference now refines an invariant ideal capped-refresh law. Complete other inference families, dense mass and native correspondence remain incomplete."
     },
     {
       "id": "L401",

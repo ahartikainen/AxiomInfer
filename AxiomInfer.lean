@@ -8,14 +8,18 @@ import AxiomInfer.Execution.Tape
 import AxiomInfer.Inference
 import AxiomInfer.MCMC.ContinuousMetropolis
 import AxiomInfer.MCMC.HMC.Cached
+import AxiomInfer.MCMC.HMC.CappedRefresh
 import AxiomInfer.MCMC.HMC.Error
 import AxiomInfer.MCMC.HMC.Gaussian
 import AxiomInfer.MCMC.HMC.GeneralRepeated
+import AxiomInfer.MCMC.HMC.GeneratedKernel
+import AxiomInfer.MCMC.HMC.GeneratedMomentum
 import AxiomInfer.MCMC.HMC.IntervalTrajectory
 import AxiomInfer.MCMC.HMC.IntervalTransition
 import AxiomInfer.MCMC.HMC.Kernel
 import AxiomInfer.MCMC.HMC.Leapfrog
 import AxiomInfer.MCMC.HMC.QuadraticTransition
+import AxiomInfer.MCMC.HMC.RawRefresh
 import AxiomInfer.MCMC.HMC.RepeatedTransition
 import AxiomInfer.MCMC.HMC.Specification
 import AxiomInfer.MCMC.HMC.Symplectic
@@ -73,6 +77,7 @@ import AxiomInfer.Probability.Categorical
 import AxiomInfer.Probability.Continuous
 import AxiomInfer.Probability.FiniteKernel
 import AxiomInfer.Probability.GaussianRejection
+import AxiomInfer.Probability.GaussianVector
 import AxiomInfer.Probability.InvolutiveMH
 import AxiomInfer.Probability.RealCategorical
 import AxiomInfer.SMC.Extinction
