@@ -214,3 +214,64 @@ def pMut : IntegerProposal 2 where
   (fun _ => point 3) 0 1) == (0,0)
 #guard endpoints (AxiomInfer.Variational.ascentBox 8 (1/2) (fun _ : Fin 1 => point 1)
   (fun _ => point 2) 0) == (2,2)
+
+-- Round 7: exact rational proposals, actual joint SMC ranks, repeated
+-- HMC readout, reroot certificates, convergence, schedule validation.
+def rationalQ7 : AxiomInfer.Finite.RationalProposal 2 where
+  mass := fun _ y => if y=0 then 1/3 else 2/3
+  nonneg := by
+    intro x y
+    split <;> norm_num
+  row_sum := by
+    intro x
+    rw [Fin.sum_univ_two]
+    norm_num
+
+def rationalW7 (i : Fin 2) : ℚ := if i=0 then 1/2 else 3/2
+#guard AxiomInfer.Finite.commonDenominator rationalW7 == 4
+#guard AxiomInfer.Finite.scaledNumerator rationalW7 0 == 2
+#guard AxiomInfer.Finite.scaledNumerator rationalW7 1 == 6
+#guard (AxiomInfer.Finite.rationalProposalInteger rationalQ7).total == 81
+#guard (AxiomInfer.Finite.rationalProposalInteger rationalQ7).mass 0 1 == 54
+#guard AxiomInfer.Finite.rationalMH rationalW7 rationalQ7 0 27 (fun _ => 0) == some 1
+#guard (AxiomInfer.Finite.rationalMH rationalW7 rationalQ7 0 81 (fun _ => 0)).isNone
+
+def stage7 : AxiomInfer.SMC.FiniteStage 2 := ⟨ pWeights,by decide,pMut ⟩
+def state7 : AxiomInfer.SMC.ParticleState 2 2 := ⟨ fun i => i,1 ⟩
+def ranks7 : AxiomInfer.SMC.ParticleRanks 2 := ⟨ fun i => i.val,fun _ => 1 ⟩
+#guard (AxiomInfer.SMC.particleStage (by decide) stage7 state7 ranks7).map
+  (fun s => (s.pop 0,s.pop 1,s.evidence)) == some (0,1,2)
+#guard (AxiomInfer.SMC.runParticles (by decide) [(stage7,ranks7),(stage7,ranks7)] state7).map
+  (fun s => (s.pop 0,s.pop 1,s.evidence)) == some (0,1,4)
+#guard (AxiomInfer.SMC.runParticles (by decide) [(stage7,⟨ fun _ => 4,fun _ => 1 ⟩)] state7).isNone
+#guard (AxiomInfer.SMC.jointPreimage pAnc pMut (fun i => i) (fun i => i)).card == 12
+
+def draw7 : AxiomInfer.HMC.BoxDraw 1 := ⟨ fun _ => point 0,point (1/2) ⟩
+#guard (AxiomInfer.HMC.quadraticRunReadout quad1 8 0 8 1 4 [draw7,draw7] q0.1 0).map
+  (fun x => x 0) == some 1
+#guard (AxiomInfer.HMC.quadraticRunReadout quad1 8 0 8 1 4 [⟨ fun _ => point 0,point 0 ⟩] q0.1 0).isNone
+#guard (AxiomInfer.HMC.positionReadout (fun _ : Fin 1 => ri 0 2 (by decide)) (1/2)).isNone
+
+#guard AxiomInfer.NUTS.rerootCheck (fun (_ : Fin 1) (_ : Fin 2) => true)
+  (fun _ => (1 : ℚ)) (fun _ _ => 1)
+#guard !AxiomInfer.NUTS.rerootCheck (fun (_ : Fin 1) (i : Fin 2) => i == 0)
+  (fun _ => (1 : ℚ)) (fun _ _ => 1)
+#guard !AxiomInfer.NUTS.rerootCheck (fun (_ : Fin 2) (_ : Fin 2) => true)
+  (fun _ => (1 : ℚ)) (fun x t => if x=t then 1 else 0)
+
+#guard AxiomInfer.Optimization.diagonalRun (1/2) (fun _ : Fin 1 => 1) (fun _ => 0) 3 (fun _ => 8) 0 == 1
+#guard AxiomInfer.Optimization.diagonalAccuracy (1/2) (1/2) 1 (fun _ : Fin 1 => 1) (fun _ => 0) (fun _ => 8) 3
+#guard !AxiomInfer.Optimization.diagonalAccuracy (1/2) (1/2) (1/2) (fun _ : Fin 1 => 1) (fun _ => 0) (fun _ => 8) 3
+
+def swap7 (i : Fin 2) : Fin 2 := if i=0 then 1 else 0
+#guard (validatedBatch swap7 swap7 (fun i => i == 1)
+  (fun _ (s r : Nat) => some (s+r)) (fun i => i.val) (fun _ => 5)).map (fun x => (x 0,x 1)) == some (0,6)
+#guard (validatedBatch (fun _ : Fin 2 => 0) swap7 (fun _ => true)
+  (fun _ (s r : Nat) => some (s+r)) (fun i => i.val) (fun _ => 5)).isNone
+#guard (validatedBatch swap7 swap7 (fun _ => true)
+  (fun i (s r : Nat) => if i=0 then none else some (s+r)) (fun i => i.val) (fun _ => 5)).isNone
+#guard checkedSub64 Int64.minValue (-1) == narrow64 (Int64.minValue.toInt+1)
+#guard checkedSub64 Int64.maxValue (-1) == narrow64 (Int64.maxValue.toInt+1)
+#guard AxiomInfer.Finite.checkedRationalMH rationalW7 rationalQ7 0 27 (fun _ => 0) == some 1
+#guard (AxiomInfer.Finite.checkedRationalMH (fun _ => -1) rationalQ7 0 27 (fun _ => 0)).isNone
+#guard (AxiomInfer.Finite.checkedRationalMH (fun _ => 0) rationalQ7 0 27 (fun _ => 0)).isNone

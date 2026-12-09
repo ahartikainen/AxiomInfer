@@ -6,7 +6,7 @@
       "id": "finite_mh",
       "level": "L1",
       "scope": "Finite-state mathematical transition and balance.",
-      "limits": "Real weights; no executable finite RNG or numerical transition.",
+      "limits": "Real weights; no executable finite RNG or numerical transition. Exact finite rational subcase now verified separately; general real weights remain open.",
       "required_theorems": [
         "AxiomInfer.Finite.acceptance_nonneg",
         "AxiomInfer.Finite.acceptance_le_one",
@@ -128,7 +128,7 @@
       "id": "hmc_error",
       "level": "L1",
       "scope": "Local-defect and accumulated trajectory error under Lipschitz bounds.",
-      "limits": "Numerical implementation must discharge local defect and energy bounds; no approximate-kernel invariance.",
+      "limits": "Numerical implementation must discharge local defect and energy bounds; no approximate-kernel invariance. Repeated quadratic enclosure readout covered separately, not arbitrary rounded-state feedback or posterior perturbation.",
       "required_theorems": [
         "AxiomInfer.HMC.kick_lipschitz",
         "AxiomInfer.HMC.drift_lipschitz",
@@ -231,14 +231,16 @@
         "AxiomInfer.Numerics.decisive_none_iff",
         "AxiomInfer.Numerics.escalation_accept_sound",
         "AxiomInfer.Numerics.escalation_reject_sound",
-        "AxiomInfer.Numerics.escalation_exhausted"
+        "AxiomInfer.Numerics.escalation_exhausted",
+        "AxiomInfer.Numerics.checked_sub64_exact",
+        "AxiomInfer.Numerics.checked_sub64_total_iff"
       ]
     },
     {
       "id": "independent_schedule",
-      "level": "L2",
-      "scope": "Executable immutable array gather and masked independent-chain schedule equals serial snapshot reference; abstract product invariance.",
-      "limits": "No actual concurrent memory operations, transfers, or race-freedom proof. Padding does not imply a native backend suppresses inactive-lane side effects.",
+      "level": "L3",
+      "scope": "Pure finite masked, fallible batch with executable inverse-schedule validation, serial refinement and per-lane numerical relation.",
+      "limits": "Same immutable input, logical draws, pure transition and numerical relation supplied per lane. All-or-none success; failure is not rejection. No native concurrency, transfer or timing proof.",
       "required_theorems": [
         "AxiomInfer.Execution.scheduled_round_eq_serial",
         "AxiomInfer.Execution.scheduled_rounds_eq_serial",
@@ -251,14 +253,20 @@
         "AxiomInfer.Execution.lookup_tape_sound",
         "AxiomInfer.Execution.lookup_tape_stale",
         "AxiomInfer.Execution.lookup_tape_wrong_input",
-        "AxiomInfer.Execution.lookup_tape_wrong_backend"
+        "AxiomInfer.Execution.lookup_tape_wrong_backend",
+        "AxiomInfer.Execution.certified_batch_refines",
+        "AxiomInfer.Execution.certified_batch_total",
+        "AxiomInfer.Execution.certified_batch_failure",
+        "AxiomInfer.Execution.certified_batch_sound",
+        "AxiomInfer.Execution.validated_batch_refines",
+        "AxiomInfer.Execution.validated_batch_bad_order"
       ]
     },
     {
       "id": "ad_tape",
-      "level": "L2",
-      "scope": "Executable exact-key and rational-input lookup plus abstract tape reuse contracts.",
-      "limits": "Returned payload must independently be certified against the actual AxiomAD evaluation and model identity; no lifetime, mutation, or buffer ownership proof.",
+      "level": "L3",
+      "scope": "Pure executable exact-key/input cache lookup, invalidation and numerical payload relation preserved on successful reuse.",
+      "limits": "Conditional on certified payload relation to actual oracle. No AxiomAD revision binding, mutation, native buffer ownership, or AD numerical proof.",
       "required_theorems": [
         "AxiomInfer.Execution.different_chain_not_reusable",
         "AxiomInfer.Execution.stale_generation_not_reusable",
@@ -273,14 +281,17 @@
         "AxiomInfer.Execution.lookup_tape_sound",
         "AxiomInfer.Execution.lookup_tape_stale",
         "AxiomInfer.Execution.lookup_tape_wrong_input",
-        "AxiomInfer.Execution.lookup_tape_wrong_backend"
+        "AxiomInfer.Execution.lookup_tape_wrong_backend",
+        "AxiomInfer.Execution.numerical_tape_lookup_sound",
+        "AxiomInfer.Execution.invalidated_tape_no_read",
+        "AxiomInfer.Execution.cache_read_sound"
       ]
     },
     {
       "id": "nuts",
       "level": "L0",
       "scope": "Dynamic NUTS specification and exact weight-merging lemmas; certified numerical boundary tests and integer rank merge.",
-      "limits": "No complete dynamic tree or invariant selection rule; local tests alone are insufficient, and actual continuous Boltzmann weights need a certified categorical draw.",
+      "limits": "No complete dynamic tree or invariant selection rule; local tests alone are insufficient, and actual continuous Boltzmann weights need a certified categorical draw. Finite reroot table certificate is a sufficient law, not proof that the dynamic builder satisfies it.",
       "required_theorems": [
         "AxiomInfer.NUTS.capacity_doubles",
         "AxiomInfer.NUTS.capacity_positive",
@@ -322,7 +333,7 @@
       "id": "optimization",
       "level": "L0",
       "scope": "Optimization family; checked Armijo search, L-BFGS recursion and positive inverse-Hessian quadratic form.",
-      "limits": "No full optimizer convergence, trust-region Newton-CG or complete stopping rule.",
+      "limits": "No full optimizer convergence, trust-region Newton-CG or complete stopping rule. Exact diagonal quadratic descent convergence is verified separately.",
       "required_theorems": [
         "AxiomInfer.Optimization.armijo_strict_descent",
         "AxiomInfer.Optimization.gradient_step_descent",
@@ -366,7 +377,7 @@
       "id": "smc",
       "level": "L0",
       "scope": "SMC family; exact finite-source resampling counts, normalized weight enclosures and conditional finite-state Feynman-Kac expectation step.",
-      "limits": "No complete annealed SMC or bootstrap particle filter, full multi-stage estimator law, adaptive schedule or continuous weight draw refinement.",
+      "limits": "Finite positive-integer-potential multistage estimator now proved in smc_fk_step. Full annealed continuous SMC and bootstrap filtering, adaptive schedules, zero/extinction and convergence remain open.",
       "required_theorems": [
         "AxiomInfer.SMC.normalize_nonneg",
         "AxiomInfer.SMC.normalize_sum_one",
@@ -694,15 +705,38 @@
     },
     {
       "id": "smc_fk_step",
-      "level": "L1",
-      "scope": "Finite-state conditional-history Feynman-Kac propagation and one-step evidence identity.",
-      "limits": "Conditional offspring/mutation means and nonzero factors explicitly assumed; no full particle process construction or multistage/continuous estimator proof.",
+      "level": "L3",
+      "scope": "Finite-state multistage particle reference: rank-driven stage and run, exact independent joint rank mass, weighted Feynman-Kac projection and evidence unbiasedness.",
+      "limits": "Nonempty population, deterministic finite stages, strictly positive integer potentials, integer mutation rows with positive common total, normalized nonnegative initial law and fresh conditional independent uniform rank pairs. No continuous/adaptive SMC, zero extinction, actual PRNG, or variance/convergence bounds.",
       "required_theorems": [
         "AxiomInfer.SMC.fk_step_nonneg",
         "AxiomInfer.SMC.fk_step_total",
         "AxiomInfer.SMC.fk_conditional_mean",
         "AxiomInfer.SMC.fk_history_step",
-        "AxiomInfer.SMC.fk_evidence_step"
+        "AxiomInfer.SMC.fk_evidence_step",
+        "AxiomInfer.SMC.independent_mass_total",
+        "AxiomInfer.SMC.independent_mass_marginal",
+        "AxiomInfer.SMC.independent_empirical_mean",
+        "AxiomInfer.SMC.offspring_mass_total",
+        "AxiomInfer.SMC.stage_weight_positive",
+        "AxiomInfer.SMC.stage_mass_total",
+        "AxiomInfer.SMC.stage_project_identity",
+        "AxiomInfer.SMC.weighted_advance_projects",
+        "AxiomInfer.SMC.weighted_run_projects",
+        "AxiomInfer.SMC.empirical_total",
+        "AxiomInfer.SMC.project_total",
+        "AxiomInfer.SMC.multistage_evidence_unbiased",
+        "AxiomInfer.SMC.particle_stage_total",
+        "AxiomInfer.SMC.particle_stage_refines",
+        "AxiomInfer.SMC.particle_run_trace",
+        "AxiomInfer.SMC.initialized_project",
+        "AxiomInfer.SMC.independent_initial_evidence_unbiased",
+        "AxiomInfer.SMC.particle_batch_output_iff",
+        "AxiomInfer.SMC.joint_preimage_eq",
+        "AxiomInfer.SMC.joint_preimage_count",
+        "AxiomInfer.SMC.joint_rank_mass_eq",
+        "AxiomInfer.SMC.actual_stage_mass_eq",
+        "AxiomInfer.SMC.joint_source_card"
       ]
     },
     {
@@ -778,7 +812,7 @@
       "id": "quadratic_hmc_point",
       "level": "L3",
       "scope": "One fixed-length rational diagonal-quadratic HMC phase update with discharged energy/force/velocity enclosure and certified coordinatewise point error.",
-      "limits": "Supplied phase and positive uniform enclosure; no Gaussian variate generation, rounded-chain stationarity, repeated transition error, or arbitrary model oracle proof.",
+      "limits": "Supplied phase and positive uniform enclosure; no Gaussian variate generation, rounded-chain stationarity, general rounded-state feedback, or arbitrary model oracle proof.",
       "required_theorems": [
         "AxiomInfer.HMC.quadratic_energy_oracle",
         "AxiomInfer.HMC.quadratic_box_step_sound",
@@ -892,6 +926,65 @@
         "AxiomInfer.Variational.mean_field_gradient_box_sound",
         "AxiomInfer.Variational.lower_gradient_box_sound",
         "AxiomInfer.Variational.ascent_box_sound"
+      ]
+    },
+    {
+      "id": "rational_mh",
+      "level": "L3",
+      "scope": "Checked executable finite rational-target/proposal MH via exact common denominator scaling, valid-input totality, detailed balance and off-diagonal mass refinement.",
+      "limits": "Finite state, nonnegative rational target with positive sum; row-normalized rational proposal. Exact integers may be large; fresh conditional uniform ranks supplied; general real weights and PRNG not certified.",
+      "required_theorems": [
+        "AxiomInfer.Finite.common_denominator_positive",
+        "AxiomInfer.Finite.scaled_numerator_eq",
+        "AxiomInfer.Finite.rational_proposal_refines",
+        "AxiomInfer.Finite.rational_mh_balance",
+        "AxiomInfer.Finite.rational_mh_invariant",
+        "AxiomInfer.Finite.checked_rational_mh_valid",
+        "AxiomInfer.Finite.rational_mh_total",
+        "AxiomInfer.Finite.acceptance_scale_positive",
+        "AxiomInfer.Finite.offdiag_scale_positive",
+        "AxiomInfer.Finite.rational_mh_mass_refines"
+      ]
+    },
+    {
+      "id": "quadratic_hmc_run",
+      "level": "L3",
+      "scope": "Repeated rational diagonal-quadratic HMC enclosure with per-transition supplied draws, sound final midpoint readout and coordinatewise point-error tolerance.",
+      "limits": "Conditional on enclosures of the same ideal momentum and uniform draws and successful run. Retains boxes across transitions, not rounded point feedback. No claim of unconditional numerical sampling invariance, bounded success probability, arbitrary model or PRNG.",
+      "required_theorems": [
+        "AxiomInfer.HMC.box_position_sound",
+        "AxiomInfer.HMC.box_position_run_sound",
+        "AxiomInfer.HMC.position_readout_sound",
+        "AxiomInfer.HMC.quadratic_run_readout_error"
+      ]
+    },
+    {
+      "id": "finite_reroot_checker",
+      "level": "L3",
+      "scope": "Executable finite rational reroot-law validation with normalized conditional candidate selection and detailed balance/invariance of the resulting mathematical kernel.",
+      "limits": "Finite root and tree sets, positive weights and accepted root-independent reroot certificate. Does not verify actual dynamic NUTS tree generation, stopping, continuous Boltzmann selection or RNG realization.",
+      "required_theorems": [
+        "AxiomInfer.NUTS.tree_select_nonneg",
+        "AxiomInfer.NUTS.tree_select_total",
+        "AxiomInfer.NUTS.tree_event_balance",
+        "AxiomInfer.NUTS.reroot_kernel_balance",
+        "AxiomInfer.NUTS.reroot_kernel_invariant",
+        "AxiomInfer.NUTS.checked_reroot_invariant"
+      ]
+    },
+    {
+      "id": "diagonal_qp_convergence",
+      "level": "L3",
+      "scope": "Executable rational diagonal-quadratic descent, exact finite-run coordinate and objective contraction bounds, certified tolerance check.",
+      "limits": "Nonnegative diagonal curvature and supplied contraction factor less than one for convergence. Exact rational arithmetic, fixed step; not general L-BFGS, Newton-CG or floating-point optimizer.",
+      "required_theorems": [
+        "AxiomInfer.Optimization.diagonal_step_center",
+        "AxiomInfer.Optimization.diagonal_run_formula",
+        "AxiomInfer.Optimization.diagonal_run_error",
+        "AxiomInfer.Optimization.diagonal_objective_nonneg",
+        "AxiomInfer.Optimization.diagonal_center_optimal",
+        "AxiomInfer.Optimization.diagonal_run_objective",
+        "AxiomInfer.Optimization.diagonal_accuracy_sound"
       ]
     }
   ],

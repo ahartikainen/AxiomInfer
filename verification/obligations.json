@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_elementary_global_finite_quadratic_hmc_ordered_tree_vector_residual_lbfgs_particle_vi; full_algorithm_obligations_open",
+  "proof_status": "scoped_L3_rational_mh_repeated_quadratic_hmc_reroot_certificates_finite_multistage_smc_diagonal_descent_batch_and_cache; full_algorithm_and_native_obligations_open",
   "obligations": [
     {
       "id": "P01",
@@ -10,9 +10,19 @@
       "proved_subclaims": [
         "AxiomInfer.Continuous.involutive_mh_markov",
         "AxiomInfer.Continuous.involutive_mh_reversible",
-        "AxiomInfer.Continuous.involutive_mh_invariant"
+        "AxiomInfer.Continuous.involutive_mh_invariant",
+        "AxiomInfer.Finite.common_denominator_positive",
+        "AxiomInfer.Finite.scaled_numerator_eq",
+        "AxiomInfer.Finite.rational_proposal_refines",
+        "AxiomInfer.Finite.rational_mh_balance",
+        "AxiomInfer.Finite.rational_mh_invariant",
+        "AxiomInfer.Finite.checked_rational_mh_valid",
+        "AxiomInfer.Finite.rational_mh_total",
+        "AxiomInfer.Finite.acceptance_scale_positive",
+        "AxiomInfer.Finite.offdiag_scale_positive",
+        "AxiomInfer.Finite.rational_mh_mass_refines"
       ],
-      "remaining": "General stochastic-proposal MH and extended-real target/support semantics; deterministic measurable volume-preserving involution case proved."
+      "remaining": "General real/continuous stochastic proposal MH and extended-real target/support semantics remain; finite rational case and continuous involutive case proved."
     },
     {
       "id": "P02",
@@ -65,9 +75,13 @@
         "AxiomInfer.HMC.quadratic_energy_oracle",
         "AxiomInfer.HMC.quadratic_box_step_sound",
         "AxiomInfer.HMC.phase_midpoint_error",
-        "AxiomInfer.HMC.quadratic_point_step_error"
+        "AxiomInfer.HMC.quadratic_point_step_error",
+        "AxiomInfer.HMC.box_position_sound",
+        "AxiomInfer.HMC.box_position_run_sound",
+        "AxiomInfer.HMC.position_readout_sound",
+        "AxiomInfer.HMC.quadratic_run_readout_error"
       ],
-      "remaining": "Diagonal Gaussian law and exact phase kernel proved; rational quadratic update point-error certificate proved for supplied phase/uniform. Gaussian RNG and dense mass still open."
+      "remaining": "Repeated quadratic enclosure path is sound conditional on supplied ideal draws and success; Gaussian draw generation, dense mass, arbitrary model and actual rounded-chain stationarity remain."
     },
     {
       "id": "H03",
@@ -106,9 +120,13 @@
         "AxiomInfer.HMC.quadratic_energy_oracle",
         "AxiomInfer.HMC.quadratic_box_step_sound",
         "AxiomInfer.HMC.phase_midpoint_error",
-        "AxiomInfer.HMC.quadratic_point_step_error"
+        "AxiomInfer.HMC.quadratic_point_step_error",
+        "AxiomInfer.HMC.box_position_sound",
+        "AxiomInfer.HMC.box_position_run_sound",
+        "AxiomInfer.HMC.position_readout_sound",
+        "AxiomInfer.HMC.quadratic_run_readout_error"
       ],
-      "remaining": "Exact symplectic derivative and trajectory caching; interval trajectory and concrete quadratic update checked. General model derivatives and global integration/rounded transition guarantees open."
+      "remaining": "Repeated exact-trajectory enclosures and final readout proved for the quadratic model. Rounded-state feedback, probability of success and long-run perturbation for general targets remain."
     },
     {
       "id": "H04",
@@ -177,9 +195,15 @@
         "AxiomInfer.NUTS.build_tree_rel",
         "AxiomInfer.NUTS.branch_check_continue",
         "AxiomInfer.NUTS.branch_checks_refine",
-        "AxiomInfer.NUTS.box_tree_refines"
+        "AxiomInfer.NUTS.box_tree_refines",
+        "AxiomInfer.NUTS.tree_select_nonneg",
+        "AxiomInfer.NUTS.tree_select_total",
+        "AxiomInfer.NUTS.tree_event_balance",
+        "AxiomInfer.NUTS.reroot_kernel_balance",
+        "AxiomInfer.NUTS.reroot_kernel_invariant",
+        "AxiomInfer.NUTS.checked_reroot_invariant"
       ],
-      "remaining": "Subtree leaf enumeration and integer selection checked; complete dynamic trajectory candidate law and invariance open."
+      "remaining": "Finite reroot certificate implies invariant kernel. Prove actual dynamic tree generation, stopping, divergence, truncation and continuous candidate law satisfy suitable reroot law."
     },
     {
       "id": "R01",
@@ -281,9 +305,16 @@
         "AxiomInfer.Optimization.curvature_certificate",
         "AxiomInfer.Optimization.lbfgs_step_descent",
         "AxiomInfer.Optimization.lbfgs_step_stationary",
-        "AxiomInfer.Optimization.run_steps_nonincrease"
+        "AxiomInfer.Optimization.run_steps_nonincrease",
+        "AxiomInfer.Optimization.diagonal_step_center",
+        "AxiomInfer.Optimization.diagonal_run_formula",
+        "AxiomInfer.Optimization.diagonal_run_error",
+        "AxiomInfer.Optimization.diagonal_objective_nonneg",
+        "AxiomInfer.Optimization.diagonal_center_optimal",
+        "AxiomInfer.Optimization.diagonal_run_objective",
+        "AxiomInfer.Optimization.diagonal_accuracy_sound"
       ],
-      "remaining": "Bounded certified descent and stationarity checked in L-BFGS iteration; full gradient descent and asymptotic convergence open."
+      "remaining": "Fixed-step exact rational diagonal quadratic convergence proved. General smooth objectives, Armijo run convergence and actual floating precision still open."
     },
     {
       "id": "O02",
@@ -405,9 +436,15 @@
         "AxiomInfer.SMC.empirical_weighted_sum",
         "AxiomInfer.SMC.particle_factor_mass",
         "AxiomInfer.SMC.particle_batch_total",
-        "AxiomInfer.SMC.particle_batch_refines"
+        "AxiomInfer.SMC.particle_batch_refines",
+        "AxiomInfer.SMC.particle_batch_output_iff",
+        "AxiomInfer.SMC.joint_preimage_eq",
+        "AxiomInfer.SMC.joint_preimage_count",
+        "AxiomInfer.SMC.joint_rank_mass_eq",
+        "AxiomInfer.SMC.actual_stage_mass_eq",
+        "AxiomInfer.SMC.joint_source_card"
       ],
-      "remaining": "Exact rank-pair offspring count and simultaneous finite-state update checked; PRNG law, other resampling and noninteger weights open."
+      "remaining": "Exact joint independent finite rank-pair mass and stage refinement proved. Actual PRNG and general real weights remain."
     },
     {
       "id": "S02",
@@ -431,9 +468,32 @@
         "AxiomInfer.SMC.empirical_weighted_sum",
         "AxiomInfer.SMC.particle_factor_mass",
         "AxiomInfer.SMC.particle_batch_total",
-        "AxiomInfer.SMC.particle_batch_refines"
+        "AxiomInfer.SMC.particle_batch_refines",
+        "AxiomInfer.SMC.independent_mass_total",
+        "AxiomInfer.SMC.independent_mass_marginal",
+        "AxiomInfer.SMC.independent_empirical_mean",
+        "AxiomInfer.SMC.offspring_mass_total",
+        "AxiomInfer.SMC.stage_weight_positive",
+        "AxiomInfer.SMC.stage_mass_total",
+        "AxiomInfer.SMC.stage_project_identity",
+        "AxiomInfer.SMC.weighted_advance_projects",
+        "AxiomInfer.SMC.weighted_run_projects",
+        "AxiomInfer.SMC.empirical_total",
+        "AxiomInfer.SMC.project_total",
+        "AxiomInfer.SMC.multistage_evidence_unbiased",
+        "AxiomInfer.SMC.particle_stage_total",
+        "AxiomInfer.SMC.particle_stage_refines",
+        "AxiomInfer.SMC.particle_run_trace",
+        "AxiomInfer.SMC.initialized_project",
+        "AxiomInfer.SMC.independent_initial_evidence_unbiased",
+        "AxiomInfer.SMC.particle_batch_output_iff",
+        "AxiomInfer.SMC.joint_preimage_eq",
+        "AxiomInfer.SMC.joint_preimage_count",
+        "AxiomInfer.SMC.joint_rank_mass_eq",
+        "AxiomInfer.SMC.actual_stage_mass_eq",
+        "AxiomInfer.SMC.joint_source_card"
       ],
-      "remaining": "One-stage finite-state evidence-factor identity tied to actual rank pairs; full multistage estimator, annealing/filter and continuous process proof open."
+      "remaining": "Finite positive-integer-potential multistage evidence unbiasedness and rank-driven trace proved. Continuous annealing/filtering, adaptive schedules, extinction and convergence remain."
     },
     {
       "id": "S03",
@@ -467,9 +527,15 @@
         "AxiomInfer.SMC.empirical_weighted_sum",
         "AxiomInfer.SMC.particle_factor_mass",
         "AxiomInfer.SMC.particle_batch_total",
-        "AxiomInfer.SMC.particle_batch_refines"
+        "AxiomInfer.SMC.particle_batch_refines",
+        "AxiomInfer.SMC.particle_batch_output_iff",
+        "AxiomInfer.SMC.joint_preimage_eq",
+        "AxiomInfer.SMC.joint_preimage_count",
+        "AxiomInfer.SMC.joint_rank_mass_eq",
+        "AxiomInfer.SMC.actual_stage_mass_eq",
+        "AxiomInfer.SMC.joint_source_card"
       ],
-      "remaining": "Pure synchronized finite-state batch update; native concurrency and full adaptive schedule law open."
+      "remaining": "Joint independent rank batch distribution proved in pure finite reference. Native concurrency and adaptive ancestry/schedule remain."
     },
     {
       "id": "AD01",
@@ -494,9 +560,12 @@
         "AxiomInfer.Execution.lookup_tape_sound",
         "AxiomInfer.Execution.lookup_tape_stale",
         "AxiomInfer.Execution.lookup_tape_wrong_input",
-        "AxiomInfer.Execution.lookup_tape_wrong_backend"
+        "AxiomInfer.Execution.lookup_tape_wrong_backend",
+        "AxiomInfer.Execution.numerical_tape_lookup_sound",
+        "AxiomInfer.Execution.invalidated_tape_no_read",
+        "AxiomInfer.Execution.cache_read_sound"
       ],
-      "remaining": "Executable exact key/input lookup; payload correctness against actual AxiomAD graph, buffer lifetimes and native ownership remain open."
+      "remaining": "Pure cache relation and invalidation proved given certified payload. Actual AxiomAD binding, native ownership, mutation and lifetime remain."
     },
     {
       "id": "E01",
@@ -534,9 +603,15 @@
         "AxiomInfer.Execution.lookup_tape_sound",
         "AxiomInfer.Execution.lookup_tape_stale",
         "AxiomInfer.Execution.lookup_tape_wrong_input",
-        "AxiomInfer.Execution.lookup_tape_wrong_backend"
+        "AxiomInfer.Execution.lookup_tape_wrong_backend",
+        "AxiomInfer.Execution.certified_batch_refines",
+        "AxiomInfer.Execution.certified_batch_total",
+        "AxiomInfer.Execution.certified_batch_failure",
+        "AxiomInfer.Execution.certified_batch_sound",
+        "AxiomInfer.Execution.validated_batch_refines",
+        "AxiomInfer.Execution.validated_batch_bad_order"
       ],
-      "remaining": "Executable finite-array permutation gather and masked reference semantics. Actual native work ownership, races and parallel reductions remain open."
+      "remaining": "Pure numerical batch and serial schedule relation proved. CPU memory ownership and native race freedom remain."
     },
     {
       "id": "E03",
@@ -559,9 +634,15 @@
         "AxiomInfer.Execution.lookup_tape_wrong_backend",
         "AxiomInfer.Numerics.vector_sum_sound",
         "AxiomInfer.Numerics.vector_dot_sound",
-        "AxiomInfer.Numerics.matrix_vector_sound"
+        "AxiomInfer.Numerics.matrix_vector_sound",
+        "AxiomInfer.Execution.certified_batch_refines",
+        "AxiomInfer.Execution.certified_batch_total",
+        "AxiomInfer.Execution.certified_batch_failure",
+        "AxiomInfer.Execution.certified_batch_sound",
+        "AxiomInfer.Execution.validated_batch_refines",
+        "AxiomInfer.Execution.validated_batch_bad_order"
       ],
-      "remaining": "Reference inactive masks and permutation sound interval reductions. Actual device buffers, transfers, synchronization, hardware FP and native hybrid refinement remain open."
+      "remaining": "Pure masking and all-or-none fallible batch relation proved. GPU transfers, native barriers and absence of inactive side effects remain."
     },
     {
       "id": "E04",
@@ -738,9 +819,15 @@
         "AxiomInfer.RMHMC.vector_residual_nonneg",
         "AxiomInfer.RMHMC.vector_residual_sound",
         "AxiomInfer.RMHMC.vector_root_exists_unique",
-        "AxiomInfer.RMHMC.vector_root_box_sound"
+        "AxiomInfer.RMHMC.vector_root_box_sound",
+        "AxiomInfer.Numerics.checked_sub64_exact",
+        "AxiomInfer.Numerics.checked_sub64_total_iff",
+        "AxiomInfer.HMC.box_position_sound",
+        "AxiomInfer.HMC.box_position_run_sound",
+        "AxiomInfer.HMC.position_readout_sound",
+        "AxiomInfer.HMC.quadratic_run_readout_error"
       ],
-      "remaining": "Model-specific quadratic transition point error and conditional numerical update contracts. Per-algorithm global error budgets and escalation totality remain open."
+      "remaining": "Exact signed word subtraction spec and repeated quadratic path enclosure proved. IEEE operation and model-dependent precision, success probability and posterior guarantees remain."
     },
     {
       "id": "L201",
@@ -858,9 +945,53 @@
         "AxiomInfer.Variational.log_scale_gradient_sound",
         "AxiomInfer.Variational.mean_field_gradient_box_sound",
         "AxiomInfer.Variational.lower_gradient_box_sound",
-        "AxiomInfer.Variational.ascent_box_sound"
+        "AxiomInfer.Variational.ascent_box_sound",
+        "AxiomInfer.Finite.common_denominator_positive",
+        "AxiomInfer.Finite.scaled_numerator_eq",
+        "AxiomInfer.Finite.rational_proposal_refines",
+        "AxiomInfer.Finite.rational_mh_balance",
+        "AxiomInfer.Finite.rational_mh_invariant",
+        "AxiomInfer.Finite.checked_rational_mh_valid",
+        "AxiomInfer.Finite.rational_mh_total",
+        "AxiomInfer.Finite.acceptance_scale_positive",
+        "AxiomInfer.Finite.offdiag_scale_positive",
+        "AxiomInfer.Finite.rational_mh_mass_refines",
+        "AxiomInfer.HMC.box_position_sound",
+        "AxiomInfer.HMC.box_position_run_sound",
+        "AxiomInfer.HMC.position_readout_sound",
+        "AxiomInfer.HMC.quadratic_run_readout_error",
+        "AxiomInfer.SMC.independent_mass_total",
+        "AxiomInfer.SMC.independent_mass_marginal",
+        "AxiomInfer.SMC.independent_empirical_mean",
+        "AxiomInfer.SMC.offspring_mass_total",
+        "AxiomInfer.SMC.stage_weight_positive",
+        "AxiomInfer.SMC.stage_mass_total",
+        "AxiomInfer.SMC.stage_project_identity",
+        "AxiomInfer.SMC.weighted_advance_projects",
+        "AxiomInfer.SMC.weighted_run_projects",
+        "AxiomInfer.SMC.empirical_total",
+        "AxiomInfer.SMC.project_total",
+        "AxiomInfer.SMC.multistage_evidence_unbiased",
+        "AxiomInfer.SMC.particle_stage_total",
+        "AxiomInfer.SMC.particle_stage_refines",
+        "AxiomInfer.SMC.particle_run_trace",
+        "AxiomInfer.SMC.initialized_project",
+        "AxiomInfer.SMC.independent_initial_evidence_unbiased",
+        "AxiomInfer.SMC.particle_batch_output_iff",
+        "AxiomInfer.SMC.joint_preimage_eq",
+        "AxiomInfer.SMC.joint_preimage_count",
+        "AxiomInfer.SMC.joint_rank_mass_eq",
+        "AxiomInfer.SMC.actual_stage_mass_eq",
+        "AxiomInfer.SMC.joint_source_card",
+        "AxiomInfer.Optimization.diagonal_step_center",
+        "AxiomInfer.Optimization.diagonal_run_formula",
+        "AxiomInfer.Optimization.diagonal_run_error",
+        "AxiomInfer.Optimization.diagonal_objective_nonneg",
+        "AxiomInfer.Optimization.diagonal_center_optimal",
+        "AxiomInfer.Optimization.diagonal_run_objective",
+        "AxiomInfer.Optimization.diagonal_accuracy_sound"
       ],
-      "remaining": "More executable Lean reference components; complete dynamic NUTS, RMHMC, stochastic VI/SMC, Newton-CG and full algorithm guarantees remain open."
+      "remaining": "Additional executable finite and quadratic references verified; full principal inference families remain incomplete."
     },
     {
       "id": "L401",
@@ -872,7 +1003,12 @@
         "F02",
         "AD02",
         "E02"
-      ]
+      ],
+      "candidate_theorems": [
+        "AxiomInfer.Numerics.checked_sub64_exact",
+        "AxiomInfer.Numerics.checked_sub64_total_iff"
+      ],
+      "remaining": "First candidate: checked signed 64-bit subtraction. Must bind actual native source/IR, prove all-input correspondence, audit trusted compiler/runtime assumptions and test target builds. No Rust code or native L4 claim."
     },
     {
       "id": "B01",

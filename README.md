@@ -79,3 +79,9 @@ The high-level NUTS, SoftAbs RMHMC, optimization, VI and SMC algorithms still
 have incomplete full-algorithm obligations. The native L4 registry is empty.
 
 Round 6 scoped numerical algorithm contracts and their limitations: [docs/round6.md](docs/round6.md).
+
+Round 7 extends the scoped Lean-only results to finite rational MH, finite
+multistage SMC, repeated quadratic HMC readout, finite reroot certificates,
+diagonal quadratic descent convergence and certified pure batch/cache paths.
+See [Round 7 contracts and native refinement gate](docs/round7.md). No native
+L4 is claimed.
