@@ -616,3 +616,43 @@ def u : Fin 2 → RatInterval := fun i => RatInterval.point (if i = 0 then 0 els
 #guard (continuousStageBox 16 w u (fun j i => if j = 1 then none else some i.val)).isNone
 #guard (continuousStageBox 16 w (fun _ => RatInterval.point 1) (fun _ i => some i.val)).isNone
 end Round25SMCSmoke
+
+namespace Round28JacSmoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
+
+def ib : BoxMat 1 := fun _ _ => RatInterval.point (1/2)
+def db : Fin 1 → BoxMat 1 := fun _ _ _ => RatInterval.point 3
+def rb : BoxVec 1 := fun _ => RatInterval.point 2
+#guard (boxKickJacobian 16 1 ib db rb 0 0).lo == 3/4
+#guard (boxKickJacobian 16 1 ib db rb 0 0).hi == 3/4
+#guard (boxDriftJacobian 16 1 ib db rb 0 0).lo == -3/4
+#guard (boxDriftJacobian 16 1 ib db rb 0 0).hi == -3/4
+
+def candidate : RootCandidate 1 := ⟨fun _ => {lo := -1,hi := 1,ordered := by norm_num},0,2⟩
+def plans : AutomaticPlans 1 := ⟨fun _ _ => [candidate],fun _ _ => [candidate],fun _ _ _ => some (fun _ _ => RatInterval.point 0),fun _ _ _ => some (fun _ _ => RatInterval.point 0)⟩
+def zeroOracle : BoxVec 1 → BoxVec 1 → Option (BoxVec 1) := fun _ _ => some (fun _ => RatInterval.point 0)
+def input : BoxVec 1 := fun _ => RatInterval.point (1/2)
+def ops := automaticImplicitOps 16 1 zeroOracle zeroOracle plans
+#guard (ops.kick input input).map (fun r => ((r 0).lo,(r 0).hi)) == some (1/2,1/2)
+#guard (ops.drift input input).map (fun r => ((r 0).lo,(r 0).hi)) == some (1/2,1/2)
+#guard ((automaticImplicitOps 16 1 zeroOracle zeroOracle {plans with kickCandidates := fun _ _ => []}).kick input input).isNone
+#guard ((automaticImplicitOps 16 1 zeroOracle zeroOracle {plans with driftJacobian := fun _ _ _ => none}).drift input input).isNone
+end Round28JacSmoke
+
+namespace Round29OptSmoke
+open AxiomInfer.Optimization AxiomInfer.Numerics
+
+def cfg : SafeguardedConfig := ⟨16,3,1,1/100,1/4,[],1/32,1,1/2⟩
+def init : LBFGSState 1 := ⟨fun _ => 4,[]⟩
+def eval (x : QPoint 1) := RatInterval.point (x 0*x 0/2)
+def grad (x : QPoint 1) : IVec 1 := fun i => RatInterval.point (x i)
+def wide : IVec 1 := fun _ => {lo := -4,hi := 4,ordered := by norm_num}
+#guard match safeguardedLBFGS cfg eval grad init with | .progress t => t.position 0 == 2 && t.history.isEmpty | _ => false
+#guard match safeguardedLBFGS cfg eval (fun _ => wide) init with | .unresolved => true | _ => false
+#guard match safeguardedLBFGS cfg eval grad {init with position := fun _ => 0} with | .stationary => true | _ => false
+#guard match tryLBFGSPrecisions (fun p s => safeguardedLBFGS {cfg with bits := p} eval (if p = 0 then fun _ => wide else grad) s) init [0,16] with | .progress t => t.position 0 == 2 | _ => false
+#guard match tryLBFGSPrecisions (fun _ s => safeguardedLBFGS cfg eval (fun _ => wide) s) init [0,1] with | .unresolved => true | _ => false
+#guard !(relativeDecrease (1/32) (grad init.position) (RatInterval.point 8) (RatInterval.point 8))
+#guard (exactRescue 1 (1/2) (fun i : Fin 2 => RatInterval.point (if i = 0 then 1/1000000 else 0)) (fun _ => 0)).map (fun t => (t 0,t 1)) == some (-1/2000000,0)
+#guard (exactRescue 1 2 (grad init.position) init.position).isNone
+end Round29OptSmoke

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts; round14_scoped_contracts; later_scoped_advi_smc_spectral_root_and_optimizer_contracts; integrated_reference_contracts_and_retained_evidence_audit",
+  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts; round14_scoped_contracts; later_scoped_advi_smc_spectral_root_and_optimizer_contracts; integrated_reference_contracts_and_retained_evidence_audit; actual_matrix_path_derivatives_automatic_rmhmc_and_safeguarded_precision_progress",
   "obligations": [
     {
       "id": "P01",
@@ -655,9 +655,23 @@
         "AxiomInfer.RMHMC.matrix_abs_budget_sound",
         "AxiomInfer.RMHMC.softabs_differential_norm",
         "AxiomInfer.RMHMC.coarse_metric_derivative_box_sound",
-        "AxiomInfer.RMHMC.approximate_force_box_sound"
+        "AxiomInfer.RMHMC.approximate_force_box_sound",
+        "AxiomInfer.RMHMC.softabs_metric_det_positive",
+        "AxiomInfer.RMHMC.softabs_metric_symmetric",
+        "AxiomInfer.RMHMC.softabs_metric_path",
+        "AxiomInfer.RMHMC.kinetic_path_derivative",
+        "AxiomInfer.RMHMC.softabs_hamiltonian_path",
+        "AxiomInfer.RMHMC.dense_force_even",
+        "AxiomInfer.RMHMC.dense_velocity_odd",
+        "AxiomInfer.RMHMC.matrix_det_path_rows",
+        "AxiomInfer.RMHMC.row_replacement_jacobi",
+        "AxiomInfer.RMHMC.matrix_det_path_jacobi",
+        "AxiomInfer.RMHMC.matrix_logdet_path",
+        "AxiomInfer.RMHMC.adjugate_path_differentiable",
+        "AxiomInfer.RMHMC.inverse_entry_differentiable",
+        "AxiomInfer.RMHMC.matrix_inverse_path"
       ],
-      "remaining": "Dense rotated Gaussian generator and metric factor identity proved; dense Lebesgue-density normalization, position measurability and actual model derivative oracles remain. Direct interval determinant/adjugate/inverse/logdet and coarse basis-independent force certificate from approximate metric; actual metric-path derivative and model oracle contracts remain."
+      "remaining": "Actual matrix path differentiation, SoftAbs Hessian-path chain rule and Hamiltonian coordinate derivative proved; model-specific Hessian/third derivative oracle binding and efficient certified linear algebra remain."
     },
     {
       "id": "R03",
@@ -737,9 +751,16 @@
         "AxiomInfer.RMHMC.search_root_plan_sound",
         "AxiomInfer.RMHMC.automatic_root_sound",
         "AxiomInfer.RMHMC.box_subset_sound",
-        "AxiomInfer.RMHMC.reverse_domain_check_sound"
+        "AxiomInfer.RMHMC.reverse_domain_check_sound",
+        "AxiomInfer.RMHMC.automatic_implicit_refines",
+        "AxiomInfer.RMHMC.automatic_trajectory_sound",
+        "AxiomInfer.RMHMC.box_kick_jacobian_sound",
+        "AxiomInfer.RMHMC.box_drift_jacobian_sound",
+        "AxiomInfer.RMHMC.velocity_path_derivative",
+        "AxiomInfer.RMHMC.kick_momentum_path",
+        "AxiomInfer.RMHMC.drift_position_path"
       ],
-      "remaining": "Actual implicit step from local contraction checks, forward/reverse local branch uniqueness and refinement of global reference proved. Automatic valid domain selection, actual SoftAbs force/derivative/parity, reverse-domain membership and global kernel assumptions remain."
+      "remaining": "Automatic bounded local root searches compose with the exact reference and repeated MH transition. Global ImplicitOps uniqueness and whole-domain sound oracle contracts remain hypotheses; global branch-selection/volume law for arbitrary local solvers and numeric transition invariance remain open."
     },
     {
       "id": "R04",
@@ -833,9 +854,16 @@
         "AxiomInfer.RMHMC.search_root_plan_sound",
         "AxiomInfer.RMHMC.automatic_root_sound",
         "AxiomInfer.RMHMC.box_subset_sound",
-        "AxiomInfer.RMHMC.reverse_domain_check_sound"
+        "AxiomInfer.RMHMC.reverse_domain_check_sound",
+        "AxiomInfer.RMHMC.automatic_implicit_refines",
+        "AxiomInfer.RMHMC.automatic_trajectory_sound",
+        "AxiomInfer.RMHMC.box_kick_jacobian_sound",
+        "AxiomInfer.RMHMC.box_drift_jacobian_sound",
+        "AxiomInfer.RMHMC.velocity_path_derivative",
+        "AxiomInfer.RMHMC.kick_momentum_path",
+        "AxiomInfer.RMHMC.drift_position_path"
       ],
-      "remaining": "Successful interval local implicit step and dense momentum enclosures proved. End-to-end adaptive refinement, numerical totality and rounded-state transition law remain."
+      "remaining": "Analytic kick/drift coordinate Jacobian formulas and sound interval evaluations, and automatic trajectory refinement under exact reference contracts, proved. General AxiomAD model enclosure binding, totality and finite hardware semantics remain."
     },
     {
       "id": "O01",
@@ -902,9 +930,27 @@
         "AxiomInfer.Optimization.curvature_certificate",
         "AxiomInfer.Optimization.lbfgs_step_descent",
         "AxiomInfer.Optimization.lbfgs_step_stationary",
-        "AxiomInfer.Optimization.run_steps_nonincrease"
+        "AxiomInfer.Optimization.run_steps_nonincrease",
+        "AxiomInfer.Optimization.midpoint_tightens",
+        "AxiomInfer.Optimization.point_boxes_tighten",
+        "AxiomInfer.Optimization.product_endpoints_tighten",
+        "AxiomInfer.Optimization.exact_dot_tightens",
+        "AxiomInfer.Optimization.exact_rescue_eventually",
+        "AxiomInfer.Optimization.zero_stationary_eventually",
+        "AxiomInfer.Optimization.safeguarded_eventually_resolves",
+        "AxiomInfer.Optimization.safeguarded_finite_precision_prefix",
+        "AxiomInfer.Optimization.exact_dot_box_sound",
+        "AxiomInfer.Optimization.exact_dot_point",
+        "AxiomInfer.Optimization.relative_decrease_sound",
+        "AxiomInfer.Optimization.exact_rescue_sound",
+        "AxiomInfer.Optimization.exact_rescue_point_success",
+        "AxiomInfer.Optimization.safeguarded_stationary",
+        "AxiomInfer.Optimization.safeguarded_progress",
+        "AxiomInfer.Optimization.precision_result_witness",
+        "AxiomInfer.Optimization.precision_unresolved_iff",
+        "AxiomInfer.Optimization.safeguarded_precision_stationarity"
       ],
-      "remaining": "Bounded L-BFGS iteration and history update checked with objective/gradient contracts. Global convergence and actual derivative binding open."
+      "remaining": "Safeguarded L-BFGS quantitative descent, finite-run stationarity, eventual resolution under tightening enclosures and positive tolerance, and existence of a sufficiently long finite precision prefix proved. Requires uniform smoothness model, valid oracle convergence and rate bound; ordinary unsafeguarded L-BFGS, fixed precision guarantee, actual AxiomAD binding and broader optimizer coverage remain open."
     },
     {
       "id": "O03",
@@ -1607,9 +1653,19 @@
         "AxiomInfer.HMC.box_position_sound",
         "AxiomInfer.HMC.box_position_run_sound",
         "AxiomInfer.HMC.position_readout_sound",
-        "AxiomInfer.HMC.quadratic_run_readout_error"
+        "AxiomInfer.HMC.quadratic_run_readout_error",
+        "AxiomInfer.RMHMC.automatic_implicit_refines",
+        "AxiomInfer.RMHMC.automatic_trajectory_sound",
+        "AxiomInfer.Optimization.midpoint_tightens",
+        "AxiomInfer.Optimization.point_boxes_tighten",
+        "AxiomInfer.Optimization.product_endpoints_tighten",
+        "AxiomInfer.Optimization.exact_dot_tightens",
+        "AxiomInfer.Optimization.exact_rescue_eventually",
+        "AxiomInfer.Optimization.zero_stationary_eventually",
+        "AxiomInfer.Optimization.safeguarded_eventually_resolves",
+        "AxiomInfer.Optimization.safeguarded_finite_precision_prefix"
       ],
-      "remaining": "Exact signed word subtraction spec and repeated quadratic path enclosure proved. IEEE operation and model-dependent precision, success probability and posterior guarantees remain."
+      "remaining": "Exact signed word subtraction spec and repeated quadratic path enclosure proved. IEEE operation and model-dependent precision, success probability and posterior guarantees remain. Safeguarded optimization retries at unchanged state, with eventual resolution under arbitrarily tightening gradient enclosures; RMHMC local root search failure remains unresolved, not rejection. Actual finite format oracle contracts remain open."
     },
     {
       "id": "L201",

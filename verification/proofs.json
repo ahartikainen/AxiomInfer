@@ -1862,6 +1862,18 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.automatic_implicit_refines",
+      "source": "AxiomInfer/MCMC/RMHMC/AutomaticTrajectory.lean",
+      "source_sha256": "32dac553fb4a155357a0e75d844da7687be2929c008a30d371164adb610677e0",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.automatic_trajectory_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/AutomaticTrajectory.lean",
+      "source_sha256": "32dac553fb4a155357a0e75d844da7687be2929c008a30d371164adb610677e0",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.run_root_plan_sound",
       "source": "AxiomInfer/MCMC/RMHMC/CertifiedLocalStep.lean",
       "source_sha256": "52dbb95795e115ed3922393d836c63c83ebdf7892e03f3f606c0df078fab3b69",
@@ -2192,6 +2204,78 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.softabs_metric_det_positive",
+      "source": "AxiomInfer/MCMC/RMHMC/HamiltonianCalculus.lean",
+      "source_sha256": "76406e1e632a1a600f46dd751f2890cca6d5ad36f9c53c3cdac124478a3f034b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_metric_symmetric",
+      "source": "AxiomInfer/MCMC/RMHMC/HamiltonianCalculus.lean",
+      "source_sha256": "76406e1e632a1a600f46dd751f2890cca6d5ad36f9c53c3cdac124478a3f034b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_metric_path",
+      "source": "AxiomInfer/MCMC/RMHMC/HamiltonianCalculus.lean",
+      "source_sha256": "76406e1e632a1a600f46dd751f2890cca6d5ad36f9c53c3cdac124478a3f034b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.kinetic_path_derivative",
+      "source": "AxiomInfer/MCMC/RMHMC/HamiltonianCalculus.lean",
+      "source_sha256": "76406e1e632a1a600f46dd751f2890cca6d5ad36f9c53c3cdac124478a3f034b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_hamiltonian_path",
+      "source": "AxiomInfer/MCMC/RMHMC/HamiltonianCalculus.lean",
+      "source_sha256": "76406e1e632a1a600f46dd751f2890cca6d5ad36f9c53c3cdac124478a3f034b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.dense_force_even",
+      "source": "AxiomInfer/MCMC/RMHMC/HamiltonianCalculus.lean",
+      "source_sha256": "76406e1e632a1a600f46dd751f2890cca6d5ad36f9c53c3cdac124478a3f034b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.dense_velocity_odd",
+      "source": "AxiomInfer/MCMC/RMHMC/HamiltonianCalculus.lean",
+      "source_sha256": "76406e1e632a1a600f46dd751f2890cca6d5ad36f9c53c3cdac124478a3f034b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.box_kick_jacobian_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/ImplicitJacobian.lean",
+      "source_sha256": "b2e9526ec8264b3651d960392c5d2748a119386db98d2936e610edb2abad40c0",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.box_drift_jacobian_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/ImplicitJacobian.lean",
+      "source_sha256": "b2e9526ec8264b3651d960392c5d2748a119386db98d2936e610edb2abad40c0",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.velocity_path_derivative",
+      "source": "AxiomInfer/MCMC/RMHMC/ImplicitJacobian.lean",
+      "source_sha256": "b2e9526ec8264b3651d960392c5d2748a119386db98d2936e610edb2abad40c0",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.kick_momentum_path",
+      "source": "AxiomInfer/MCMC/RMHMC/ImplicitJacobian.lean",
+      "source_sha256": "b2e9526ec8264b3651d960392c5d2748a119386db98d2936e610edb2abad40c0",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.drift_position_path",
+      "source": "AxiomInfer/MCMC/RMHMC/ImplicitJacobian.lean",
+      "source_sha256": "b2e9526ec8264b3651d960392c5d2748a119386db98d2936e610edb2abad40c0",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.fixed_point_residual_bound",
       "source": "AxiomInfer/MCMC/RMHMC/ImplicitResidual.lean",
       "source_sha256": "0df7fa115262c21140dee40d0e30836cb6d111f71a948130a6820dc9eaa5d68d",
@@ -2315,6 +2399,48 @@
       "theorem": "AxiomInfer.RMHMC.local_unique_from_certificate",
       "source": "AxiomInfer/MCMC/RMHMC/LocalImplicitStep.lean",
       "source_sha256": "531307b442d7d6a28f8035cc33d6dc96d522c06f10d49a74139e848719dabc9d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.matrix_det_path_rows",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCalculus.lean",
+      "source_sha256": "079b45b3c0f5309cc0a77a79aeb46b655cefe20522043affe28734fa1d16bf1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.row_replacement_jacobi",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCalculus.lean",
+      "source_sha256": "079b45b3c0f5309cc0a77a79aeb46b655cefe20522043affe28734fa1d16bf1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.matrix_det_path_jacobi",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCalculus.lean",
+      "source_sha256": "079b45b3c0f5309cc0a77a79aeb46b655cefe20522043affe28734fa1d16bf1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.matrix_logdet_path",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCalculus.lean",
+      "source_sha256": "079b45b3c0f5309cc0a77a79aeb46b655cefe20522043affe28734fa1d16bf1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.adjugate_path_differentiable",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCalculus.lean",
+      "source_sha256": "079b45b3c0f5309cc0a77a79aeb46b655cefe20522043affe28734fa1d16bf1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.inverse_entry_differentiable",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCalculus.lean",
+      "source_sha256": "079b45b3c0f5309cc0a77a79aeb46b655cefe20522043affe28734fa1d16bf1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.matrix_inverse_path",
+      "source": "AxiomInfer/MCMC/RMHMC/MatrixCalculus.lean",
+      "source_sha256": "079b45b3c0f5309cc0a77a79aeb46b655cefe20522043affe28734fa1d16bf1d",
       "status": "authored_unchecked"
     },
     {
@@ -3980,6 +4106,54 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.Optimization.midpoint_tightens",
+      "source": "AxiomInfer/Optimization/PrecisionProgress.lean",
+      "source_sha256": "2e433a3bd7abc7e3465700445851129766a2885d215b91a69b27765ef2322201",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.point_boxes_tighten",
+      "source": "AxiomInfer/Optimization/PrecisionProgress.lean",
+      "source_sha256": "2e433a3bd7abc7e3465700445851129766a2885d215b91a69b27765ef2322201",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.product_endpoints_tighten",
+      "source": "AxiomInfer/Optimization/PrecisionProgress.lean",
+      "source_sha256": "2e433a3bd7abc7e3465700445851129766a2885d215b91a69b27765ef2322201",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.exact_dot_tightens",
+      "source": "AxiomInfer/Optimization/PrecisionProgress.lean",
+      "source_sha256": "2e433a3bd7abc7e3465700445851129766a2885d215b91a69b27765ef2322201",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.exact_rescue_eventually",
+      "source": "AxiomInfer/Optimization/PrecisionProgress.lean",
+      "source_sha256": "2e433a3bd7abc7e3465700445851129766a2885d215b91a69b27765ef2322201",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.zero_stationary_eventually",
+      "source": "AxiomInfer/Optimization/PrecisionProgress.lean",
+      "source_sha256": "2e433a3bd7abc7e3465700445851129766a2885d215b91a69b27765ef2322201",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.safeguarded_eventually_resolves",
+      "source": "AxiomInfer/Optimization/PrecisionProgress.lean",
+      "source_sha256": "2e433a3bd7abc7e3465700445851129766a2885d215b91a69b27765ef2322201",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.safeguarded_finite_precision_prefix",
+      "source": "AxiomInfer/Optimization/PrecisionProgress.lean",
+      "source_sha256": "2e433a3bd7abc7e3465700445851129766a2885d215b91a69b27765ef2322201",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.Optimization.cast_norm_sq",
       "source": "AxiomInfer/Optimization/SafeProgress.lean",
       "source_sha256": "cd326a7ec4a842c394e0081ca4f6020642e164543d6b8f5a264e76fadd9cc450",
@@ -4013,6 +4187,66 @@
       "theorem": "AxiomInfer.Optimization.update_radius_bounds",
       "source": "AxiomInfer/Optimization/SafeProgress.lean",
       "source_sha256": "cd326a7ec4a842c394e0081ca4f6020642e164543d6b8f5a264e76fadd9cc450",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.exact_dot_box_sound",
+      "source": "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+      "source_sha256": "2582be0e5780e35eddeadb591538b6d1075c352349a536a0948f638e689cfd69",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.exact_dot_point",
+      "source": "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+      "source_sha256": "2582be0e5780e35eddeadb591538b6d1075c352349a536a0948f638e689cfd69",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.relative_decrease_sound",
+      "source": "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+      "source_sha256": "2582be0e5780e35eddeadb591538b6d1075c352349a536a0948f638e689cfd69",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.exact_rescue_sound",
+      "source": "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+      "source_sha256": "2582be0e5780e35eddeadb591538b6d1075c352349a536a0948f638e689cfd69",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.exact_rescue_point_success",
+      "source": "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+      "source_sha256": "2582be0e5780e35eddeadb591538b6d1075c352349a536a0948f638e689cfd69",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.safeguarded_stationary",
+      "source": "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+      "source_sha256": "2582be0e5780e35eddeadb591538b6d1075c352349a536a0948f638e689cfd69",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.safeguarded_progress",
+      "source": "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+      "source_sha256": "2582be0e5780e35eddeadb591538b6d1075c352349a536a0948f638e689cfd69",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.precision_result_witness",
+      "source": "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+      "source_sha256": "2582be0e5780e35eddeadb591538b6d1075c352349a536a0948f638e689cfd69",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.precision_unresolved_iff",
+      "source": "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+      "source_sha256": "2582be0e5780e35eddeadb591538b6d1075c352349a536a0948f638e689cfd69",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.safeguarded_precision_stationarity",
+      "source": "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+      "source_sha256": "2582be0e5780e35eddeadb591538b6d1075c352349a536a0948f638e689cfd69",
       "status": "authored_unchecked"
     },
     {

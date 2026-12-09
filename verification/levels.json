@@ -472,8 +472,8 @@
     {
       "id": "softabs_rmhmc",
       "level": "L0",
-      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds. Local implicit generalized step certificates and rotated dense Gaussian refresh. Executable rational spectral candidate search and whole-Hessian residual certification. Normalized dense position-dependent Gaussian momentum and position-space invariance under exact integrator contracts. Certified algebraic force and velocity enclosure conditional on matrix derivative inputs. Automatic bounded root-plan search with checked reverse-domain inclusion. Direct approximate-metric inverse/logdet and conservative spectral derivative/force enclosures.",
-      "limits": "Model force/Jacobian and actual metric path derivative contracts, sharp certified domains, globally valid root selection and complete numerical transition law remain open. No automatic rejection on failed certification.",
+      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds. Local implicit generalized step certificates and rotated dense Gaussian refresh. Executable rational spectral candidate search and whole-Hessian residual certification. Normalized dense position-dependent Gaussian momentum and position-space invariance under exact integrator contracts. Certified algebraic force and velocity enclosure conditional on matrix derivative inputs. Automatic bounded root-plan search with checked reverse-domain inclusion. Direct approximate-metric inverse/logdet and conservative spectral derivative/force enclosures. Actual determinant, logdet and inverse path derivatives; dense SoftAbs Hamiltonian coordinate path derivative and momentum parity; analytic implicit kick/drift coordinate Jacobian formulas and interval evaluation. Automatic local certificate search composed with both exact implicit roots, repeated trajectory and MH decision.",
+      "limits": "Requires model Hessian and directional third derivative enclosures, model path differentiability, certified whole-domain force, velocity and Jacobian oracles, and global exact reference/root selection for a complete trajectory guarantee. Efficient factorization and rounded-state stationarity remain open. Automatic composition requires the existing ImplicitOps global uniqueness reference and correct whole-domain oracles. Local search alone does not establish global branch uniqueness.",
       "required_theorems": [
         "AxiomInfer.RMHMC.softAbs_zero",
         "AxiomInfer.RMHMC.softAbs_positive",
@@ -672,14 +672,35 @@
         "AxiomInfer.RMHMC.matrix_abs_budget_sound",
         "AxiomInfer.RMHMC.softabs_differential_norm",
         "AxiomInfer.RMHMC.coarse_metric_derivative_box_sound",
-        "AxiomInfer.RMHMC.approximate_force_box_sound"
+        "AxiomInfer.RMHMC.approximate_force_box_sound",
+        "AxiomInfer.RMHMC.matrix_det_path_rows",
+        "AxiomInfer.RMHMC.row_replacement_jacobi",
+        "AxiomInfer.RMHMC.matrix_det_path_jacobi",
+        "AxiomInfer.RMHMC.matrix_logdet_path",
+        "AxiomInfer.RMHMC.adjugate_path_differentiable",
+        "AxiomInfer.RMHMC.inverse_entry_differentiable",
+        "AxiomInfer.RMHMC.matrix_inverse_path",
+        "AxiomInfer.RMHMC.softabs_metric_det_positive",
+        "AxiomInfer.RMHMC.softabs_metric_symmetric",
+        "AxiomInfer.RMHMC.softabs_metric_path",
+        "AxiomInfer.RMHMC.kinetic_path_derivative",
+        "AxiomInfer.RMHMC.softabs_hamiltonian_path",
+        "AxiomInfer.RMHMC.dense_force_even",
+        "AxiomInfer.RMHMC.dense_velocity_odd",
+        "AxiomInfer.RMHMC.box_kick_jacobian_sound",
+        "AxiomInfer.RMHMC.box_drift_jacobian_sound",
+        "AxiomInfer.RMHMC.velocity_path_derivative",
+        "AxiomInfer.RMHMC.kick_momentum_path",
+        "AxiomInfer.RMHMC.drift_position_path",
+        "AxiomInfer.RMHMC.automatic_implicit_refines",
+        "AxiomInfer.RMHMC.automatic_trajectory_sound"
       ]
     },
     {
       "id": "optimization",
       "level": "L0",
-      "scope": "Optimization family; checked Armijo and bounded L-BFGS iteration, diagonal quadratic convergence, exact Cauchy-ray maximizer and trust-region acceptance certificate. Executable truncated Newton-CG with HVPs, quantitative accepted outer iteration and finite-run stationarity guarantee. Executable certified gradient fallback, quantified descent, preference combinator and clamped radius update. Integrated adaptive Newton-CG with certified fallback, bounded run and exact-point totality under an exact norm computation.",
-      "limits": "Progress for general certified interval inputs and general L-BFGS convergence remain open. Exact-point and smoothness assumptions must hold; rescue may leave trust region.",
+      "scope": "Optimization family; checked Armijo and bounded L-BFGS iteration, diagonal quadratic convergence, exact Cauchy-ray maximizer and trust-region acceptance certificate. Executable truncated Newton-CG with HVPs, quantitative accepted outer iteration and finite-run stationarity guarantee. Executable certified gradient fallback, quantified descent, preference combinator and clamped radius update. Integrated adaptive Newton-CG with certified fallback, bounded run and exact-point totality under an exact norm computation. Safeguarded L-BFGS with quantitative descent, exact rational rescue and history reset, precision escalation, finite-horizon stationarity budget and eventual nonzero-gradient rescue under tightening interval endpoints.",
+      "limits": "Requires valid objective/gradient enclosures, a uniform smoothness model and positive rate no greater than rescueStep/16 for the sufficient-decrease result. Oracle endpoints must converge for eventual progress. Arbitrary ordinary L-BFGS, finite hardware precision, global optimum and full optimization family coverage remain open.",
       "required_theorems": [
         "AxiomInfer.Optimization.armijo_strict_descent",
         "AxiomInfer.Optimization.gradient_step_descent",
@@ -752,7 +773,25 @@
         "AxiomInfer.Optimization.adaptive_path_nonempty",
         "AxiomInfer.Optimization.adaptive_path_length",
         "AxiomInfer.Optimization.adaptive_accepted_budget",
-        "AxiomInfer.Optimization.adaptive_run_budget"
+        "AxiomInfer.Optimization.adaptive_run_budget",
+        "AxiomInfer.Optimization.exact_dot_box_sound",
+        "AxiomInfer.Optimization.exact_dot_point",
+        "AxiomInfer.Optimization.relative_decrease_sound",
+        "AxiomInfer.Optimization.exact_rescue_sound",
+        "AxiomInfer.Optimization.exact_rescue_point_success",
+        "AxiomInfer.Optimization.safeguarded_stationary",
+        "AxiomInfer.Optimization.safeguarded_progress",
+        "AxiomInfer.Optimization.precision_result_witness",
+        "AxiomInfer.Optimization.precision_unresolved_iff",
+        "AxiomInfer.Optimization.safeguarded_precision_stationarity",
+        "AxiomInfer.Optimization.midpoint_tightens",
+        "AxiomInfer.Optimization.point_boxes_tighten",
+        "AxiomInfer.Optimization.product_endpoints_tighten",
+        "AxiomInfer.Optimization.exact_dot_tightens",
+        "AxiomInfer.Optimization.exact_rescue_eventually",
+        "AxiomInfer.Optimization.zero_stationary_eventually",
+        "AxiomInfer.Optimization.safeguarded_eventually_resolves",
+        "AxiomInfer.Optimization.safeguarded_finite_precision_prefix"
       ]
     },
     {
@@ -1343,8 +1382,8 @@
     {
       "id": "rmhmc_generalized_inverse",
       "level": "L3",
-      "scope": "Exact generalized leapfrog inverse and symplectic derivative, volume and phase MH invariance under the existing global reference contracts; executable local contraction and Picard root certificate, composition of actual implicit equations and interval refinement of that global reference on success. Bounded search of oracle-generated image/Jacobian root certificates, certified Picard and reverse-domain inclusion check.",
-      "limits": "Correct whole-domain image and Jacobian oracles and candidate domains supplied. Search may fail; local reversibility requires the reverse step roots in the checked domains. No unconditional existence or global state-dependent branch-selection volume law, or rounded-state invariance.",
+      "scope": "Exact generalized leapfrog inverse and symplectic derivative, volume and phase MH invariance under the existing global reference contracts; executable local contraction and Picard root certificate, composition of actual implicit equations and interval refinement of that global reference on success. Bounded search of oracle-generated image/Jacobian root certificates, certified Picard and reverse-domain inclusion check. Automatic local certificate search composed with both exact implicit roots, repeated trajectory and MH decision.",
+      "limits": "Correct whole-domain image and Jacobian oracles and candidate domains supplied. Search may fail; local reversibility requires the reverse step roots in the checked domains. No unconditional existence or global state-dependent branch-selection volume law, or rounded-state invariance. Automatic composition requires the existing ImplicitOps global uniqueness reference and correct whole-domain oracles. Local search alone does not establish global branch uniqueness.",
       "required_theorems": [
         "AxiomInfer.RMHMC.generalized_reverse_kick",
         "AxiomInfer.RMHMC.generalized_reverse_drift",
@@ -1392,7 +1431,9 @@
         "AxiomInfer.RMHMC.search_root_plan_sound",
         "AxiomInfer.RMHMC.automatic_root_sound",
         "AxiomInfer.RMHMC.box_subset_sound",
-        "AxiomInfer.RMHMC.reverse_domain_check_sound"
+        "AxiomInfer.RMHMC.reverse_domain_check_sound",
+        "AxiomInfer.RMHMC.automatic_implicit_refines",
+        "AxiomInfer.RMHMC.automatic_trajectory_sound"
       ]
     },
     {
@@ -1413,8 +1454,8 @@
     {
       "id": "lbfgs_iteration",
       "level": "L3",
-      "scope": "Executable bounded L-BFGS iteration with descent/stationarity outcomes, curvature-history update and nonincrease for bounded run.",
-      "limits": "Requires correct objective/gradient enclosures; stationarity is coordinatewise tolerance, not global optimum; no convergence or Newton-CG proof.",
+      "scope": "Executable bounded L-BFGS iteration with descent/stationarity outcomes, curvature-history update and nonincrease for bounded run. Safeguarded L-BFGS with quantitative descent, exact rational rescue and history reset, precision escalation, finite-horizon stationarity budget and eventual nonzero-gradient rescue under tightening interval endpoints.",
+      "limits": "Requires valid objective/gradient enclosures, a uniform smoothness model and positive rate no greater than rescueStep/16 for the sufficient-decrease result. Oracle endpoints must converge for eventual progress. Arbitrary ordinary L-BFGS, finite hardware precision, global optimum and full optimization family coverage remain open.",
       "required_theorems": [
         "AxiomInfer.Optimization.point_boxes_sound",
         "AxiomInfer.Optimization.stationary_sound",
@@ -1423,7 +1464,25 @@
         "AxiomInfer.Optimization.curvature_certificate",
         "AxiomInfer.Optimization.lbfgs_step_descent",
         "AxiomInfer.Optimization.lbfgs_step_stationary",
-        "AxiomInfer.Optimization.run_steps_nonincrease"
+        "AxiomInfer.Optimization.run_steps_nonincrease",
+        "AxiomInfer.Optimization.exact_dot_box_sound",
+        "AxiomInfer.Optimization.exact_dot_point",
+        "AxiomInfer.Optimization.relative_decrease_sound",
+        "AxiomInfer.Optimization.exact_rescue_sound",
+        "AxiomInfer.Optimization.exact_rescue_point_success",
+        "AxiomInfer.Optimization.safeguarded_stationary",
+        "AxiomInfer.Optimization.safeguarded_progress",
+        "AxiomInfer.Optimization.precision_result_witness",
+        "AxiomInfer.Optimization.precision_unresolved_iff",
+        "AxiomInfer.Optimization.safeguarded_precision_stationarity",
+        "AxiomInfer.Optimization.midpoint_tightens",
+        "AxiomInfer.Optimization.point_boxes_tighten",
+        "AxiomInfer.Optimization.product_endpoints_tighten",
+        "AxiomInfer.Optimization.exact_dot_tightens",
+        "AxiomInfer.Optimization.exact_rescue_eventually",
+        "AxiomInfer.Optimization.zero_stationary_eventually",
+        "AxiomInfer.Optimization.safeguarded_eventually_resolves",
+        "AxiomInfer.Optimization.safeguarded_finite_precision_prefix"
       ]
     },
     {
@@ -1579,12 +1638,14 @@
     {
       "id": "rmhmc_box_run",
       "level": "L3",
-      "scope": "Executable rational interval generalized leapfrog step, repeated run and MH phase transition enclosure.",
-      "limits": "Certified root/force/energy oracles and a valid exact ImplicitOps reference are supplied; ambiguity returns none, not rejection. No unconditional solver success or rounded-point stationarity.",
+      "scope": "Executable rational interval generalized leapfrog step, repeated run and MH phase transition enclosure. Automatic local certificate search composed with both exact implicit roots, repeated trajectory and MH decision.",
+      "limits": "Certified root/force/energy oracles and a valid exact ImplicitOps reference are supplied; ambiguity returns none, not rejection. No unconditional solver success or rounded-point stationarity. Automatic composition requires the existing ImplicitOps global uniqueness reference and correct whole-domain oracles. Local search alone does not establish global branch uniqueness.",
       "required_theorems": [
         "AxiomInfer.RMHMC.box_generalized_step_sound",
         "AxiomInfer.RMHMC.box_generalized_run_sound",
-        "AxiomInfer.RMHMC.box_riemannian_transition_sound"
+        "AxiomInfer.RMHMC.box_riemannian_transition_sound",
+        "AxiomInfer.RMHMC.automatic_implicit_refines",
+        "AxiomInfer.RMHMC.automatic_trajectory_sound"
       ]
     },
     {
@@ -1737,8 +1798,8 @@
     {
       "id": "dense_softabs_metric",
       "level": "L3",
-      "scope": "General symmetric-matrix Frechet differentiability of the SoftAbs functional calculus, including repeated eigenvalues and crossings; exact rational spectral witness checker, interval spectral derivative, scalar divided-difference bound and matrix backward-error bound. Existing dense inverse, solve and log determinant retained. Dense momentum factor product, transformed Gaussian product law and numerical rotated refresh. Bounded rational plane-rotation search with exact orthogonality, monotone off-diagonal score, whole-box backward residual and certified approximate SoftAbs metric. Dense conditional momentum density and joint law under measurable spectral witness. Interval evaluation of the force/velocity formula from supplied inverse and directional metric derivative enclosures. Direct interval determinant, adjugate, inverse and logdet from the approximate metric enclosure; basis-independent coarse spectral derivative and force enclosure.",
-      "limits": "Model-specific Hessian/third derivative enclosures, actual logdet/inverse derivative identities on the model path, sharp enough bounds for implicit certification and efficient factorization remain. Determinant certificate may fail; no singularity inference.",
+      "scope": "General symmetric-matrix Frechet differentiability of the SoftAbs functional calculus, including repeated eigenvalues and crossings; exact rational spectral witness checker, interval spectral derivative, scalar divided-difference bound and matrix backward-error bound. Existing dense inverse, solve and log determinant retained. Dense momentum factor product, transformed Gaussian product law and numerical rotated refresh. Bounded rational plane-rotation search with exact orthogonality, monotone off-diagonal score, whole-box backward residual and certified approximate SoftAbs metric. Dense conditional momentum density and joint law under measurable spectral witness. Interval evaluation of the force/velocity formula from supplied inverse and directional metric derivative enclosures. Direct interval determinant, adjugate, inverse and logdet from the approximate metric enclosure; basis-independent coarse spectral derivative and force enclosure. Actual determinant, logdet and inverse path derivatives; dense SoftAbs Hamiltonian coordinate path derivative and momentum parity; analytic implicit kick/drift coordinate Jacobian formulas and interval evaluation.",
+      "limits": "Requires model Hessian and directional third derivative enclosures, model path differentiability, certified whole-domain force, velocity and Jacobian oracles, and global exact reference/root selection for a complete trajectory guarantee. Efficient factorization and rounded-state stationarity remain open.",
       "required_theorems": [
         "AxiomInfer.RMHMC.spectral_inverse_product",
         "AxiomInfer.RMHMC.spectral_det",
@@ -1829,7 +1890,26 @@
         "AxiomInfer.RMHMC.matrix_abs_budget_sound",
         "AxiomInfer.RMHMC.softabs_differential_norm",
         "AxiomInfer.RMHMC.coarse_metric_derivative_box_sound",
-        "AxiomInfer.RMHMC.approximate_force_box_sound"
+        "AxiomInfer.RMHMC.approximate_force_box_sound",
+        "AxiomInfer.RMHMC.matrix_det_path_rows",
+        "AxiomInfer.RMHMC.row_replacement_jacobi",
+        "AxiomInfer.RMHMC.matrix_det_path_jacobi",
+        "AxiomInfer.RMHMC.matrix_logdet_path",
+        "AxiomInfer.RMHMC.adjugate_path_differentiable",
+        "AxiomInfer.RMHMC.inverse_entry_differentiable",
+        "AxiomInfer.RMHMC.matrix_inverse_path",
+        "AxiomInfer.RMHMC.softabs_metric_det_positive",
+        "AxiomInfer.RMHMC.softabs_metric_symmetric",
+        "AxiomInfer.RMHMC.softabs_metric_path",
+        "AxiomInfer.RMHMC.kinetic_path_derivative",
+        "AxiomInfer.RMHMC.softabs_hamiltonian_path",
+        "AxiomInfer.RMHMC.dense_force_even",
+        "AxiomInfer.RMHMC.dense_velocity_odd",
+        "AxiomInfer.RMHMC.box_kick_jacobian_sound",
+        "AxiomInfer.RMHMC.box_drift_jacobian_sound",
+        "AxiomInfer.RMHMC.velocity_path_derivative",
+        "AxiomInfer.RMHMC.kick_momentum_path",
+        "AxiomInfer.RMHMC.drift_position_path"
       ]
     },
     {
