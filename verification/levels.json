@@ -472,8 +472,8 @@
     {
       "id": "softabs_rmhmc",
       "level": "L0",
-      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds. Local implicit generalized step certificates and rotated dense Gaussian refresh.",
-      "limits": "Complete eigensolver, concrete model force/Jacobian oracle and domain construction, reverse branch selection, dense conditional density identification, and full numerical RMHMC law remain open.",
+      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds. Local implicit generalized step certificates and rotated dense Gaussian refresh. Executable rational spectral candidate search and whole-Hessian residual certification. Normalized dense position-dependent Gaussian momentum and position-space invariance under exact integrator contracts. Certified algebraic force and velocity enclosure conditional on matrix derivative inputs. Automatic bounded root-plan search with checked reverse-domain inclusion.",
+      "limits": "Full family remains open: model force/Jacobian and metric inverse/derivative oracle discharge, existence of certifiable roots for arbitrary states, global branch selection and complete numerical transition law. A failed search is not an MH rejection.",
       "required_theorems": [
         "AxiomInfer.RMHMC.softAbs_zero",
         "AxiomInfer.RMHMC.softAbs_positive",
@@ -628,14 +628,49 @@
         "AxiomInfer.RMHMC.certified_local_step_refines",
         "AxiomInfer.RMHMC.dense_momentum_factor_product",
         "AxiomInfer.RMHMC.dense_momentum_box_sound",
-        "AxiomInfer.RMHMC.dense_momentum_pushforward"
+        "AxiomInfer.RMHMC.dense_momentum_pushforward",
+        "AxiomInfer.RMHMC.rotation_scalar_identity",
+        "AxiomInfer.RMHMC.orthogonal_check_sound",
+        "AxiomInfer.RMHMC.off_diagonal_score_nonneg",
+        "AxiomInfer.RMHMC.improve_spectral_orthogonal",
+        "AxiomInfer.RMHMC.improve_spectral_monotone",
+        "AxiomInfer.RMHMC.spectral_sweep_orthogonal",
+        "AxiomInfer.RMHMC.spectral_sweep_monotone",
+        "AxiomInfer.RMHMC.spectral_candidate_orthogonal",
+        "AxiomInfer.RMHMC.spectral_residual_sound",
+        "AxiomInfer.RMHMC.spectral_compose_hermitian",
+        "AxiomInfer.RMHMC.inflate_sound",
+        "AxiomInfer.RMHMC.diagonal_boxes_sound",
+        "AxiomInfer.RMHMC.approximate_metric_box_sound",
+        "AxiomInfer.RMHMC.orthogonal_det_abs",
+        "AxiomInfer.RMHMC.orthogonal_volume",
+        "AxiomInfer.RMHMC.orthogonal_dot",
+        "AxiomInfer.RMHMC.spectral_solve_rotated",
+        "AxiomInfer.RMHMC.dense_kinetic_rotated",
+        "AxiomInfer.RMHMC.dense_momentum_density",
+        "AxiomInfer.RMHMC.dense_gaussian_density",
+        "AxiomInfer.RMHMC.dense_ops_logdet",
+        "AxiomInfer.RMHMC.dense_conditional_density_measurable",
+        "AxiomInfer.RMHMC.dense_momentum_kernel_apply",
+        "AxiomInfer.RMHMC.dense_momentum_kernel_markov",
+        "AxiomInfer.RMHMC.dense_joint_density_factor",
+        "AxiomInfer.RMHMC.dense_joint_law",
+        "AxiomInfer.RMHMC.dense_riemannian_position_invariant",
+        "AxiomInfer.RMHMC.box_dense_force_sound",
+        "AxiomInfer.RMHMC.dense_force_from_derivative_contract",
+        "AxiomInfer.RMHMC.make_root_plan_sound",
+        "AxiomInfer.RMHMC.search_root_plan_member",
+        "AxiomInfer.RMHMC.search_root_plan_sound",
+        "AxiomInfer.RMHMC.automatic_root_sound",
+        "AxiomInfer.RMHMC.box_subset_sound",
+        "AxiomInfer.RMHMC.reverse_domain_check_sound"
       ]
     },
     {
       "id": "optimization",
       "level": "L0",
-      "scope": "Optimization family; checked Armijo and bounded L-BFGS iteration, diagonal quadratic convergence, exact Cauchy-ray maximizer and trust-region acceptance certificate. Executable truncated Newton-CG with HVPs, quantitative accepted outer iteration and finite-run stationarity guarantee.",
-      "limits": "General convergence of all supported optimizers, guaranteed acceptance or progress with adaptive radii and precision, model-specific numerical oracles and full trust-region subproblem optimality remain open.",
+      "scope": "Optimization family; checked Armijo and bounded L-BFGS iteration, diagonal quadratic convergence, exact Cauchy-ray maximizer and trust-region acceptance certificate. Executable truncated Newton-CG with HVPs, quantitative accepted outer iteration and finite-run stationarity guarantee. Executable certified gradient fallback, quantified descent, preference combinator and clamped radius update.",
+      "limits": "General guaranteed progress for arbitrary admissible models, integrated adaptive trust-region driver and general L-BFGS convergence remain open; require model-specific smoothness and numerical oracle contracts.",
       "required_theorems": [
         "AxiomInfer.Optimization.armijo_strict_descent",
         "AxiomInfer.Optimization.gradient_step_descent",
@@ -694,14 +729,20 @@
         "AxiomInfer.Optimization.sufficient_decrease_budget",
         "AxiomInfer.Optimization.sufficient_decrease_stationarity",
         "AxiomInfer.Optimization.trust_newton_stationary",
-        "AxiomInfer.Optimization.trust_newton_run_stationarity"
+        "AxiomInfer.Optimization.trust_newton_run_stationarity",
+        "AxiomInfer.Optimization.cast_norm_sq",
+        "AxiomInfer.Optimization.gradient_fallback_sound",
+        "AxiomInfer.Optimization.gradient_fallback_progress",
+        "AxiomInfer.Optimization.gradient_fallback_exact_check",
+        "AxiomInfer.Optimization.prefer_progress_sound",
+        "AxiomInfer.Optimization.update_radius_bounds"
       ]
     },
     {
       "id": "vi",
       "level": "L0",
-      "scope": "VI family; ELBO identity, executable interval affine maps, full-rank and mean-field pathwise gradient enclosures, conditional expected gradient, unbiased averaging and variance identities.",
-      "limits": "Model-specific domination, finite-run stochastic convergence and approximation accuracy not proven. Joint capped Gaussian source law is available; integrating the source and end-to-end stochastic optimizer remain open.",
+      "scope": "VI family; ELBO identity, executable interval affine maps, full-rank and mean-field pathwise gradient enclosures, conditional expected gradient, unbiased averaging and variance identities. Executable stochastic parameter updates for both Gaussian parameterizations. Expected inexact ascent and weighted finite-horizon stationarity under explicit assumptions.",
+      "limits": "Full family remains open: model-specific domination, actual Gaussian source and numerical success almost everywhere, unconditional process convergence and approximation quality.",
       "required_theorems": [
         "AxiomInfer.Variational.elbo_plus_kl",
         "AxiomInfer.Variational.reparameterize_zero_noise",
@@ -739,14 +780,28 @@
         "AxiomInfer.Probability.gaussian_trial_accept_iff",
         "AxiomInfer.Probability.gaussian_run_box_sound",
         "AxiomInfer.Probability.gaussian_variance_scale",
-        "AxiomInfer.Probability.gaussian_scale_box_sound"
+        "AxiomInfer.Probability.gaussian_scale_box_sound",
+        "AxiomInfer.Variational.batch_readout_error",
+        "AxiomInfer.Variational.stochastic_update_error",
+        "AxiomInfer.Variational.mean_field_step_sound",
+        "AxiomInfer.Variational.full_rank_step_sound",
+        "AxiomInfer.Variational.stochastic_run_trace",
+        "AxiomInfer.Variational.norm_sq_nonneg",
+        "AxiomInfer.Variational.norm_sq_error",
+        "AxiomInfer.Variational.inexact_direction_inner",
+        "AxiomInfer.Variational.inexact_direction_norm",
+        "AxiomInfer.Variational.inexact_ascent_lower",
+        "AxiomInfer.Variational.expected_inexact_ascent",
+        "AxiomInfer.Variational.mean_direction_from_coordinates",
+        "AxiomInfer.Variational.stochastic_stationarity_budget",
+        "AxiomInfer.Variational.stochastic_weighted_stationarity"
       ]
     },
     {
       "id": "smc",
       "level": "L0",
-      "scope": "SMC family; finite-state multistage evidence expectation including real nonnegative potentials and extinction, exact rank resampling and real-weight marginal selection.",
-      "limits": "Real-weight full population generator and continuous/adaptive SMC and bootstrap filtering, adaptive schedules and variance/convergence remain open. Extinction status certificate requires valid enclosure of a nonnegative total.",
+      "scope": "SMC family; finite-state multistage evidence expectation including real nonnegative potentials and extinction, exact rank resampling and real-weight marginal selection. Executable finite-state real-weight multistage population/evidence refinement and collapsed offspring product law.",
+      "limits": "Continuous/adaptive SMC, bootstrap filtering, adaptive schedules and variance/convergence remain open; finite reference assumes correct enclosures and ideal fresh independent uniform source, no guarantee every comparison resolves.",
       "required_theorems": [
         "AxiomInfer.SMC.normalize_nonneg",
         "AxiomInfer.SMC.normalize_sum_one",
@@ -786,7 +841,22 @@
         "AxiomInfer.SMC.real_run_projects",
         "AxiomInfer.SMC.real_evidence_unbiased",
         "AxiomInfer.SMC.weight_status_extinct",
-        "AxiomInfer.SMC.weight_status_positive"
+        "AxiomInfer.SMC.weight_status_positive",
+        "AxiomInfer.SMC.collapsed_weight_nonneg",
+        "AxiomInfer.SMC.collapsed_weight_total",
+        "AxiomInfer.SMC.collapsed_weight_fk",
+        "AxiomInfer.SMC.collapsed_offspring",
+        "AxiomInfer.SMC.extend_real_total",
+        "AxiomInfer.SMC.extend_real_nonneg",
+        "AxiomInfer.SMC.extend_box_sound",
+        "AxiomInfer.SMC.box_finite_select_sound",
+        "AxiomInfer.SMC.ideal_finite_select_iff",
+        "AxiomInfer.SMC.finite_select_cell_mass",
+        "AxiomInfer.SMC.finite_select_cell_measurable",
+        "AxiomInfer.SMC.collapsed_population_law",
+        "AxiomInfer.SMC.collapsed_box_sound",
+        "AxiomInfer.SMC.box_real_stage_sound",
+        "AxiomInfer.SMC.box_real_run_sound"
       ]
     },
     {
@@ -1244,8 +1314,8 @@
     {
       "id": "rmhmc_generalized_inverse",
       "level": "L3",
-      "scope": "Exact generalized leapfrog inverse and symplectic derivative, volume and phase MH invariance under the existing global reference contracts; executable local contraction and Picard root certificate, composition of actual implicit equations and interval refinement of that global reference on success.",
-      "limits": "Local image and whole-box Jacobian enclosures must be valid; local roots need not exist for every state or step size. The link to the invariant global reference assumes its existing unique-root, differentiability, parity, measurability and joint density contracts. Reverse-domain membership needed for local branch consistency; no automatic branch selection or rounded-state stationarity.",
+      "scope": "Exact generalized leapfrog inverse and symplectic derivative, volume and phase MH invariance under the existing global reference contracts; executable local contraction and Picard root certificate, composition of actual implicit equations and interval refinement of that global reference on success. Bounded search of oracle-generated image/Jacobian root certificates, certified Picard and reverse-domain inclusion check.",
+      "limits": "Correct whole-domain image and Jacobian oracles and candidate domains supplied. Search may fail; local reversibility requires the reverse step roots in the checked domains. No unconditional existence or global state-dependent branch-selection volume law, or rounded-state invariance.",
       "required_theorems": [
         "AxiomInfer.RMHMC.generalized_reverse_kick",
         "AxiomInfer.RMHMC.generalized_reverse_drift",
@@ -1287,7 +1357,13 @@
         "AxiomInfer.RMHMC.run_root_plan_sound",
         "AxiomInfer.RMHMC.certified_local_step_sound",
         "AxiomInfer.RMHMC.local_step_global_reference",
-        "AxiomInfer.RMHMC.certified_local_step_refines"
+        "AxiomInfer.RMHMC.certified_local_step_refines",
+        "AxiomInfer.RMHMC.make_root_plan_sound",
+        "AxiomInfer.RMHMC.search_root_plan_member",
+        "AxiomInfer.RMHMC.search_root_plan_sound",
+        "AxiomInfer.RMHMC.automatic_root_sound",
+        "AxiomInfer.RMHMC.box_subset_sound",
+        "AxiomInfer.RMHMC.reverse_domain_check_sound"
       ]
     },
     {
@@ -1364,8 +1440,8 @@
     {
       "id": "vi_gradient_enclosure",
       "level": "L3",
-      "scope": "Executable mean-field and full-rank fixed-noise pathwise gradient enclosure, batch-coordinate tolerance and separate sampling/numerical errors.",
-      "limits": "Correct noise and model gradient enclosures supplied; no stochastic optimizer convergence, actual PRNG or general approximation quality claim.",
+      "scope": "Executable mean-field and full-rank fixed-noise pathwise gradient enclosure, batch-coordinate tolerance and separate sampling/numerical errors. All-or-nothing mean-field/full-rank stochastic updates, coordinate error and finite successful-run trace. Expected ascent with biased numerical gradient error and finite-horizon stationarity budget.",
+      "limits": "Requires ideal conditional mean and second moment, integrability, smooth lower model, and a valid numerical error bound almost everywhere; no conditioning on success. Actual Gaussian-source and all-success driver contracts and general asymptotic convergence remain open.",
       "required_theorems": [
         "AxiomInfer.Variational.scale_boxes_sound",
         "AxiomInfer.Variational.log_scale_gradient_sound",
@@ -1378,7 +1454,21 @@
         "AxiomInfer.Variational.estimator_error_split",
         "AxiomInfer.Variational.gradient_sum_variance",
         "AxiomInfer.Variational.gradient_mean_variance",
-        "AxiomInfer.Variational.gradient_iid_mean_variance"
+        "AxiomInfer.Variational.gradient_iid_mean_variance",
+        "AxiomInfer.Variational.batch_readout_error",
+        "AxiomInfer.Variational.stochastic_update_error",
+        "AxiomInfer.Variational.mean_field_step_sound",
+        "AxiomInfer.Variational.full_rank_step_sound",
+        "AxiomInfer.Variational.stochastic_run_trace",
+        "AxiomInfer.Variational.norm_sq_nonneg",
+        "AxiomInfer.Variational.norm_sq_error",
+        "AxiomInfer.Variational.inexact_direction_inner",
+        "AxiomInfer.Variational.inexact_direction_norm",
+        "AxiomInfer.Variational.inexact_ascent_lower",
+        "AxiomInfer.Variational.expected_inexact_ascent",
+        "AxiomInfer.Variational.mean_direction_from_coordinates",
+        "AxiomInfer.Variational.stochastic_stationarity_budget",
+        "AxiomInfer.Variational.stochastic_weighted_stationarity"
       ]
     },
     {
@@ -1527,11 +1617,26 @@
     {
       "id": "smc_real_resampling",
       "level": "L3",
-      "scope": "Executable batched interval ancestor selection for unquantized real potentials; exact marginal selection probabilities.",
-      "limits": "Nonnegative weights with positive total, correct original uniform marginals, and certified enclosures; joint independent RNG and continuous multistage filtering remain open.",
+      "scope": "Executable batched interval ancestor selection for unquantized real potentials; exact marginal selection probabilities. Finite-state real-weight collapsed multinomial resample/mutate population product law and executable fixed-stage multistage refinement.",
+      "limits": "Nonempty population for the positive-weight probability law; valid real nonnegative potential, Markov mutation and original uniform enclosures. Genuine extinction carries zero evidence; unresolved arithmetic invalidates run. Continuous/adaptive SMC, actual PRNG and termination remain open.",
       "required_theorems": [
         "AxiomInfer.SMC.box_real_resample_sound",
-        "AxiomInfer.SMC.real_resample_marginal"
+        "AxiomInfer.SMC.real_resample_marginal",
+        "AxiomInfer.SMC.collapsed_weight_nonneg",
+        "AxiomInfer.SMC.collapsed_weight_total",
+        "AxiomInfer.SMC.collapsed_weight_fk",
+        "AxiomInfer.SMC.collapsed_offspring",
+        "AxiomInfer.SMC.extend_real_total",
+        "AxiomInfer.SMC.extend_real_nonneg",
+        "AxiomInfer.SMC.extend_box_sound",
+        "AxiomInfer.SMC.box_finite_select_sound",
+        "AxiomInfer.SMC.ideal_finite_select_iff",
+        "AxiomInfer.SMC.finite_select_cell_mass",
+        "AxiomInfer.SMC.finite_select_cell_measurable",
+        "AxiomInfer.SMC.collapsed_population_law",
+        "AxiomInfer.SMC.collapsed_box_sound",
+        "AxiomInfer.SMC.box_real_stage_sound",
+        "AxiomInfer.SMC.box_real_run_sound"
       ]
     },
     {
@@ -1591,8 +1696,8 @@
     {
       "id": "dense_softabs_metric",
       "level": "L3",
-      "scope": "General symmetric-matrix Frechet differentiability of the SoftAbs functional calculus, including repeated eigenvalues and crossings; exact rational spectral witness checker, interval spectral derivative, scalar divided-difference bound and matrix backward-error bound. Existing dense inverse, solve and log determinant retained. Dense momentum factor product, transformed Gaussian product law and numerical rotated refresh.",
-      "limits": "Exact orthogonal witness/eigenvalue and derivative intervals supplied; exact rational witness validation and conservative backward error are not a general approximate eigensolver. Coarse derivative interval need not be tight. Hessian and higher derivative oracle discharge remains. Dense momentum density and position-measurable conditional kernel not yet identified.",
+      "scope": "General symmetric-matrix Frechet differentiability of the SoftAbs functional calculus, including repeated eigenvalues and crossings; exact rational spectral witness checker, interval spectral derivative, scalar divided-difference bound and matrix backward-error bound. Existing dense inverse, solve and log determinant retained. Dense momentum factor product, transformed Gaussian product law and numerical rotated refresh. Bounded rational plane-rotation search with exact orthogonality, monotone off-diagonal score, whole-box backward residual and certified approximate SoftAbs metric. Dense conditional momentum density and joint law under measurable spectral witness. Interval evaluation of the force/velocity formula from supplied inverse and directional metric derivative enclosures.",
+      "limits": "The actual logdet and inverse-derivative contracts and model-specific whole-box AxiomAD Hessian/third derivative oracle discharge remain. Approximate spectral metric alone does not provide inverse/derivative bounds.",
       "required_theorems": [
         "AxiomInfer.RMHMC.spectral_inverse_product",
         "AxiomInfer.RMHMC.spectral_det",
@@ -1645,14 +1750,43 @@
         "AxiomInfer.RMHMC.softabs_backward_error",
         "AxiomInfer.RMHMC.dense_momentum_factor_product",
         "AxiomInfer.RMHMC.dense_momentum_box_sound",
-        "AxiomInfer.RMHMC.dense_momentum_pushforward"
+        "AxiomInfer.RMHMC.dense_momentum_pushforward",
+        "AxiomInfer.RMHMC.rotation_scalar_identity",
+        "AxiomInfer.RMHMC.orthogonal_check_sound",
+        "AxiomInfer.RMHMC.off_diagonal_score_nonneg",
+        "AxiomInfer.RMHMC.improve_spectral_orthogonal",
+        "AxiomInfer.RMHMC.improve_spectral_monotone",
+        "AxiomInfer.RMHMC.spectral_sweep_orthogonal",
+        "AxiomInfer.RMHMC.spectral_sweep_monotone",
+        "AxiomInfer.RMHMC.spectral_candidate_orthogonal",
+        "AxiomInfer.RMHMC.spectral_residual_sound",
+        "AxiomInfer.RMHMC.spectral_compose_hermitian",
+        "AxiomInfer.RMHMC.inflate_sound",
+        "AxiomInfer.RMHMC.diagonal_boxes_sound",
+        "AxiomInfer.RMHMC.approximate_metric_box_sound",
+        "AxiomInfer.RMHMC.orthogonal_det_abs",
+        "AxiomInfer.RMHMC.orthogonal_volume",
+        "AxiomInfer.RMHMC.orthogonal_dot",
+        "AxiomInfer.RMHMC.spectral_solve_rotated",
+        "AxiomInfer.RMHMC.dense_kinetic_rotated",
+        "AxiomInfer.RMHMC.dense_momentum_density",
+        "AxiomInfer.RMHMC.dense_gaussian_density",
+        "AxiomInfer.RMHMC.dense_ops_logdet",
+        "AxiomInfer.RMHMC.dense_conditional_density_measurable",
+        "AxiomInfer.RMHMC.dense_momentum_kernel_apply",
+        "AxiomInfer.RMHMC.dense_momentum_kernel_markov",
+        "AxiomInfer.RMHMC.dense_joint_density_factor",
+        "AxiomInfer.RMHMC.dense_joint_law",
+        "AxiomInfer.RMHMC.dense_riemannian_position_invariant",
+        "AxiomInfer.RMHMC.box_dense_force_sound",
+        "AxiomInfer.RMHMC.dense_force_from_derivative_contract"
       ]
     },
     {
       "id": "trust_region_certificate",
       "level": "L3",
-      "scope": "Exact rational Cauchy-ray and bounded truncated Newton-CG HVP iteration; returned step preserves trust radius and non-increase of rational model; executable outer quantitative acceptance, stationary output bound and accepted-run stationarity budget.",
-      "limits": "Correct objective, model-improvement and gradient enclosures supplied; HVP candidate generation is bounded and may be unresolved. No dimension-step CG termination, exact boundary/subproblem optimum, guaranteed acceptance/radius adaptation, or general L-BFGS convergence.",
+      "scope": "Exact rational Cauchy-ray and bounded truncated Newton-CG HVP iteration; returned step preserves trust radius and non-increase of rational model; executable outer quantitative acceptance, stationary output bound and accepted-run stationarity budget. Certified relative-descent gradient fallback and bounded radius updates.",
+      "limits": "Correct gradient and smooth upper model on actual segments; HVP candidate generation bounded and may fail. Radius clamp and fallback certificate do not prove all steps accept, general L-BFGS convergence or exact subproblem optimality.",
       "required_theorems": [
         "AxiomInfer.Optimization.cauchy_scale_feasible",
         "AxiomInfer.Optimization.cauchy_scale_optimal",
@@ -1689,7 +1823,13 @@
         "AxiomInfer.Optimization.sufficient_decrease_budget",
         "AxiomInfer.Optimization.sufficient_decrease_stationarity",
         "AxiomInfer.Optimization.trust_newton_stationary",
-        "AxiomInfer.Optimization.trust_newton_run_stationarity"
+        "AxiomInfer.Optimization.trust_newton_run_stationarity",
+        "AxiomInfer.Optimization.cast_norm_sq",
+        "AxiomInfer.Optimization.gradient_fallback_sound",
+        "AxiomInfer.Optimization.gradient_fallback_progress",
+        "AxiomInfer.Optimization.gradient_fallback_exact_check",
+        "AxiomInfer.Optimization.prefer_progress_sound",
+        "AxiomInfer.Optimization.update_radius_bounds"
       ]
     }
   ],

@@ -36,8 +36,12 @@ import AxiomInfer.MCMC.NUTS.Reroot
 import AxiomInfer.MCMC.NUTS.Specification
 import AxiomInfer.MCMC.NUTS.TreeBuilder
 import AxiomInfer.MCMC.NUTS.Weights
+import AxiomInfer.MCMC.RMHMC.ApproximateSpectral
+import AxiomInfer.MCMC.RMHMC.AutomaticRoot
 import AxiomInfer.MCMC.RMHMC.CertifiedLocalStep
 import AxiomInfer.MCMC.RMHMC.ConditionalMomentum
+import AxiomInfer.MCMC.RMHMC.DenseConditional
+import AxiomInfer.MCMC.RMHMC.DenseForce
 import AxiomInfer.MCMC.RMHMC.DenseMomentum
 import AxiomInfer.MCMC.RMHMC.DenseSpectral
 import AxiomInfer.MCMC.RMHMC.DerivativeBlocks
@@ -81,6 +85,7 @@ import AxiomInfer.Optimization.DiagonalConvergence
 import AxiomInfer.Optimization.LBFGS
 import AxiomInfer.Optimization.NewtonCG
 import AxiomInfer.Optimization.NumericalSearch
+import AxiomInfer.Optimization.SafeProgress
 import AxiomInfer.Optimization.TrustConvergence
 import AxiomInfer.Optimization.TrustRegion
 import AxiomInfer.Probability.Categorical
@@ -95,6 +100,7 @@ import AxiomInfer.SMC.FeynmanKac
 import AxiomInfer.SMC.Multistage
 import AxiomInfer.SMC.NumericalResampling
 import AxiomInfer.SMC.ParticleStep
+import AxiomInfer.SMC.RealParticleRun
 import AxiomInfer.SMC.RealResampling
 import AxiomInfer.SMC.Weights
 import AxiomInfer.Variational.CertifiedEstimator
@@ -103,3 +109,5 @@ import AxiomInfer.Variational.ExpectedGradient
 import AxiomInfer.Variational.NumericalAffine
 import AxiomInfer.Variational.NumericalGradient
 import AxiomInfer.Variational.PathwiseGradient
+import AxiomInfer.Variational.StochasticConvergence
+import AxiomInfer.Variational.StochasticRun

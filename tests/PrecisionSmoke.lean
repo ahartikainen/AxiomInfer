@@ -484,3 +484,83 @@ def predicted (x s : QPoint 1) : RatInterval := RatInterval.point (-(2*(x 0-1)*s
   | .unresolved => true
   | _ => false
 end Round14Smoke
+
+namespace Round15Smoke
+open AxiomInfer.Variational AxiomInfer.Numerics
+#guard (stochasticUpdate (d := 1) (n := 2) 16 (1/2) 0 (fun _ => 1) (fun j _ => RatInterval.point (if j = 0 then 1 else 3))).map (fun x => x 0) == some 2
+#guard (stochasticUpdate (d := 1) (n := 1) 16 (1/2) 0 (fun _ => 1) (fun _ _ => {lo := 0, hi := 2, ordered := by norm_num})).isNone
+
+def mf : MeanFieldState 1 := {location := fun _ => 0, logScale := fun _ => 0}
+def fr : FullRankState 1 := {location := fun _ => 0, logDiagonal := fun _ => 0, strictLower := fun _ _ => 0}
+def zeroGradient : Box 1 -> Box 1 := fun _ _ => RatInterval.point 0
+#guard (meanFieldStep (n := 0) 16 8 1 (1/4) 1 mf (fun _ _ => RatInterval.point 0) zeroGradient).isNone
+#guard (meanFieldStep (n := 1) 16 8 1 (1/4) 1 mf (fun _ _ => RatInterval.point 0) zeroGradient).map (fun s => (s.location 0,s.logScale 0)) == some (0,1/4)
+#guard (fullRankStep (n := 1) 16 8 1 (1/4) 1 fr (fun _ _ => RatInterval.point 0) zeroGradient).map (fun s => (s.location 0,s.logDiagonal 0,s.strictLower 0 0)) == some (0,1/4,0)
+#guard stochasticRun (fun (x : Nat) n => if n = 0 then none else some (x+n)) [1,2,3] 0 == some 6
+#guard (stochasticRun (fun (x : Nat) n => if n = 0 then none else some (x+n)) [1,0,3] 0).isNone
+end Round15Smoke
+
+
+namespace Round16Smoke
+open AxiomInfer.SMC AxiomInfer.Numerics
+
+def ident : RealBoxStage 2 := { potential := fun i => RatInterval.point (if i = 0 then 1 else 2), mutation := fun i j => RatInterval.point (if i = j then 1 else 0) }
+def initial : RealBoxPopulation 2 2 := { pop := id, evidence := RatInterval.point 1 }
+def draws : Fin 2 -> RatInterval := fun i => RatInterval.point (if i = 0 then 0 else 1/2)
+#guard (boxRealStage 16 ident initial draws).map (fun s => (s.pop 0,s.pop 1,s.evidence.lo,s.evidence.hi)) == some (0,1,3/2,3/2)
+#guard (boxRealRun 16 [(ident,draws),(ident,draws)] initial).map (fun s => (s.evidence.lo,s.evidence.hi)) == some (9/4,9/4)
+#guard (boxRealStage 16 {ident with potential := fun _ => RatInterval.point 0} initial draws).map (fun s => (s.pop 0,s.pop 1,s.evidence.lo)) == some (0,1,0)
+#guard (boxRealStage 16 {ident with potential := fun _ => {lo := 0, hi := 1, ordered := by norm_num}} initial draws).isNone
+#guard (boxFiniteSelect (d := 2) 16 (fun i => RatInterval.point (if i = 0 then 0 else 1)) (RatInterval.point 0)).map Fin.val == some 1
+#guard (boxFiniteSelect (d := 2) 16 (fun _ => RatInterval.point 1) (RatInterval.point 1)).isNone
+end Round16Smoke
+
+namespace Round17Smoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics
+
+def A : RatMat 2 := Matrix.of (fun i j => if i = j then 2 else 1)
+def diag : RatMat 2 := Matrix.diagonal (fun i => if i = 0 then 1 else 2)
+def s : Fin 2 -> Rat := fun i => if i = 0 then 1 else 2
+#guard orthogonalCheck (rationalRotation (d := 2) 0 1 (1/2))
+#guard offDiagonalScore A (spectralCandidate A [{i := 0,j := 1,t := 1/2}]).1 < offDiagonalScore A 1
+#guard spectralResidualCheck (pointMatrix diag) 1 s 0
+#guard !(spectralResidualCheck (pointMatrix A) 1 s 0)
+#guard !(spectralResidualCheck (pointMatrix diag) 0 s 100)
+#guard (approximateMetricBox 16 1 0 (pointMatrix diag) 1 s).isSome
+#guard (approximateMetricBox 16 1 0 (pointMatrix A) 1 s).isNone
+end Round17Smoke
+
+namespace Round19Smoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
+
+def candidate : RootCandidate 1 := {domain := fun _ => {lo := -1,hi := 1,ordered := by norm_num}, contraction := 0, iterations := 2}
+def B : BoxVec 1 -> Option (BoxVec 1) := fun _ => some (fun _ => RatInterval.point 0)
+def J : BoxVec 1 -> Option (Fin 1 -> Fin 1 -> RatInterval) := fun _ => some (fun _ _ => RatInterval.point 0)
+#guard (makeRootPlan B J candidate).isSome
+#guard (makeRootPlan B J {candidate with contraction := 1}).isNone
+#guard (searchRootPlan B J [{candidate with contraction := 1},candidate]).isSome
+#guard (automaticRoot B J [candidate]).map (fun r => ((r.2 0).lo,(r.2 0).hi)) == some (0,0)
+#guard (automaticRoot B J []).isNone
+#guard boxSubset (fun _ : Fin 1 => RatInterval.point 0) candidate.domain
+#guard !(boxSubset (fun _ : Fin 1 => RatInterval.point 2) candidate.domain)
+end Round19Smoke
+
+namespace Round20Smoke
+open AxiomInfer.Optimization AxiomInfer.Numerics
+#guard (gradientFallback (d := 1) 16 1 (1/2) (fun _ => RatInterval.point 2) (fun _ => 0)).map (fun x => x 0) == some (-1)
+#guard (gradientFallback (d := 1) 16 1 2 (fun _ => RatInterval.point 2) (fun _ => 0)).isNone
+#guard (gradientFallback (d := 1) 16 1 (1/2) (fun _ => RatInterval.point 0) (fun _ => 0)).isNone
+#guard preferProgress (some 1) (some 2) == some 1
+#guard preferProgress (none : Option Nat) (some 2) == some 2
+#guard updateRadius (1/10) 10 (1/2) 2 (1/10) false == 1/10
+#guard updateRadius (1/10) 10 (1/2) 2 10 true == 10
+end Round20Smoke
+
+namespace Round18ForceSmoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
+
+def bforce := boxDenseForce (d := 1) 16 (fun _ => RatInterval.point 1) (fun _ _ => RatInterval.point (1/2)) (fun _ _ _ => RatInterval.point 3) (fun _ => RatInterval.point 2)
+#guard (bforce.1 0).lo == -7/4
+#guard (bforce.1 0).hi == -7/4
+#guard (bforce.2 0).lo == 1
+end Round18ForceSmoke
