@@ -426,3 +426,30 @@ def eBox : BoxMat 2 := fun i j => RatInterval.point (if i = j then 2 else -3)
 #guard (boxSpectralDifferential 16 idBox (fun _ _ => coarseSoftAbsDD) eBox 0 1).lo == -3
 #guard (boxSpectralDifferential 16 idBox (fun _ _ => coarseSoftAbsDD) eBox 0 1).hi == 3
 end Round12Smoke
+
+-- Round 13
+namespace Round13Smoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC AxiomInfer.Probability
+
+def domain : BoxVec 1 := fun _ => ⟨0,4,by norm_num⟩
+def image : BoxVec 1 := fun _ => ⟨1,3,by norm_num⟩
+def J : Fin 1 → Fin 1 → RatInterval := fun _ _ => RatInterval.point (1/2)
+def affineBox (a : BoxVec 1) : Option (BoxVec 1) := some (fun i => ((a i).mul (RatInterval.point (1/2))).add (RatInterval.point 1))
+def ends (a : RatInterval) : ℚ × ℚ := (a.lo,a.hi)
+#guard localContractCheck domain image J (1/2)
+#guard !(localContractCheck domain image J (1/4))
+#guard !(localContractCheck domain image J 1)
+#guard !(localContractCheck image domain J (1/2))
+#guard (certifiedPicard domain image J (1/2) affineBox 2).map (fun x => ends (x 0)) == some (3/2,5/2)
+#guard (certifiedPicard domain image J (1/4) affineBox 2).isNone
+#guard (certifiedPicard domain image J (1/2) (fun _ => none) 1).isNone
+
+def plan (x : ℚ) : RootPlan 1 := ⟨fun _ => RatInterval.point x,fun _ => RatInterval.point x,fun _ _ => RatInterval.point 0,0,1⟩
+def zeroForce : BoxVec 1 → BoxVec 1 → Option (BoxVec 1) := fun _ _ => some (fun _ => RatInterval.point 0)
+def velocity : BoxVec 1 → BoxVec 1 → Option (BoxVec 1) := fun _ p => some p
+def init : Phase (BoxVec 1) := (fun _ => RatInterval.point 1,fun _ => RatInterval.point 2)
+#guard (certifiedLocalStep 16 (1/2) zeroForce velocity (plan 2) (fun _ => plan 2) init).map (fun x => (ends (x.1 0),ends (x.2 0))) == some ((2,2),(2,2))
+#guard (certifiedLocalStep 16 (1/2) zeroForce velocity {plan 2 with contraction := 1} (fun _ => plan 2) init).isNone
+#guard (denseMomentumBox (d := 0) 8 0 1 0 (fun _ _ => RatInterval.point 1) (fun _ => RatInterval.point 1) (fun _ => [])).map Option.isSome == some true
+#guard (denseMomentumBox (d := 1) 8 0 1 0 (fun _ _ => RatInterval.point 1) (fun _ => RatInterval.point 1) (fun _ => [])).map Option.isNone == some true
+end Round13Smoke

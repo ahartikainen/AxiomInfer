@@ -36,12 +36,16 @@ import AxiomInfer.MCMC.NUTS.Reroot
 import AxiomInfer.MCMC.NUTS.Specification
 import AxiomInfer.MCMC.NUTS.TreeBuilder
 import AxiomInfer.MCMC.NUTS.Weights
+import AxiomInfer.MCMC.RMHMC.CertifiedLocalStep
 import AxiomInfer.MCMC.RMHMC.ConditionalMomentum
+import AxiomInfer.MCMC.RMHMC.DenseMomentum
 import AxiomInfer.MCMC.RMHMC.DenseSpectral
 import AxiomInfer.MCMC.RMHMC.DerivativeBlocks
 import AxiomInfer.MCMC.RMHMC.DiagonalMetric
 import AxiomInfer.MCMC.RMHMC.GeneralizedLeapfrog
 import AxiomInfer.MCMC.RMHMC.ImplicitResidual
+import AxiomInfer.MCMC.RMHMC.LocalCertificate
+import AxiomInfer.MCMC.RMHMC.LocalImplicitStep
 import AxiomInfer.MCMC.RMHMC.NumericalSoftAbs
 import AxiomInfer.MCMC.RMHMC.NumericalTrajectory
 import AxiomInfer.MCMC.RMHMC.SoftAbs

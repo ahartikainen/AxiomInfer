@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts",
+  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts",
   "obligations": [
     {
       "id": "P01",
@@ -614,9 +614,12 @@
         "AxiomInfer.RMHMC.box_mat_mul_sound",
         "AxiomInfer.RMHMC.box_spectral_differential_sound",
         "AxiomInfer.RMHMC.coarse_softabs_dd_sound",
-        "AxiomInfer.RMHMC.softabs_backward_error"
+        "AxiomInfer.RMHMC.softabs_backward_error",
+        "AxiomInfer.RMHMC.dense_momentum_factor_product",
+        "AxiomInfer.RMHMC.dense_momentum_box_sound",
+        "AxiomInfer.RMHMC.dense_momentum_pushforward"
       ],
-      "remaining": "Dense solve/logdet, basis-free spectral derivative and numerical differential enclosure proved. AxiomAD Hessian and third derivative contracts, approximate eigensolver, full force and conditional density remain."
+      "remaining": "Dense rotated Gaussian generator and metric factor identity proved; dense Lebesgue-density normalization, position measurability and actual model derivative oracles remain."
     },
     {
       "id": "R03",
@@ -670,9 +673,29 @@
         "AxiomInfer.RMHMC.diagonal_momentum_kernel_markov",
         "AxiomInfer.RMHMC.diagonal_joint_density_factor",
         "AxiomInfer.RMHMC.diagonal_joint_law",
-        "AxiomInfer.RMHMC.diagonal_riemannian_position_invariant"
+        "AxiomInfer.RMHMC.diagonal_riemannian_position_invariant",
+        "AxiomInfer.RMHMC.root_domain_mem",
+        "AxiomInfer.RMHMC.root_domain_closed",
+        "AxiomInfer.RMHMC.root_domain_convex",
+        "AxiomInfer.RMHMC.root_domain_nonempty",
+        "AxiomInfer.RMHMC.local_check_maps",
+        "AxiomInfer.RMHMC.derivative_coordinate_sum",
+        "AxiomInfer.RMHMC.jacobian_norm_bound",
+        "AxiomInfer.RMHMC.local_check_root_exists_unique",
+        "AxiomInfer.RMHMC.picard_box_sound",
+        "AxiomInfer.RMHMC.certified_picard_root",
+        "AxiomInfer.RMHMC.box_kick_map_sound",
+        "AxiomInfer.RMHMC.box_drift_map_sound",
+        "AxiomInfer.RMHMC.reverse_kick_fixed",
+        "AxiomInfer.RMHMC.reverse_drift_fixed",
+        "AxiomInfer.RMHMC.local_step_reverse",
+        "AxiomInfer.RMHMC.local_unique_from_certificate",
+        "AxiomInfer.RMHMC.run_root_plan_sound",
+        "AxiomInfer.RMHMC.certified_local_step_sound",
+        "AxiomInfer.RMHMC.local_step_global_reference",
+        "AxiomInfer.RMHMC.certified_local_step_refines"
       ],
-      "remaining": "Diagonal position invariance given exact generalized-leapfrog root, derivative and parity contracts; actual SoftAbs branch-specific root existence/reversibility and force contracts remain."
+      "remaining": "Actual implicit step from local contraction checks, forward/reverse local branch uniqueness and refinement of global reference proved. Automatic valid domain selection, actual SoftAbs force/derivative/parity, reverse-domain membership and global kernel assumptions remain."
     },
     {
       "id": "R04",
@@ -722,9 +745,32 @@
         "AxiomInfer.RMHMC.softabs_divdiff_symmetric",
         "AxiomInfer.RMHMC.softabs_divdiff_zero",
         "AxiomInfer.RMHMC.spectral_tangent_entry",
-        "AxiomInfer.RMHMC.dense_metric_box_sound"
+        "AxiomInfer.RMHMC.dense_metric_box_sound",
+        "AxiomInfer.RMHMC.root_domain_mem",
+        "AxiomInfer.RMHMC.root_domain_closed",
+        "AxiomInfer.RMHMC.root_domain_convex",
+        "AxiomInfer.RMHMC.root_domain_nonempty",
+        "AxiomInfer.RMHMC.local_check_maps",
+        "AxiomInfer.RMHMC.derivative_coordinate_sum",
+        "AxiomInfer.RMHMC.jacobian_norm_bound",
+        "AxiomInfer.RMHMC.local_check_root_exists_unique",
+        "AxiomInfer.RMHMC.picard_box_sound",
+        "AxiomInfer.RMHMC.certified_picard_root",
+        "AxiomInfer.RMHMC.box_kick_map_sound",
+        "AxiomInfer.RMHMC.box_drift_map_sound",
+        "AxiomInfer.RMHMC.reverse_kick_fixed",
+        "AxiomInfer.RMHMC.reverse_drift_fixed",
+        "AxiomInfer.RMHMC.local_step_reverse",
+        "AxiomInfer.RMHMC.local_unique_from_certificate",
+        "AxiomInfer.RMHMC.run_root_plan_sound",
+        "AxiomInfer.RMHMC.certified_local_step_sound",
+        "AxiomInfer.RMHMC.local_step_global_reference",
+        "AxiomInfer.RMHMC.certified_local_step_refines",
+        "AxiomInfer.RMHMC.dense_momentum_factor_product",
+        "AxiomInfer.RMHMC.dense_momentum_box_sound",
+        "AxiomInfer.RMHMC.dense_momentum_pushforward"
       ],
-      "remaining": "Certified dense metric solve/logdet from spectral enclosures; actual SoftAbs force and implicit root selection, end-to-end completion and rounded-state law remain."
+      "remaining": "Successful interval local implicit step and dense momentum enclosures proved. End-to-end adaptive refinement, numerical totality and rounded-state transition law remain."
     },
     {
       "id": "O01",

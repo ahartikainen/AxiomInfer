@@ -472,8 +472,8 @@
     {
       "id": "softabs_rmhmc",
       "level": "L0",
-      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds.",
-      "limits": "General approximate eigensolver, actual SoftAbs implicit roots and Hessian contracts, force oracle, dense conditional momentum density and complete numerical RMHMC remain open.",
+      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds. Local implicit generalized step certificates and rotated dense Gaussian refresh.",
+      "limits": "Complete eigensolver, concrete model force/Jacobian oracle and domain construction, reverse branch selection, dense conditional density identification, and full numerical RMHMC law remain open.",
       "required_theorems": [
         "AxiomInfer.RMHMC.softAbs_zero",
         "AxiomInfer.RMHMC.softAbs_positive",
@@ -605,7 +605,30 @@
         "AxiomInfer.RMHMC.box_mat_mul_sound",
         "AxiomInfer.RMHMC.box_spectral_differential_sound",
         "AxiomInfer.RMHMC.coarse_softabs_dd_sound",
-        "AxiomInfer.RMHMC.softabs_backward_error"
+        "AxiomInfer.RMHMC.softabs_backward_error",
+        "AxiomInfer.RMHMC.root_domain_mem",
+        "AxiomInfer.RMHMC.root_domain_closed",
+        "AxiomInfer.RMHMC.root_domain_convex",
+        "AxiomInfer.RMHMC.root_domain_nonempty",
+        "AxiomInfer.RMHMC.local_check_maps",
+        "AxiomInfer.RMHMC.derivative_coordinate_sum",
+        "AxiomInfer.RMHMC.jacobian_norm_bound",
+        "AxiomInfer.RMHMC.local_check_root_exists_unique",
+        "AxiomInfer.RMHMC.picard_box_sound",
+        "AxiomInfer.RMHMC.certified_picard_root",
+        "AxiomInfer.RMHMC.box_kick_map_sound",
+        "AxiomInfer.RMHMC.box_drift_map_sound",
+        "AxiomInfer.RMHMC.reverse_kick_fixed",
+        "AxiomInfer.RMHMC.reverse_drift_fixed",
+        "AxiomInfer.RMHMC.local_step_reverse",
+        "AxiomInfer.RMHMC.local_unique_from_certificate",
+        "AxiomInfer.RMHMC.run_root_plan_sound",
+        "AxiomInfer.RMHMC.certified_local_step_sound",
+        "AxiomInfer.RMHMC.local_step_global_reference",
+        "AxiomInfer.RMHMC.certified_local_step_refines",
+        "AxiomInfer.RMHMC.dense_momentum_factor_product",
+        "AxiomInfer.RMHMC.dense_momentum_box_sound",
+        "AxiomInfer.RMHMC.dense_momentum_pushforward"
       ]
     },
     {
@@ -1191,9 +1214,9 @@
     },
     {
       "id": "rmhmc_generalized_inverse",
-      "level": "L1",
-      "scope": "Exact generalized leapfrog inverse, derivative symplecticity via implicit equations, determinant +1, volume preservation and one-step phase-space MH invariance.",
-      "limits": "Exact unique-root and parity contracts, differentiability of implicit roots, Hamiltonian derivative symmetry, measurability and joint density normalization assumptions. Not discharged for a general SoftAbs metric; no numerical stationarity.",
+      "level": "L3",
+      "scope": "Exact generalized leapfrog inverse and symplectic derivative, volume and phase MH invariance under the existing global reference contracts; executable local contraction and Picard root certificate, composition of actual implicit equations and interval refinement of that global reference on success.",
+      "limits": "Local image and whole-box Jacobian enclosures must be valid; local roots need not exist for every state or step size. The link to the invariant global reference assumes its existing unique-root, differentiability, parity, measurability and joint density contracts. Reverse-domain membership needed for local branch consistency; no automatic branch selection or rounded-state stationarity.",
       "required_theorems": [
         "AxiomInfer.RMHMC.generalized_reverse_kick",
         "AxiomInfer.RMHMC.generalized_reverse_drift",
@@ -1215,7 +1238,27 @@
         "AxiomInfer.RMHMC.symplectic_det_one",
         "AxiomInfer.RMHMC.generalized_preserves_volume",
         "AxiomInfer.RMHMC.riemannian_phase_invariant",
-        "AxiomInfer.RMHMC.generalized_step_symplectic"
+        "AxiomInfer.RMHMC.generalized_step_symplectic",
+        "AxiomInfer.RMHMC.root_domain_mem",
+        "AxiomInfer.RMHMC.root_domain_closed",
+        "AxiomInfer.RMHMC.root_domain_convex",
+        "AxiomInfer.RMHMC.root_domain_nonempty",
+        "AxiomInfer.RMHMC.local_check_maps",
+        "AxiomInfer.RMHMC.derivative_coordinate_sum",
+        "AxiomInfer.RMHMC.jacobian_norm_bound",
+        "AxiomInfer.RMHMC.local_check_root_exists_unique",
+        "AxiomInfer.RMHMC.picard_box_sound",
+        "AxiomInfer.RMHMC.certified_picard_root",
+        "AxiomInfer.RMHMC.box_kick_map_sound",
+        "AxiomInfer.RMHMC.box_drift_map_sound",
+        "AxiomInfer.RMHMC.reverse_kick_fixed",
+        "AxiomInfer.RMHMC.reverse_drift_fixed",
+        "AxiomInfer.RMHMC.local_step_reverse",
+        "AxiomInfer.RMHMC.local_unique_from_certificate",
+        "AxiomInfer.RMHMC.run_root_plan_sound",
+        "AxiomInfer.RMHMC.certified_local_step_sound",
+        "AxiomInfer.RMHMC.local_step_global_reference",
+        "AxiomInfer.RMHMC.certified_local_step_refines"
       ]
     },
     {
@@ -1519,8 +1562,8 @@
     {
       "id": "dense_softabs_metric",
       "level": "L3",
-      "scope": "General symmetric-matrix Frechet differentiability of the SoftAbs functional calculus, including repeated eigenvalues and crossings; exact rational spectral witness checker, interval spectral derivative, scalar divided-difference bound and matrix backward-error bound. Existing dense inverse, solve and log determinant retained.",
-      "limits": "Exact orthogonal witness/eigenvalue and derivative intervals supplied; exact rational witness validation and conservative backward error are not a general approximate eigensolver. Coarse derivative interval need not be tight. Hessian and higher derivative oracle discharge remains.",
+      "scope": "General symmetric-matrix Frechet differentiability of the SoftAbs functional calculus, including repeated eigenvalues and crossings; exact rational spectral witness checker, interval spectral derivative, scalar divided-difference bound and matrix backward-error bound. Existing dense inverse, solve and log determinant retained. Dense momentum factor product, transformed Gaussian product law and numerical rotated refresh.",
+      "limits": "Exact orthogonal witness/eigenvalue and derivative intervals supplied; exact rational witness validation and conservative backward error are not a general approximate eigensolver. Coarse derivative interval need not be tight. Hessian and higher derivative oracle discharge remains. Dense momentum density and position-measurable conditional kernel not yet identified.",
       "required_theorems": [
         "AxiomInfer.RMHMC.spectral_inverse_product",
         "AxiomInfer.RMHMC.spectral_det",
@@ -1570,7 +1613,10 @@
         "AxiomInfer.RMHMC.box_mat_mul_sound",
         "AxiomInfer.RMHMC.box_spectral_differential_sound",
         "AxiomInfer.RMHMC.coarse_softabs_dd_sound",
-        "AxiomInfer.RMHMC.softabs_backward_error"
+        "AxiomInfer.RMHMC.softabs_backward_error",
+        "AxiomInfer.RMHMC.dense_momentum_factor_product",
+        "AxiomInfer.RMHMC.dense_momentum_box_sound",
+        "AxiomInfer.RMHMC.dense_momentum_pushforward"
       ]
     },
     {
