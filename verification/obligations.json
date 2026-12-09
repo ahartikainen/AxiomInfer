@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_real_weight_mh_conservative_nuts_phase_and_general_hmc_path_diagonal_softabs_geometry; conditional_expected_vi_and_diagonal_rmhmc_position_invariance; full_algorithm_and_native_obligations_open",
+  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open",
   "obligations": [
     {
       "id": "P01",
@@ -38,9 +38,17 @@
         "AxiomInfer.Probability.box_prefix_sound",
         "AxiomInfer.Probability.box_real_select_sound",
         "AxiomInfer.Numerics.exp_box_sound",
-        "AxiomInfer.Numerics.nonnegative_box_sound"
+        "AxiomInfer.Numerics.nonnegative_box_sound",
+        "AxiomInfer.Continuous.pair_acceptance_measurable",
+        "AxiomInfer.Continuous.pair_acceptance_le_one",
+        "AxiomInfer.Continuous.pair_flux_symmetric",
+        "AxiomInfer.Continuous.density_proposal_markov",
+        "AxiomInfer.Continuous.density_mh_markov",
+        "AxiomInfer.Continuous.density_mh_invariant",
+        "AxiomInfer.Continuous.box_density_mh_sound",
+        "AxiomInfer.Continuous.box_density_transition_sound"
       ],
-      "remaining": "Finite real-weight interval MH and exact off-diagonal probabilities under correct uniform inputs; continuous involutive MH proved. General continuous stochastic-proposal MH, extended-real target/support semantics and oracle totality remain."
+      "remaining": "Continuous asymmetric density-proposal MH exact invariant kernel and successful numerical state update proved under normalization and correct candidate/density oracle. General stochastic proposal realization, extended-real log density semantics, refinement totality and rounded-state law remain."
     },
     {
       "id": "P02",
@@ -100,9 +108,30 @@
         "AxiomInfer.HMC.quadratic_run_readout_error",
         "AxiomInfer.HMC.box_log_position_sound",
         "AxiomInfer.HMC.box_log_run_sound",
-        "AxiomInfer.HMC.general_run_readout_error"
+        "AxiomInfer.HMC.general_run_readout_error",
+        "AxiomInfer.Probability.open_uniform_probability",
+        "AxiomInfer.Probability.exponential_draw_measurable",
+        "AxiomInfer.Probability.exponential_draw_nonneg",
+        "AxiomInfer.Probability.exponential_draw_le_iff",
+        "AxiomInfer.Probability.exponential_draw_law",
+        "AxiomInfer.Probability.laplace_draw_law",
+        "AxiomInfer.Probability.laplace_law_probability",
+        "AxiomInfer.Probability.reflected_exp_density",
+        "AxiomInfer.Probability.laplace_density",
+        "AxiomInfer.Probability.gaussian_accept_probability",
+        "AxiomInfer.Probability.gaussian_success_positive",
+        "AxiomInfer.Probability.gaussian_accepted_density",
+        "AxiomInfer.Probability.gaussian_accepted_measure",
+        "AxiomInfer.Probability.gaussian_accept_uniform_mass",
+        "AxiomInfer.Probability.gaussian_trial_box_sound",
+        "AxiomInfer.Probability.gaussian_accepted_event",
+        "AxiomInfer.Probability.gaussian_success_le_one",
+        "AxiomInfer.Probability.gaussian_trial_accept_iff",
+        "AxiomInfer.Probability.gaussian_run_box_sound",
+        "AxiomInfer.Probability.gaussian_variance_scale",
+        "AxiomInfer.Probability.gaussian_scale_box_sound"
       ],
-      "remaining": "General finite HMC interval path and final tolerance readout conditional on valid enclosures and successful refinement. Gaussian generation, dense mass, model-specific oracle and rounded-chain stationarity remain."
+      "remaining": "Scalar Gaussian rejection accepted-event density, interval retry and variance scaling; diagonal HMC exact invariance and generic numerical phase path separately checked. Actual independent vector momentum generation and end-to-end numerical refresh/transition, dense mass and rounded-state guarantees remain."
     },
     {
       "id": "H03",
@@ -375,9 +404,17 @@
         "AxiomInfer.RMHMC.max_abs_box_sound",
         "AxiomInfer.RMHMC.softAbs_coarse_box_sound",
         "AxiomInfer.RMHMC.softAbs_coarse_box_positive",
-        "AxiomInfer.RMHMC.diagonal_metric_box_sound"
+        "AxiomInfer.RMHMC.diagonal_metric_box_sound",
+        "AxiomInfer.RMHMC.spectral_inverse_product",
+        "AxiomInfer.RMHMC.spectral_det",
+        "AxiomInfer.RMHMC.spectral_solve_matrix",
+        "AxiomInfer.RMHMC.spectral_solve_exact",
+        "AxiomInfer.RMHMC.softabs_divdiff_symmetric",
+        "AxiomInfer.RMHMC.softabs_divdiff_zero",
+        "AxiomInfer.RMHMC.spectral_tangent_entry",
+        "AxiomInfer.RMHMC.dense_metric_box_sound"
       ],
-      "remaining": "Scalar analytic extension and derivative zero proved. Dense repeated-eigenvalue matrix derivatives remain."
+      "remaining": "Scalar analytic extension plus spectral tangent entry identity with repeated-eigenvalue derivative convention. General Frechet derivative independent of differentiable eigenbasis and certified eigensolver remain."
     },
     {
       "id": "R02",
@@ -417,9 +454,38 @@
         "AxiomInfer.RMHMC.diagonal_momentum_kernel_markov",
         "AxiomInfer.RMHMC.diagonal_joint_density_factor",
         "AxiomInfer.RMHMC.diagonal_joint_law",
-        "AxiomInfer.RMHMC.diagonal_riemannian_position_invariant"
+        "AxiomInfer.RMHMC.diagonal_riemannian_position_invariant",
+        "AxiomInfer.RMHMC.spectral_inverse_product",
+        "AxiomInfer.RMHMC.spectral_det",
+        "AxiomInfer.RMHMC.spectral_solve_matrix",
+        "AxiomInfer.RMHMC.spectral_solve_exact",
+        "AxiomInfer.RMHMC.softabs_divdiff_symmetric",
+        "AxiomInfer.RMHMC.softabs_divdiff_zero",
+        "AxiomInfer.RMHMC.spectral_tangent_entry",
+        "AxiomInfer.RMHMC.dense_metric_box_sound",
+        "AxiomInfer.Probability.open_uniform_probability",
+        "AxiomInfer.Probability.exponential_draw_measurable",
+        "AxiomInfer.Probability.exponential_draw_nonneg",
+        "AxiomInfer.Probability.exponential_draw_le_iff",
+        "AxiomInfer.Probability.exponential_draw_law",
+        "AxiomInfer.Probability.laplace_draw_law",
+        "AxiomInfer.Probability.laplace_law_probability",
+        "AxiomInfer.Probability.reflected_exp_density",
+        "AxiomInfer.Probability.laplace_density",
+        "AxiomInfer.Probability.gaussian_accept_probability",
+        "AxiomInfer.Probability.gaussian_success_positive",
+        "AxiomInfer.Probability.gaussian_accepted_density",
+        "AxiomInfer.Probability.gaussian_accepted_measure",
+        "AxiomInfer.Probability.gaussian_accept_uniform_mass",
+        "AxiomInfer.Probability.gaussian_trial_box_sound",
+        "AxiomInfer.Probability.gaussian_accepted_event",
+        "AxiomInfer.Probability.gaussian_success_le_one",
+        "AxiomInfer.Probability.gaussian_trial_accept_iff",
+        "AxiomInfer.Probability.gaussian_run_box_sound",
+        "AxiomInfer.Probability.gaussian_variance_scale",
+        "AxiomInfer.Probability.gaussian_scale_box_sound"
       ],
-      "remaining": "Diagonal SoftAbs mass, logdet/solve, normalized position-dependent conditional Gaussian and joint density identity; numerical solve/logdet across zero. Dense derivative, numerical force, AxiomAD Hessian and Gaussian realization remain."
+      "remaining": "Dense spectral solve/logdet exact and interval arithmetic given valid basis and eigenvalue enclosures; scalar Gaussian refresh law available. Actual Hessian eigensolver, spectral derivative and force, vector Gaussian generation remain."
     },
     {
       "id": "R03",
@@ -517,9 +583,17 @@
         "AxiomInfer.RMHMC.max_abs_box_sound",
         "AxiomInfer.RMHMC.softAbs_coarse_box_sound",
         "AxiomInfer.RMHMC.softAbs_coarse_box_positive",
-        "AxiomInfer.RMHMC.diagonal_metric_box_sound"
+        "AxiomInfer.RMHMC.diagonal_metric_box_sound",
+        "AxiomInfer.RMHMC.spectral_inverse_product",
+        "AxiomInfer.RMHMC.spectral_det",
+        "AxiomInfer.RMHMC.spectral_solve_matrix",
+        "AxiomInfer.RMHMC.spectral_solve_exact",
+        "AxiomInfer.RMHMC.softabs_divdiff_symmetric",
+        "AxiomInfer.RMHMC.softabs_divdiff_zero",
+        "AxiomInfer.RMHMC.spectral_tangent_entry",
+        "AxiomInfer.RMHMC.dense_metric_box_sound"
       ],
-      "remaining": "Positive coarse interval SoftAbs solve/logdet; actual certified SoftAbs root/force/energy oracle, successful completion and rounded-state law remain."
+      "remaining": "Certified dense metric solve/logdet from spectral enclosures; actual SoftAbs force and implicit root selection, end-to-end completion and rounded-state law remain."
     },
     {
       "id": "O01",
@@ -587,12 +661,22 @@
     {
       "id": "O03",
       "area": "optimization",
-      "status": "open",
+      "status": "partial",
       "goal": "Trust-region Newton-CG, negative curvature, sufficient decrease and convergence.",
       "depends": [
         "O01",
         "AD01"
-      ]
+      ],
+      "proved_subclaims": [
+        "AxiomInfer.Optimization.cauchy_scale_feasible",
+        "AxiomInfer.Optimization.cauchy_scale_optimal",
+        "AxiomInfer.Optimization.squared_norm_nonneg",
+        "AxiomInfer.Optimization.predicted_box_sound",
+        "AxiomInfer.Optimization.trust_certificate_sound",
+        "AxiomInfer.Optimization.trust_search_member",
+        "AxiomInfer.Optimization.trust_search_descent"
+      ],
+      "remaining": "Cauchy-ray exact maximization with negative curvature and executable candidate trust-radius and objective-decrease certificate. Truncated Newton-CG candidate generation and convergence remain."
     },
     {
       "id": "V01",
@@ -612,9 +696,37 @@
         "AxiomInfer.Variational.sample_average_derivative",
         "AxiomInfer.Variational.mean_field_expected_derivative",
         "AxiomInfer.Variational.full_rank_expected_derivative",
-        "AxiomInfer.Variational.marginal_average_unbiased"
+        "AxiomInfer.Variational.marginal_average_unbiased",
+        "AxiomInfer.Variational.factor_box_sound",
+        "AxiomInfer.Variational.full_rank_gradient_box_sound",
+        "AxiomInfer.Variational.gradient_mean_readout_error",
+        "AxiomInfer.Variational.estimator_error_split",
+        "AxiomInfer.Variational.gradient_sum_variance",
+        "AxiomInfer.Variational.gradient_mean_variance",
+        "AxiomInfer.Variational.gradient_iid_mean_variance",
+        "AxiomInfer.Probability.open_uniform_probability",
+        "AxiomInfer.Probability.exponential_draw_measurable",
+        "AxiomInfer.Probability.exponential_draw_nonneg",
+        "AxiomInfer.Probability.exponential_draw_le_iff",
+        "AxiomInfer.Probability.exponential_draw_law",
+        "AxiomInfer.Probability.laplace_draw_law",
+        "AxiomInfer.Probability.laplace_law_probability",
+        "AxiomInfer.Probability.reflected_exp_density",
+        "AxiomInfer.Probability.laplace_density",
+        "AxiomInfer.Probability.gaussian_accept_probability",
+        "AxiomInfer.Probability.gaussian_success_positive",
+        "AxiomInfer.Probability.gaussian_accepted_density",
+        "AxiomInfer.Probability.gaussian_accepted_measure",
+        "AxiomInfer.Probability.gaussian_accept_uniform_mass",
+        "AxiomInfer.Probability.gaussian_trial_box_sound",
+        "AxiomInfer.Probability.gaussian_accepted_event",
+        "AxiomInfer.Probability.gaussian_success_le_one",
+        "AxiomInfer.Probability.gaussian_trial_accept_iff",
+        "AxiomInfer.Probability.gaussian_run_box_sound",
+        "AxiomInfer.Probability.gaussian_variance_scale",
+        "AxiomInfer.Probability.gaussian_scale_box_sound"
       ],
-      "remaining": "Mean-field and full-rank differentiation under expectation under integrable local bounds; finite sample mean unbiasedness with correct marginals. Gaussian pushforward/RNG, concrete domination, stochastic convergence and approximation accuracy remain."
+      "remaining": "Full-rank numerical gradient and unbiased averaging with variance law, scalar Gaussian source law. Joint Gaussian noise, concrete domination, numerical totality, and convergence remain."
     },
     {
       "id": "V02",
@@ -641,9 +753,16 @@
         "AxiomInfer.Variational.factor_entry_derivative",
         "AxiomInfer.Variational.full_rank_path_derivative",
         "AxiomInfer.Variational.full_rank_sample_derivative",
-        "AxiomInfer.Variational.sample_average_derivative"
+        "AxiomInfer.Variational.sample_average_derivative",
+        "AxiomInfer.Variational.factor_box_sound",
+        "AxiomInfer.Variational.full_rank_gradient_box_sound",
+        "AxiomInfer.Variational.gradient_mean_readout_error",
+        "AxiomInfer.Variational.estimator_error_split",
+        "AxiomInfer.Variational.gradient_sum_variance",
+        "AxiomInfer.Variational.gradient_mean_variance",
+        "AxiomInfer.Variational.gradient_iid_mean_variance"
       ],
-      "remaining": "Numerical mean-field gradient and ascent enclosure; full-rank strict-lower gradient component. Stochastic iteration, full rank complete numerical update, bias and convergence open."
+      "remaining": "Complete per-draw full-rank gradient enclosure, batch-coordinate numerical tolerance and Monte Carlo variance. Full stochastic optimization and convergence remain."
     },
     {
       "id": "S01",
@@ -684,9 +803,23 @@
         "AxiomInfer.SMC.actual_stage_mass_eq",
         "AxiomInfer.SMC.joint_source_card",
         "AxiomInfer.SMC.box_real_resample_sound",
-        "AxiomInfer.SMC.real_resample_marginal"
+        "AxiomInfer.SMC.real_resample_marginal",
+        "AxiomInfer.SMC.real_factor_nonneg",
+        "AxiomInfer.SMC.real_factor_fk_total",
+        "AxiomInfer.SMC.empirical_nonneg",
+        "AxiomInfer.SMC.extinct_fk_zero",
+        "AxiomInfer.SMC.real_offspring_total",
+        "AxiomInfer.SMC.real_offspring_nonneg",
+        "AxiomInfer.SMC.real_offspring_unnormalized",
+        "AxiomInfer.SMC.real_stage_mass_total",
+        "AxiomInfer.SMC.real_stage_project_identity",
+        "AxiomInfer.SMC.real_advance_projects",
+        "AxiomInfer.SMC.real_run_projects",
+        "AxiomInfer.SMC.real_evidence_unbiased",
+        "AxiomInfer.SMC.weight_status_extinct",
+        "AxiomInfer.SMC.weight_status_positive"
       ],
-      "remaining": "Real-weight interval resampling exact marginal law, finite-rank joint law separately proved. Full continuous/adaptive SMC, actual RNG and extinction convention remain."
+      "remaining": "Real-weight resampling marginals and finite-state abstract independent population law with zero-total extinction convention. Complete executable real-weight joint law, actual RNG and continuous/adaptive filtering remain."
     },
     {
       "id": "S02",
@@ -733,9 +866,23 @@
         "AxiomInfer.SMC.joint_preimage_count",
         "AxiomInfer.SMC.joint_rank_mass_eq",
         "AxiomInfer.SMC.actual_stage_mass_eq",
-        "AxiomInfer.SMC.joint_source_card"
+        "AxiomInfer.SMC.joint_source_card",
+        "AxiomInfer.SMC.real_factor_nonneg",
+        "AxiomInfer.SMC.real_factor_fk_total",
+        "AxiomInfer.SMC.empirical_nonneg",
+        "AxiomInfer.SMC.extinct_fk_zero",
+        "AxiomInfer.SMC.real_offspring_total",
+        "AxiomInfer.SMC.real_offspring_nonneg",
+        "AxiomInfer.SMC.real_offspring_unnormalized",
+        "AxiomInfer.SMC.real_stage_mass_total",
+        "AxiomInfer.SMC.real_stage_project_identity",
+        "AxiomInfer.SMC.real_advance_projects",
+        "AxiomInfer.SMC.real_run_projects",
+        "AxiomInfer.SMC.real_evidence_unbiased",
+        "AxiomInfer.SMC.weight_status_extinct",
+        "AxiomInfer.SMC.weight_status_positive"
       ],
-      "remaining": "Finite positive-integer-potential multistage evidence unbiasedness and rank-driven trace proved. Continuous annealing/filtering, adaptive schedules, extinction and convergence remain."
+      "remaining": "Fixed finite-state real-potential multistage evidence law including extinction. Actual full real-weight executable stage/chain, continuous/adaptive SMC and convergence remain."
     },
     {
       "id": "S03",
@@ -823,9 +970,30 @@
         "AxiomInfer.Execution.bounded_rank64_sound",
         "AxiomInfer.Execution.pack_pair_value",
         "AxiomInfer.Execution.pack_pair_decode",
-        "AxiomInfer.Execution.pack_pair_injective"
+        "AxiomInfer.Execution.pack_pair_injective",
+        "AxiomInfer.Probability.open_uniform_probability",
+        "AxiomInfer.Probability.exponential_draw_measurable",
+        "AxiomInfer.Probability.exponential_draw_nonneg",
+        "AxiomInfer.Probability.exponential_draw_le_iff",
+        "AxiomInfer.Probability.exponential_draw_law",
+        "AxiomInfer.Probability.laplace_draw_law",
+        "AxiomInfer.Probability.laplace_law_probability",
+        "AxiomInfer.Probability.reflected_exp_density",
+        "AxiomInfer.Probability.laplace_density",
+        "AxiomInfer.Probability.gaussian_accept_probability",
+        "AxiomInfer.Probability.gaussian_success_positive",
+        "AxiomInfer.Probability.gaussian_accepted_density",
+        "AxiomInfer.Probability.gaussian_accepted_measure",
+        "AxiomInfer.Probability.gaussian_accept_uniform_mass",
+        "AxiomInfer.Probability.gaussian_trial_box_sound",
+        "AxiomInfer.Probability.gaussian_accepted_event",
+        "AxiomInfer.Probability.gaussian_success_le_one",
+        "AxiomInfer.Probability.gaussian_trial_accept_iff",
+        "AxiomInfer.Probability.gaussian_run_box_sound",
+        "AxiomInfer.Probability.gaussian_variance_scale",
+        "AxiomInfer.Probability.gaussian_scale_box_sound"
       ],
-      "remaining": "Exact finite word rejection mapping and checked UInt64 mixed-radix pair codec. Full logical address packing, fresh independent retry/PRNG law, Gaussian/log-uniform generation and checkpoint replay remain open."
+      "remaining": "Standard-normal accepted-event measure and executable certified trials with bounded retry and scaling. Ideal independent uniform and sign inputs remain assumptions; finite-word/lazy-bit source, random stream independence, numerical refinement termination and schedule-independent native realization remain."
     },
     {
       "id": "E02",

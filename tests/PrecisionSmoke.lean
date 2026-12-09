@@ -343,3 +343,37 @@ def weight9 (j : Nat) : RatInterval := point (if j=0 then 2 else if j=1 then 0 e
   [⟨fun _ => point 2, point (-1)⟩,⟨fun _ => point 3,point (-1)⟩] (fun _ : Fin 1 => point 1)).map
   (fun a => endpoints (a 0)) == some (1,1)
 #guard AxiomInfer.SMC.boxRealResample 12 3 weight9 [point 0,point (2/5),point 1] == [some 0,some 2,none]
+
+-- Round 10: asymmetric MH, real extinction, Gaussian retries, dense metric
+-- arithmetic, variational gradients and trust-region certificates.
+#guard AxiomInfer.Continuous.boxDensityMH (point 2) (point 3) (point (3/4)) (point (1/4)) (point (1/4)) == some true
+#guard AxiomInfer.Continuous.boxDensityMH (point 2) (point 3) (point (3/4)) (point (1/4)) (point (1/2)) == some false
+#guard AxiomInfer.Continuous.boxDensityTransition 7 11 (point 2) (point 3) (point (3/4)) (point (1/4)) (point (1/4)) == some 11
+#guard AxiomInfer.Continuous.boxDensityTransition 7 11 (point 2) (point 3) (point (3/4)) (point (1/4)) (point (1/2)) == some 7
+#guard (AxiomInfer.Continuous.boxDensityTransition 7 11 (point 2) (point 3) (point (3/4)) (point (1/4)) (ri (2/5) (3/5) (by norm_num))).isNone
+#guard AxiomInfer.SMC.weightStatus (point 0) == .extinct
+#guard AxiomInfer.SMC.weightStatus (point (1/5)) == .positive
+#guard AxiomInfer.SMC.weightStatus (ri 0 1 (by norm_num)) == .unresolved
+#guard (gaussianTrialBox 0 1 0 false (point 1) (point 1)).map Option.isNone == some true
+#guard (gaussianTrialBox 0 1 0 false (point (1/2)) (point (1/2))).map (Option.map endpoints) == some (some (1/2,1))
+#guard (gaussianTrialBox 0 1 0 true (point (1/2)) (point (1/2))).map (Option.map endpoints) == some (some (-1,-1/2))
+#guard (gaussianTrialBox 0 1 0 false (point 0) (point 1)).isNone
+#guard (gaussianTrialBox 0 1 0 false (point 1) (ri (1/2) 1 (by norm_num))).isNone
+#guard (gaussianRunBox 0 1 0 [⟨false,point 1,point 1⟩,⟨true,point (1/2),point (1/2)⟩]).map (Option.map endpoints) == some (some (-1,-1/2))
+#guard (gaussianRunBox 0 1 0 [⟨false,point 1,ri (1/2) 1 (by norm_num)⟩,⟨true,point (1/2),point (1/2)⟩]).isNone
+#guard (gaussianRunBox 0 1 0 [⟨false,point 1,point 1⟩]).map Option.isNone == some true
+#guard (gaussianScaleBox (point (-1)) (point 2) 8).isNone
+#guard (gaussianScaleBox (point 4) (point 2) 4).map endpoints == some (4,9/2)
+#guard (AxiomInfer.Variational.gradientMeanReadout 8 2 (fun i => point (if i=0 then 1 else 3)) 0) == some 2
+#guard (AxiomInfer.Variational.gradientMeanReadout 8 2 (fun _ => ri 0 2 (by norm_num)) (1/2)).isNone
+#guard (AxiomInfer.Variational.factorBox (fun _ : Fin 2 => point 1) (fun _ _ => 3) 0 1).lo == 0
+#guard (AxiomInfer.Variational.factorBox (fun _ : Fin 2 => point 1) (fun _ _ => 3) 1 0).lo == 3
+#guard (AxiomInfer.RMHMC.denseMetricBox 8 4 2 0 1 (fun _ _ : Fin 1 => point 1) (fun _ => point 0) (fun _ => point 2)).map (fun v => endpoints (v.1 0)) == some (2,2)
+#guard (AxiomInfer.RMHMC.denseMetricBox 8 4 2 0 0 (fun _ _ : Fin 1 => point 1) (fun _ => point 0) (fun _ => point 2)).isNone
+#guard AxiomInfer.Optimization.cauchyScale 2 4 1 == 1/2
+#guard AxiomInfer.Optimization.cauchyScale 2 4 (1/4) == 1/4
+#guard AxiomInfer.Optimization.cauchyScale 2 (-1) 1 == 1
+#guard AxiomInfer.Optimization.trustCertificate 1 (1/2) 1 (point 2) (point 5) (point 4) == true
+#guard AxiomInfer.Optimization.trustCertificate 1 (1/2) 2 (point 2) (point 5) (point 4) == false
+#guard AxiomInfer.Optimization.trustCertificate 1 (1/2) 1 (ri 0 2 (by norm_num)) (point 5) (point 4) == false
+#guard AxiomInfer.Optimization.trustCertificate 1 (1/2) 1 (point 2) (point 5) (point (9/2)) == false

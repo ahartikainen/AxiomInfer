@@ -248,6 +248,54 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.Continuous.pair_acceptance_measurable",
+      "source": "AxiomInfer/MCMC/ContinuousMetropolis.lean",
+      "source_sha256": "523ef6bf56e182b4a3fa2bf5125f85e117344472708353c9f4e4524063f24cc8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.pair_acceptance_le_one",
+      "source": "AxiomInfer/MCMC/ContinuousMetropolis.lean",
+      "source_sha256": "523ef6bf56e182b4a3fa2bf5125f85e117344472708353c9f4e4524063f24cc8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.pair_flux_symmetric",
+      "source": "AxiomInfer/MCMC/ContinuousMetropolis.lean",
+      "source_sha256": "523ef6bf56e182b4a3fa2bf5125f85e117344472708353c9f4e4524063f24cc8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.density_proposal_markov",
+      "source": "AxiomInfer/MCMC/ContinuousMetropolis.lean",
+      "source_sha256": "523ef6bf56e182b4a3fa2bf5125f85e117344472708353c9f4e4524063f24cc8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.density_mh_markov",
+      "source": "AxiomInfer/MCMC/ContinuousMetropolis.lean",
+      "source_sha256": "523ef6bf56e182b4a3fa2bf5125f85e117344472708353c9f4e4524063f24cc8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.density_mh_invariant",
+      "source": "AxiomInfer/MCMC/ContinuousMetropolis.lean",
+      "source_sha256": "523ef6bf56e182b4a3fa2bf5125f85e117344472708353c9f4e4524063f24cc8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.box_density_mh_sound",
+      "source": "AxiomInfer/MCMC/ContinuousMetropolis.lean",
+      "source_sha256": "523ef6bf56e182b4a3fa2bf5125f85e117344472708353c9f4e4524063f24cc8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.box_density_transition_sound",
+      "source": "AxiomInfer/MCMC/ContinuousMetropolis.lean",
+      "source_sha256": "523ef6bf56e182b4a3fa2bf5125f85e117344472708353c9f4e4524063f24cc8",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.HMC.initialize_valid",
       "source": "AxiomInfer/MCMC/HMC/Cached.lean",
       "source_sha256": "865e2155dfe64fc87ba37e21818d5bc38e61e3c123794f1e017a57dac761fe00",
@@ -1577,6 +1625,54 @@
       "theorem": "AxiomInfer.RMHMC.diagonal_riemannian_position_invariant",
       "source": "AxiomInfer/MCMC/RMHMC/ConditionalMomentum.lean",
       "source_sha256": "e04b2e00a9fe6f9a2454f78249c251f5b3ff81e9b4fd9a0774cf34d3d3b0e385",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_inverse_product",
+      "source": "AxiomInfer/MCMC/RMHMC/DenseSpectral.lean",
+      "source_sha256": "5b354c591ded556ae7fb6bcef0444d8e0429bec7314aaf787bbc2fb0960e8e80",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_det",
+      "source": "AxiomInfer/MCMC/RMHMC/DenseSpectral.lean",
+      "source_sha256": "5b354c591ded556ae7fb6bcef0444d8e0429bec7314aaf787bbc2fb0960e8e80",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_solve_matrix",
+      "source": "AxiomInfer/MCMC/RMHMC/DenseSpectral.lean",
+      "source_sha256": "5b354c591ded556ae7fb6bcef0444d8e0429bec7314aaf787bbc2fb0960e8e80",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_solve_exact",
+      "source": "AxiomInfer/MCMC/RMHMC/DenseSpectral.lean",
+      "source_sha256": "5b354c591ded556ae7fb6bcef0444d8e0429bec7314aaf787bbc2fb0960e8e80",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_divdiff_symmetric",
+      "source": "AxiomInfer/MCMC/RMHMC/DenseSpectral.lean",
+      "source_sha256": "5b354c591ded556ae7fb6bcef0444d8e0429bec7314aaf787bbc2fb0960e8e80",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_divdiff_zero",
+      "source": "AxiomInfer/MCMC/RMHMC/DenseSpectral.lean",
+      "source_sha256": "5b354c591ded556ae7fb6bcef0444d8e0429bec7314aaf787bbc2fb0960e8e80",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_tangent_entry",
+      "source": "AxiomInfer/MCMC/RMHMC/DenseSpectral.lean",
+      "source_sha256": "5b354c591ded556ae7fb6bcef0444d8e0429bec7314aaf787bbc2fb0960e8e80",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.dense_metric_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/DenseSpectral.lean",
+      "source_sha256": "5b354c591ded556ae7fb6bcef0444d8e0429bec7314aaf787bbc2fb0960e8e80",
       "status": "authored_unchecked"
     },
     {
@@ -2912,6 +3008,48 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.Optimization.cauchy_scale_feasible",
+      "source": "AxiomInfer/Optimization/TrustRegion.lean",
+      "source_sha256": "c2ca8cfb293bd7b08c85ca006b671e3acfea1e78beece4044c64cb529fd64039",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.cauchy_scale_optimal",
+      "source": "AxiomInfer/Optimization/TrustRegion.lean",
+      "source_sha256": "c2ca8cfb293bd7b08c85ca006b671e3acfea1e78beece4044c64cb529fd64039",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.squared_norm_nonneg",
+      "source": "AxiomInfer/Optimization/TrustRegion.lean",
+      "source_sha256": "c2ca8cfb293bd7b08c85ca006b671e3acfea1e78beece4044c64cb529fd64039",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.predicted_box_sound",
+      "source": "AxiomInfer/Optimization/TrustRegion.lean",
+      "source_sha256": "c2ca8cfb293bd7b08c85ca006b671e3acfea1e78beece4044c64cb529fd64039",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.trust_certificate_sound",
+      "source": "AxiomInfer/Optimization/TrustRegion.lean",
+      "source_sha256": "c2ca8cfb293bd7b08c85ca006b671e3acfea1e78beece4044c64cb529fd64039",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.trust_search_member",
+      "source": "AxiomInfer/Optimization/TrustRegion.lean",
+      "source_sha256": "c2ca8cfb293bd7b08c85ca006b671e3acfea1e78beece4044c64cb529fd64039",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.trust_search_descent",
+      "source": "AxiomInfer/Optimization/TrustRegion.lean",
+      "source_sha256": "c2ca8cfb293bd7b08c85ca006b671e3acfea1e78beece4044c64cb529fd64039",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.Probability.select_rank_none",
       "source": "AxiomInfer/Probability/Categorical.lean",
       "source_sha256": "c18c81e7f055a9c88c9173f9604d429039771d9ef8dad7c8cf4457276184b2db",
@@ -2981,6 +3119,132 @@
       "theorem": "AxiomInfer.Finite.mixture_invariant",
       "source": "AxiomInfer/Probability/FiniteKernel.lean",
       "source_sha256": "02b8ce41b744e81c5a56ebaadbb37e8f60ef412f54f0300d2b9cf86d01443714",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.open_uniform_probability",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.exponential_draw_measurable",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.exponential_draw_nonneg",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.exponential_draw_le_iff",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.exponential_draw_law",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.laplace_draw_law",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.laplace_law_probability",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.reflected_exp_density",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.laplace_density",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_accept_probability",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_success_positive",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_accepted_density",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_accepted_measure",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_accept_uniform_mass",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_trial_box_sound",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_accepted_event",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_success_le_one",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_trial_accept_iff",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_run_box_sound",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_variance_scale",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Probability.gaussian_scale_box_sound",
+      "source": "AxiomInfer/Probability/GaussianRejection.lean",
+      "source_sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094",
       "status": "authored_unchecked"
     },
     {
@@ -3107,6 +3371,90 @@
       "theorem": "AxiomInfer.Probability.box_real_select_sound",
       "source": "AxiomInfer/Probability/RealCategorical.lean",
       "source_sha256": "fe1cbd9be3656ca2f0c4895ee655c3d0d629d82497e15b7a9fa48f4fea2fb4ce",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.real_factor_nonneg",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.real_factor_fk_total",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.empirical_nonneg",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.extinct_fk_zero",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.real_offspring_total",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.real_offspring_nonneg",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.real_offspring_unnormalized",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.real_stage_mass_total",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.real_stage_project_identity",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.real_advance_projects",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.real_run_projects",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.real_evidence_unbiased",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.weight_status_extinct",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.weight_status_positive",
+      "source": "AxiomInfer/SMC/Extinction.lean",
+      "source_sha256": "346b21b0eba017bc091082a7cc923d60787535daf2f68276db0aff7030ca6269",
       "status": "authored_unchecked"
     },
     {
@@ -3401,6 +3749,48 @@
       "theorem": "AxiomInfer.SMC.resampled_average_unbiased",
       "source": "AxiomInfer/SMC/Weights.lean",
       "source_sha256": "115a3c886f2b7e18dde475c4ea8fb3a0666581d2224250ae01145dfffe516461",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.factor_box_sound",
+      "source": "AxiomInfer/Variational/CertifiedEstimator.lean",
+      "source_sha256": "44a28555b0dd1d177eb656e77c5055df073a754ab9b8ce640c3a94ea46f1fc85",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.full_rank_gradient_box_sound",
+      "source": "AxiomInfer/Variational/CertifiedEstimator.lean",
+      "source_sha256": "44a28555b0dd1d177eb656e77c5055df073a754ab9b8ce640c3a94ea46f1fc85",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.gradient_mean_readout_error",
+      "source": "AxiomInfer/Variational/CertifiedEstimator.lean",
+      "source_sha256": "44a28555b0dd1d177eb656e77c5055df073a754ab9b8ce640c3a94ea46f1fc85",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.estimator_error_split",
+      "source": "AxiomInfer/Variational/CertifiedEstimator.lean",
+      "source_sha256": "44a28555b0dd1d177eb656e77c5055df073a754ab9b8ce640c3a94ea46f1fc85",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.gradient_sum_variance",
+      "source": "AxiomInfer/Variational/CertifiedEstimator.lean",
+      "source_sha256": "44a28555b0dd1d177eb656e77c5055df073a754ab9b8ce640c3a94ea46f1fc85",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.gradient_mean_variance",
+      "source": "AxiomInfer/Variational/CertifiedEstimator.lean",
+      "source_sha256": "44a28555b0dd1d177eb656e77c5055df073a754ab9b8ce640c3a94ea46f1fc85",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.gradient_iid_mean_variance",
+      "source": "AxiomInfer/Variational/CertifiedEstimator.lean",
+      "source_sha256": "44a28555b0dd1d177eb656e77c5055df073a754ab9b8ce640c3a94ea46f1fc85",
       "status": "authored_unchecked"
     },
     {

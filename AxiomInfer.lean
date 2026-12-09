@@ -6,6 +6,7 @@ import AxiomInfer.Execution.Random
 import AxiomInfer.Execution.Schedule
 import AxiomInfer.Execution.Tape
 import AxiomInfer.Inference
+import AxiomInfer.MCMC.ContinuousMetropolis
 import AxiomInfer.MCMC.HMC.Cached
 import AxiomInfer.MCMC.HMC.Error
 import AxiomInfer.MCMC.HMC.Gaussian
@@ -32,6 +33,7 @@ import AxiomInfer.MCMC.NUTS.Specification
 import AxiomInfer.MCMC.NUTS.TreeBuilder
 import AxiomInfer.MCMC.NUTS.Weights
 import AxiomInfer.MCMC.RMHMC.ConditionalMomentum
+import AxiomInfer.MCMC.RMHMC.DenseSpectral
 import AxiomInfer.MCMC.RMHMC.DerivativeBlocks
 import AxiomInfer.MCMC.RMHMC.DiagonalMetric
 import AxiomInfer.MCMC.RMHMC.GeneralizedLeapfrog
@@ -66,17 +68,21 @@ import AxiomInfer.Optimization.Descent
 import AxiomInfer.Optimization.DiagonalConvergence
 import AxiomInfer.Optimization.LBFGS
 import AxiomInfer.Optimization.NumericalSearch
+import AxiomInfer.Optimization.TrustRegion
 import AxiomInfer.Probability.Categorical
 import AxiomInfer.Probability.Continuous
 import AxiomInfer.Probability.FiniteKernel
+import AxiomInfer.Probability.GaussianRejection
 import AxiomInfer.Probability.InvolutiveMH
 import AxiomInfer.Probability.RealCategorical
+import AxiomInfer.SMC.Extinction
 import AxiomInfer.SMC.FeynmanKac
 import AxiomInfer.SMC.Multistage
 import AxiomInfer.SMC.NumericalResampling
 import AxiomInfer.SMC.ParticleStep
 import AxiomInfer.SMC.RealResampling
 import AxiomInfer.SMC.Weights
+import AxiomInfer.Variational.CertifiedEstimator
 import AxiomInfer.Variational.ELBO
 import AxiomInfer.Variational.ExpectedGradient
 import AxiomInfer.Variational.NumericalAffine
