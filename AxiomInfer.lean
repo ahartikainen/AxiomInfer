@@ -39,6 +39,8 @@ import AxiomInfer.MCMC.NUTS.Weights
 import AxiomInfer.MCMC.RMHMC.ApproximateSpectral
 import AxiomInfer.MCMC.RMHMC.AutomaticRoot
 import AxiomInfer.MCMC.RMHMC.AutomaticTrajectory
+import AxiomInfer.MCMC.RMHMC.BranchConstruction
+import AxiomInfer.MCMC.RMHMC.BranchResolution
 import AxiomInfer.MCMC.RMHMC.CertifiedLocalStep
 import AxiomInfer.MCMC.RMHMC.ConditionalMomentum
 import AxiomInfer.MCMC.RMHMC.DenseConditional
@@ -63,6 +65,7 @@ import AxiomInfer.MCMC.RMHMC.MatrixCalculus
 import AxiomInfer.MCMC.RMHMC.MatrixCertificate
 import AxiomInfer.MCMC.RMHMC.NumericalSoftAbs
 import AxiomInfer.MCMC.RMHMC.NumericalTrajectory
+import AxiomInfer.MCMC.RMHMC.ResidualRefinement
 import AxiomInfer.MCMC.RMHMC.ReversibleDomain
 import AxiomInfer.MCMC.RMHMC.SoftAbs
 import AxiomInfer.MCMC.RMHMC.SoftAbsBox
@@ -76,6 +79,7 @@ import AxiomInfer.MCMC.RMHMC.SpectralFrechet
 import AxiomInfer.MCMC.RMHMC.SpectralNumericalDerivative
 import AxiomInfer.MCMC.RMHMC.StableBranch
 import AxiomInfer.MCMC.RMHMC.Symplectic
+import AxiomInfer.MCMC.RMHMC.UniformBranchSearch
 import AxiomInfer.MCMC.RMHMC.VectorResidual
 import AxiomInfer.MCMC.RMHMC.Volume
 import AxiomInfer.MCMC.RationalMetropolis

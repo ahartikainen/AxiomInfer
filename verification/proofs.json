@@ -1874,6 +1874,132 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.root_domain_interior",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.strict_image_inside",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.strict_plan_root",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.strict_plan_derivative_bound",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.kick_root_derivative",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.drift_root_derivative",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.certified_root_spec",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.uniform_half_spec",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.uniform_position_spec",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.phase_domain_mem",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.phase_domain_measurable",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.classify_phase_domain_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+      "source_sha256": "738f906927e40a99995a95ee4a05afa78afff8f01a15c15b7cfa235ecc9a6282",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.box_subset_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+      "source_sha256": "a061e14142fd98ab78f2bd4d3f233a9875c966261c7d9f77585ac2f6bbea2b99",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.box_separated_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+      "source_sha256": "a061e14142fd98ab78f2bd4d3f233a9875c966261c7d9f77585ac2f6bbea2b99",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.box_outside_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+      "source_sha256": "a061e14142fd98ab78f2bd4d3f233a9875c966261c7d9f77585ac2f6bbea2b99",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.classify_phase_inside_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+      "source_sha256": "a061e14142fd98ab78f2bd4d3f233a9875c966261c7d9f77585ac2f6bbea2b99",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.classify_phase_outside_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+      "source_sha256": "a061e14142fd98ab78f2bd4d3f233a9875c966261c7d9f77585ac2f6bbea2b99",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.reverse_domain_inclusion_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+      "source_sha256": "a061e14142fd98ab78f2bd4d3f233a9875c966261c7d9f77585ac2f6bbea2b99",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.first_resolved_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+      "source_sha256": "a061e14142fd98ab78f2bd4d3f233a9875c966261c7d9f77585ac2f6bbea2b99",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.first_resolved_none_iff",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+      "source_sha256": "a061e14142fd98ab78f2bd4d3f233a9875c966261c7d9f77585ac2f6bbea2b99",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.finite_resolution_prefix",
+      "source": "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+      "source_sha256": "a061e14142fd98ab78f2bd4d3f233a9875c966261c7d9f77585ac2f6bbea2b99",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.run_root_plan_sound",
       "source": "AxiomInfer/MCMC/RMHMC/CertifiedLocalStep.lean",
       "source_sha256": "52dbb95795e115ed3922393d836c63c83ebdf7892e03f3f606c0df078fab3b69",
@@ -2738,6 +2864,48 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.root_plan_lipschitz",
+      "source": "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+      "source_sha256": "68bc81032088232954c2e8f2b69b9046ba13a86f6565509844226e7cbb15d0c4",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.clamp_root_point_mem",
+      "source": "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+      "source_sha256": "68bc81032088232954c2e8f2b69b9046ba13a86f6565509844226e7cbb15d0c4",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.clamp_scalar_error",
+      "source": "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+      "source_sha256": "68bc81032088232954c2e8f2b69b9046ba13a86f6565509844226e7cbb15d0c4",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.clamp_root_point_error",
+      "source": "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+      "source_sha256": "68bc81032088232954c2e8f2b69b9046ba13a86f6565509844226e7cbb15d0c4",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.midpoint_root_step_error",
+      "source": "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+      "source_sha256": "68bc81032088232954c2e8f2b69b9046ba13a86f6565509844226e7cbb15d0c4",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.midpoint_root_run_error",
+      "source": "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+      "source_sha256": "68bc81032088232954c2e8f2b69b9046ba13a86f6565509844226e7cbb15d0c4",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.residual_root_refine_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+      "source_sha256": "68bc81032088232954c2e8f2b69b9046ba13a86f6565509844226e7cbb15d0c4",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.round_trip_closed",
       "source": "AxiomInfer/MCMC/RMHMC/ReversibleDomain.lean",
       "source_sha256": "27ae8e614a919636e4d83e4150b8c00f9e5f465d0152597078fea531ab6e5e0e",
@@ -3293,6 +3461,24 @@
       "theorem": "AxiomInfer.RMHMC.generalized_derivative_symplectic",
       "source": "AxiomInfer/MCMC/RMHMC/Symplectic.lean",
       "source_sha256": "b3e30b19b7db5d61adb8447e58192e0f4d4b75b6dba0d2995d6d39045465411a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.make_root_plan_domain",
+      "source": "AxiomInfer/MCMC/RMHMC/UniformBranchSearch.lean",
+      "source_sha256": "7ff27426db2ca733ba93e02e944c9a4f414c223b06c91b00f8d739c779ed4b42",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.uniform_root_plans_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/UniformBranchSearch.lean",
+      "source_sha256": "7ff27426db2ca733ba93e02e944c9a4f414c223b06c91b00f8d739c779ed4b42",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.search_uniform_branch_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/UniformBranchSearch.lean",
+      "source_sha256": "7ff27426db2ca733ba93e02e944c9a4f414c223b06c91b00f8d739c779ed4b42",
       "status": "authored_unchecked"
     },
     {

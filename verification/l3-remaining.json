@@ -1,23 +1,19 @@
 {
   "schema_version": 1,
-  "baseline_commit": "667500ef4ba3fe9461264472068b180cecfe887c",
+  "baseline_commit": "45a9ca770d6a3975a9009884bb26b3bc2ceb5cbe",
   "policy": "Keep the same 52 reviewed scopes; extend checked concrete L3 contracts, do not promote broad families by narrowing them. All results require successful same-source audit.",
   "checked_modules": [
-    "AxiomInfer.MCMC.RMHMC.ReversibleDomain",
-    "AxiomInfer.MCMC.RMHMC.ImplicitChart",
-    "AxiomInfer.MCMC.RMHMC.LocalDifferential",
-    "AxiomInfer.MCMC.RMHMC.StableBranch",
-    "AxiomInfer.MCMC.RMHMC.GuardedNumerical",
-    "AxiomInfer.MCMC.RMHMC.GuardedRun",
-    "AxiomInfer.MCMC.RMHMC.GuardExclusion",
-    "AxiomInfer.MCMC.RMHMC.GuardedRefresh"
+    "AxiomInfer.MCMC.RMHMC.BranchConstruction",
+    "AxiomInfer.MCMC.RMHMC.UniformBranchSearch",
+    "AxiomInfer.MCMC.RMHMC.BranchResolution",
+    "AxiomInfer.MCMC.RMHMC.ResidualRefinement"
   ],
   "family_gaps": [
     {
       "id": "softabs_rmhmc",
       "level": "L0",
-      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds. Local implicit generalized step certificates and rotated dense Gaussian refresh. Executable rational spectral candidate search and whole-Hessian residual certification. Normalized dense position-dependent Gaussian momentum and position-space invariance under exact integrator contracts. Certified algebraic force and velocity enclosure conditional on matrix derivative inputs. Automatic bounded root-plan search with checked reverse-domain inclusion. Direct approximate-metric inverse/logdet and conservative spectral derivative/force enclosures. Actual determinant, logdet and inverse path derivatives; dense SoftAbs Hamiltonian coordinate path derivative and momentum parity; analytic implicit kick/drift coordinate Jacobian formulas and interval evaluation. Automatic local certificate search composed with both exact implicit roots, repeated trajectory and MH decision. Guarded fixed-length locally unique branch reference: restricted symplectic derivatives derived via the implicit function theorem, round-trip involution and measure preservation, dense normalized refresh and interval reverse-root inclusion, repeated trajectory and MH refinement. Fixed-budget dense Gaussian retry law and same-draw numerical position update.",
-      "remaining": "The guarded reference requires a measurable fixed branch policy, interior unique roots on its admitted domain, strict Hamiltonian derivative block contracts, valid force/velocity/whole-domain Jacobian, energy, eigenbasis and domain-classification oracles. It does not require globally unique roots. Outside the ideal round-trip domain the mathematical kernel holds; the executable reference returns a hold only on a certified guard exclusion, certified Metropolis rejection or genuine Gaussian exhaustion, with unresolved checks returning none. No general oracle construction, almost-sure resolution, mixing, adaptive branch-region selection, efficient factorization, rounded-point invariance or native refinement is established."
+      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds. Local implicit generalized step certificates and rotated dense Gaussian refresh. Executable rational spectral candidate search and whole-Hessian residual certification. Normalized dense position-dependent Gaussian momentum and position-space invariance under exact integrator contracts. Certified algebraic force and velocity enclosure conditional on matrix derivative inputs. Automatic bounded root-plan search with checked reverse-domain inclusion. Direct approximate-metric inverse/logdet and conservative spectral derivative/force enclosures. Actual determinant, logdet and inverse path derivatives; dense SoftAbs Hamiltonian coordinate path derivative and momentum parity; analytic implicit kick/drift coordinate Jacobian formulas and interval evaluation. Automatic local certificate search composed with both exact implicit roots, repeated trajectory and MH decision. Guarded fixed-length locally unique branch reference: restricted symplectic derivatives derived via the implicit function theorem, round-trip involution and measure preservation, dense normalized refresh and interval reverse-root inclusion, repeated trajectory and MH refinement. Fixed-budget dense Gaussian retry law and same-draw numerical position update. Uniform fixed admitted-box branch construction from strict image and contraction certificates, measurable domain classification, executable uniform plan search and conditional eventual domain/reverse-root classification under tightening endpoints. Clamped rational midpoint root iteration with geometric error propagation and independent residual-based root enclosure.",
+      "remaining": "The guarded reference has an executable uniform-plan constructor on supplied fixed candidate boxes. It still requires valid whole-domain force, velocity, Jacobian, energy, spectral and derivative enclosures from the model. Existence of successful candidate boxes for arbitrary models, global coverage, branch-selection boundary events, almost-sure resolution of the full numerical transition, mixing, rounded-point invariance, efficient factorization and native correspondence remain open."
     },
     {
       "id": "optimization",

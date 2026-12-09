@@ -709,3 +709,48 @@ def identityBasis : Fin 1 → Fin 1 → RatInterval := fun _ _ => RatInterval.po
 #guard (guardedGeneratedPositionBox 16 1 0 1 0 1 f v jac jac plans admitted energyQ (box (1/2)) identityBasis (box 1) (fun _ => exhausted) (RatInterval.point (-1))).map (fun q => (q 0).lo) == some (1/2)
 #guard (guardedGeneratedPositionBox 16 1 0 1 0 1 f v jac jac plans admitted energyQ (box (1/2)) identityBasis (box 1) (fun _ => uncertain) (RatInterval.point (-1))).isNone
 end Round30RefreshSmoke
+
+namespace Round31BranchSmoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
+
+def box (lo hi : ℚ) (h : lo ≤ hi) : BoxVec 1 := fun _ => ⟨lo,hi,h⟩
+def point (x : ℚ) : BoxVec 1 := fun _ => RatInterval.point x
+def admitted : Phase (BoxVec 1) := (box (-1/4) (1/4) (by norm_num),box (-1/4) (1/4) (by norm_num))
+def kick : RootCandidate 1 := ⟨box (-1) 1 (by norm_num),0,3⟩
+def drift : RootCandidate 1 := ⟨box (-2) 2 (by norm_num),0,3⟩
+def plans : FixedBranchPlan 1 := ⟨kick,drift⟩
+def F : BoxVec 1 → BoxVec 1 → Option (BoxVec 1) := fun q _ => some q
+def V : BoxVec 1 → BoxVec 1 → Option (BoxVec 1) := fun _ r => some r
+def J : BoxJacobian 1 := fun _ _ _ => some (fun _ _ => RatInterval.point 0)
+#guard (uniformRootPlans 16 (1/2) F V J J admitted plans).isSome
+#guard (uniformRootPlans 16 (1/2) F V J J admitted ⟨⟨point 0,0,3⟩,drift⟩).isNone
+#guard (uniformRootPlans 16 (1/2) F V (fun _ _ _ => none) J admitted plans).isNone
+#guard (searchUniformBranch 16 (1/2) F V J J admitted [⟨⟨point 0,0,3⟩,drift⟩,plans]).map (fun c => (c.kick.domain 0).hi) == some 1
+#guard (searchUniformBranch 16 (1/2) F V J J admitted []).isNone
+#guard classifyPhaseDomain admitted (point 0,point 0) == some true
+#guard classifyPhaseDomain admitted (point (1/4),point (-1/4)) == some true
+#guard classifyPhaseDomain admitted (point 1,point 0) == some false
+#guard (classifyPhaseDomain admitted (box (1/4) 1 (by norm_num),point 0)).isNone
+#guard !(strictRootCheck ⟨point 0,point 0,fun _ _ => RatInterval.point 0,0,1⟩)
+#guard !(strictRootCheck ⟨kick.domain,point 0,fun _ _ => RatInterval.point 0,1,1⟩)
+#guard strictRootCheck ⟨kick.domain,point 0,fun _ _ => RatInterval.point 0,0,1⟩
+end Round31BranchSmoke
+
+namespace Round31ResidualSmoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC Round31BranchSmoke
+
+def affine : BoxVec 1 → Option (BoxVec 1) := fun x => some (fun i => ((x i).mul (RatInterval.point (1/2))).add (RatInterval.point (1/4)))
+def plan : RootPlan 1 := ⟨box (-2) 2 (by norm_num),box (-3/4) (5/4) (by norm_num),fun _ _ => RatInterval.point (1/2),1/2,2⟩
+#guard (clampRootPoint plan.domain (fun _ => 3)) 0 == 2
+#guard (clampRootPoint plan.domain (fun _ => -3)) 0 == -2
+#guard (midpointRootRun affine plan.domain 2 (fun _ => 0)).map (fun x => x 0) == some (3/8)
+#guard (residualRootRefine plan affine 2 (fun _ => 0)).map (fun x => ((x 0).lo,(x 0).hi)) == some (1/4,1/2)
+#guard (residualRootRefine {plan with contraction := 1} affine 2 (fun _ => 0)).isNone
+#guard (residualRootRefine plan (fun _ => none) 2 (fun _ => 0)).isNone
+end Round31ResidualSmoke
+
+namespace Round31ResolutionSmoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
+#guard firstResolved (fun n => if n ≥ 8 then some (n+1) else none) [2,4,8,16] == some (8,9)
+#guard (firstResolved (fun _ => (none : Option Nat)) [2,4,8,16]).isNone
+end Round31ResolutionSmoke
