@@ -79,7 +79,9 @@ import AxiomInfer.Optimization.CertifiedRun
 import AxiomInfer.Optimization.Descent
 import AxiomInfer.Optimization.DiagonalConvergence
 import AxiomInfer.Optimization.LBFGS
+import AxiomInfer.Optimization.NewtonCG
 import AxiomInfer.Optimization.NumericalSearch
+import AxiomInfer.Optimization.TrustConvergence
 import AxiomInfer.Optimization.TrustRegion
 import AxiomInfer.Probability.Categorical
 import AxiomInfer.Probability.Continuous

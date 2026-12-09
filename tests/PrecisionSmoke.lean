@@ -453,3 +453,34 @@ def init : Phase (BoxVec 1) := (fun _ => RatInterval.point 1,fun _ => RatInterva
 #guard (denseMomentumBox (d := 0) 8 0 1 0 (fun _ _ => RatInterval.point 1) (fun _ => RatInterval.point 1) (fun _ => [])).map Option.isSome == some true
 #guard (denseMomentumBox (d := 1) 8 0 1 0 (fun _ _ => RatInterval.point 1) (fun _ => RatInterval.point 1) (fun _ => [])).map Option.isNone == some true
 end Round13Smoke
+
+-- Round 14
+namespace Round14Smoke
+open AxiomInfer.Optimization AxiomInfer.Numerics
+
+def g : QPoint 1 := fun _ => -2
+def h : QPoint 1 → QPoint 1 := fun x i => 2*x i
+def nh : QPoint 1 → QPoint 1 := fun x i => -x i
+#guard (cgRun 2 0 20 g h 3 (cgInit g)).state.step 0 == 1
+#guard match cgRun 2 0 20 g h 3 (cgInit g) with | .converged _ => true | _ => false
+#guard match cgRun 1 0 20 g nh 3 (cgInit g) with | .negativeCurvature _ => true | _ => false
+#guard squaredNormQ (cgRun 1 0 20 g nh 3 (cgInit g)).state.step ≤ 1
+#guard quadraticModel g nh (cgRun 1 0 20 g nh 3 (cgInit g)).state.step < 0
+#guard match cgRun 0 0 20 g h 3 (cgInit g) with | .unresolved _ => true | _ => false
+#guard match cgRun 2 0 20 g h 0 (cgInit g) with | .unresolved _ => true | _ => false
+#guard (safeCauchyStep 2 2 g) 0 == 2/3
+#guard squaredNormQ (safeCauchyStep 1 2 g) ≤ 1
+
+def objective (x : QPoint 1) : RatInterval := RatInterval.point ((x 0-1)^2)
+def gradient (x : QPoint 1) : IVec 1 := fun i => RatInterval.point (2*(x i-1))
+def predicted (x s : QPoint 1) : RatInterval := RatInterval.point (-(2*(x 0-1)*s 0+(s 0)^2))
+#guard match trustNewtonStep 16 20 4 2 0 (1/2) (1/8) 2 objective gradient predicted (fun _ => h) (fun _ => 0) with
+  | .progress x => x 0 == 1
+  | _ => false
+#guard match trustNewtonStep 16 20 4 2 0 (1/2) (1/8) 2 objective gradient predicted (fun _ => h) (fun _ => 1) with
+  | .stationary => true
+  | _ => false
+#guard match trustNewtonStep 16 20 4 2 0 (1/2) 100 2 objective gradient predicted (fun _ => h) (fun _ => 0) with
+  | .unresolved => true
+  | _ => false
+end Round14Smoke

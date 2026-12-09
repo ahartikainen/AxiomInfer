@@ -3524,6 +3524,102 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.Optimization.dot_q_self",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.dot_q_self_nonneg",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.dot_q_add_right",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.dot_q_scale_right",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.dot_q_comm",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.hvp_q_add",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.hvp_q_scale",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.hvp_q_symmetric",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.quadratic_ray_exact",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.feasible_ray_bounds",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.boundary_cap_positive",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.finish_cg_trial_safe",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.finish_cg_trial_not_converged",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.cg_iteration_safe",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.cg_converged_residual",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.cg_run_safe",
+      "source": "AxiomInfer/Optimization/NewtonCG.lean",
+      "source_sha256": "0e1657046a680c9130f7753ae569696865fe4d431bd3f54a95bd40a2a497d989",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.Optimization.armijo_threshold_sound",
       "source": "AxiomInfer/Optimization/NumericalSearch.lean",
       "source_sha256": "6008ab3df42b4220277b3467d9f8cec7aa1ffb0b065dd1bb76737c0cc23a70ff",
@@ -3569,6 +3665,84 @@
       "theorem": "AxiomInfer.Optimization.descent_budget",
       "source": "AxiomInfer/Optimization/NumericalSearch.lean",
       "source_sha256": "6008ab3df42b4220277b3467d9f8cec7aa1ffb0b065dd1bb76737c0cc23a70ff",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.squared_norm_scale",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.safe_cauchy_scale_positive",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.safe_cauchy_scaled_curvature",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.safe_cauchy_feasible",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.cauchy_model_decrease_bounds",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.cauchy_exact_acceptance",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.quantitative_trust_sound",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.quantitative_search_member",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.trust_newton_progress",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.sufficient_decrease_budget",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.sufficient_decrease_stationarity",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.trust_newton_stationary",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.trust_newton_run_stationarity",
+      "source": "AxiomInfer/Optimization/TrustConvergence.lean",
+      "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
       "status": "authored_unchecked"
     },
     {

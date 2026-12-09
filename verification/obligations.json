@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts",
+  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts; round14_scoped_contracts",
   "obligations": [
     {
       "id": "P01",
@@ -851,9 +851,38 @@
         "AxiomInfer.Optimization.predicted_box_sound",
         "AxiomInfer.Optimization.trust_certificate_sound",
         "AxiomInfer.Optimization.trust_search_member",
-        "AxiomInfer.Optimization.trust_search_descent"
+        "AxiomInfer.Optimization.trust_search_descent",
+        "AxiomInfer.Optimization.dot_q_self",
+        "AxiomInfer.Optimization.dot_q_self_nonneg",
+        "AxiomInfer.Optimization.dot_q_add_right",
+        "AxiomInfer.Optimization.dot_q_scale_right",
+        "AxiomInfer.Optimization.dot_q_comm",
+        "AxiomInfer.Optimization.hvp_q_add",
+        "AxiomInfer.Optimization.hvp_q_scale",
+        "AxiomInfer.Optimization.hvp_q_symmetric",
+        "AxiomInfer.Optimization.quadratic_ray_exact",
+        "AxiomInfer.Optimization.feasible_ray_bounds",
+        "AxiomInfer.Optimization.boundary_cap_positive",
+        "AxiomInfer.Optimization.finish_cg_trial_safe",
+        "AxiomInfer.Optimization.finish_cg_trial_not_converged",
+        "AxiomInfer.Optimization.cg_iteration_safe",
+        "AxiomInfer.Optimization.cg_converged_residual",
+        "AxiomInfer.Optimization.cg_run_safe",
+        "AxiomInfer.Optimization.squared_norm_scale",
+        "AxiomInfer.Optimization.safe_cauchy_scale_positive",
+        "AxiomInfer.Optimization.safe_cauchy_scaled_curvature",
+        "AxiomInfer.Optimization.safe_cauchy_feasible",
+        "AxiomInfer.Optimization.cauchy_model_decrease_bounds",
+        "AxiomInfer.Optimization.cauchy_exact_acceptance",
+        "AxiomInfer.Optimization.quantitative_trust_sound",
+        "AxiomInfer.Optimization.quantitative_search_member",
+        "AxiomInfer.Optimization.trust_newton_progress",
+        "AxiomInfer.Optimization.sufficient_decrease_budget",
+        "AxiomInfer.Optimization.sufficient_decrease_stationarity",
+        "AxiomInfer.Optimization.trust_newton_stationary",
+        "AxiomInfer.Optimization.trust_newton_run_stationarity"
       ],
-      "remaining": "Cauchy-ray exact maximization with negative curvature and executable candidate trust-radius and objective-decrease certificate. Truncated Newton-CG candidate generation and convergence remain."
+      "remaining": "Bounded truncated CG candidate generation, feasibility and nonincrease, certified true objective descent and finite accepted-run stationarity proved. General guaranteed progress, radius adaptation, full subproblem optimum and automatic numerical oracle discharge remain."
     },
     {
       "id": "V01",
