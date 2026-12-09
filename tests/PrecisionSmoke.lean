@@ -656,3 +656,56 @@ def wide : IVec 1 := fun _ => {lo := -4,hi := 4,ordered := by norm_num}
 #guard (exactRescue 1 (1/2) (fun i : Fin 2 => RatInterval.point (if i = 0 then 1/1000000 else 0)) (fun _ => 0)).map (fun t => (t 0,t 1)) == some (-1/2000000,0)
 #guard (exactRescue 1 2 (grad init.position) init.position).isNone
 end Round29OptSmoke
+
+namespace Round30GuardedSmoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
+
+def box (x : ℚ) : BoxVec 1 := fun _ => RatInterval.point x
+def candidate : RootCandidate 1 := ⟨fun _ => {lo := -2, hi := 2, ordered := by norm_num},0,2⟩
+def plans : FixedBranchPlan 1 := ⟨candidate,candidate⟩
+def f : BoxVec 1 → BoxVec 1 → Option (BoxVec 1) := fun q _ => some q
+def v : BoxVec 1 → BoxVec 1 → Option (BoxVec 1) := fun _ r => some r
+def jac : BoxJacobian 1 := fun _ _ _ => some (fun _ _ => RatInterval.point 0)
+def admitted : Phase (BoxVec 1) → Option Bool := fun _ => some true
+def input : Phase (BoxVec 1) := (box (1/2),box (1/2))
+def unpack (a : Phase (BoxVec 1)) := ((a.1 0).lo,(a.1 0).hi,(a.2 0).lo,(a.2 0).hi)
+def energyQ (a : Phase (BoxVec 1)) : RatInterval := a.1 0
+#guard (fixedBranchStep 16 1 f v jac jac plans input).map (fun r => ((r.1 0).lo,unpack r.2)) == some (1/4,(3/4,3/4,-1/8,-1/8))
+#guard (reversibleBoxStep 16 1 f v jac jac plans admitted input).map unpack == some (3/4,3/4,-1/8,-1/8)
+#guard (reversibleBoxRun 16 1 f v jac jac plans admitted 2 input).map unpack == some (1/4,1/4,-5/8,-5/8)
+#guard (reversibleBoxStep 16 1 f v jac jac plans (fun _ => none) input).isNone
+#guard (reversibleBoxStep 16 1 f v jac jac plans (fun a => some (decide ((a.1 0).hi ≤ 1/2))) input).isNone
+#guard (reversibleBoxStep 16 1 f v (fun _ _ _ => none) jac plans admitted input).isNone
+#guard (guardedBoxTransition 16 1 1 f v jac jac plans admitted energyQ input (RatInterval.point (-1))).map unpack == some (3/4,3/4,1/8,1/8)
+#guard (guardedBoxTransition 16 1 1 f v jac jac plans admitted energyQ input (RatInterval.point 0)).map unpack == some (1/2,1/2,1/2,1/2)
+#guard (guardedBoxTransition 16 1 1 f v jac jac plans admitted energyQ input {lo := -1,hi := 0,ordered := by norm_num}).isNone
+#guard (guardedBoxTransition 16 1 1 f v jac jac plans (fun _ => some false) energyQ input (RatInterval.point (-1))).map unpack == some (1/2,1/2,1/2,1/2)
+#guard (guardedBoxTransition 16 1 1 f v jac jac plans (fun _ => none) energyQ input (RatInterval.point (-1))).isNone
+#guard (guardedBoxTransition 16 0 1 f v jac jac plans (fun _ => some false) energyQ input (RatInterval.point (-1))).map unpack == some (1/2,1/2,-1/2,-1/2)
+end Round30GuardedSmoke
+
+namespace Round30ExclusionSmoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC Round30GuardedSmoke
+
+def restricted : Phase (BoxVec 1) → Option Bool := fun a =>
+  if (a.1 0).hi ≤ 1/2 then some true else if 1/2 < (a.1 0).lo then some false else none
+#guard guardExclusion 16 1 1 f v jac jac plans restricted input
+#guard guardExclusion 16 2 1 f v jac jac plans restricted input
+#guard !(guardExclusion 16 1 1 f v jac jac plans admitted input)
+#guard !(guardExclusion 16 1 1 f v (fun _ _ _ => none) jac plans admitted input)
+#guard !(guardExclusion 16 1 1 f v jac jac plans (fun _ => none) input)
+#guard (guardedBoxWithExclusion 16 1 1 f v jac jac plans restricted energyQ input (RatInterval.point (-1))).map unpack == some (1/2,1/2,1/2,1/2)
+#guard (guardedBoxWithExclusion 16 1 1 f v jac jac plans admitted energyQ input {lo := -1,hi := 0,ordered := by norm_num}).isNone
+#guard boxesSeparated (box 1) (box 2)
+#guard !(boxesSeparated (box 1) (box 1))
+end Round30ExclusionSmoke
+
+namespace Round30RefreshSmoke
+open AxiomInfer.Probability AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC Round30GuardedSmoke
+
+def exhausted : List (GaussianDraw RatInterval) := [⟨false,RatInterval.point 1,RatInterval.point 1⟩]
+def uncertain : List (GaussianDraw RatInterval) := [⟨false,RatInterval.point 1,{lo := 1/2,hi := 1,ordered := by norm_num}⟩]
+def identityBasis : Fin 1 → Fin 1 → RatInterval := fun _ _ => RatInterval.point 1
+#guard (guardedGeneratedPositionBox 16 1 0 1 0 1 f v jac jac plans admitted energyQ (box (1/2)) identityBasis (box 1) (fun _ => exhausted) (RatInterval.point (-1))).map (fun q => (q 0).lo) == some (1/2)
+#guard (guardedGeneratedPositionBox 16 1 0 1 0 1 f v jac jac plans admitted energyQ (box (1/2)) identityBasis (box 1) (fun _ => uncertain) (RatInterval.point (-1))).isNone
+end Round30RefreshSmoke
