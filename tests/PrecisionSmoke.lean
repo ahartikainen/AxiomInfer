@@ -404,3 +404,25 @@ def uncertainTrial11 : List (GaussianDraw RatInterval) := [⟨false,point 1,ri (
   (fun _ => point 7) (fun _ => point 1) (fun _ => acceptedTrial11 false) (point 0)).isNone
 #guard (generatedPositionBox (d := 1) 8 0 0 1 0 (fun _ _ => point 0) (fun _ _ => point 0) (fun _ => point 0)
   (fun _ => point 7) (fun _ => point 1) (fun _ => acceptedTrial11 false) (point 1)).map (fun q => endpoints (q 0)) == some (7,7)
+
+-- Round 12
+namespace Round12Smoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics
+
+def basis : RatMat 2 := Matrix.of fun i j => if i = j then 3/5 else if i = 0 then -4/5 else 4/5
+def vals : Fin 2 → ℚ := fun i => if i = 0 then 2 else -3
+def mat : RatMat 2 := basis * Matrix.diagonal vals * basis.transpose
+#guard rationalSpectralCheck mat basis vals
+#guard !(rationalSpectralCheck mat (1 : RatMat 2) vals)
+#guard rationalSpectralCheck (2 • (1 : RatMat 2)) basis (fun _ => 2)
+#guard !(rationalSpectralCheck mat basis (fun _ => 0))
+#guard coarseSoftAbsDD.lo == -1
+#guard coarseSoftAbsDD.hi == 1
+
+def idBox : BoxMat 2 := fun i j => RatInterval.point (if i = j then 1 else 0)
+def eBox : BoxMat 2 := fun i j => RatInterval.point (if i = j then 2 else -3)
+#guard (boxSpectralDifferential 16 idBox (fun _ _ => RatInterval.point 1) eBox 0 1).lo == -3
+#guard (boxSpectralDifferential 16 idBox (fun _ _ => RatInterval.point 1) eBox 1 1).hi == 2
+#guard (boxSpectralDifferential 16 idBox (fun _ _ => coarseSoftAbsDD) eBox 0 1).lo == -3
+#guard (boxSpectralDifferential 16 idBox (fun _ _ => coarseSoftAbsDD) eBox 0 1).hi == 3
+end Round12Smoke

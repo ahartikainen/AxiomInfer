@@ -2168,6 +2168,252 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.spectral_mixed_left",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_mixed_right",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_mixed_difference",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.scalar_divdiff_mul",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_increment",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.mixed_zero_reflects",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_function_basis_independent",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_basis_independent",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.cast_mat_mul",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.cast_mat_transpose",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.cast_mat_one",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.cast_mat_diagonal",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.rational_spectral_check_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+      "source_sha256": "cd9d971855cf75b60e4fab41dd5ca929f9727ff5dcb55f662fb533d762cb79cc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.hermitian_spectral_witness",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralDifferentiability.lean",
+      "source_sha256": "1d839c43e1b395f535057b4c300cb4fb0b2f6de483bd11a6eb8accc4622d6b68",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_function_witness",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralDifferentiability.lean",
+      "source_sha256": "1d839c43e1b395f535057b4c300cb4fb0b2f6de483bd11a6eb8accc4622d6b68",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.scalar_divdiff_continuous",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralDifferentiability.lean",
+      "source_sha256": "1d839c43e1b395f535057b4c300cb4fb0b2f6de483bd11a6eb8accc4622d6b68",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.finite_small_parameter",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralDifferentiability.lean",
+      "source_sha256": "1d839c43e1b395f535057b4c300cb4fb0b2f6de483bd11a6eb8accc4622d6b68",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.finite_large_parameter",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralDifferentiability.lean",
+      "source_sha256": "1d839c43e1b395f535057b4c300cb4fb0b2f6de483bd11a6eb8accc4622d6b68",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_dd_near",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralDifferentiability.lean",
+      "source_sha256": "1d839c43e1b395f535057b4c300cb4fb0b2f6de483bd11a6eb8accc4622d6b68",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_dd_bounded",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralDifferentiability.lean",
+      "source_sha256": "1d839c43e1b395f535057b4c300cb4fb0b2f6de483bd11a6eb8accc4622d6b68",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.symmetric_spectral_hasFDerivWithinAt",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralDifferentiability.lean",
+      "source_sha256": "1d839c43e1b395f535057b4c300cb4fb0b2f6de483bd11a6eb8accc4622d6b68",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_symmetric_hasFDerivWithinAt",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralDifferentiability.lean",
+      "source_sha256": "1d839c43e1b395f535057b4c300cb4fb0b2f6de483bd11a6eb8accc4622d6b68",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.orthogonal_entry_abs",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+      "source_sha256": "3a5b11c8a4c566a55e06ef886de7ebc93ed09a61f673c4f6540fff65b81b19c5",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.mat_mul_abs_bound",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+      "source_sha256": "3a5b11c8a4c566a55e06ef886de7ebc93ed09a61f673c4f6540fff65b81b19c5",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.mixed_norm_bound",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+      "source_sha256": "3a5b11c8a4c566a55e06ef886de7ebc93ed09a61f673c4f6540fff65b81b19c5",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.mixed_recover",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+      "source_sha256": "3a5b11c8a4c566a55e06ef886de7ebc93ed09a61f673c4f6540fff65b81b19c5",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.mixed_norm_recover",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+      "source_sha256": "3a5b11c8a4c566a55e06ef886de7ebc93ed09a61f673c4f6540fff65b81b19c5",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_value_bound",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+      "source_sha256": "3a5b11c8a4c566a55e06ef886de7ebc93ed09a61f673c4f6540fff65b81b19c5",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_diff_apply",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+      "source_sha256": "3a5b11c8a4c566a55e06ef886de7ebc93ed09a61f673c4f6540fff65b81b19c5",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_remainder_entry",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+      "source_sha256": "3a5b11c8a4c566a55e06ef886de7ebc93ed09a61f673c4f6540fff65b81b19c5",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.spectral_remainder_bound",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+      "source_sha256": "3a5b11c8a4c566a55e06ef886de7ebc93ed09a61f673c4f6540fff65b81b19c5",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_deriv_odd",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean",
+      "source_sha256": "5f416012781fc04b25bc5e026d779a56d704d2921c856aff8ce19f3c6c39078d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_positive_deriv_bounds",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean",
+      "source_sha256": "5f416012781fc04b25bc5e026d779a56d704d2921c856aff8ce19f3c6c39078d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_deriv_abs_le_one",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean",
+      "source_sha256": "5f416012781fc04b25bc5e026d779a56d704d2921c856aff8ce19f3c6c39078d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_lipschitz",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean",
+      "source_sha256": "5f416012781fc04b25bc5e026d779a56d704d2921c856aff8ce19f3c6c39078d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_dd_abs_le_one",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean",
+      "source_sha256": "5f416012781fc04b25bc5e026d779a56d704d2921c856aff8ce19f3c6c39078d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_matrix_lipschitz",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean",
+      "source_sha256": "5f416012781fc04b25bc5e026d779a56d704d2921c856aff8ce19f3c6c39078d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.box_mat_mul_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean",
+      "source_sha256": "5f416012781fc04b25bc5e026d779a56d704d2921c856aff8ce19f3c6c39078d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.box_spectral_differential_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean",
+      "source_sha256": "5f416012781fc04b25bc5e026d779a56d704d2921c856aff8ce19f3c6c39078d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coarse_softabs_dd_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean",
+      "source_sha256": "5f416012781fc04b25bc5e026d779a56d704d2921c856aff8ce19f3c6c39078d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_backward_error",
+      "source": "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean",
+      "source_sha256": "5f416012781fc04b25bc5e026d779a56d704d2921c856aff8ce19f3c6c39078d",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.dot_scale_left",
       "source": "AxiomInfer/MCMC/RMHMC/Symplectic.lean",
       "source_sha256": "b3e30b19b7db5d61adb8447e58192e0f4d4b75b6dba0d2995d6d39045465411a",

@@ -50,6 +50,10 @@ import AxiomInfer.MCMC.RMHMC.SoftAbsDerivative
 import AxiomInfer.MCMC.RMHMC.SoftAbsSmooth
 import AxiomInfer.MCMC.RMHMC.Specification
 import AxiomInfer.MCMC.RMHMC.Spectral
+import AxiomInfer.MCMC.RMHMC.SpectralCertificate
+import AxiomInfer.MCMC.RMHMC.SpectralDifferentiability
+import AxiomInfer.MCMC.RMHMC.SpectralFrechet
+import AxiomInfer.MCMC.RMHMC.SpectralNumericalDerivative
 import AxiomInfer.MCMC.RMHMC.Symplectic
 import AxiomInfer.MCMC.RMHMC.VectorResidual
 import AxiomInfer.MCMC.RMHMC.Volume
