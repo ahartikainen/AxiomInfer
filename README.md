@@ -77,3 +77,5 @@ reference; HMC interval outputs enclose the ideal phase state under certified
 oracle contracts. See the precise scope and limits in the level inventory.
 The high-level NUTS, SoftAbs RMHMC, optimization, VI and SMC algorithms still
 have incomplete full-algorithm obligations. The native L4 registry is empty.
+
+Round 6 scoped numerical algorithm contracts and their limitations: [docs/round6.md](docs/round6.md).

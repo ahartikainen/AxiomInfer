@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_integer_grid_and_word64; exact_diagonal_hmc_and_symplecticity; integer_categorical; softabs_spd",
+  "proof_status": "scoped_L3_elementary_global_finite_quadratic_hmc_ordered_tree_vector_residual_lbfgs_particle_vi; full_algorithm_obligations_open",
   "obligations": [
     {
       "id": "P01",
@@ -61,9 +61,13 @@
         "AxiomInfer.HMC.cached_box_integrate_valid",
         "AxiomInfer.HMC.cached_box_integrate_eq",
         "AxiomInfer.HMC.cached_box_integrate_sound",
-        "AxiomInfer.HMC.cached_box_count"
+        "AxiomInfer.HMC.cached_box_count",
+        "AxiomInfer.HMC.quadratic_energy_oracle",
+        "AxiomInfer.HMC.quadratic_box_step_sound",
+        "AxiomInfer.HMC.phase_midpoint_error",
+        "AxiomInfer.HMC.quadratic_point_step_error"
       ],
-      "remaining": "Exact diagonal HMC and successful fixed-length interval phase transition enclosures proven. Dense SPD momentum and executable Gaussian/log-uniform law, complete target/AD/energy oracle, and actual rounded transition invariant law remain open."
+      "remaining": "Diagonal Gaussian law and exact phase kernel proved; rational quadratic update point-error certificate proved for supplied phase/uniform. Gaussian RNG and dense mass still open."
     },
     {
       "id": "H03",
@@ -98,9 +102,13 @@
         "AxiomInfer.HMC.cached_box_integrate_valid",
         "AxiomInfer.HMC.cached_box_integrate_eq",
         "AxiomInfer.HMC.cached_box_integrate_sound",
-        "AxiomInfer.HMC.cached_box_count"
+        "AxiomInfer.HMC.cached_box_count",
+        "AxiomInfer.HMC.quadratic_energy_oracle",
+        "AxiomInfer.HMC.quadratic_box_step_sound",
+        "AxiomInfer.HMC.phase_midpoint_error",
+        "AxiomInfer.HMC.quadratic_point_step_error"
       ],
-      "remaining": "Existing real symplectic and defect bounds plus executable interval leapfrog and cached/uncached numerical equality; actual IEEE and oracle enclosure/precision termination and Hamiltonian flow truncation error still open."
+      "remaining": "Exact symplectic derivative and trajectory caching; interval trajectory and concrete quadratic update checked. General model derivatives and global integration/rounded transition guarantees open."
     },
     {
       "id": "H04",
@@ -124,9 +132,23 @@
         "AxiomInfer.NUTS.continue_decision_sound",
         "AxiomInfer.NUTS.box_uturn_stop_sound",
         "AxiomInfer.NUTS.box_uturn_continue_sound",
-        "AxiomInfer.NUTS.merge_rank_eq_flat"
+        "AxiomInfer.NUTS.merge_rank_eq_flat",
+        "AxiomInfer.NUTS.advance_add",
+        "AxiomInfer.NUTS.orbit_add",
+        "AxiomInfer.NUTS.advance_step",
+        "AxiomInfer.NUTS.build_tree_first",
+        "AxiomInfer.NUTS.build_tree_after_last",
+        "AxiomInfer.NUTS.build_tree_flatten",
+        "AxiomInfer.NUTS.orbit_length",
+        "AxiomInfer.NUTS.build_tree_count",
+        "AxiomInfer.NUTS.tree_rel_last",
+        "AxiomInfer.NUTS.tree_rel_first",
+        "AxiomInfer.NUTS.build_tree_rel",
+        "AxiomInfer.NUTS.branch_check_continue",
+        "AxiomInfer.NUTS.branch_checks_refine",
+        "AxiomInfer.NUTS.box_tree_refines"
       ],
-      "remaining": "Certified local U-turn signs, refinement outcome and exact integer rank merge. Complete recursive tree, direction choices, cross-subtree tests, divergence and budget rule still open."
+      "remaining": "Fixed-depth ordered tree and branch continuation contracts checked; dynamic direction/expansion, cross-subtree checks, divergence/budget policy still open."
     },
     {
       "id": "N02",
@@ -141,9 +163,23 @@
         "AxiomInfer.NUTS.continue_decision_sound",
         "AxiomInfer.NUTS.box_uturn_stop_sound",
         "AxiomInfer.NUTS.box_uturn_continue_sound",
-        "AxiomInfer.NUTS.merge_rank_eq_flat"
+        "AxiomInfer.NUTS.merge_rank_eq_flat",
+        "AxiomInfer.NUTS.advance_add",
+        "AxiomInfer.NUTS.orbit_add",
+        "AxiomInfer.NUTS.advance_step",
+        "AxiomInfer.NUTS.build_tree_first",
+        "AxiomInfer.NUTS.build_tree_after_last",
+        "AxiomInfer.NUTS.build_tree_flatten",
+        "AxiomInfer.NUTS.orbit_length",
+        "AxiomInfer.NUTS.build_tree_count",
+        "AxiomInfer.NUTS.tree_rel_last",
+        "AxiomInfer.NUTS.tree_rel_first",
+        "AxiomInfer.NUTS.build_tree_rel",
+        "AxiomInfer.NUTS.branch_check_continue",
+        "AxiomInfer.NUTS.branch_checks_refine",
+        "AxiomInfer.NUTS.box_tree_refines"
       ],
-      "remaining": "Integer subtree rank merge equals flat selection; this does not establish dynamic tree selection probabilities for continuous weights or stopping/truncation invariance."
+      "remaining": "Subtree leaf enumeration and integer selection checked; complete dynamic trajectory candidate law and invariance open."
     },
     {
       "id": "R01",
@@ -184,9 +220,20 @@
         "AxiomInfer.RMHMC.contraction_fixed_point_unique",
         "AxiomInfer.RMHMC.residual_radius_nonneg",
         "AxiomInfer.RMHMC.residual_radius_sound",
-        "AxiomInfer.RMHMC.root_enclosure_sound"
+        "AxiomInfer.RMHMC.root_enclosure_sound",
+        "AxiomInfer.RMHMC.generalized_reverse_kick",
+        "AxiomInfer.RMHMC.generalized_reverse_drift",
+        "AxiomInfer.RMHMC.generalized_inverse",
+        "AxiomInfer.RMHMC.generalized_flip_kick",
+        "AxiomInfer.RMHMC.generalized_flip_drift",
+        "AxiomInfer.RMHMC.generalized_flip_step",
+        "AxiomInfer.RMHMC.generalized_proposal_involutive",
+        "AxiomInfer.RMHMC.vector_residual_nonneg",
+        "AxiomInfer.RMHMC.vector_residual_sound",
+        "AxiomInfer.RMHMC.vector_root_exists_unique",
+        "AxiomInfer.RMHMC.vector_root_box_sound"
       ],
-      "remaining": "Scalar contraction uniqueness and residual bound given an existing root. Vector implicit existence, branch uniqueness, reversibility, volume preservation and actual RMHMC kernel remain open."
+      "remaining": "Exact generalized inverse and involution under unique roots/parity; globally contracting vector residual certificate. SoftAbs-specific roots, volume preservation and MH kernel open."
     },
     {
       "id": "R04",
@@ -205,9 +252,13 @@
         "AxiomInfer.RMHMC.contraction_fixed_point_unique",
         "AxiomInfer.RMHMC.residual_radius_nonneg",
         "AxiomInfer.RMHMC.residual_radius_sound",
-        "AxiomInfer.RMHMC.root_enclosure_sound"
+        "AxiomInfer.RMHMC.root_enclosure_sound",
+        "AxiomInfer.RMHMC.vector_residual_nonneg",
+        "AxiomInfer.RMHMC.vector_residual_sound",
+        "AxiomInfer.RMHMC.vector_root_exists_unique",
+        "AxiomInfer.RMHMC.vector_root_box_sound"
       ],
-      "remaining": "Scalar SoftAbs and fixed-point residual enclosures. Certified eigensolver/metric/logdet, vector implicit numerical solution and approximate transition law still open."
+      "remaining": "Scalar SoftAbs and vector residual enclosures; actual approximate integrator and kernel validity open."
     },
     {
       "id": "O01",
@@ -222,9 +273,17 @@
         "AxiomInfer.Optimization.search_armijo_member",
         "AxiomInfer.Optimization.search_armijo_descent",
         "AxiomInfer.Optimization.descent_telescopes",
-        "AxiomInfer.Optimization.descent_budget"
+        "AxiomInfer.Optimization.descent_budget",
+        "AxiomInfer.Optimization.point_boxes_sound",
+        "AxiomInfer.Optimization.stationary_sound",
+        "AxiomInfer.Optimization.search_point_descent",
+        "AxiomInfer.Optimization.remember_pair_bounded",
+        "AxiomInfer.Optimization.curvature_certificate",
+        "AxiomInfer.Optimization.lbfgs_step_descent",
+        "AxiomInfer.Optimization.lbfgs_step_stationary",
+        "AxiomInfer.Optimization.run_steps_nonincrease"
       ],
-      "remaining": "Executable finite candidate Armijo search with strict descent and telescoping budget. Actual gradient direction/model oracle, search completeness and full convergence under explicit conditions remain open."
+      "remaining": "Bounded certified descent and stationarity checked in L-BFGS iteration; full gradient descent and asymptotic convergence open."
     },
     {
       "id": "O02",
@@ -245,9 +304,17 @@
         "AxiomInfer.Optimization.lbfgs_positive",
         "AxiomInfer.Optimization.box_axpy_sound",
         "AxiomInfer.Optimization.box_sub_axpy_sound",
-        "AxiomInfer.Optimization.box_lbfgs_sound"
+        "AxiomInfer.Optimization.box_lbfgs_sound",
+        "AxiomInfer.Optimization.point_boxes_sound",
+        "AxiomInfer.Optimization.stationary_sound",
+        "AxiomInfer.Optimization.search_point_descent",
+        "AxiomInfer.Optimization.remember_pair_bounded",
+        "AxiomInfer.Optimization.curvature_certificate",
+        "AxiomInfer.Optimization.lbfgs_step_descent",
+        "AxiomInfer.Optimization.lbfgs_step_stationary",
+        "AxiomInfer.Optimization.run_steps_nonincrease"
       ],
-      "remaining": "Executable interval inverse-Hessian recursion and positive quadratic form; full L-BFGS update/history, two-loop cost/convergence and stopping policy remain open."
+      "remaining": "Bounded L-BFGS iteration and history update checked with objective/gradient contracts. Global convergence and actual derivative binding open."
     },
     {
       "id": "O03",
@@ -268,9 +335,15 @@
         "AxiomInfer.Variational.box_affine_sound",
         "AxiomInfer.Variational.box_mean_field_sound",
         "AxiomInfer.Variational.box_mean_sound",
-        "AxiomInfer.Variational.box_mean_empty"
+        "AxiomInfer.Variational.box_mean_empty",
+        "AxiomInfer.Variational.mean_field_path_derivative",
+        "AxiomInfer.Variational.mean_field_sample_derivative",
+        "AxiomInfer.Variational.factor_entry_derivative",
+        "AxiomInfer.Variational.full_rank_path_derivative",
+        "AxiomInfer.Variational.full_rank_sample_derivative",
+        "AxiomInfer.Variational.sample_average_derivative"
       ],
-      "remaining": "Executable mean-field/full-rank affine transform and sample mean enclosures. Gaussian pushforward measure, entropy and interchange of differentiation/integration remain open."
+      "remaining": "Fixed-noise pathwise derivatives checked; measure-level Gaussian transform, entropy and expectation differentiation open."
     },
     {
       "id": "V02",
@@ -286,9 +359,20 @@
         "AxiomInfer.Variational.box_affine_sound",
         "AxiomInfer.Variational.box_mean_field_sound",
         "AxiomInfer.Variational.box_mean_sound",
-        "AxiomInfer.Variational.box_mean_empty"
+        "AxiomInfer.Variational.box_mean_empty",
+        "AxiomInfer.Variational.scale_boxes_sound",
+        "AxiomInfer.Variational.log_scale_gradient_sound",
+        "AxiomInfer.Variational.mean_field_gradient_box_sound",
+        "AxiomInfer.Variational.lower_gradient_box_sound",
+        "AxiomInfer.Variational.ascent_box_sound",
+        "AxiomInfer.Variational.mean_field_path_derivative",
+        "AxiomInfer.Variational.mean_field_sample_derivative",
+        "AxiomInfer.Variational.factor_entry_derivative",
+        "AxiomInfer.Variational.full_rank_path_derivative",
+        "AxiomInfer.Variational.full_rank_sample_derivative",
+        "AxiomInfer.Variational.sample_average_derivative"
       ],
-      "remaining": "Certified numerical affine and Monte Carlo average subroutines, not the ADVI stochastic optimizer or approximation error."
+      "remaining": "Numerical mean-field gradient and ascent enclosure; full-rank strict-lower gradient component. Stochastic iteration, full rank complete numerical update, bias and convergence open."
     },
     {
       "id": "S01",
@@ -313,9 +397,17 @@
         "AxiomInfer.SMC.resample_word_count",
         "AxiomInfer.SMC.resample_batch_length",
         "AxiomInfer.SMC.resample_batch_sound",
-        "AxiomInfer.SMC.normalized_box_sound"
+        "AxiomInfer.SMC.normalized_box_sound",
+        "AxiomInfer.SMC.offspring_total",
+        "AxiomInfer.SMC.offspring_preimage",
+        "AxiomInfer.SMC.offspring_count",
+        "AxiomInfer.SMC.offspring_mass_eq",
+        "AxiomInfer.SMC.empirical_weighted_sum",
+        "AxiomInfer.SMC.particle_factor_mass",
+        "AxiomInfer.SMC.particle_batch_total",
+        "AxiomInfer.SMC.particle_batch_refines"
       ],
-      "remaining": "Exact finite source-word offspring counts and batch validity. Full continuous weights, fresh independent retry generator, and actual categorical variate law remain open."
+      "remaining": "Exact rank-pair offspring count and simultaneous finite-state update checked; PRNG law, other resampling and noninteger weights open."
     },
     {
       "id": "S02",
@@ -331,9 +423,17 @@
         "AxiomInfer.SMC.fk_step_total",
         "AxiomInfer.SMC.fk_conditional_mean",
         "AxiomInfer.SMC.fk_history_step",
-        "AxiomInfer.SMC.fk_evidence_step"
+        "AxiomInfer.SMC.fk_evidence_step",
+        "AxiomInfer.SMC.offspring_total",
+        "AxiomInfer.SMC.offspring_preimage",
+        "AxiomInfer.SMC.offspring_count",
+        "AxiomInfer.SMC.offspring_mass_eq",
+        "AxiomInfer.SMC.empirical_weighted_sum",
+        "AxiomInfer.SMC.particle_factor_mass",
+        "AxiomInfer.SMC.particle_batch_total",
+        "AxiomInfer.SMC.particle_batch_refines"
       ],
-      "remaining": "One-step finite-history conditional Feynman-Kac propagation and evidence identity. Full algorithm conditional law construction, multi-step proof, continuous kernels and convergence remain open."
+      "remaining": "One-stage finite-state evidence-factor identity tied to actual rank pairs; full multistage estimator, annealing/filter and continuous process proof open."
     },
     {
       "id": "S03",
@@ -359,9 +459,17 @@
         "AxiomInfer.Execution.lookup_tape_sound",
         "AxiomInfer.Execution.lookup_tape_stale",
         "AxiomInfer.Execution.lookup_tape_wrong_input",
-        "AxiomInfer.Execution.lookup_tape_wrong_backend"
+        "AxiomInfer.Execution.lookup_tape_wrong_backend",
+        "AxiomInfer.SMC.offspring_total",
+        "AxiomInfer.SMC.offspring_preimage",
+        "AxiomInfer.SMC.offspring_count",
+        "AxiomInfer.SMC.offspring_mass_eq",
+        "AxiomInfer.SMC.empirical_weighted_sum",
+        "AxiomInfer.SMC.particle_factor_mass",
+        "AxiomInfer.SMC.particle_batch_total",
+        "AxiomInfer.SMC.particle_batch_refines"
       ],
-      "remaining": "Immutable finite word batch, ancestry index validity and reference array scheduling. Snapshot/barrier/parallel mutation, adaptive schedule and native races remain open."
+      "remaining": "Pure synchronized finite-state batch update; native concurrency and full adaptive schedule law open."
     },
     {
       "id": "AD01",
@@ -501,9 +609,42 @@
         "AxiomInfer.Numerics.round_local_representable",
         "AxiomInfer.Numerics.round_local_error",
         "AxiomInfer.Numerics.round_local_tie_even",
-        "AxiomInfer.Numerics.midpoint_if_error"
+        "AxiomInfer.Numerics.midpoint_if_error",
+        "AxiomInfer.Numerics.bisect_step_sound",
+        "AxiomInfer.Numerics.bisect_sound",
+        "AxiomInfer.Numerics.bisect_step_width",
+        "AxiomInfer.Numerics.bisect_width",
+        "AxiomInfer.Numerics.bisect_exact_width",
+        "AxiomInfer.Numerics.sqrt_compare_below",
+        "AxiomInfer.Numerics.sqrt_compare_above",
+        "AxiomInfer.Numerics.sqrt_bracket_sound",
+        "AxiomInfer.Numerics.sqrt_bracket_width",
+        "AxiomInfer.Numerics.log_compare_below",
+        "AxiomInfer.Numerics.log_compare_above",
+        "AxiomInfer.Numerics.log_bracket_sound",
+        "AxiomInfer.Numerics.log_bracket_width",
+        "AxiomInfer.Numerics.hull_monotone_sound",
+        "AxiomInfer.Numerics.sqrt_interval_sound",
+        "AxiomInfer.Numerics.log_bracket_domain",
+        "AxiomInfer.Numerics.log_interval_sound",
+        "AxiomInfer.Numerics.nearest_even_optimal",
+        "AxiomInfer.Numerics.clamp_integer_bounds",
+        "AxiomInfer.Numerics.clamp_nearest_optimal",
+        "AxiomInfer.Numerics.mantissa_bounds",
+        "AxiomInfer.Numerics.format_exponent_order",
+        "AxiomInfer.Numerics.exponent_list_mem",
+        "AxiomInfer.Numerics.lattice_candidate_representable",
+        "AxiomInfer.Numerics.lattice_candidate_optimal",
+        "AxiomInfer.Numerics.better_candidate_member",
+        "AxiomInfer.Numerics.better_candidate_left",
+        "AxiomInfer.Numerics.better_candidate_right",
+        "AxiomInfer.Numerics.best_candidate_member",
+        "AxiomInfer.Numerics.best_candidate_optimal",
+        "AxiomInfer.Numerics.finite_nearest_representable",
+        "AxiomInfer.Numerics.finite_nearest_optimal",
+        "AxiomInfer.Numerics.round_finite_sound"
       ],
-      "remaining": "Exact rational interval and vector operations, certified exponential, local binary lattice nearest-even error and finite-format envelope, prior fixed-grid and Int64 checks. Actual global IEEE exponent selection, special values, hardware operations, log/sqrt and AxiomAD/FloatSpec certificates remain open."
+      "remaining": "Certified sqrt/log enclosures and closest-finite reference rounding for all three formats; full IEEE canonical ties, special values, operations and FloatSpec binding open."
     },
     {
       "id": "F02",
@@ -576,9 +717,30 @@
         "AxiomInfer.Numerics.round_local_representable",
         "AxiomInfer.Numerics.round_local_error",
         "AxiomInfer.Numerics.round_local_tie_even",
-        "AxiomInfer.Numerics.midpoint_if_error"
+        "AxiomInfer.Numerics.midpoint_if_error",
+        "AxiomInfer.HMC.quadratic_energy_oracle",
+        "AxiomInfer.HMC.quadratic_box_step_sound",
+        "AxiomInfer.HMC.phase_midpoint_error",
+        "AxiomInfer.HMC.quadratic_point_step_error",
+        "AxiomInfer.Optimization.point_boxes_sound",
+        "AxiomInfer.Optimization.stationary_sound",
+        "AxiomInfer.Optimization.search_point_descent",
+        "AxiomInfer.Optimization.remember_pair_bounded",
+        "AxiomInfer.Optimization.curvature_certificate",
+        "AxiomInfer.Optimization.lbfgs_step_descent",
+        "AxiomInfer.Optimization.lbfgs_step_stationary",
+        "AxiomInfer.Optimization.run_steps_nonincrease",
+        "AxiomInfer.Variational.scale_boxes_sound",
+        "AxiomInfer.Variational.log_scale_gradient_sound",
+        "AxiomInfer.Variational.mean_field_gradient_box_sound",
+        "AxiomInfer.Variational.lower_gradient_box_sound",
+        "AxiomInfer.Variational.ascent_box_sound",
+        "AxiomInfer.RMHMC.vector_residual_nonneg",
+        "AxiomInfer.RMHMC.vector_residual_sound",
+        "AxiomInfer.RMHMC.vector_root_exists_unique",
+        "AxiomInfer.RMHMC.vector_root_box_sound"
       ],
-      "remaining": "Enclosure-based HMC, NUTS boundary, SoftAbs, residual, optimizer, VI and SMC numeric subroutines and midpoint tolerance gate. Complete model-specific precision planning, convergence/termination, continuous variates and actual rounded sampler laws remain open."
+      "remaining": "Model-specific quadratic transition point error and conditional numerical update contracts. Per-algorithm global error budgets and escalation totality remain open."
     },
     {
       "id": "L201",
@@ -657,9 +819,48 @@
         "AxiomInfer.SMC.resample_word_count",
         "AxiomInfer.SMC.resample_batch_length",
         "AxiomInfer.SMC.resample_batch_sound",
-        "AxiomInfer.SMC.normalized_box_sound"
+        "AxiomInfer.SMC.normalized_box_sound",
+        "AxiomInfer.HMC.quadratic_energy_oracle",
+        "AxiomInfer.HMC.quadratic_box_step_sound",
+        "AxiomInfer.HMC.phase_midpoint_error",
+        "AxiomInfer.HMC.quadratic_point_step_error",
+        "AxiomInfer.NUTS.advance_add",
+        "AxiomInfer.NUTS.orbit_add",
+        "AxiomInfer.NUTS.advance_step",
+        "AxiomInfer.NUTS.build_tree_first",
+        "AxiomInfer.NUTS.build_tree_after_last",
+        "AxiomInfer.NUTS.build_tree_flatten",
+        "AxiomInfer.NUTS.orbit_length",
+        "AxiomInfer.NUTS.build_tree_count",
+        "AxiomInfer.NUTS.tree_rel_last",
+        "AxiomInfer.NUTS.tree_rel_first",
+        "AxiomInfer.NUTS.build_tree_rel",
+        "AxiomInfer.NUTS.branch_check_continue",
+        "AxiomInfer.NUTS.branch_checks_refine",
+        "AxiomInfer.NUTS.box_tree_refines",
+        "AxiomInfer.Optimization.point_boxes_sound",
+        "AxiomInfer.Optimization.stationary_sound",
+        "AxiomInfer.Optimization.search_point_descent",
+        "AxiomInfer.Optimization.remember_pair_bounded",
+        "AxiomInfer.Optimization.curvature_certificate",
+        "AxiomInfer.Optimization.lbfgs_step_descent",
+        "AxiomInfer.Optimization.lbfgs_step_stationary",
+        "AxiomInfer.Optimization.run_steps_nonincrease",
+        "AxiomInfer.SMC.offspring_total",
+        "AxiomInfer.SMC.offspring_preimage",
+        "AxiomInfer.SMC.offspring_count",
+        "AxiomInfer.SMC.offspring_mass_eq",
+        "AxiomInfer.SMC.empirical_weighted_sum",
+        "AxiomInfer.SMC.particle_factor_mass",
+        "AxiomInfer.SMC.particle_batch_total",
+        "AxiomInfer.SMC.particle_batch_refines",
+        "AxiomInfer.Variational.scale_boxes_sound",
+        "AxiomInfer.Variational.log_scale_gradient_sound",
+        "AxiomInfer.Variational.mean_field_gradient_box_sound",
+        "AxiomInfer.Variational.lower_gradient_box_sound",
+        "AxiomInfer.Variational.ascent_box_sound"
       ],
-      "remaining": "Integer MH rank transition and exact kernel identification, HMC phase enclosure and numerical building blocks for every main inference family. Complete dynamic NUTS, RMHMC, optimization, ADVI and SMC numerical algorithms remain open."
+      "remaining": "More executable Lean reference components; complete dynamic NUTS, RMHMC, stochastic VI/SMC, Newton-CG and full algorithm guarantees remain open."
     },
     {
       "id": "L401",

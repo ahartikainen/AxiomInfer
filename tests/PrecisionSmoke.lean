@@ -137,3 +137,80 @@ def w2 (i : Fin 2) : Nat := if i=0 then 1 else 2
 #guard integerStep w2 q2 1 0 (fun _ => 0) == some 0
 #guard integerStep w2 q2 1 2 (fun _ => 0) == none
 #guard integerAccept 0 7 0 == some false
+
+-- Round 6: executable elementary, finite-format and algorithm contracts.
+#guard (sqrtBracket (-1) 4).isNone
+#guard (sqrtBracket 4 4).map endpoints == some (2,9/4)
+#guard (sqrtBracket 2 16).any (fun b => b.lo*b.lo ≤ 2 && 2 ≤ b.hi*b.hi && b.width == 2/65536)
+#guard (logBracket 0 8 1 4).isNone
+#guard (logBracket 1 8 1 4).map endpoints == some (0,0)
+#guard (logBracket 2 12 1 8).any (fun b => b.lo < 7/10 && 69/100 < b.hi && b.width ≤ 1/2)
+#guard (logBracket 2 0 1 8).map endpoints == some (1/2,1)
+#guard (logInterval (ri 0 1 (by decide)) 4 1 4).isNone
+#guard (sqrtInterval (ri 1 4 (by decide)) 4).any (fun b => b.lo ≤ 1 && 2 ≤ b.hi)
+#guard (exponentList .binary32).length == 254
+#guard (exponentList .binary64).length == 2046
+#guard (exponentList .binary128).length == 32766
+#guard (latticeCandidate .binary32 (3/2) 0).mantissa == 2
+#guard (latticeCandidate .binary32 (2^24) 0).mantissa == 2^24-1
+#guard (roundFinite .binary32 1).map BinaryValue.value == some 1
+#guard (roundFinite .binary32 (-1/3)).map BinaryValue.value == some (-11184811/33554432)
+#guard (roundFinite .binary32 (quantum (-149)/2)).map BinaryValue.value == some 0
+#guard (roundFinite .binary32 (maxFinite .binary32+1)).isNone
+
+def quad1 : AxiomInfer.HMC.QuadraticConfig 1 :=
+  ⟨fun _ => 1,fun _ => 1,1,by intro i; decide,by intro i; decide⟩
+#guard (quadraticPointStep quad1 8 1 8 1 4 0 q0 (point (1/2))).map
+  (fun z => (z.1 0,z.2 0)) == some (1/2,3/4)
+#guard (quadraticPointStep quad1 8 0 8 1 4 0 q0 (point (1/2))).map
+  (fun z => (z.1 0,z.2 0)) == some (1,0)
+#guard (quadraticPointStep quad1 8 1 8 1 4 0 q0 (point 0)).isNone
+
+#guard (AxiomInfer.NUTS.buildTree (fun n : Nat => n+1) 3 5).flatten == [5,6,7,8,9,10,11,12]
+#guard (AxiomInfer.NUTS.buildTree (fun n : Nat => n+1) 3 5).first == 5
+#guard (AxiomInfer.NUTS.buildTree (fun n : Nat => n+1) 3 5).last == 12
+#guard AxiomInfer.NUTS.branchCheck (fun _ _ => .continue)
+  (AxiomInfer.NUTS.buildTree (fun n : Nat => n+1) 3 5) == .continue
+#guard AxiomInfer.NUTS.branchCheck (fun _ _ => .refine)
+  (AxiomInfer.NUTS.buildTree (fun n : Nat => n+1) 3 5) == .refine
+#guard (AxiomInfer.RMHMC.vectorRootBox (fun _ : Fin 1 => 2) (1/2) (fun _ => point 1)).map
+  (fun b => endpoints (b 0)) == some (0,4)
+#guard (AxiomInfer.RMHMC.vectorRootBox (fun _ : Fin 1 => 2) 1 (fun _ => point 1)).isNone
+
+def squareEval (x : Fin 1 → ℚ) : RatInterval := point (x 0*x 0)
+def squareGrad (x : Fin 1 → ℚ) : Fin 1 → RatInterval := fun i => point (2*x i)
+def optState (x : ℚ) : AxiomInfer.Optimization.LBFGSState 1 := ⟨fun _ => x,[]⟩
+#guard match AxiomInfer.Optimization.lbfgsStep 8 4 1 0 (1/2) [1,1/2,1/4]
+  squareEval squareGrad (optState 1) with
+  | .progress out => out.position 0 == 0 && out.history.length == 1
+  | _ => false
+#guard match AxiomInfer.Optimization.lbfgsStep 8 4 1 0 (1/2) [1,1/2]
+  squareEval squareGrad (optState 0) with
+  | .stationary => true
+  | _ => false
+#guard match AxiomInfer.Optimization.lbfgsStep 8 4 1 0 (1/2) []
+  squareEval squareGrad (optState 1) with
+  | .unresolved => true
+  | _ => false
+
+def pWeights (i : Fin 2) : Nat := if i=0 then 1 else 3
+def pAnc := AxiomInfer.SMC.ancestorProposal pWeights (by decide)
+def pMut : IntegerProposal 2 where
+  mass := fun x y => if x=y then 2 else 0
+  total := 2
+  positive := by decide
+  row_sum := by decide
+#guard AxiomInfer.SMC.populationFactor pWeights == 2
+#guard (AxiomInfer.SMC.particleBatch pAnc pMut (fun i => i) (fun i => i.val) (fun _ => 1)).map
+  (fun f => (f 0,f 1)) == some (0,1)
+#guard (AxiomInfer.SMC.particleBatch pAnc pMut (fun i => i) (fun _ => 4) (fun _ => 1)).isNone
+
+#guard (AxiomInfer.Variational.meanFieldGradientBox 8 4 1 (fun _ : Fin 1 => 0) (fun _ => 0)
+  (fun _ => point 3) (fun _ _ => point 2)).map
+  (fun r => (endpoints (r.1 0),endpoints (r.2 0))) == some ((2,2),(7,7))
+#guard endpoints (AxiomInfer.Variational.lowerGradientBox 8 (fun _ : Fin 2 => point 2)
+  (fun _ => point 3) 1 0) == (6,6)
+#guard endpoints (AxiomInfer.Variational.lowerGradientBox 8 (fun _ : Fin 2 => point 2)
+  (fun _ => point 3) 0 1) == (0,0)
+#guard endpoints (AxiomInfer.Variational.ascentBox 8 (1/2) (fun _ : Fin 1 => point 1)
+  (fun _ => point 2) 0) == (2,2)

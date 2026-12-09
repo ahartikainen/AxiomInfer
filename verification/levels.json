@@ -724,6 +724,175 @@
         "AxiomInfer.Numerics.vector_dot_sound",
         "AxiomInfer.Numerics.matrix_vector_sound"
       ]
+    },
+    {
+      "id": "elementary_enclosures",
+      "level": "L3",
+      "scope": "Executable rational sqrt and log bracketing and interval extension; exact sqrt width and sound log comparisons.",
+      "limits": "Finite fuel; uncertain logarithm comparisons retain the bracket, no universal log width/termination-to-tolerance guarantee.",
+      "required_theorems": [
+        "AxiomInfer.Numerics.bisect_step_sound",
+        "AxiomInfer.Numerics.bisect_sound",
+        "AxiomInfer.Numerics.bisect_step_width",
+        "AxiomInfer.Numerics.bisect_width",
+        "AxiomInfer.Numerics.bisect_exact_width",
+        "AxiomInfer.Numerics.sqrt_compare_below",
+        "AxiomInfer.Numerics.sqrt_compare_above",
+        "AxiomInfer.Numerics.sqrt_bracket_sound",
+        "AxiomInfer.Numerics.sqrt_bracket_width",
+        "AxiomInfer.Numerics.log_compare_below",
+        "AxiomInfer.Numerics.log_compare_above",
+        "AxiomInfer.Numerics.log_bracket_sound",
+        "AxiomInfer.Numerics.log_bracket_width",
+        "AxiomInfer.Numerics.hull_monotone_sound",
+        "AxiomInfer.Numerics.sqrt_interval_sound",
+        "AxiomInfer.Numerics.log_bracket_domain",
+        "AxiomInfer.Numerics.log_interval_sound"
+      ]
+    },
+    {
+      "id": "global_finite_round",
+      "level": "L3",
+      "scope": "Executable global closest finite representable value over binary32/64/128 parameters.",
+      "limits": "Exhaustive reference search; local ties-to-even only; global IEEE canonical ties, signed zeros, infinities, NaNs, hardware equivalence and performance not certified.",
+      "required_theorems": [
+        "AxiomInfer.Numerics.nearest_even_optimal",
+        "AxiomInfer.Numerics.clamp_integer_bounds",
+        "AxiomInfer.Numerics.clamp_nearest_optimal",
+        "AxiomInfer.Numerics.mantissa_bounds",
+        "AxiomInfer.Numerics.format_exponent_order",
+        "AxiomInfer.Numerics.exponent_list_mem",
+        "AxiomInfer.Numerics.lattice_candidate_representable",
+        "AxiomInfer.Numerics.lattice_candidate_optimal",
+        "AxiomInfer.Numerics.better_candidate_member",
+        "AxiomInfer.Numerics.better_candidate_left",
+        "AxiomInfer.Numerics.better_candidate_right",
+        "AxiomInfer.Numerics.best_candidate_member",
+        "AxiomInfer.Numerics.best_candidate_optimal",
+        "AxiomInfer.Numerics.finite_nearest_representable",
+        "AxiomInfer.Numerics.finite_nearest_optimal",
+        "AxiomInfer.Numerics.round_finite_sound"
+      ]
+    },
+    {
+      "id": "quadratic_hmc_point",
+      "level": "L3",
+      "scope": "One fixed-length rational diagonal-quadratic HMC phase update with discharged energy/force/velocity enclosure and certified coordinatewise point error.",
+      "limits": "Supplied phase and positive uniform enclosure; no Gaussian variate generation, rounded-chain stationarity, repeated transition error, or arbitrary model oracle proof.",
+      "required_theorems": [
+        "AxiomInfer.HMC.quadratic_energy_oracle",
+        "AxiomInfer.HMC.quadratic_box_step_sound",
+        "AxiomInfer.HMC.phase_midpoint_error",
+        "AxiomInfer.HMC.quadratic_point_step_error"
+      ]
+    },
+    {
+      "id": "nuts_ordered_tree",
+      "level": "L3",
+      "scope": "Executable fixed-depth ordered doubling tree and interval refinement, with sound continuation predicate under node-test contracts.",
+      "limits": "Not full adaptive root expansion, stopping law, actual cross-subtree tests, multinomial real weights, divergence policy or NUTS stationarity.",
+      "required_theorems": [
+        "AxiomInfer.NUTS.advance_add",
+        "AxiomInfer.NUTS.orbit_add",
+        "AxiomInfer.NUTS.advance_step",
+        "AxiomInfer.NUTS.build_tree_first",
+        "AxiomInfer.NUTS.build_tree_after_last",
+        "AxiomInfer.NUTS.build_tree_flatten",
+        "AxiomInfer.NUTS.orbit_length",
+        "AxiomInfer.NUTS.build_tree_count",
+        "AxiomInfer.NUTS.tree_rel_last",
+        "AxiomInfer.NUTS.tree_rel_first",
+        "AxiomInfer.NUTS.build_tree_rel",
+        "AxiomInfer.NUTS.branch_check_continue",
+        "AxiomInfer.NUTS.branch_checks_refine",
+        "AxiomInfer.NUTS.box_tree_refines"
+      ]
+    },
+    {
+      "id": "rmhmc_generalized_inverse",
+      "level": "L1",
+      "scope": "Exact generalized leapfrog inverse and momentum-flip involution.",
+      "limits": "Assumes unique exact implicit roots, force even and velocity odd for involution; no metric derivative, volume preservation or actual numerical integrator proof.",
+      "required_theorems": [
+        "AxiomInfer.RMHMC.generalized_reverse_kick",
+        "AxiomInfer.RMHMC.generalized_reverse_drift",
+        "AxiomInfer.RMHMC.generalized_inverse",
+        "AxiomInfer.RMHMC.generalized_flip_kick",
+        "AxiomInfer.RMHMC.generalized_flip_drift",
+        "AxiomInfer.RMHMC.generalized_flip_step",
+        "AxiomInfer.RMHMC.generalized_proposal_involutive"
+      ]
+    },
+    {
+      "id": "rmhmc_vector_residual",
+      "level": "L3",
+      "scope": "Executable rational vector residual enclosure and existence/uniqueness for globally contracting maps.",
+      "limits": "Requires certified contraction constant below one and function enclosure; not a SoftAbs-specific domain/solver/integrator certificate.",
+      "required_theorems": [
+        "AxiomInfer.RMHMC.vector_residual_nonneg",
+        "AxiomInfer.RMHMC.vector_residual_sound",
+        "AxiomInfer.RMHMC.vector_root_exists_unique",
+        "AxiomInfer.RMHMC.vector_root_box_sound"
+      ]
+    },
+    {
+      "id": "lbfgs_iteration",
+      "level": "L3",
+      "scope": "Executable bounded L-BFGS iteration with descent/stationarity outcomes, curvature-history update and nonincrease for bounded run.",
+      "limits": "Requires correct objective/gradient enclosures; stationarity is coordinatewise tolerance, not global optimum; no convergence or Newton-CG proof.",
+      "required_theorems": [
+        "AxiomInfer.Optimization.point_boxes_sound",
+        "AxiomInfer.Optimization.stationary_sound",
+        "AxiomInfer.Optimization.search_point_descent",
+        "AxiomInfer.Optimization.remember_pair_bounded",
+        "AxiomInfer.Optimization.curvature_certificate",
+        "AxiomInfer.Optimization.lbfgs_step_descent",
+        "AxiomInfer.Optimization.lbfgs_step_stationary",
+        "AxiomInfer.Optimization.run_steps_nonincrease"
+      ]
+    },
+    {
+      "id": "finite_particle_step",
+      "level": "L3",
+      "scope": "Executable simultaneous finite-state integer-rank resampling and mutation, exact marginal count and one-stage evidence-factor identity.",
+      "limits": "Conditional ideal independent uniform rank pairs, positive total weights and fixed mutation row total. No multistage unbiasedness, continuous filter or adaptive tempering proof.",
+      "required_theorems": [
+        "AxiomInfer.SMC.offspring_total",
+        "AxiomInfer.SMC.offspring_preimage",
+        "AxiomInfer.SMC.offspring_count",
+        "AxiomInfer.SMC.offspring_mass_eq",
+        "AxiomInfer.SMC.empirical_weighted_sum",
+        "AxiomInfer.SMC.particle_factor_mass",
+        "AxiomInfer.SMC.particle_batch_total",
+        "AxiomInfer.SMC.particle_batch_refines"
+      ]
+    },
+    {
+      "id": "vi_pathwise",
+      "level": "L1",
+      "scope": "Fixed-noise mean-field and full-rank log-diagonal path derivatives and finite sample averaging.",
+      "limits": "Assumes actual model derivative; no Gaussian measure pushforward, interchange of expectation and derivative, or stochastic convergence.",
+      "required_theorems": [
+        "AxiomInfer.Variational.mean_field_path_derivative",
+        "AxiomInfer.Variational.mean_field_sample_derivative",
+        "AxiomInfer.Variational.factor_entry_derivative",
+        "AxiomInfer.Variational.full_rank_path_derivative",
+        "AxiomInfer.Variational.full_rank_sample_derivative",
+        "AxiomInfer.Variational.sample_average_derivative"
+      ]
+    },
+    {
+      "id": "vi_gradient_enclosure",
+      "level": "L3",
+      "scope": "Executable mean-field fixed-noise gradient enclosure, strict-lower full-rank derivative and ascent enclosure.",
+      "limits": "Model gradient enclosure supplied as a contract; full-rank numerical end-to-end update, noise distribution and convergence not proved.",
+      "required_theorems": [
+        "AxiomInfer.Variational.scale_boxes_sound",
+        "AxiomInfer.Variational.log_scale_gradient_sound",
+        "AxiomInfer.Variational.mean_field_gradient_box_sound",
+        "AxiomInfer.Variational.lower_gradient_box_sound",
+        "AxiomInfer.Variational.ascent_box_sound"
+      ]
     }
   ],
   "native_l4": []
