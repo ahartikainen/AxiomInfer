@@ -1,5 +1,4 @@
-import AxiomInfer.Numerics.Escalation
-import AxiomInfer.Probability.Categorical
+import AxiomInfer
 
 open AxiomInfer.Numerics AxiomInfer.Probability
 
@@ -38,3 +37,103 @@ def point64 (x : Int64) : Grid64 := ⟨x, x, Int64.le_refl x⟩
 #guard selectRank [0,2,0,3] 4 == some 3
 #guard selectRank [0,2,0,3] 5 == none
 #guard selectRank [0,0,0] 0 == none
+
+open AxiomInfer.Execution
+
+def ri (a b : ℚ) (h : a ≤ b) : RatInterval := ⟨a,b,h⟩
+def endpoints (a : RatInterval) : ℚ × ℚ := (a.lo,a.hi)
+def point (x : ℚ) : RatInterval := RatInterval.point x
+
+#guard endpoints ((ri (-3) 2 (by decide)).mul (ri (-4) 5 (by decide))) == (-15,12)
+#guard endpoints ((ri (-3) (-2) (by decide)).mul (ri (-4) (-1) (by decide))) == (2,12)
+#guard endpoints ((ri 1 2 (by decide)).sub (ri (-1) 3 (by decide))) == (-2,3)
+#guard ((ri 0 1 (by decide)).recipPositive).isNone
+#guard ((ri 2 4 (by decide)).recipPositive).map endpoints == some (1/4,1/2)
+#guard endpoints ((point (1/3)).regrid 4) == (5/16,6/16)
+#guard (expEnclose 0 4 1).map endpoints == some (1,1)
+#guard (expEnclose 1 0 1).isNone
+#guard (expEnclose 5 4 1).isNone
+#guard (expEnclose 1 12 1).any (fun a => a.lo < 2718282/1000000 && 2718281/1000000 < a.hi)
+#guard nearestEven (1/2) == 0
+#guard nearestEven (3/2) == 2
+#guard nearestEven (-1/2) == 0
+#guard nearestEven (-3/2) == -2
+#guard nearestEven (-5/2) == -2
+#guard (roundLocal .binary32 0 (3/2)).isNone == false
+#guard (roundLocal .binary32 (-150) 0).isNone
+#guard (roundLocal .binary64 972 0).isNone
+#guard (roundLocal .binary128 0 (2^113 : ℚ)).isNone
+#guard (roundLocal .binary32 (-149) (quantum (-149)/2)).map (fun v => v.mantissa) == some 0
+#guard midpointIf (ri (-1) 1 (by decide)) (1/2) == none
+#guard midpointIf (ri (-1) 1 (by decide)) 1 == some 0
+#guard boundedRank 10 3 8 == some 2
+#guard boundedRank 10 3 9 == none
+#guard boundedRank 10 0 0 == none
+#guard boundedRank 10 11 0 == none
+#guard boundedRank64 (2^64) (UInt64.ofNat (2^64-1)) == some (2^64-1)
+#guard boundedRank64 (2^64+1) (UInt64.ofNat (2^64-1)) == none
+#guard (packPair 16 7 15).map UInt64.toNat == some 127
+#guard (packPair 16 7 16).isNone
+#guard (packPair 2 (2^63) 0).isNone
+
+#guard AxiomInfer.NUTS.stopDecision (point (-1)) (point 1) == .stop
+#guard AxiomInfer.NUTS.stopDecision (point 0) (point 1) == .continue
+#guard AxiomInfer.NUTS.stopDecision (ri (-1) 1 (by decide)) (point 1) == .refine
+#guard AxiomInfer.NUTS.mergeRank [0,2] [0,3] 2 == some 3
+#guard AxiomInfer.NUTS.mergeRank [0,2] [0,3] 5 == none
+#guard AxiomInfer.NUTS.mergeRank [0] [0,3] 0 == some 2
+#guard (AxiomInfer.RMHMC.softAbsEnclose 2 0 5 1).map endpoints == some (1/2,1/2)
+#guard (AxiomInfer.RMHMC.softAbsEnclose 0 1 5 2).isNone
+#guard (AxiomInfer.RMHMC.softAbsEnclose 1 (1/100) 1 1).isNone
+#guard (AxiomInfer.RMHMC.softAbsEnclose 1 1 12 2).map endpoints ==
+  (AxiomInfer.RMHMC.softAbsEnclose 1 (-1) 12 2).map endpoints
+#guard (AxiomInfer.RMHMC.rootEnclosure 2 (1/2) (point 1)).map endpoints == some (0,4)
+#guard (AxiomInfer.RMHMC.rootEnclosure 2 1 (point 1)).isNone
+
+#guard AxiomInfer.Optimization.certifiedArmijo (point 2) (point 1) (point (-2)) (1/2) 1
+#guard !AxiomInfer.Optimization.certifiedArmijo (point 2) (ri 1 3 (by decide)) (point (-2)) (1/2) 1
+#guard AxiomInfer.Optimization.backtrack 1 (1/2) 4 == [1,1/2,1/4,1/8]
+#guard AxiomInfer.Optimization.searchArmijo (point 2) (point (-2)) (1/2)
+  (fun t => if 1/2 < t then point 3 else point 1) [1,1/2,1/4] == some (1/2)
+
+def pair1 : AxiomInfer.Optimization.Correction (Fin 1 → RatInterval) := ⟨fun _ => point 2,fun _ => point 4⟩
+#guard (AxiomInfer.Optimization.boxLBFGS 8 (point 1) [pair1] (fun _ => point 6)).map
+  (fun f => endpoints (f 0)) == some (3,3)
+#guard (AxiomInfer.Optimization.boxLBFGS 8 (point 1)
+  [⟨fun _ : Fin 1 => point 1,fun _ => point (-1)⟩] (fun _ => point 6)).isNone
+#guard endpoints (AxiomInfer.Variational.boxMeanField 8 (fun _ : Fin 1 => point 1)
+  (fun _ => point 2) (fun _ => point (-1)) 0) == (-1,-1)
+#guard (AxiomInfer.Variational.boxMean 8 2 (fun i => point (i.val+1))).map endpoints == some (3/2,3/2)
+#guard (AxiomInfer.Variational.boxMean 8 0 (fun _ => point 0)).isNone
+
+#guard AxiomInfer.SMC.resampleBatch 10 [0,2,1] [0,1,2,3,4,5,6,7,8,9] ==
+  [some 1,some 1,some 2,some 1,some 1,some 2,some 1,some 1,some 2,none]
+#guard ((List.range 10).filter (fun w => AxiomInfer.SMC.resampleWord 10 [0,2,1] w == some 1)).length == 6
+#guard (AxiomInfer.SMC.normalizedBox 8 (fun i : Fin 2 => point (i.val+1)) 1).map endpoints == some (2/3,2/3)
+#guard (AxiomInfer.SMC.normalizedBox 8 (fun _ : Fin 2 => point 0) 0).isNone
+
+open AxiomInfer.HMC
+
+def q0 : Phase (BoxVec 1) := (fun _ => point 1,fun _ => point 0)
+def g1 := boxScale (fun _ : Fin 1 => (-1/2 : ℚ))
+def v1 := boxScale (fun _ : Fin 1 => (1 : ℚ))
+def h1 (z : Phase (BoxVec 1)) : RatInterval :=
+  (point (1/2)).mul (((z.1 0).mul (z.1 0)).add ((z.2 0).mul (z.2 0)))
+#guard endpoints ((boxIntegrate 8 g1 v1 1 q0).1 0) == (1/2,1/2)
+#guard endpoints ((boxIntegrate 8 g1 v1 1 q0).2 0) == (-3/4,-3/4)
+#guard (boxTransition 8 1 g1 v1 h1 q0 (point (-1))).map (fun z => endpoints (z.2 0)) == some (3/4,3/4)
+#guard (cachedBoxIntegrate 8 g1 v1 3 (initBoxCache g1 q0)).calls == 4
+
+open AxiomInfer.Finite
+
+def q2 : IntegerProposal 2 where
+  mass := fun _ _ => 1
+  total := 2
+  positive := by decide
+  row_sum := by intro x; simp [Fin.sum_univ_two]
+def w2 (i : Fin 2) : Nat := if i=0 then 1 else 2
+#guard integerStep w2 q2 0 1 (fun _ => 0) == some 1
+#guard integerStep w2 q2 1 0 (fun _ => 1) == some 1
+#guard integerStep w2 q2 1 0 (fun _ => 0) == some 0
+#guard integerStep w2 q2 1 2 (fun _ => 0) == none
+#guard integerAccept 0 7 0 == some false

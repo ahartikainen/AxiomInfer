@@ -1,13 +1,14 @@
 # AxiomInfer
 
 Lean-first statistical inference, using AxiomAD for automatic differentiation and
-Rust for future native CPU/GPU execution. **Initial research scaffold; no sampler
-is released or fully verified yet.** The source contains exact-real proof scripts;
-the exact fixed-length HMC kernel now has checked mathematical volume-preservation,
-phase-space and marginal detailed-balance and target-invariance proofs under
-explicit measurability, odd-velocity and normalization hypotheses. The executable
-native implementation, Gaussian momentum realization and numerical guarantees
-are not established. See `docs/algorithms.md` and the audit report for scope.
+Rust for future native CPU/GPU execution. **Research library; no production sampler is released.** Exact fixed-length HMC
+with diagonal Gaussian momentum has checked mathematical invariance under stated
+hypotheses. The finite integer-weight MH reference now has an executable rank
+transition and exact conditional finite-source probability law. Shared certified
+rational arithmetic, HMC interval transition/caching, local NUTS tests, scalar
+SoftAbs/residuals, L-BFGS/Armijo, VI and SMC subroutines have scoped numerical L3
+results. These do not certify complete continuous samplers or actual hardware.
+No Rust implementation or L4 claims yet. See the audit and scope ledger.
 
 ## Build and audit
 
@@ -69,7 +70,10 @@ License: Apache-2.0.
 ### Scoped verification levels
 
 See [the level inventory](verification/levels.json) and
-[verification policy](docs/verification.md). The first L3 components are
-fixed-point outward rounding and checked signed-64-bit log-MH decision,
-not full floating-point samplers. Exact HMC with diagonal Gaussian momentum
-has a mathematical invariance theorem. The native L4 registry is empty.
+[verification policy](docs/verification.md). Round 5 extends the original fixed-grid/Int64 certificates to executable
+rational intervals, exponential, local nearest-even binary rounding and
+algorithm-specific numerical subroutines. Integer MH is an exact finite rank
+reference; HMC interval outputs enclose the ideal phase state under certified
+oracle contracts. See the precise scope and limits in the level inventory.
+The high-level NUTS, SoftAbs RMHMC, optimization, VI and SMC algorithms still
+have incomplete full-algorithm obligations. The native L4 registry is empty.

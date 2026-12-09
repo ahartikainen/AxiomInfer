@@ -82,3 +82,51 @@ invertible eigenbasis; differentiability and the implicit RMHMC solver
 remain open. The integer categorical selector's uniform-rank preimages
 have exact cardinality, but producing unbiased finite random ranks and
 quantizing continuous weights are separate tasks.
+
+## Round 5: numerical foundations across inference families (Lean only)
+
+The scope ledger now distinguishes executable, certified numerical components
+from whole algorithms. Exact rational/integer implementations can satisfy L3
+for their stated finite representation even though a future hardware float or
+native implementation needs a separate proof. A successful interval result is
+an enclosure of the specified exact real value; it is not evidence that a
+rounded midpoint has the same invariant distribution. A failure (`none`) is
+not a valid MCMC rejection, successful optimization convergence or an arbitrary
+resampling substitute. Any retry must obey the original algorithm's randomness
+and state contract. Finite-word rejection requests a new uniform source word;
+precision refinement of a fixed proposal instead keeps its original draw.
+
+New scope certificates:
+
+| Scope | Checked property | Remaining boundary |
+|---|---|---|
+| Finite integer MH | Executable conditional rank transition, exact event counts, kernel equality and detailed balance | Ideal uniform rank inputs, not an actual PRNG; nonzero target total for a probability |
+| Rational intervals | Signed products, positive reciprocals, dyadic rounding, vector/matrix sums | Input enclosure generation, performance and hardware correspondence |
+| Exponential | Taylor truncation error and range reduction | Budget selection, efficient evaluation and other elementary functions |
+| Binary rounding | Nearest-even local lattice rounding, finite FP32/64/128 parameter envelope | Correct binade selection, renormalization, overflow semantics, special values and hardware |
+| HMC | Complete fixed-length phase-space interval transition and cache equivalence | Box oracles, exact Gaussian and log-uniform generation, dense mass, adaptation, actual rounded-state law |
+| NUTS | Local certified U-turn stop/continue, integer subtree rank merge | Complete dynamic tree, stopping/selection invariance, continuous mass draws |
+| SoftAbs | Stable scalar enclosure, sign symmetry and exact zero value | Spectral derivatives, eigensolver and full matrix metric |
+| Implicit solver | Scalar residual/uniqueness bounds and root enclosure | Existence, vector contract, reversibility and volume preservation |
+| Optimization | Bounded Armijo search, L-BFGS recursion and positive inverse-Hessian quadratic form | Full optimizers, history policy, convergence, Newton-CG |
+| VI | Mean-field and full-rank affine transform and finite average enclosures | Gaussian law, ELBO gradient/entropy, stochastic optimizer |
+| SMC | Exact finite-source integer resampling counts; normalized weight intervals | Full annealed/particle filter process and continuous weight draws |
+| SMC expectation | Finite-history one-step Feynman-Kac and evidence identities (L1) | Discharge conditional means, multi-step proof and continuous/adaptive laws |
+| Execution | Checked word/rank codec, finite-array gather, masking and permuted interval reductions | Full RNG addressing, actual PRNG, parallel memory and hardware semantics |
+| AD tape | Executable exact input/key lookup (L2) | Payload correctness and actual AxiomAD integration |
+
+`roundLocal` requires an explicitly selected exponent. Its error bound is
+half that quantum, including tie handling, but it does not select the correct
+IEEE exponent or renormalize an overflowing mantissa. `midpointIf` certifies
+absolute error against an independently enclosed exact value. Therefore none
+of the listed formats is declared sufficient for an entire algorithm or model.
+The rational reference can be slow (especially Taylor sums and range-reduction
+powers); no performance or ESS claims are made. `boxTransition` is a conditional
+L3 enclosure algorithm, not an executable point-valued continuous HMC chain.
+
+The high-level family records stay at their earlier mathematical/specification
+levels until complete family-level obligations are discharged. The exact
+finite integer MH route is the first scoped complete transition with a counted
+finite-randomness law under its input assumptions. No Rust code or native L4 is
+introduced. See `verification/levels.json` for the reviewed scope/limits and
+`verification/obligations.json` for all outstanding dependencies.
