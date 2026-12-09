@@ -61,6 +61,40 @@ class ReferenceChecks(unittest.TestCase):
             f=lambda x:flip(integrate(x,g,v,n))
             self.assertEqual(f(f(z)),z)
 
+    def test_cached_trajectory_exact_and_count(self):
+        # Instrument the actual Python oracle calls independently of the Lean count model.
+        for q,p,n,eps in product(range(-2,3),range(-2,3),range(4),[F(-1,7),F(0),F(1,7)]):
+            g=lambda x: -eps*x*x*x
+            v=lambda x: 2*eps*x
+            z=(F(q),F(p))
+            calls=[]
+            def oracle(x):
+                calls.append(x)
+                return g(x)
+            pos,mom=z
+            cache=oracle(pos)
+            for _ in range(n):
+                half=mom+cache
+                pos=pos+v(half)
+                cache=oracle(pos)
+                mom=half+cache
+            self.assertEqual((pos,mom),integrate(z,g,v,n))
+            self.assertEqual(cache,g(pos))
+            self.assertEqual(len(calls),n+1)
+
+    def test_involutive_flux_with_zero_support(self):
+        # Pairwise deterministic proposals, including a zero-weight endpoint.
+        for a,b in product(range(8),repeat=2):
+            if a+b==0: continue
+            w=[F(a,a+b),F(b,a+b)]
+            # The arbitrary zero-support transition convention has zero flux.
+            accept=[min(F(1),w[1-i]/w[i]) if w[i] else F(1) for i in range(2)]
+            k=[[1-accept[0],accept[0]],[accept[1],1-accept[1]]]
+            self.assertEqual(w[0]*k[0][1],min(w))
+            self.assertEqual(w[1]*k[1][0],min(w))
+            for j in range(2):
+                self.assertEqual(sum(w[i]*k[i][j] for i in range(2)),w[j])
+
     def test_tree_merge(self):
         for left,right in product(range(1,8),range(8)):
             for item in range(left+1):

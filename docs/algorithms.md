@@ -21,18 +21,40 @@ Fixed SPD mass M, velocity M^-1 p, Hamiltonian H(q,p) = -log pi(q) +
    refreshed momentum. For L fixed, draw L or epsilon only independently of
    the current state (or use a proven state-dependent correction).
 
-The first exact reference transition in `MCMC/HMC` proves algebraic inverse and
-momentum-flip properties, not volume preservation. Next prove measurable shears
-preserve product Lebesgue measure using translation invariance and Fubini, then
-compose and prove detailed balance of the MH correction on phase space. Prove
-Gaussian refresh preserves joint target, and that discarding momentum gives a
-position kernel preserving pi. Symplecticity and energy/local/global integration
-error need stated smoothness assumptions; reversibility alone is insufficient.
-Prove exact cached-gradient implementation corresponds to reference: for L>0,
-L+1 evaluations without cache, L new evaluations with valid initial gradient.
-Then warmup-only dual averaging and windowed diagonal/dense mass estimates;
-freeze parameters before collecting stationary-kernel draws. Ergodicity and
-convergence bounds depend on target and tuning assumptions.
+### Checked exact mathematical core
+
+`MCMC/HMC/Volume.lean` proves that measurable kicks and drifts are
+product-measure-preserving shears; their composition and momentum flip preserve
+Lebesgue measure. Together with `trajectory_involutive` in `Specification.lean`,
+this verifies the actual fixed-length exact proposal for measurable gradient and
+velocity, with odd velocity. `Probability/InvolutiveMH.lean` constructs a genuine
+Mathlib move-or-hold Markov kernel, proves detailed balance including the
+rejected moves, and proves invariance for finite pointwise density weights.
+This covers deterministic volume-preserving involutions, not general stochastic MH.
+
+`MCMC/HMC/Kernel.lean` connects these results to the Hamiltonian, proving the
+probability-domain/log-domain acceptance identity (positive scale), joint
+Boltzmann factorization, momentum refresh, marginal position detailed balance,
+and target invariance for the actual `hmcKernel`. Premises: finite-valued
+measurable log density, measurable gradient and velocity, odd velocity,
+nonnegative position scale, and normalized target and kinetic laws. Correct
+AD gradients are required for the intended Hamiltonian dynamics/efficiency, but
+not for volume preservation or the Metropolis correction. No claim of mixing
+is implied, even for zero steps. SPD mass, normalization, identification and
+realization of the Gaussian momentum law still need separate proofs. The exact
+result does not certify the floating-point proposal or the RNG implementation.
+
+`MCMC/HMC/Cached.lean` proves exact trajectory equivalence and preserved cache
+validity. The logical count is L new half-kick oracle evaluations with a valid
+initial cache, L+1 including initialization (even if L=0). This is an explicit
+cost model, not an observed native call count. AxiomAD tape reuse and invalidation
+must refine this state contract.
+
+Next: symplecticity, energy/local/global integration error under smoothness
+assumptions, then warmup-only dual averaging and windowed diagonal/dense mass
+estimates. Freeze parameters before collecting stationary-kernel draws; conditional
+invariance of a frozen kernel alone does not establish convergence from the
+adapted starting state. Ergodicity and mixing bounds need target-specific assumptions.
 
 ## 2. Dynamic multinomial NUTS
 

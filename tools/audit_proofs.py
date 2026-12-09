@@ -78,7 +78,8 @@ def main() -> int:
               'tracked_changes':run('git','status','--porcelain','--untracked-files=no').stdout.splitlines(),
               'toolchain':(ROOT/'lean-toolchain').read_text(encoding='utf-8').strip(),
               'input_sha256':{p.relative_to(ROOT).as_posix():digest(p) for p in
-                              [ROOT/'lean-toolchain', ROOT/'lakefile.lean', ROOT/'AxiomInfer.lean', REGISTRY,
+                              [ROOT/'lean-toolchain', ROOT/'lakefile.lean', ROOT/'lake-manifest.json',
+                               ROOT/'tools/audit_proofs.py', ROOT/'AxiomInfer.lean', REGISTRY,
                                ROOT/'verification/obligations.json', *sorted((ROOT/'AxiomInfer').rglob('*.lean'))]},
               'allowed_axioms':sorted(ALLOWED), 'theorems':[]}
     report_path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
@@ -92,9 +93,6 @@ def main() -> int:
         print(build.stdout)
         if build.returncode or re.search(r'uses [\'`]?sorry|sorryAx', build.stdout):
             raise RuntimeError('Lean build failed or contained an incomplete declaration')
-        manifest=ROOT/'lake-manifest.json'
-        if manifest.exists():
-            report['input_sha256']['lake-manifest.json']=digest(manifest)
         audit_file=LOCAL/'Audit.lean'
         audit_file.write_text('import AxiomInfer\n\n'+'\n'.join('#print axioms '+n for n in names)+'\n',encoding='utf-8')
         audited=run('lake','env','lean',str(audit_file))

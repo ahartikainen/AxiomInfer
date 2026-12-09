@@ -3,8 +3,11 @@
 Lean-first statistical inference, using AxiomAD for automatic differentiation and
 Rust for future native CPU/GPU execution. **Initial research scaffold; no sampler
 is released or fully verified yet.** The source contains exact-real proof scripts;
-the initial 68 theorem declarations have now been built and axiom-audited with
-Lean 4.36.0 and the pinned Mathlib cache. This is not a full sampler certificate.
+the exact fixed-length HMC kernel now has checked mathematical volume-preservation,
+phase-space and marginal detailed-balance and target-invariance proofs under
+explicit measurability, odd-velocity and normalization hypotheses. The executable
+native implementation, Gaussian momentum realization and numerical guarantees
+are not established. See `docs/algorithms.md` and the audit report for scope.
 
 ## Build and audit
 

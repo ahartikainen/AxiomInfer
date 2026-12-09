@@ -86,6 +86,156 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.HMC.initialize_valid",
+      "source": "AxiomInfer/MCMC/HMC/Cached.lean",
+      "source_sha256": "865e2155dfe64fc87ba37e21818d5bc38e61e3c123794f1e017a57dac761fe00",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.cached_step_valid",
+      "source": "AxiomInfer/MCMC/HMC/Cached.lean",
+      "source_sha256": "865e2155dfe64fc87ba37e21818d5bc38e61e3c123794f1e017a57dac761fe00",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.cached_step_eq",
+      "source": "AxiomInfer/MCMC/HMC/Cached.lean",
+      "source_sha256": "865e2155dfe64fc87ba37e21818d5bc38e61e3c123794f1e017a57dac761fe00",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.cached_integrate_valid",
+      "source": "AxiomInfer/MCMC/HMC/Cached.lean",
+      "source_sha256": "865e2155dfe64fc87ba37e21818d5bc38e61e3c123794f1e017a57dac761fe00",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.cached_integrate_eq",
+      "source": "AxiomInfer/MCMC/HMC/Cached.lean",
+      "source_sha256": "865e2155dfe64fc87ba37e21818d5bc38e61e3c123794f1e017a57dac761fe00",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.cached_integrate_count",
+      "source": "AxiomInfer/MCMC/HMC/Cached.lean",
+      "source_sha256": "865e2155dfe64fc87ba37e21818d5bc38e61e3c123794f1e017a57dac761fe00",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.initialized_integrate_count",
+      "source": "AxiomInfer/MCMC/HMC/Cached.lean",
+      "source_sha256": "865e2155dfe64fc87ba37e21818d5bc38e61e3c123794f1e017a57dac761fe00",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.boltzmann_measurable",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.boltzmann_finite",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.boltzmann_acceptance_log",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.energy_measurable",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.phase_kernel_markov",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.phase_kernel_reversible",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.phase_kernel_invariant",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.refresh_product",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.position_kernel_markov",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.position_kernel_invariant",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.position_kernel_apply",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.position_kernel_reversible",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.boltzmann_product",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.kinetic_measurable",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.phase_law_factor",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.hmc_kernel_markov",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.hmc_kernel_reversible",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.hmc_kernel_invariant",
+      "source": "AxiomInfer/MCMC/HMC/Kernel.lean",
+      "source_sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.HMC.kick_inverse",
       "source": "AxiomInfer/MCMC/HMC/Leapfrog.lean",
       "source_sha256": "a8da1d5ee707e0afb25edb66be64ecf83c820ab0be4a9230dd7d32668608278e",
@@ -179,6 +329,42 @@
       "theorem": "AxiomInfer.HMC.logAcceptance_equal",
       "source": "AxiomInfer/MCMC/HMC/Specification.lean",
       "source_sha256": "f877e24a4a1a23139274ed0b7fe8bd67393e4322d935698ffc1bdf4931e6c06e",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.kick_preserves",
+      "source": "AxiomInfer/MCMC/HMC/Volume.lean",
+      "source_sha256": "a02d30d2d072f70bfe7df0680a2a8a99bce7a037251a28c13d6bdf45ad6d9158",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.drift_preserves",
+      "source": "AxiomInfer/MCMC/HMC/Volume.lean",
+      "source_sha256": "a02d30d2d072f70bfe7df0680a2a8a99bce7a037251a28c13d6bdf45ad6d9158",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.flip_preserves",
+      "source": "AxiomInfer/MCMC/HMC/Volume.lean",
+      "source_sha256": "a02d30d2d072f70bfe7df0680a2a8a99bce7a037251a28c13d6bdf45ad6d9158",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.leapfrog_preserves",
+      "source": "AxiomInfer/MCMC/HMC/Volume.lean",
+      "source_sha256": "a02d30d2d072f70bfe7df0680a2a8a99bce7a037251a28c13d6bdf45ad6d9158",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.integrate_preserves",
+      "source": "AxiomInfer/MCMC/HMC/Volume.lean",
+      "source_sha256": "a02d30d2d072f70bfe7df0680a2a8a99bce7a037251a28c13d6bdf45ad6d9158",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.HMC.trajectory_preserves_volume",
+      "source": "AxiomInfer/MCMC/HMC/Volume.lean",
+      "source_sha256": "a02d30d2d072f70bfe7df0680a2a8a99bce7a037251a28c13d6bdf45ad6d9158",
       "status": "authored_unchecked"
     },
     {
@@ -365,6 +551,66 @@
       "theorem": "AxiomInfer.Finite.mixture_invariant",
       "source": "AxiomInfer/Probability/FiniteKernel.lean",
       "source_sha256": "02b8ce41b744e81c5a56ebaadbb37e8f60ef412f54f0300d2b9cf86d01443714",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.involutive_acceptance_le_one",
+      "source": "AxiomInfer/Probability/InvolutiveMH.lean",
+      "source_sha256": "5084de3746c5c851bfe30fb501d86c9f3a46b5ff30ffcf0832fe1e7628381b62",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.involutive_acceptance_measurable",
+      "source": "AxiomInfer/Probability/InvolutiveMH.lean",
+      "source_sha256": "5084de3746c5c851bfe30fb501d86c9f3a46b5ff30ffcf0832fe1e7628381b62",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.involutive_accepted_flux",
+      "source": "AxiomInfer/Probability/InvolutiveMH.lean",
+      "source_sha256": "5084de3746c5c851bfe30fb501d86c9f3a46b5ff30ffcf0832fe1e7628381b62",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.move_or_hold_markov",
+      "source": "AxiomInfer/Probability/InvolutiveMH.lean",
+      "source_sha256": "5084de3746c5c851bfe30fb501d86c9f3a46b5ff30ffcf0832fe1e7628381b62",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.move_or_hold_apply",
+      "source": "AxiomInfer/Probability/InvolutiveMH.lean",
+      "source_sha256": "5084de3746c5c851bfe30fb501d86c9f3a46b5ff30ffcf0832fe1e7628381b62",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.move_or_hold_flow",
+      "source": "AxiomInfer/Probability/InvolutiveMH.lean",
+      "source_sha256": "5084de3746c5c851bfe30fb501d86c9f3a46b5ff30ffcf0832fe1e7628381b62",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.move_or_hold_reversible",
+      "source": "AxiomInfer/Probability/InvolutiveMH.lean",
+      "source_sha256": "5084de3746c5c851bfe30fb501d86c9f3a46b5ff30ffcf0832fe1e7628381b62",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.involutive_mh_markov",
+      "source": "AxiomInfer/Probability/InvolutiveMH.lean",
+      "source_sha256": "5084de3746c5c851bfe30fb501d86c9f3a46b5ff30ffcf0832fe1e7628381b62",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.involutive_mh_reversible",
+      "source": "AxiomInfer/Probability/InvolutiveMH.lean",
+      "source_sha256": "5084de3746c5c851bfe30fb501d86c9f3a46b5ff30ffcf0832fe1e7628381b62",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Continuous.involutive_mh_invariant",
+      "source": "AxiomInfer/Probability/InvolutiveMH.lean",
+      "source_sha256": "5084de3746c5c851bfe30fb501d86c9f3a46b5ff30ffcf0832fe1e7628381b62",
       "status": "authored_unchecked"
     },
     {

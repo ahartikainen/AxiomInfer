@@ -33,8 +33,12 @@ revision, toolchain, manifest hash, file hashes, per-theorem axioms and result.
 This audit is not a complete proof of soundness of Lean, imported libraries,
 compiler or hardware. Check properties and assumptions, not only theorem count.
 
-The bootstrap patch includes no completed native implementation, no numerical
-FP32/64/128 certificate, and no fully verified continuous HMC/NUTS/RMHMC sampler.
-Finite MH, algebraic HMC reversibility, weighted merge, SoftAbs positivity,
-abstract scheduling and local identities are the intended first proofs.
-Independent tests check formula examples; they do not discharge proof obligations.
+The exact-real HMC kernel now has a checked conditional L1 result: volume
+preservation, reversible phase-space and marginal position kernels and invariance
+of the normalized target. The stated momentum law must be normalized; Gaussian
+normalization, correct AD, RNG realization, convergence, finite-precision and
+native refinements are not discharged. This is not a released or fully verified
+HMC sampler. Dynamic NUTS and SoftAbs RMHMC still have open algorithm-level
+obligations. Independent tests check formula examples; they do not discharge
+proof obligations. The registry tracks scoped partial and exact results separately
+from remaining work; audit status must come from the actual checked revision.

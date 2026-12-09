@@ -1,12 +1,18 @@
 {
   "schema_version": 1,
-  "proof_status": "bootstrap_kernel_checked_open_algorithm_obligations",
+  "proof_status": "exact_hmc_kernel_with_explicit_normalization_and_measurability_premises",
   "obligations": [
     {
       "id": "P01",
       "area": "probability",
-      "status": "open",
-      "goal": "Continuous density/support normalization, general MH kernel with measurable proposals and reverse flux, invariant probability."
+      "status": "partial",
+      "goal": "Continuous density/support normalization, general MH kernel with measurable proposals and reverse flux, invariant probability.",
+      "proved_subclaims": [
+        "AxiomInfer.Continuous.involutive_mh_markov",
+        "AxiomInfer.Continuous.involutive_mh_reversible",
+        "AxiomInfer.Continuous.involutive_mh_invariant"
+      ],
+      "remaining": "General stochastic-proposal MH and extended-real target/support semantics; deterministic measurable volume-preserving involution case proved."
     },
     {
       "id": "P02",
@@ -20,29 +26,48 @@
     {
       "id": "H01",
       "area": "hmc",
-      "status": "open",
+      "status": "proved_exact",
       "goal": "Shears preserve Lebesgue measure; exact Hamiltonian proposal measurable, reversible and volume preserving.",
-      "depends": [
-        "P01"
-      ]
+      "proved_subclaims": [
+        "AxiomInfer.HMC.trajectory_preserves_volume",
+        "AxiomInfer.HMC.trajectory_involutive"
+      ],
+      "scope": "Exact real finite-dimensional phase space; measurable gradient and velocity, odd velocity for involution; no floating-point guarantee. Independent of general stochastic MH."
     },
     {
       "id": "H02",
       "area": "hmc",
-      "status": "open",
+      "status": "partial",
       "goal": "Gaussian momentum refresh, phase-space MH acceptance and marginal position kernel invariance.",
       "depends": [
         "H01"
-      ]
+      ],
+      "proved_subclaims": [
+        "AxiomInfer.HMC.boltzmann_acceptance_log",
+        "AxiomInfer.HMC.phase_kernel_reversible",
+        "AxiomInfer.HMC.refresh_product",
+        "AxiomInfer.HMC.phase_law_factor",
+        "AxiomInfer.HMC.hmc_kernel_markov",
+        "AxiomInfer.HMC.hmc_kernel_reversible",
+        "AxiomInfer.HMC.hmc_kernel_invariant"
+      ],
+      "remaining": "Discharge normalization and SPD mass/Gaussian momentum identification and RNG realization; support and finite-precision transition semantics remain separate. Conditional exact target and kinetic probability laws already give actual position-kernel detailed balance."
     },
     {
       "id": "H03",
       "area": "hmc",
-      "status": "open",
+      "status": "partial",
       "goal": "Symplecticity, local/global integration error, gradient caching and cost count.",
       "depends": [
         "H01"
-      ]
+      ],
+      "proved_subclaims": [
+        "AxiomInfer.HMC.cached_integrate_eq",
+        "AxiomInfer.HMC.cached_integrate_valid",
+        "AxiomInfer.HMC.cached_integrate_count",
+        "AxiomInfer.HMC.initialized_integrate_count"
+      ],
+      "remaining": "Symplecticity and local/global error; actual oracle call count and native refinement. Cached exact state and logical evaluation count proved."
     },
     {
       "id": "H04",

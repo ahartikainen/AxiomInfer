@@ -3,8 +3,11 @@ import AxiomInfer.Execution.Random
 import AxiomInfer.Execution.Schedule
 import AxiomInfer.Execution.Tape
 import AxiomInfer.Inference
+import AxiomInfer.MCMC.HMC.Cached
+import AxiomInfer.MCMC.HMC.Kernel
 import AxiomInfer.MCMC.HMC.Leapfrog
 import AxiomInfer.MCMC.HMC.Specification
+import AxiomInfer.MCMC.HMC.Volume
 import AxiomInfer.MCMC.Metropolis
 import AxiomInfer.MCMC.NUTS.Specification
 import AxiomInfer.MCMC.NUTS.Weights
@@ -14,5 +17,6 @@ import AxiomInfer.Numerics.Precision
 import AxiomInfer.Optimization.Descent
 import AxiomInfer.Probability.Continuous
 import AxiomInfer.Probability.FiniteKernel
+import AxiomInfer.Probability.InvolutiveMH
 import AxiomInfer.SMC.Weights
 import AxiomInfer.Variational.ELBO
