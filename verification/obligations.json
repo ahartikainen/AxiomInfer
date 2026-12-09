@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_conservative_nuts_stopping_and_rmhmc_interval_trajectory; exact_conservative_nuts_position_and_conditional_generalized_phase_invariance; full_algorithm_and_native_obligations_open",
+  "proof_status": "scoped_L3_real_weight_mh_conservative_nuts_phase_and_general_hmc_path_diagonal_softabs_geometry; conditional_expected_vi_and_diagonal_rmhmc_position_invariance; full_algorithm_and_native_obligations_open",
   "obligations": [
     {
       "id": "P01",
@@ -20,9 +20,27 @@
         "AxiomInfer.Finite.rational_mh_total",
         "AxiomInfer.Finite.acceptance_scale_positive",
         "AxiomInfer.Finite.offdiag_scale_positive",
-        "AxiomInfer.Finite.rational_mh_mass_refines"
+        "AxiomInfer.Finite.rational_mh_mass_refines",
+        "AxiomInfer.Finite.checked_flux_sound",
+        "AxiomInfer.Finite.real_acceptance_uniform_mass",
+        "AxiomInfer.Finite.box_real_mh_sound",
+        "AxiomInfer.Finite.real_mh_offdiag_iff",
+        "AxiomInfer.Finite.real_mh_offdiag_mass",
+        "AxiomInfer.Probability.real_prefix_succ",
+        "AxiomInfer.Probability.real_prefix_mono",
+        "AxiomInfer.Probability.real_prefix_nonneg",
+        "AxiomInfer.Probability.real_cell_unique",
+        "AxiomInfer.Probability.real_cell_exists",
+        "AxiomInfer.Probability.real_select_sound",
+        "AxiomInfer.Probability.real_select_total",
+        "AxiomInfer.Probability.real_select_cell_iff",
+        "AxiomInfer.Probability.real_select_uniform_mass",
+        "AxiomInfer.Probability.box_prefix_sound",
+        "AxiomInfer.Probability.box_real_select_sound",
+        "AxiomInfer.Numerics.exp_box_sound",
+        "AxiomInfer.Numerics.nonnegative_box_sound"
       ],
-      "remaining": "General real/continuous stochastic proposal MH and extended-real target/support semantics remain; finite rational case and continuous involutive case proved."
+      "remaining": "Finite real-weight interval MH and exact off-diagonal probabilities under correct uniform inputs; continuous involutive MH proved. General continuous stochastic-proposal MH, extended-real target/support semantics and oracle totality remain."
     },
     {
       "id": "P02",
@@ -79,9 +97,12 @@
         "AxiomInfer.HMC.box_position_sound",
         "AxiomInfer.HMC.box_position_run_sound",
         "AxiomInfer.HMC.position_readout_sound",
-        "AxiomInfer.HMC.quadratic_run_readout_error"
+        "AxiomInfer.HMC.quadratic_run_readout_error",
+        "AxiomInfer.HMC.box_log_position_sound",
+        "AxiomInfer.HMC.box_log_run_sound",
+        "AxiomInfer.HMC.general_run_readout_error"
       ],
-      "remaining": "Repeated quadratic enclosure path is sound conditional on supplied ideal draws and success; Gaussian draw generation, dense mass, arbitrary model and actual rounded-chain stationarity remain."
+      "remaining": "General finite HMC interval path and final tolerance readout conditional on valid enclosures and successful refinement. Gaussian generation, dense mass, model-specific oracle and rounded-chain stationarity remain."
     },
     {
       "id": "H03",
@@ -124,9 +145,12 @@
         "AxiomInfer.HMC.box_position_sound",
         "AxiomInfer.HMC.box_position_run_sound",
         "AxiomInfer.HMC.position_readout_sound",
-        "AxiomInfer.HMC.quadratic_run_readout_error"
+        "AxiomInfer.HMC.quadratic_run_readout_error",
+        "AxiomInfer.HMC.box_log_position_sound",
+        "AxiomInfer.HMC.box_log_run_sound",
+        "AxiomInfer.HMC.general_run_readout_error"
       ],
-      "remaining": "Repeated exact-trajectory enclosures and final readout proved for the quadratic model. Rounded-state feedback, probability of success and long-run perturbation for general targets remain."
+      "remaining": "General finite path enclosure; no rounded-state feedback or posterior perturbation/mixing bound."
     },
     {
       "id": "H04",
@@ -208,9 +232,20 @@
         "AxiomInfer.NUTS.checked_node_sound",
         "AxiomInfer.NUTS.checked_admissible_sound",
         "AxiomInfer.NUTS.checked_grow_sound",
-        "AxiomInfer.NUTS.checked_stopped_select_sound"
+        "AxiomInfer.NUTS.checked_stopped_select_sound",
+        "AxiomInfer.NUTS.stopped_real_weights_nonneg",
+        "AxiomInfer.NUTS.box_stopped_real_select_sound",
+        "AxiomInfer.NUTS.box_boltzmann_sound",
+        "AxiomInfer.NUTS.box_node_momentum_sound",
+        "AxiomInfer.NUTS.box_node_test_refines",
+        "AxiomInfer.NUTS.shift_power_apply_integrate",
+        "AxiomInfer.NUTS.shift_power_inverse_integrate",
+        "AxiomInfer.NUTS.box_window_sound",
+        "AxiomInfer.NUTS.box_nuts_step_sound",
+        "AxiomInfer.NUTS.stopped_real_weight_total",
+        "AxiomInfer.NUTS.stopped_real_selection_mass"
       ],
-      "remaining": "Conservative dyadic whole-block construction, generalized endpoint U-turn at every internal node and fixed depth bound proved. Optimized incremental direction/progressive selection, divergence/root-energy policy, real-weight numerical selection and adaptation remain."
+      "remaining": "Conservative dyadic whole-block construction, exact real-weight selection and successful numerical phase transition refinement. Optimized incremental direction/progressive selection, divergence/root-energy policy, refinement termination and adaptation remain."
     },
     {
       "id": "N02",
@@ -285,9 +320,33 @@
         "AxiomInfer.NUTS.conservative_nuts_phase_reversible",
         "AxiomInfer.NUTS.conservative_nuts_phase_invariant",
         "AxiomInfer.NUTS.conservative_nuts_position_reversible",
-        "AxiomInfer.NUTS.conservative_nuts_position_invariant"
+        "AxiomInfer.NUTS.conservative_nuts_position_invariant",
+        "AxiomInfer.NUTS.stopped_real_weights_nonneg",
+        "AxiomInfer.NUTS.box_stopped_real_select_sound",
+        "AxiomInfer.NUTS.box_boltzmann_sound",
+        "AxiomInfer.NUTS.box_node_momentum_sound",
+        "AxiomInfer.NUTS.box_node_test_refines",
+        "AxiomInfer.NUTS.shift_power_apply_integrate",
+        "AxiomInfer.NUTS.shift_power_inverse_integrate",
+        "AxiomInfer.NUTS.box_window_sound",
+        "AxiomInfer.NUTS.box_nuts_step_sound",
+        "AxiomInfer.NUTS.stopped_real_weight_total",
+        "AxiomInfer.NUTS.stopped_real_selection_mass",
+        "AxiomInfer.Probability.real_prefix_succ",
+        "AxiomInfer.Probability.real_prefix_mono",
+        "AxiomInfer.Probability.real_prefix_nonneg",
+        "AxiomInfer.Probability.real_cell_unique",
+        "AxiomInfer.Probability.real_cell_exists",
+        "AxiomInfer.Probability.real_select_sound",
+        "AxiomInfer.Probability.real_select_total",
+        "AxiomInfer.Probability.real_select_cell_iff",
+        "AxiomInfer.Probability.real_select_uniform_mass",
+        "AxiomInfer.Probability.box_prefix_sound",
+        "AxiomInfer.Probability.box_real_select_sound",
+        "AxiomInfer.Numerics.exp_box_sound",
+        "AxiomInfer.Numerics.nonnegative_box_sound"
       ],
-      "remaining": "Actual conservative exact position/phase invariance proved. Full optimized NUTS selection/truncation, floating-point kernel, random realization and mixing remain."
+      "remaining": "Actual conservative exact position/phase invariance and continuous conditional selection law, interval phase output. Gaussian random realization, finite implementation law, optimized NUTS, adaptation and mixing remain."
     },
     {
       "id": "R01",
@@ -303,9 +362,22 @@
         "AxiomInfer.RMHMC.softAbs_enclose_sound",
         "AxiomInfer.RMHMC.softAbs_denominator_ne",
         "AxiomInfer.RMHMC.softAbs_hasDerivAt_nonzero",
-        "AxiomInfer.RMHMC.softAbs_deriv_nonzero"
+        "AxiomInfer.RMHMC.softAbs_deriv_nonzero",
+        "AxiomInfer.RMHMC.exp_divdiff_zero",
+        "AxiomInfer.RMHMC.exp_divdiff_nonzero",
+        "AxiomInfer.RMHMC.exp_divdiff_ne",
+        "AxiomInfer.RMHMC.softAbs_divdiff",
+        "AxiomInfer.RMHMC.softAbs_analytic",
+        "AxiomInfer.RMHMC.softAbs_differentiable",
+        "AxiomInfer.RMHMC.softAbs_deriv_zero",
+        "AxiomInfer.RMHMC.softAbs_positive_bounds",
+        "AxiomInfer.RMHMC.softAbs_global_bounds",
+        "AxiomInfer.RMHMC.max_abs_box_sound",
+        "AxiomInfer.RMHMC.softAbs_coarse_box_sound",
+        "AxiomInfer.RMHMC.softAbs_coarse_box_positive",
+        "AxiomInfer.RMHMC.diagonal_metric_box_sound"
       ],
-      "remaining": "Nonzero scalar derivative proved. Zero limit/smoothness and dense repeated-eigenvalue matrix derivatives remain."
+      "remaining": "Scalar analytic extension and derivative zero proved. Dense repeated-eigenvalue matrix derivatives remain."
     },
     {
       "id": "R02",
@@ -322,9 +394,32 @@
         "AxiomInfer.RMHMC.diagonal_softabs_logdet",
         "AxiomInfer.RMHMC.diagonal_softabs_energy_even",
         "AxiomInfer.RMHMC.diagonal_softabs_momentum_probability",
-        "AxiomInfer.RMHMC.diagonal_kinetic_hasDerivAt"
+        "AxiomInfer.RMHMC.diagonal_kinetic_hasDerivAt",
+        "AxiomInfer.RMHMC.exp_divdiff_zero",
+        "AxiomInfer.RMHMC.exp_divdiff_nonzero",
+        "AxiomInfer.RMHMC.exp_divdiff_ne",
+        "AxiomInfer.RMHMC.softAbs_divdiff",
+        "AxiomInfer.RMHMC.softAbs_analytic",
+        "AxiomInfer.RMHMC.softAbs_differentiable",
+        "AxiomInfer.RMHMC.softAbs_deriv_zero",
+        "AxiomInfer.RMHMC.softAbs_positive_bounds",
+        "AxiomInfer.RMHMC.softAbs_global_bounds",
+        "AxiomInfer.RMHMC.max_abs_box_sound",
+        "AxiomInfer.RMHMC.softAbs_coarse_box_sound",
+        "AxiomInfer.RMHMC.softAbs_coarse_box_positive",
+        "AxiomInfer.RMHMC.diagonal_metric_box_sound",
+        "AxiomInfer.RMHMC.conditional_position_markov",
+        "AxiomInfer.RMHMC.conditional_position_invariant",
+        "AxiomInfer.RMHMC.exp_neg_half_log",
+        "AxiomInfer.RMHMC.diagonal_normalizer_logdet",
+        "AxiomInfer.RMHMC.diagonal_conditional_density_measurable",
+        "AxiomInfer.RMHMC.diagonal_momentum_kernel_apply",
+        "AxiomInfer.RMHMC.diagonal_momentum_kernel_markov",
+        "AxiomInfer.RMHMC.diagonal_joint_density_factor",
+        "AxiomInfer.RMHMC.diagonal_joint_law",
+        "AxiomInfer.RMHMC.diagonal_riemannian_position_invariant"
       ],
-      "remaining": "Diagonal SoftAbs mass, logdet/solve, even energy, per-position normalized Gaussian and diagonal kinetic derivative proved. Full joint/marginal refresh, dense derivative and AxiomAD Hessian contracts remain."
+      "remaining": "Diagonal SoftAbs mass, logdet/solve, normalized position-dependent conditional Gaussian and joint density identity; numerical solve/logdet across zero. Dense derivative, numerical force, AxiomAD Hessian and Gaussian realization remain."
     },
     {
       "id": "R03",
@@ -368,9 +463,19 @@
         "AxiomInfer.RMHMC.generalized_step_symplectic",
         "AxiomInfer.RMHMC.local_root_exists_unique",
         "AxiomInfer.RMHMC.local_root_residual_bound",
-        "AxiomInfer.RMHMC.local_vector_root_box_sound"
+        "AxiomInfer.RMHMC.local_vector_root_box_sound",
+        "AxiomInfer.RMHMC.conditional_position_markov",
+        "AxiomInfer.RMHMC.conditional_position_invariant",
+        "AxiomInfer.RMHMC.exp_neg_half_log",
+        "AxiomInfer.RMHMC.diagonal_normalizer_logdet",
+        "AxiomInfer.RMHMC.diagonal_conditional_density_measurable",
+        "AxiomInfer.RMHMC.diagonal_momentum_kernel_apply",
+        "AxiomInfer.RMHMC.diagonal_momentum_kernel_markov",
+        "AxiomInfer.RMHMC.diagonal_joint_density_factor",
+        "AxiomInfer.RMHMC.diagonal_joint_law",
+        "AxiomInfer.RMHMC.diagonal_riemannian_position_invariant"
       ],
-      "remaining": "Generalized symplectic derivative, determinant +1, volume and phase MH invariance under exact root and derivative hypotheses; local contraction existence. Actual SoftAbs branch-specific root existence/reversibility, global domain, full position kernel remain."
+      "remaining": "Diagonal position invariance given exact generalized-leapfrog root, derivative and parity contracts; actual SoftAbs branch-specific root existence/reversibility and force contracts remain."
     },
     {
       "id": "R04",
@@ -399,9 +504,22 @@
         "AxiomInfer.RMHMC.local_vector_root_box_sound",
         "AxiomInfer.RMHMC.box_generalized_step_sound",
         "AxiomInfer.RMHMC.box_generalized_run_sound",
-        "AxiomInfer.RMHMC.box_riemannian_transition_sound"
+        "AxiomInfer.RMHMC.box_riemannian_transition_sound",
+        "AxiomInfer.RMHMC.exp_divdiff_zero",
+        "AxiomInfer.RMHMC.exp_divdiff_nonzero",
+        "AxiomInfer.RMHMC.exp_divdiff_ne",
+        "AxiomInfer.RMHMC.softAbs_divdiff",
+        "AxiomInfer.RMHMC.softAbs_analytic",
+        "AxiomInfer.RMHMC.softAbs_differentiable",
+        "AxiomInfer.RMHMC.softAbs_deriv_zero",
+        "AxiomInfer.RMHMC.softAbs_positive_bounds",
+        "AxiomInfer.RMHMC.softAbs_global_bounds",
+        "AxiomInfer.RMHMC.max_abs_box_sound",
+        "AxiomInfer.RMHMC.softAbs_coarse_box_sound",
+        "AxiomInfer.RMHMC.softAbs_coarse_box_positive",
+        "AxiomInfer.RMHMC.diagonal_metric_box_sound"
       ],
-      "remaining": "Conditional interval trajectory and acceptance enclosure, with unresolved failure explicit. Actual certified SoftAbs root/force/energy oracle, successful completion, rounded-state invariance/perturbation remain."
+      "remaining": "Positive coarse interval SoftAbs solve/logdet; actual certified SoftAbs root/force/energy oracle, successful completion and rounded-state law remain."
     },
     {
       "id": "O01",
@@ -491,9 +609,12 @@
         "AxiomInfer.Variational.factor_entry_derivative",
         "AxiomInfer.Variational.full_rank_path_derivative",
         "AxiomInfer.Variational.full_rank_sample_derivative",
-        "AxiomInfer.Variational.sample_average_derivative"
+        "AxiomInfer.Variational.sample_average_derivative",
+        "AxiomInfer.Variational.mean_field_expected_derivative",
+        "AxiomInfer.Variational.full_rank_expected_derivative",
+        "AxiomInfer.Variational.marginal_average_unbiased"
       ],
-      "remaining": "Fixed-noise pathwise derivatives checked; measure-level Gaussian transform, entropy and expectation differentiation open."
+      "remaining": "Mean-field and full-rank differentiation under expectation under integrable local bounds; finite sample mean unbiasedness with correct marginals. Gaussian pushforward/RNG, concrete domination, stochastic convergence and approximation accuracy remain."
     },
     {
       "id": "V02",
@@ -561,9 +682,11 @@
         "AxiomInfer.SMC.joint_preimage_count",
         "AxiomInfer.SMC.joint_rank_mass_eq",
         "AxiomInfer.SMC.actual_stage_mass_eq",
-        "AxiomInfer.SMC.joint_source_card"
+        "AxiomInfer.SMC.joint_source_card",
+        "AxiomInfer.SMC.box_real_resample_sound",
+        "AxiomInfer.SMC.real_resample_marginal"
       ],
-      "remaining": "Exact joint independent finite rank-pair mass and stage refinement proved. Actual PRNG and general real weights remain."
+      "remaining": "Real-weight interval resampling exact marginal law, finite-rank joint law separately proved. Full continuous/adaptive SMC, actual RNG and extinction convention remain."
     },
     {
       "id": "S02",

@@ -4,9 +4,9 @@
   "components": [
     {
       "id": "finite_mh",
-      "level": "L1",
-      "scope": "Finite-state mathematical transition and balance.",
-      "limits": "Real weights; no executable finite RNG or numerical transition. Exact finite rational subcase now verified separately; general real weights remain open.",
+      "level": "L3",
+      "scope": "Finite-state real-weight MH: exact off-diagonal probability, balance and invariance; executable interval proposal and acceptance selection refines the ideal transition on success.",
+      "limits": "Certified enclosures of nonnegative target weights, normalized proposal rows and original independent continuous uniforms are supplied. Ambiguity is explicit; arbitrary oracle termination, actual pseudorandom realization and rounded approximate kernel are not certified.",
       "required_theorems": [
         "AxiomInfer.Finite.acceptance_nonneg",
         "AxiomInfer.Finite.acceptance_le_one",
@@ -19,7 +19,25 @@
         "AxiomInfer.Finite.metropolis_invariant",
         "AxiomInfer.Finite.balance_implies_invariant",
         "AxiomInfer.Finite.compose_invariant",
-        "AxiomInfer.Finite.mixture_invariant"
+        "AxiomInfer.Finite.mixture_invariant",
+        "AxiomInfer.Finite.checked_flux_sound",
+        "AxiomInfer.Finite.real_acceptance_uniform_mass",
+        "AxiomInfer.Finite.box_real_mh_sound",
+        "AxiomInfer.Finite.real_mh_offdiag_iff",
+        "AxiomInfer.Finite.real_mh_offdiag_mass",
+        "AxiomInfer.Probability.real_prefix_succ",
+        "AxiomInfer.Probability.real_prefix_mono",
+        "AxiomInfer.Probability.real_prefix_nonneg",
+        "AxiomInfer.Probability.real_cell_unique",
+        "AxiomInfer.Probability.real_cell_exists",
+        "AxiomInfer.Probability.real_select_sound",
+        "AxiomInfer.Probability.real_select_total",
+        "AxiomInfer.Probability.real_select_cell_iff",
+        "AxiomInfer.Probability.real_select_uniform_mass",
+        "AxiomInfer.Probability.box_prefix_sound",
+        "AxiomInfer.Probability.box_real_select_sound",
+        "AxiomInfer.Numerics.exp_box_sound",
+        "AxiomInfer.Numerics.nonnegative_box_sound"
       ]
     },
     {
@@ -126,16 +144,19 @@
     },
     {
       "id": "hmc_error",
-      "level": "L1",
-      "scope": "Local-defect and accumulated trajectory error under Lipschitz bounds.",
-      "limits": "Numerical implementation must discharge local defect and energy bounds; no approximate-kernel invariance. Repeated quadratic enclosure readout covered separately, not arbitrary rounded-state feedback or posterior perturbation.",
+      "level": "L3",
+      "scope": "Local-defect and accumulated leapfrog error under Lipschitz bounds; arbitrary finite HMC reference path enclosure and tolerance-checked readout.",
+      "limits": "Requires valid gradient, velocity, energy and random-draw enclosures and successful refinement. No rounding feedback, totality, long-run posterior perturbation or model-specific error oracle claim.",
       "required_theorems": [
         "AxiomInfer.HMC.kick_lipschitz",
         "AxiomInfer.HMC.drift_lipschitz",
         "AxiomInfer.HMC.leapfrog_lipschitz",
         "AxiomInfer.HMC.leapfrog_local_defect",
         "AxiomInfer.HMC.trajectory_defect",
-        "AxiomInfer.HMC.energy_error_from_state"
+        "AxiomInfer.HMC.energy_error_from_state",
+        "AxiomInfer.HMC.box_log_position_sound",
+        "AxiomInfer.HMC.box_log_run_sound",
+        "AxiomInfer.HMC.general_run_readout_error"
       ]
     },
     {
@@ -289,9 +310,9 @@
     },
     {
       "id": "nuts",
-      "level": "L1",
-      "scope": "Exact conservative stopped-dyadic multinomial NUTS: uniform window offset, hereditary validity, rerooting, continuous weighted phase kernel and diagonal Gaussian position refresh.",
-      "limits": "Positive finite target weights, measurable model and gradient, normalized target; conservative whole-block stopping, fixed maximum depth, not optimized progressive Stan/nuts-rs NUTS. Real selection and rounded transition implementation, divergence policy, ergodicity and adaptation remain open.",
+      "level": "L3",
+      "scope": "Conservative stopped-dyadic multinomial NUTS: exact phase and position invariance, and executable numerical phase transition enclosing the exact selected state for the same window and uniform.",
+      "limits": "Fixed maximum depth, conservative whole-block stopping, certified kick, drift, velocity, energy and random-draw enclosures; no optimized progressive Stan/nuts-rs NUTS, Gaussian random realization, refinement termination, rounded-state stationarity, divergence policy, adaptation or ergodicity guarantee.",
       "required_theorems": [
         "AxiomInfer.NUTS.capacity_doubles",
         "AxiomInfer.NUTS.capacity_positive",
@@ -343,14 +364,38 @@
         "AxiomInfer.NUTS.conservative_nuts_phase_reversible",
         "AxiomInfer.NUTS.conservative_nuts_phase_invariant",
         "AxiomInfer.NUTS.conservative_nuts_position_reversible",
-        "AxiomInfer.NUTS.conservative_nuts_position_invariant"
+        "AxiomInfer.NUTS.conservative_nuts_position_invariant",
+        "AxiomInfer.NUTS.stopped_real_weights_nonneg",
+        "AxiomInfer.NUTS.box_stopped_real_select_sound",
+        "AxiomInfer.NUTS.box_boltzmann_sound",
+        "AxiomInfer.NUTS.box_node_momentum_sound",
+        "AxiomInfer.NUTS.box_node_test_refines",
+        "AxiomInfer.NUTS.shift_power_apply_integrate",
+        "AxiomInfer.NUTS.shift_power_inverse_integrate",
+        "AxiomInfer.NUTS.box_window_sound",
+        "AxiomInfer.NUTS.box_nuts_step_sound",
+        "AxiomInfer.NUTS.stopped_real_weight_total",
+        "AxiomInfer.NUTS.stopped_real_selection_mass",
+        "AxiomInfer.Probability.real_prefix_succ",
+        "AxiomInfer.Probability.real_prefix_mono",
+        "AxiomInfer.Probability.real_prefix_nonneg",
+        "AxiomInfer.Probability.real_cell_unique",
+        "AxiomInfer.Probability.real_cell_exists",
+        "AxiomInfer.Probability.real_select_sound",
+        "AxiomInfer.Probability.real_select_total",
+        "AxiomInfer.Probability.real_select_cell_iff",
+        "AxiomInfer.Probability.real_select_uniform_mass",
+        "AxiomInfer.Probability.box_prefix_sound",
+        "AxiomInfer.Probability.box_real_select_sound",
+        "AxiomInfer.Numerics.exp_box_sound",
+        "AxiomInfer.Numerics.nonnegative_box_sound"
       ]
     },
     {
       "id": "softabs_rmhmc",
       "level": "L0",
-      "scope": "RMHMC family; SoftAbs positivity, scalar enclosure and nonzero derivative; diagonal metric and generalized leapfrog phase kernel verified separately.",
-      "limits": "Dense eigenderivatives including repeated eigenvalues, zero smoothness, actual SoftAbs implicit roots and Hessian contracts, conditional momentum kernel and complete numerical RMHMC remain open.",
+      "scope": "RMHMC family; scalar SoftAbs analytic and numerical through zero; normalized position-dependent diagonal Gaussian refresh, conditional position invariance, generalized leapfrog phase and interval contracts.",
+      "limits": "Dense eigenderivatives including repeated eigenvalues, actual SoftAbs implicit roots and Hessian contracts, force oracle, Gaussian generation and complete numerical RMHMC remain open.",
       "required_theorems": [
         "AxiomInfer.RMHMC.softAbs_zero",
         "AxiomInfer.RMHMC.softAbs_positive",
@@ -389,7 +434,30 @@
         "AxiomInfer.RMHMC.symplectic_det_one",
         "AxiomInfer.RMHMC.generalized_preserves_volume",
         "AxiomInfer.RMHMC.riemannian_phase_invariant",
-        "AxiomInfer.RMHMC.generalized_step_symplectic"
+        "AxiomInfer.RMHMC.generalized_step_symplectic",
+        "AxiomInfer.RMHMC.exp_divdiff_zero",
+        "AxiomInfer.RMHMC.exp_divdiff_nonzero",
+        "AxiomInfer.RMHMC.exp_divdiff_ne",
+        "AxiomInfer.RMHMC.softAbs_divdiff",
+        "AxiomInfer.RMHMC.softAbs_analytic",
+        "AxiomInfer.RMHMC.softAbs_differentiable",
+        "AxiomInfer.RMHMC.softAbs_deriv_zero",
+        "AxiomInfer.RMHMC.softAbs_positive_bounds",
+        "AxiomInfer.RMHMC.softAbs_global_bounds",
+        "AxiomInfer.RMHMC.max_abs_box_sound",
+        "AxiomInfer.RMHMC.softAbs_coarse_box_sound",
+        "AxiomInfer.RMHMC.softAbs_coarse_box_positive",
+        "AxiomInfer.RMHMC.diagonal_metric_box_sound",
+        "AxiomInfer.RMHMC.conditional_position_markov",
+        "AxiomInfer.RMHMC.conditional_position_invariant",
+        "AxiomInfer.RMHMC.exp_neg_half_log",
+        "AxiomInfer.RMHMC.diagonal_normalizer_logdet",
+        "AxiomInfer.RMHMC.diagonal_conditional_density_measurable",
+        "AxiomInfer.RMHMC.diagonal_momentum_kernel_apply",
+        "AxiomInfer.RMHMC.diagonal_momentum_kernel_markov",
+        "AxiomInfer.RMHMC.diagonal_joint_density_factor",
+        "AxiomInfer.RMHMC.diagonal_joint_law",
+        "AxiomInfer.RMHMC.diagonal_riemannian_position_invariant"
       ]
     },
     {
@@ -425,22 +493,25 @@
     {
       "id": "vi",
       "level": "L0",
-      "scope": "VI family; ELBO identity, executable interval affine maps and finite Monte Carlo averages.",
-      "limits": "Gaussian pushforward law, entropy, gradient unbiasedness, stochastic optimizer convergence and approximation accuracy not proven.",
+      "scope": "VI family; ELBO identity, executable interval affine maps, pathwise gradient enclosures, conditional expected gradient and finite Monte Carlo mean unbiasedness.",
+      "limits": "Gaussian pushforward/RNG, model-specific domination, stochastic optimizer convergence and approximation accuracy not proven.",
       "required_theorems": [
         "AxiomInfer.Variational.elbo_plus_kl",
         "AxiomInfer.Variational.reparameterize_zero_noise",
         "AxiomInfer.Variational.box_affine_sound",
         "AxiomInfer.Variational.box_mean_field_sound",
         "AxiomInfer.Variational.box_mean_sound",
-        "AxiomInfer.Variational.box_mean_empty"
+        "AxiomInfer.Variational.box_mean_empty",
+        "AxiomInfer.Variational.mean_field_expected_derivative",
+        "AxiomInfer.Variational.full_rank_expected_derivative",
+        "AxiomInfer.Variational.marginal_average_unbiased"
       ]
     },
     {
       "id": "smc",
       "level": "L0",
-      "scope": "SMC family; exact finite-source resampling counts, normalized weight enclosures and conditional finite-state Feynman-Kac expectation step.",
-      "limits": "Finite positive-integer-potential multistage estimator now proved in smc_fk_step. Full annealed continuous SMC and bootstrap filtering, adaptive schedules, zero/extinction and convergence remain open.",
+      "scope": "SMC family; exact finite-source resampling counts, normalized weight enclosures, unquantized continuous-weight resampling, finite-state multistage evidence expectation.",
+      "limits": "Continuous/adaptive SMC and bootstrap filtering, adaptive schedules, zero/extinction and convergence remain open. Real-weight resampling requires valid original uniform and potential enclosures.",
       "required_theorems": [
         "AxiomInfer.SMC.normalize_nonneg",
         "AxiomInfer.SMC.normalize_sum_one",
@@ -464,7 +535,9 @@
         "AxiomInfer.SMC.fk_step_total",
         "AxiomInfer.SMC.fk_conditional_mean",
         "AxiomInfer.SMC.fk_history_step",
-        "AxiomInfer.SMC.fk_evidence_step"
+        "AxiomInfer.SMC.fk_evidence_step",
+        "AxiomInfer.SMC.box_real_resample_sound",
+        "AxiomInfer.SMC.real_resample_marginal"
       ]
     },
     {
@@ -984,15 +1057,18 @@
     {
       "id": "vi_pathwise",
       "level": "L1",
-      "scope": "Fixed-noise mean-field and full-rank log-diagonal path derivatives and finite sample averaging.",
-      "limits": "Assumes actual model derivative; no Gaussian measure pushforward, interchange of expectation and derivative, or stochastic convergence.",
+      "scope": "Fixed-noise mean-field and full-rank log-diagonal path derivatives, differentiation under expectation under integrable local bounds and unbiased finite-sample averaging.",
+      "limits": "Assumes actual model derivative and explicit measurable/integrable local conditions and correct draw marginals. No Gaussian RNG realization, finite Monte Carlo error or stochastic optimization convergence. Numerical per-draw enclosures separately audited.",
       "required_theorems": [
         "AxiomInfer.Variational.mean_field_path_derivative",
         "AxiomInfer.Variational.mean_field_sample_derivative",
         "AxiomInfer.Variational.factor_entry_derivative",
         "AxiomInfer.Variational.full_rank_path_derivative",
         "AxiomInfer.Variational.full_rank_sample_derivative",
-        "AxiomInfer.Variational.sample_average_derivative"
+        "AxiomInfer.Variational.sample_average_derivative",
+        "AxiomInfer.Variational.mean_field_expected_derivative",
+        "AxiomInfer.Variational.full_rank_expected_derivative",
+        "AxiomInfer.Variational.marginal_average_unbiased"
       ]
     },
     {
@@ -1071,7 +1147,7 @@
       "id": "nuts_certified_stopping",
       "level": "L3",
       "scope": "Executable fallible dyadic admissibility, stopping and integer-weight selection refine the exact conservative stopping law.",
-      "limits": "Requires valid interval node-dot-product enclosures and exact integer weights; no complete continuous Boltzmann selection or numerical NUTS kernel.",
+      "limits": "Requires valid interval node-dot-product enclosures and exact integer weights; arbitrary real selection and full interval transition are separately verified under explicit contracts.",
       "required_theorems": [
         "AxiomInfer.NUTS.checked_node_sound",
         "AxiomInfer.NUTS.checked_admissible_sound",
@@ -1092,9 +1168,9 @@
     },
     {
       "id": "softabs_diagonal_geometry",
-      "level": "L1",
-      "scope": "Exact positive diagonal SoftAbs mass, consistent logdet and solve, conditional Gaussian normalization, even energy and derivative of diagonal kinetic energy; scalar derivative away from zero.",
-      "limits": "Exact diagonal Hessian in fixed basis only; no dense spectral derivative, zero smoothness, full joint normalization or numerical matrix proof.",
+      "level": "L3",
+      "scope": "Exact positive diagonal SoftAbs mass, analytic scalar extension including zero, logdet and solve, Gaussian normalization and joint density factor; numerical enclosures of diagonal solve and logdet including zero-crossing eigenvalue intervals.",
+      "limits": "Fixed-basis diagonal Hessian only. Certified eigenvalue and momentum enclosures supplied; no dense spectral derivative, full force numerical oracle, certified Gaussian realization, actual implicit roots or rounded RMHMC guarantee.",
       "required_theorems": [
         "AxiomInfer.RMHMC.softAbs_denominator_ne",
         "AxiomInfer.RMHMC.softAbs_hasDerivAt_nonzero",
@@ -1104,7 +1180,61 @@
         "AxiomInfer.RMHMC.diagonal_softabs_logdet",
         "AxiomInfer.RMHMC.diagonal_softabs_energy_even",
         "AxiomInfer.RMHMC.diagonal_softabs_momentum_probability",
-        "AxiomInfer.RMHMC.diagonal_kinetic_hasDerivAt"
+        "AxiomInfer.RMHMC.diagonal_kinetic_hasDerivAt",
+        "AxiomInfer.RMHMC.exp_divdiff_zero",
+        "AxiomInfer.RMHMC.exp_divdiff_nonzero",
+        "AxiomInfer.RMHMC.exp_divdiff_ne",
+        "AxiomInfer.RMHMC.softAbs_divdiff",
+        "AxiomInfer.RMHMC.softAbs_analytic",
+        "AxiomInfer.RMHMC.softAbs_differentiable",
+        "AxiomInfer.RMHMC.softAbs_deriv_zero",
+        "AxiomInfer.RMHMC.softAbs_positive_bounds",
+        "AxiomInfer.RMHMC.softAbs_global_bounds",
+        "AxiomInfer.RMHMC.max_abs_box_sound",
+        "AxiomInfer.RMHMC.softAbs_coarse_box_sound",
+        "AxiomInfer.RMHMC.softAbs_coarse_box_positive",
+        "AxiomInfer.RMHMC.diagonal_metric_box_sound",
+        "AxiomInfer.RMHMC.conditional_position_markov",
+        "AxiomInfer.RMHMC.conditional_position_invariant",
+        "AxiomInfer.RMHMC.exp_neg_half_log",
+        "AxiomInfer.RMHMC.diagonal_normalizer_logdet",
+        "AxiomInfer.RMHMC.diagonal_conditional_density_measurable",
+        "AxiomInfer.RMHMC.diagonal_momentum_kernel_apply",
+        "AxiomInfer.RMHMC.diagonal_momentum_kernel_markov",
+        "AxiomInfer.RMHMC.diagonal_joint_density_factor",
+        "AxiomInfer.RMHMC.diagonal_joint_law",
+        "AxiomInfer.RMHMC.diagonal_riemannian_position_invariant"
+      ]
+    },
+    {
+      "id": "real_categorical",
+      "level": "L3",
+      "scope": "Exact half-open continuous-weight cells, exact uniform probabilities and executable interval prefix selection; exponential interval weight enclosure.",
+      "limits": "Enclosures and original continuous uniform supplied; success only, no quantization or PRNG claim.",
+      "required_theorems": [
+        "AxiomInfer.Probability.real_prefix_succ",
+        "AxiomInfer.Probability.real_prefix_mono",
+        "AxiomInfer.Probability.real_prefix_nonneg",
+        "AxiomInfer.Probability.real_cell_unique",
+        "AxiomInfer.Probability.real_cell_exists",
+        "AxiomInfer.Probability.real_select_sound",
+        "AxiomInfer.Probability.real_select_total",
+        "AxiomInfer.Probability.real_select_cell_iff",
+        "AxiomInfer.Probability.real_select_uniform_mass",
+        "AxiomInfer.Probability.box_prefix_sound",
+        "AxiomInfer.Probability.box_real_select_sound",
+        "AxiomInfer.Numerics.exp_box_sound",
+        "AxiomInfer.Numerics.nonnegative_box_sound"
+      ]
+    },
+    {
+      "id": "smc_real_resampling",
+      "level": "L3",
+      "scope": "Executable batched interval ancestor selection for unquantized real potentials; exact marginal selection probabilities.",
+      "limits": "Nonnegative weights with positive total, correct original uniform marginals, and certified enclosures; joint independent RNG and continuous multistage filtering remain open.",
+      "required_theorems": [
+        "AxiomInfer.SMC.box_real_resample_sound",
+        "AxiomInfer.SMC.real_resample_marginal"
       ]
     }
   ],

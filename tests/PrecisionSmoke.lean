@@ -312,3 +312,34 @@ def boxPhase8 : AxiomInfer.HMC.Phase (AxiomInfer.HMC.BoxVec 1) := (fun _ => poin
 #guard (AxiomInfer.RMHMC.boxRiemannianTransition 8 2 1 boxImplicit8 (fun _ => point 0) boxPhase8 (point (-1))).map (fun z => (endpoints (z.1 0),endpoints (z.2 0))) == some ((5,5),(-2,-2))
 #guard (AxiomInfer.RMHMC.boxRiemannianTransition 8 2 1 boxImplicit8 (fun _ => point 0) boxPhase8 (ri (-1) 1 (by decide))).isNone
 #guard (AxiomInfer.RMHMC.boxRiemannianTransition 8 2 1 {boxImplicit8 with drift := fun _ _ => none} (fun _ => point 0) boxPhase8 (point (-1))).isNone
+
+-- Round 9: unquantized real-weight selection and complete interval paths.
+def weight9 (j : Nat) : RatInterval := point (if j=0 then 2 else if j=1 then 0 else 3)
+#guard boxRealSelect 12 weight9 3 (point 0) == some 0
+#guard boxRealSelect 12 weight9 3 (point (2/5)) == some 2
+#guard boxRealSelect 12 weight9 3 (ri (39/100) (41/100) (by norm_num)) == none
+#guard boxRealSelect 12 weight9 3 (point 1) == none
+#guard boxRealSelect 12 (fun _ => point 0) 3 (point (1/2)) == none
+#guard AxiomInfer.Finite.checkedFlux (point 2) (point 1) (point (1/4)) == some true
+#guard AxiomInfer.Finite.checkedFlux (point 2) (point 1) (point (1/2)) == some false
+#guard AxiomInfer.Finite.checkedFlux (point 0) (point 1) (point 0) == some false
+#guard AxiomInfer.Finite.checkedFlux (point 2) (point 1) (ri (49/100) (51/100) (by norm_num)) == none
+#guard AxiomInfer.Finite.boxRealMH 12 2 0 (fun i => point (if i=0 then 2 else 1))
+  (fun _ _ => point (1/2)) (point (3/4)) (point (1/4)) == some 1
+#guard AxiomInfer.Finite.boxRealMH 12 2 0 (fun i => point (if i=0 then 2 else 1))
+  (fun _ _ => point (1/2)) (point (3/4)) (point (3/4)) == some 0
+#guard (AxiomInfer.RMHMC.softAbsCoarseBox 2 (point 0)).map endpoints == some (1/2,1/2)
+#guard (AxiomInfer.RMHMC.softAbsCoarseBox 2 (ri (-1/10) (1/10) (by norm_num))).map endpoints == some (2/5,3/5)
+#guard (AxiomInfer.RMHMC.softAbsCoarseBox 0 (point 0)).isNone
+#guard AxiomInfer.NUTS.boxStoppedRealSelect 12 3 0 check8 (fun j => some (point (j+1))) (point (3/4)) == some 1
+#guard (AxiomInfer.NUTS.boxStoppedRealSelect 12 3 0 check8 (fun _ => none) (point (1/2))).isNone
+#guard (AxiomInfer.NUTS.boxStoppedRealSelect 12 3 0 (fun _ _ => none) (fun _ => some (point 1)) (point (1/2))).isNone
+#guard (AxiomInfer.NUTS.boxNutsStep 12 0 0 8 1 1 (fun _ _ => point 0) (fun _ _ => point 0)
+  (fun _ _ => point 0) (fun _ => point 0) boxPhase8 (point (1/4))).map
+  (fun z => (endpoints (z.1 0),endpoints (z.2 0))) == some ((1,1),(2,2))
+#guard (AxiomInfer.NUTS.boxNutsStep 12 0 1 8 1 1 (fun _ _ => point 0) (fun _ _ => point 0)
+  (fun _ _ => point 0) (fun _ => point 0) boxPhase8 (point (1/4))).isNone
+#guard (AxiomInfer.HMC.boxLogRun 12 0 (fun _ _ => point 0) (fun _ _ => point 0) (fun _ => point 0)
+  [⟨fun _ => point 2, point (-1)⟩,⟨fun _ => point 3,point (-1)⟩] (fun _ : Fin 1 => point 1)).map
+  (fun a => endpoints (a 0)) == some (1,1)
+#guard AxiomInfer.SMC.boxRealResample 12 3 weight9 [point 0,point (2/5),point 1] == [some 0,some 2,none]
