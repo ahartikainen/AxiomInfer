@@ -754,3 +754,31 @@ open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
 #guard firstResolved (fun n => if n ≥ 8 then some (n+1) else none) [2,4,8,16] == some (8,9)
 #guard (firstResolved (fun _ => (none : Option Nat)) [2,4,8,16]).isNone
 end Round31ResolutionSmoke
+
+section Round32
+open AxiomInfer.RMHMC AxiomInfer.SMC AxiomInfer.Numerics
+
+private def r32point (x : ℚ) : RatInterval := RatInterval.point x
+private def r32wide : RatInterval := ⟨-2,0,by decide⟩
+
+#guard ratLogDecision (r32point (-2)) (r32point 0) (r32point 1) == .accept
+#guard ratLogDecision (r32point (-1)) (r32point 0) (r32point 1) == .accept
+#guard ratLogDecision (r32point (-1/2)) (r32point 0) (r32point 1) == .reject
+#guard ratLogDecision r32wide (r32point 0) (r32point 1) == .ambiguous
+#guard ratLogSearch (fun _ => r32wide) (fun _ => r32point 0) (fun _ => r32point 1) [0,1] == none
+#guard ratLogSearch (fun k => if k = 0 then r32wide else r32point (-2)) (fun _ => r32point 0) (fun _ => r32point 1) [0,1,2] == some (1,true)
+#guard ratLogSearch (fun k => if k = 0 then r32wide else r32point 0) (fun _ => r32point 0) (fun _ => r32point 1) [0,1,2] == some (1,false)
+
+private def r32input (w : RatInterval) : ContinuousBoxInput Nat 2 :=
+  ⟨fun _ _ => w,fun _ => r32point (1/4),fun a _ i => some (a i+1)⟩
+private def r32initial : ContinuousBoxState Nat 2 := (fun i => i.val,r32point 1)
+private def r32result (v : Option (Option (ContinuousBoxState Nat 2))) : Option (Option (Nat × Nat × ℚ × ℚ)) :=
+  v.map (Option.map fun a => (a.1 0,a.1 1,a.2.lo,a.2.hi))
+
+#guard r32result (continuousBoxRun 8 [] r32initial) == some (some (0,1,1,1))
+#guard r32result (continuousBoxRun 8 [r32input (r32point 2)] r32initial) == some (some (1,1,2,2))
+#guard r32result (continuousBoxRun 8 [r32input (r32point 2),r32input (r32point 3)] r32initial) == some (some (2,2,6,6))
+#guard r32result (continuousBoxRun 8 [r32input (r32point 2),r32input (r32point 0)] r32initial) == some none
+#guard r32result (continuousBoxRun 8 [r32input ⟨0,1,by decide⟩] r32initial) == none
+#guard r32result (continuousBoxRun 8 [{r32input (r32point 1) with mutate := fun _ _ _ => none}] r32initial) == none
+end Round32

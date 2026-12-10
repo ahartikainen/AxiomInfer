@@ -1748,6 +1748,60 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.rat_log_accept_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/AcceptanceResolution.lean",
+      "source_sha256": "fe6210639df821c591155b20281cf7b5f44016571c7eedeba09d5e207f5dbc86",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.rat_log_reject_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/AcceptanceResolution.lean",
+      "source_sha256": "fe6210639df821c591155b20281cf7b5f44016571c7eedeba09d5e207f5dbc86",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.rat_log_decision_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/AcceptanceResolution.lean",
+      "source_sha256": "fe6210639df821c591155b20281cf7b5f44016571c7eedeba09d5e207f5dbc86",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.log_uniform_no_tie",
+      "source": "AxiomInfer/MCMC/RMHMC/AcceptanceResolution.lean",
+      "source_sha256": "fe6210639df821c591155b20281cf7b5f44016571c7eedeba09d5e207f5dbc86",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.rat_log_search_decided",
+      "source": "AxiomInfer/MCMC/RMHMC/AcceptanceResolution.lean",
+      "source_sha256": "fe6210639df821c591155b20281cf7b5f44016571c7eedeba09d5e207f5dbc86",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.rat_log_search_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/AcceptanceResolution.lean",
+      "source_sha256": "fe6210639df821c591155b20281cf7b5f44016571c7eedeba09d5e207f5dbc86",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.rat_log_search_none",
+      "source": "AxiomInfer/MCMC/RMHMC/AcceptanceResolution.lean",
+      "source_sha256": "fe6210639df821c591155b20281cf7b5f44016571c7eedeba09d5e207f5dbc86",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.rat_log_search_finite",
+      "source": "AxiomInfer/MCMC/RMHMC/AcceptanceResolution.lean",
+      "source_sha256": "fe6210639df821c591155b20281cf7b5f44016571c7eedeba09d5e207f5dbc86",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.rat_log_search_ae",
+      "source": "AxiomInfer/MCMC/RMHMC/AcceptanceResolution.lean",
+      "source_sha256": "fe6210639df821c591155b20281cf7b5f44016571c7eedeba09d5e207f5dbc86",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.rotation_scalar_identity",
       "source": "AxiomInfer/MCMC/RMHMC/ApproximateSpectral.lean",
       "source_sha256": "9b03724ccd8708a29394ebab2236416879054563d6d3b20ccb20a6c2065acfc5",
@@ -5312,6 +5366,18 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.SMC.continuous_box_update_sound",
+      "source": "AxiomInfer/SMC/ContinuousNumericalRun.lean",
+      "source_sha256": "269aad56ea0f72e51822280aae4385b4cc99900597d9405064092ca07148aae3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_box_run_sound",
+      "source": "AxiomInfer/SMC/ContinuousNumericalRun.lean",
+      "source_sha256": "269aad56ea0f72e51822280aae4385b4cc99900597d9405064092ca07148aae3",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.SMC.weighted_mutation_lintegral",
       "source": "AxiomInfer/SMC/ContinuousParticle.lean",
       "source_sha256": "2cc4b6bfb1a6ed91e1d6faf071c53fce58965d07c19682b4b3bbb28c3f3d401a",
@@ -5351,6 +5417,156 @@
       "theorem": "AxiomInfer.SMC.continuous_stage_box_extinction",
       "source": "AxiomInfer/SMC/ContinuousParticle.lean",
       "source_sha256": "2cc4b6bfb1a6ed91e1d6faf071c53fce58965d07c19682b4b3bbb28c3f3d401a",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.stage_sum_measurable",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.stage_factor_measurable",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.stage_offspring_probability",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.stage_offspring_measurable",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.measurable_population_product",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.population_kernel_markov",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.fk_test_measurable",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.empirical_test_measurable",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.population_kernel_project",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.scaled_test_measurable",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.scaled_update_measurable",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.scaled_kernel_markov",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.scaled_kernel_apply",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.scaled_kernel_project",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.fk_backward_measurable",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_run_project",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_run_unbiased",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_run_probability",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.empirical_one",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_evidence_unbiased",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.extinct_scale_absorbing",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.ancestor_law_probability",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.ancestor_bind_mutation",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.mutation_uniform_realization",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.population_uniform_realization",
+      "source": "AxiomInfer/SMC/ContinuousRun.lean",
+      "source_sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae",
       "status": "authored_unchecked"
     },
     {

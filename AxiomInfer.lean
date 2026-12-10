@@ -36,6 +36,7 @@ import AxiomInfer.MCMC.NUTS.Reroot
 import AxiomInfer.MCMC.NUTS.Specification
 import AxiomInfer.MCMC.NUTS.TreeBuilder
 import AxiomInfer.MCMC.NUTS.Weights
+import AxiomInfer.MCMC.RMHMC.AcceptanceResolution
 import AxiomInfer.MCMC.RMHMC.ApproximateSpectral
 import AxiomInfer.MCMC.RMHMC.AutomaticRoot
 import AxiomInfer.MCMC.RMHMC.AutomaticTrajectory
@@ -115,7 +116,9 @@ import AxiomInfer.Probability.GaussianRejection
 import AxiomInfer.Probability.GaussianVector
 import AxiomInfer.Probability.InvolutiveMH
 import AxiomInfer.Probability.RealCategorical
+import AxiomInfer.SMC.ContinuousNumericalRun
 import AxiomInfer.SMC.ContinuousParticle
+import AxiomInfer.SMC.ContinuousRun
 import AxiomInfer.SMC.Extinction
 import AxiomInfer.SMC.FeynmanKac
 import AxiomInfer.SMC.Multistage

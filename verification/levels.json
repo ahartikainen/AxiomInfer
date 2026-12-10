@@ -472,8 +472,8 @@
     {
       "id": "softabs_rmhmc",
       "level": "L0",
-      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds. Local implicit generalized step certificates and rotated dense Gaussian refresh. Executable rational spectral candidate search and whole-Hessian residual certification. Normalized dense position-dependent Gaussian momentum and position-space invariance under exact integrator contracts. Certified algebraic force and velocity enclosure conditional on matrix derivative inputs. Automatic bounded root-plan search with checked reverse-domain inclusion. Direct approximate-metric inverse/logdet and conservative spectral derivative/force enclosures. Actual determinant, logdet and inverse path derivatives; dense SoftAbs Hamiltonian coordinate path derivative and momentum parity; analytic implicit kick/drift coordinate Jacobian formulas and interval evaluation. Automatic local certificate search composed with both exact implicit roots, repeated trajectory and MH decision. Guarded fixed-length locally unique branch reference: restricted symplectic derivatives derived via the implicit function theorem, round-trip involution and measure preservation, dense normalized refresh and interval reverse-root inclusion, repeated trajectory and MH refinement. Fixed-budget dense Gaussian retry law and same-draw numerical position update. Uniform fixed admitted-box branch construction from strict image and contraction certificates, measurable domain classification, executable uniform plan search and conditional eventual domain/reverse-root classification under tightening endpoints. Clamped rational midpoint root iteration with geometric error propagation and independent residual-based root enclosure.",
-      "limits": "The guarded reference has an executable uniform-plan constructor on supplied fixed candidate boxes. It still requires valid whole-domain force, velocity, Jacobian, energy, spectral and derivative enclosures from the model. Existence of successful candidate boxes for arbitrary models, global coverage, branch-selection boundary events, almost-sure resolution of the full numerical transition, mixing, rounded-point invariance, efficient factorization and native correspondence remain open.",
+      "scope": "RMHMC family; scalar analytic SoftAbs, diagonal conditional momentum, dense orthogonal spectral solve/logdet, divided-difference tangent identity and generalized leapfrog contracts. General symmetric-matrix Frechet derivative through crossings, certified exact spectral witnesses and interval derivative/backward-error bounds. Local implicit generalized step certificates and rotated dense Gaussian refresh. Executable rational spectral candidate search and whole-Hessian residual certification. Normalized dense position-dependent Gaussian momentum and position-space invariance under exact integrator contracts. Certified algebraic force and velocity enclosure conditional on matrix derivative inputs. Automatic bounded root-plan search with checked reverse-domain inclusion. Direct approximate-metric inverse/logdet and conservative spectral derivative/force enclosures. Actual determinant, logdet and inverse path derivatives; dense SoftAbs Hamiltonian coordinate path derivative and momentum parity; analytic implicit kick/drift coordinate Jacobian formulas and interval evaluation. Automatic local certificate search composed with both exact implicit roots, repeated trajectory and MH decision. Guarded fixed-length locally unique branch reference: restricted symplectic derivatives derived via the implicit function theorem, round-trip involution and measure preservation, dense normalized refresh and interval reverse-root inclusion, repeated trajectory and MH refinement. Fixed-budget dense Gaussian retry law and same-draw numerical position update. Uniform fixed admitted-box branch construction from strict image and contraction certificates, measurable domain classification, executable uniform plan search and conditional eventual domain/reverse-root classification under tightening endpoints. Clamped rational midpoint root iteration with geometric error propagation and independent residual-based root enclosure. Round 32 adds certified rational acceptance comparisons and same-draw precision search with conditional almost-sure strict acceptance resolution.",
+      "limits": "The guarded reference has an executable uniform-plan constructor on supplied fixed candidate boxes. It still requires valid whole-domain force, velocity, Jacobian, energy, spectral and derivative enclosures from the model. Existence of successful candidate boxes for arbitrary models, global coverage, branch-selection boundary events, almost-sure resolution of the full numerical transition, mixing, rounded-point invariance, efficient factorization and native correspondence remain open. Full guarded trajectory resolution and model-to-enclosure coverage remain open.",
       "required_theorems": [
         "AxiomInfer.RMHMC.softAbs_zero",
         "AxiomInfer.RMHMC.softAbs_positive",
@@ -945,8 +945,8 @@
     {
       "id": "smc",
       "level": "L0",
-      "scope": "SMC family; finite-state multistage evidence expectation including real nonnegative potentials and extinction, exact rank resampling and real-weight marginal selection. Executable finite-state real-weight multistage population/evidence refinement and collapsed offspring product law. Continuous-state conditional offspring measure and one-step empirical expectation, with executable mutation-oracle stage and distinct extinction.",
-      "limits": "Measurable population-dependent mutation kernel, actual mutation-source law, continuous multistage/adaptive schedules, bootstrap filtering and variance/convergence remain open.",
+      "scope": "SMC family; finite-state multistage evidence expectation including real nonnegative potentials and extinction, exact rank resampling and real-weight marginal selection. Executable finite-state real-weight multistage population/evidence refinement and collapsed offspring product law. Continuous-state conditional offspring measure and one-step empirical expectation, with executable mutation-oracle stage and distinct extinction. Round 32 establishes actual measurable population and evidence kernels, fixed-schedule continuous multistage unbiasedness, standard Borel uniform source existence, and finite-stage same-tape rational interval refinement.",
+      "limits": "Continuous fixed schedules are now verified for the stated exact kernel assumptions. Adaptive scheduling, generic constructive tape realization, almost-sure numerical resolution, bootstrap-specific model contracts and variance/convergence remain open.",
       "required_theorems": [
         "AxiomInfer.SMC.normalize_nonneg",
         "AxiomInfer.SMC.normalize_sum_one",
@@ -1313,8 +1313,8 @@
     {
       "id": "smc_fk_step",
       "level": "L3",
-      "scope": "Finite-state multistage rank-driven particle reference with joint law, weighted Feynman-Kac projection and evidence unbiasedness; also exact abstract independent real-weight population law with nonnegative potentials and extinction.",
-      "limits": "Executable joint rank law is proved for positive integer potentials and integer mutation rows with positive common total. Real-weight extension is a measure-level finite-stage identity; executable zero/positive status separately checked. Requires nonempty population, fixed stages, valid initialization and independent offspring laws. No full continuous/adaptive SMC or actual PRNG.",
+      "scope": "Finite-state multistage rank-driven particle reference with joint law, weighted Feynman-Kac projection and evidence unbiasedness; also exact abstract independent real-weight population law with nonnegative potentials and extinction. Continuous-state fixed-schedule Markov population/evidence composition and Feynman-Kac expectation; measurable ancestor mutation and independent uniform source realization.",
+      "limits": "Executable joint rank law is proved for positive integer potentials and integer mutation rows with positive common total. Real-weight extension is a measure-level finite-stage identity; executable zero/positive status separately checked. Requires nonempty population, fixed stages, valid initialization and independent offspring laws. No adaptive SMC or actual PRNG. Nonnegative measurable tests, finite measurable potentials, probability mutation kernels and positive particle count. Exact uniform representation is existential on standard Borel spaces; no claim of an arbitrary executable mutation oracle or adaptive schedules.",
       "required_theorems": [
         "AxiomInfer.SMC.fk_step_nonneg",
         "AxiomInfer.SMC.fk_step_total",
@@ -1357,7 +1357,32 @@
         "AxiomInfer.SMC.real_run_projects",
         "AxiomInfer.SMC.real_evidence_unbiased",
         "AxiomInfer.SMC.weight_status_extinct",
-        "AxiomInfer.SMC.weight_status_positive"
+        "AxiomInfer.SMC.weight_status_positive",
+        "AxiomInfer.SMC.stage_sum_measurable",
+        "AxiomInfer.SMC.stage_factor_measurable",
+        "AxiomInfer.SMC.stage_offspring_probability",
+        "AxiomInfer.SMC.stage_offspring_measurable",
+        "AxiomInfer.SMC.measurable_population_product",
+        "AxiomInfer.SMC.population_kernel_markov",
+        "AxiomInfer.SMC.fk_test_measurable",
+        "AxiomInfer.SMC.empirical_test_measurable",
+        "AxiomInfer.SMC.population_kernel_project",
+        "AxiomInfer.SMC.scaled_test_measurable",
+        "AxiomInfer.SMC.scaled_update_measurable",
+        "AxiomInfer.SMC.scaled_kernel_markov",
+        "AxiomInfer.SMC.scaled_kernel_apply",
+        "AxiomInfer.SMC.scaled_kernel_project",
+        "AxiomInfer.SMC.fk_backward_measurable",
+        "AxiomInfer.SMC.continuous_run_project",
+        "AxiomInfer.SMC.continuous_run_unbiased",
+        "AxiomInfer.SMC.continuous_run_probability",
+        "AxiomInfer.SMC.empirical_one",
+        "AxiomInfer.SMC.continuous_evidence_unbiased",
+        "AxiomInfer.SMC.extinct_scale_absorbing",
+        "AxiomInfer.SMC.ancestor_law_probability",
+        "AxiomInfer.SMC.ancestor_bind_mutation",
+        "AxiomInfer.SMC.mutation_uniform_realization",
+        "AxiomInfer.SMC.population_uniform_realization"
       ]
     },
     {
@@ -1837,8 +1862,8 @@
     {
       "id": "rmhmc_box_run",
       "level": "L3",
-      "scope": "Executable rational interval generalized leapfrog step, repeated run and MH phase transition enclosure. Automatic local certificate search composed with both exact implicit roots, repeated trajectory and MH decision. Guarded fixed-length locally unique branch reference: restricted symplectic derivatives derived via the implicit function theorem, round-trip involution and measure preservation, dense normalized refresh and interval reverse-root inclusion, repeated trajectory and MH refinement. Fixed-budget dense Gaussian retry law and same-draw numerical position update. Uniform fixed admitted-box branch construction from strict image and contraction certificates, measurable domain classification, executable uniform plan search and conditional eventual domain/reverse-root classification under tightening endpoints. Clamped rational midpoint root iteration with geometric error propagation and independent residual-based root enclosure.",
-      "limits": "Certified root/force/energy oracles and a valid exact ImplicitOps reference are supplied; ambiguity returns none, not rejection. No unconditional solver success or rounded-point stationarity. Automatic composition requires the existing ImplicitOps global uniqueness reference and correct whole-domain oracles. Local search alone does not establish global branch uniqueness. For the new guarded alternative: The guarded reference requires a measurable fixed branch policy, interior unique roots on its admitted domain, strict Hamiltonian derivative block contracts, valid force/velocity/whole-domain Jacobian, energy, eigenbasis and domain-classification oracles. It does not require globally unique roots. Outside the ideal round-trip domain the mathematical kernel holds; the executable reference returns a hold only on a certified guard exclusion, certified Metropolis rejection or genuine Gaussian exhaustion, with unresolved checks returning none. No general oracle construction, almost-sure resolution, mixing, adaptive branch-region selection, efficient factorization, rounded-point invariance or native refinement is established. For uniform branch construction: The guarded reference has an executable uniform-plan constructor on supplied fixed candidate boxes. It still requires valid whole-domain force, velocity, Jacobian, energy, spectral and derivative enclosures from the model. Existence of successful candidate boxes for arbitrary models, global coverage, branch-selection boundary events, almost-sure resolution of the full numerical transition, mixing, rounded-point invariance, efficient factorization and native correspondence remain open.",
+      "scope": "Executable rational interval generalized leapfrog step, repeated run and MH phase transition enclosure. Automatic local certificate search composed with both exact implicit roots, repeated trajectory and MH decision. Guarded fixed-length locally unique branch reference: restricted symplectic derivatives derived via the implicit function theorem, round-trip involution and measure preservation, dense normalized refresh and interval reverse-root inclusion, repeated trajectory and MH refinement. Fixed-budget dense Gaussian retry law and same-draw numerical position update. Uniform fixed admitted-box branch construction from strict image and contraction certificates, measurable domain classification, executable uniform plan search and conditional eventual domain/reverse-root classification under tightening endpoints. Clamped rational midpoint root iteration with geometric error propagation and independent residual-based root enclosure. Rational log acceptance decisions and finite same-draw precision search are sound; almost-sure finite-prefix acceptance resolution at fixed exact energies under tightening endpoints.",
+      "limits": "Certified root/force/energy oracles and a valid exact ImplicitOps reference are supplied; ambiguity returns none, not rejection. No unconditional solver success or rounded-point stationarity. Automatic composition requires the existing ImplicitOps global uniqueness reference and correct whole-domain oracles. Local search alone does not establish global branch uniqueness. For the new guarded alternative: The guarded reference requires a measurable fixed branch policy, interior unique roots on its admitted domain, strict Hamiltonian derivative block contracts, valid force/velocity/whole-domain Jacobian, energy, eigenbasis and domain-classification oracles. It does not require globally unique roots. Outside the ideal round-trip domain the mathematical kernel holds; the executable reference returns a hold only on a certified guard exclusion, certified Metropolis rejection or genuine Gaussian exhaustion, with unresolved checks returning none. No general oracle construction, almost-sure resolution, mixing, adaptive branch-region selection, efficient factorization, rounded-point invariance or native refinement is established. For uniform branch construction: The guarded reference has an executable uniform-plan constructor on supplied fixed candidate boxes. It still requires valid whole-domain force, velocity, Jacobian, energy, spectral and derivative enclosures from the model. Existence of successful candidate boxes for arbitrary models, global coverage, branch-selection boundary events, almost-sure resolution of the full numerical transition, mixing, rounded-point invariance, efficient factorization and native correspondence remain open. Acceptance resolution is a separate component; this does not prove global trajectory or model-oracle resolution, and there is no uniform precision bound.",
       "required_theorems": [
         "AxiomInfer.RMHMC.box_generalized_step_sound",
         "AxiomInfer.RMHMC.box_generalized_run_sound",
@@ -1928,7 +1953,16 @@
         "AxiomInfer.RMHMC.clamp_root_point_error",
         "AxiomInfer.RMHMC.midpoint_root_step_error",
         "AxiomInfer.RMHMC.midpoint_root_run_error",
-        "AxiomInfer.RMHMC.residual_root_refine_sound"
+        "AxiomInfer.RMHMC.residual_root_refine_sound",
+        "AxiomInfer.RMHMC.rat_log_accept_sound",
+        "AxiomInfer.RMHMC.rat_log_reject_sound",
+        "AxiomInfer.RMHMC.rat_log_decision_eventually",
+        "AxiomInfer.RMHMC.log_uniform_no_tie",
+        "AxiomInfer.RMHMC.rat_log_search_decided",
+        "AxiomInfer.RMHMC.rat_log_search_sound",
+        "AxiomInfer.RMHMC.rat_log_search_none",
+        "AxiomInfer.RMHMC.rat_log_search_finite",
+        "AxiomInfer.RMHMC.rat_log_search_ae"
       ]
     },
     {
@@ -1995,8 +2029,8 @@
     {
       "id": "smc_real_resampling",
       "level": "L3",
-      "scope": "Executable batched interval ancestor selection for unquantized real potentials; exact marginal selection probabilities. Finite-state real-weight collapsed multinomial resample/mutate population product law and executable fixed-stage multistage refinement. Arbitrary-state offspring mixture and empirical-test identity, including extinction; executable continuous ancestor/mutation step refinement.",
-      "limits": "Fixed population, independent offspring measures, finite nonnegative weight total and valid numerical mutation oracle. Actual mutation sampling law and multistage continuous/adaptive process not discharged; no guaranteed resolution.",
+      "scope": "Executable batched interval ancestor selection for unquantized real potentials; exact marginal selection probabilities. Finite-state real-weight collapsed multinomial resample/mutate population product law and executable fixed-stage multistage refinement. Arbitrary-state offspring mixture and empirical-test identity, including extinction; executable continuous ancestor/mutation step refinement. Continuous-state real-weight finite-stage rational interval driver refines the exact same-tape execution, including the product of evidence factors and extinction.",
+      "limits": "Fixed population, independent offspring measures, finite nonnegative weight total and valid numerical mutation oracle. The continuous fixed-stage law is now separately proved; adaptive process, executable source-map construction and guaranteed numerical resolution are not discharged. Requires certified state-dependent weight/mutation enclosures and the supplied tapes. Unresolved stages are not estimator values; the exact-law-to-tape coupling and almost-sure numeric success remain open.",
       "required_theorems": [
         "AxiomInfer.SMC.box_real_resample_sound",
         "AxiomInfer.SMC.real_resample_marginal",
@@ -2021,7 +2055,9 @@
         "AxiomInfer.SMC.continuous_population_lintegral",
         "AxiomInfer.SMC.continuous_stage_project",
         "AxiomInfer.SMC.continuous_stage_box_success",
-        "AxiomInfer.SMC.continuous_stage_box_extinction"
+        "AxiomInfer.SMC.continuous_stage_box_extinction",
+        "AxiomInfer.SMC.continuous_box_update_sound",
+        "AxiomInfer.SMC.continuous_box_run_sound"
       ]
     },
     {
