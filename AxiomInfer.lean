@@ -128,6 +128,9 @@ import AxiomInfer.SMC.AdaptiveRawTape
 import AxiomInfer.SMC.AdaptiveSchedule
 import AxiomInfer.SMC.AdaptiveTape
 import AxiomInfer.SMC.AdaptiveVariance
+import AxiomInfer.SMC.BootstrapConvergence
+import AxiomInfer.SMC.BootstrapFilter
+import AxiomInfer.SMC.BootstrapTape
 import AxiomInfer.SMC.ConditionalVariance
 import AxiomInfer.SMC.ContinuousNumericalRun
 import AxiomInfer.SMC.ContinuousParticle

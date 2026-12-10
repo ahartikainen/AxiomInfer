@@ -976,3 +976,31 @@ def unpackSearch (o : Option (Nat × Option (ContinuousBoxState Nat 2))) :=
 #guard unpackSearch (adaptivePrecisionRun [fun _ => extinct] (fun _ => input) [4,8]) == some (4,none)
 #guard unpack (adaptiveBoxUpdate 16 (essNumericalStage 16 (stage 2 1) none (3/2) (fun _ i => pt (if i.val = 0 then 3 else 0))) input) == some (some (10,11,5,5))
 end Round40AdaptiveSmoke
+
+namespace Round41BootstrapSmoke
+open AxiomInfer.SMC AxiomInfer.Numerics
+
+def pt (x : ℚ) : RatInterval := RatInterval.point x
+def input : ContinuousBoxState Nat 2 := (fun i => 10+i.val,pt 1)
+def uniforms : Fin 2 → RatInterval := fun j => pt (if j.val = 0 then 1/4 else 3/4)
+def constantWeights (w : ℚ) : (Fin 2 → Nat) → Fin 2 → RatInterval := fun _ _ => pt w
+def link (w : ℚ) (inc : Nat) : ContinuousBoxInput Nat 2 :=
+  ⟨constantWeights w,uniforms,fun a _ i => some (a i+inc)⟩
+def finalWeights : (Fin 2 → Nat) → Fin 2 → RatInterval := fun a i => pt (if a i % 2 = 0 then 0 else 2)
+def unpack (o : Option (Option (ContinuousBoxState Nat 2))) :=
+  o.map (Option.map (fun a => (a.1 0,a.1 1,a.2.lo,a.2.hi)))
+def unpackSearch (o : Option (Nat × Option (ContinuousBoxState Nat 2))) :=
+  o.map (fun a => (a.1,a.2.map (fun b => (b.1 0,b.1 1,b.2.lo,b.2.hi))))
+#guard (terminalFilterBox finalWeights uniforms).mutate input.1 0 1 == some 11
+#guard unpack (continuousBoxUpdate 16 (terminalFilterBox finalWeights uniforms) input) == some (some (11,11,1,1))
+#guard unpack (continuousBoxUpdate 16 (terminalFilterBox (constantWeights 0) uniforms) input) == some none
+#guard unpackSearch (bootstrapBoxPrecision [] (fun _ => finalWeights) (fun _ => uniforms) (fun _ => input) [16]) == some (16,some (11,11,1,1))
+#guard unpackSearch (bootstrapBoxPrecision [fun _ => link 2 1] (fun _ => finalWeights) (fun _ => uniforms) (fun _ => input) [16]) == some (16,some (11,11,2,2))
+#guard unpackSearch (bootstrapBoxPrecision [fun _ => link 2 1,fun _ => link 3 2] (fun _ => finalWeights) (fun _ => uniforms) (fun _ => input) [16]) == some (16,some (13,13,6,6))
+#guard unpackSearch (bootstrapBoxPrecision [fun _ => link 0 1] (fun _ => finalWeights) (fun _ => uniforms) (fun _ => input) [16]) == some (16,none)
+#guard unpackSearch (bootstrapBoxPrecision [fun _ => link 2 1] (fun _ => constantWeights 0) (fun _ => uniforms) (fun _ => input) [16]) == some (16,none)
+#guard (bootstrapBoxPrecision [fun _ => {link 1 1 with mutate := fun _ _ _ => none}] (fun _ => finalWeights) (fun _ => uniforms) (fun _ => input) [16]).isNone
+#guard (bootstrapBoxPrecision [] (fun _ => fun _ _ => ⟨0,2,by norm_num⟩) (fun _ => uniforms) (fun _ => input) [4,8]).isNone
+#guard unpackSearch (bootstrapBoxPrecision [] (fun p => if p < 8 then fun _ _ => ⟨0,2,by norm_num⟩ else finalWeights) (fun _ => uniforms) (fun _ => input) [4,8,16]) == some (8,some (11,11,1,1))
+#guard (bootstrapBoxPrecision [] (fun _ => finalWeights) (fun _ => uniforms) (fun _ => input) []).isNone
+end Round41BootstrapSmoke

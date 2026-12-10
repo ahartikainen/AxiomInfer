@@ -5936,6 +5936,174 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.SMC.bootstrap_schedule_bound",
+      "source": "AxiomInfer/SMC/BootstrapConvergence.lean",
+      "source_sha256": "2e53f6bc61bf91f3019c58c1c6cc2c6efb876085b08493d8f5155a0ea2ed34b1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.filter_evidence_bound",
+      "source": "AxiomInfer/SMC/BootstrapConvergence.lean",
+      "source_sha256": "2e53f6bc61bf91f3019c58c1c6cc2c6efb876085b08493d8f5155a0ea2ed34b1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.filter_append",
+      "source": "AxiomInfer/SMC/BootstrapConvergence.lean",
+      "source_sha256": "2e53f6bc61bf91f3019c58c1c6cc2c6efb876085b08493d8f5155a0ea2ed34b1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.observation_update_scale",
+      "source": "AxiomInfer/SMC/BootstrapConvergence.lean",
+      "source_sha256": "2e53f6bc61bf91f3019c58c1c6cc2c6efb876085b08493d8f5155a0ea2ed34b1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.filter_recover_scale",
+      "source": "AxiomInfer/SMC/BootstrapConvergence.lean",
+      "source_sha256": "2e53f6bc61bf91f3019c58c1c6cc2c6efb876085b08493d8f5155a0ea2ed34b1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.filter_predictive_probability",
+      "source": "AxiomInfer/SMC/BootstrapConvergence.lean",
+      "source_sha256": "2e53f6bc61bf91f3019c58c1c6cc2c6efb876085b08493d8f5155a0ea2ed34b1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.filter_evidence_increment",
+      "source": "AxiomInfer/SMC/BootstrapConvergence.lean",
+      "source_sha256": "2e53f6bc61bf91f3019c58c1c6cc2c6efb876085b08493d8f5155a0ea2ed34b1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.bootstrap_normalized_convergence",
+      "source": "AxiomInfer/SMC/BootstrapConvergence.lean",
+      "source_sha256": "2e53f6bc61bf91f3019c58c1c6cc2c6efb876085b08493d8f5155a0ea2ed34b1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.bootstrap_evidence_chebyshev",
+      "source": "AxiomInfer/SMC/BootstrapConvergence.lean",
+      "source_sha256": "2e53f6bc61bf91f3019c58c1c6cc2c6efb876085b08493d8f5155a0ea2ed34b1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.bootstrap_schedule_length",
+      "source": "AxiomInfer/SMC/BootstrapFilter.lean",
+      "source_sha256": "ed2edbf0549ccdfa1542835af6e9adfb2ec7e08aec02e3c550fb9ccda1523aaf",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.terminal_filter_test",
+      "source": "AxiomInfer/SMC/BootstrapFilter.lean",
+      "source_sha256": "ed2edbf0549ccdfa1542835af6e9adfb2ec7e08aec02e3c550fb9ccda1523aaf",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.observation_update_test",
+      "source": "AxiomInfer/SMC/BootstrapFilter.lean",
+      "source_sha256": "ed2edbf0549ccdfa1542835af6e9adfb2ec7e08aec02e3c550fb9ccda1523aaf",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.predict_test",
+      "source": "AxiomInfer/SMC/BootstrapFilter.lean",
+      "source_sha256": "ed2edbf0549ccdfa1542835af6e9adfb2ec7e08aec02e3c550fb9ccda1523aaf",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.filter_measure_backward",
+      "source": "AxiomInfer/SMC/BootstrapFilter.lean",
+      "source_sha256": "ed2edbf0549ccdfa1542835af6e9adfb2ec7e08aec02e3c550fb9ccda1523aaf",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.filter_evidence_backward",
+      "source": "AxiomInfer/SMC/BootstrapFilter.lean",
+      "source_sha256": "ed2edbf0549ccdfa1542835af6e9adfb2ec7e08aec02e3c550fb9ccda1523aaf",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.filter_posterior_probability",
+      "source": "AxiomInfer/SMC/BootstrapFilter.lean",
+      "source_sha256": "ed2edbf0549ccdfa1542835af6e9adfb2ec7e08aec02e3c550fb9ccda1523aaf",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.filter_posterior_test",
+      "source": "AxiomInfer/SMC/BootstrapFilter.lean",
+      "source_sha256": "ed2edbf0549ccdfa1542835af6e9adfb2ec7e08aec02e3c550fb9ccda1523aaf",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.bootstrap_filter_unbiased",
+      "source": "AxiomInfer/SMC/BootstrapFilter.lean",
+      "source_sha256": "ed2edbf0549ccdfa1542835af6e9adfb2ec7e08aec02e3c550fb9ccda1523aaf",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.bootstrap_evidence_unbiased",
+      "source": "AxiomInfer/SMC/BootstrapFilter.lean",
+      "source_sha256": "ed2edbf0549ccdfa1542835af6e9adfb2ec7e08aec02e3c550fb9ccda1523aaf",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.bootstrap_fallback_invariant",
+      "source": "AxiomInfer/SMC/BootstrapFilter.lean",
+      "source_sha256": "ed2edbf0549ccdfa1542835af6e9adfb2ec7e08aec02e3c550fb9ccda1523aaf",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.fixed_tape_kernel",
+      "source": "AxiomInfer/SMC/BootstrapTape.lean",
+      "source_sha256": "bfd3a70da6392630a71168fd217e5db16d090f38e1adc45306e1899dbdbe3ae8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.fixed_tape_run_law",
+      "source": "AxiomInfer/SMC/BootstrapTape.lean",
+      "source_sha256": "bfd3a70da6392630a71168fd217e5db16d090f38e1adc45306e1899dbdbe3ae8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.bootstrap_tape_schedule_spec",
+      "source": "AxiomInfer/SMC/BootstrapTape.lean",
+      "source_sha256": "bfd3a70da6392630a71168fd217e5db16d090f38e1adc45306e1899dbdbe3ae8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.bootstrap_raw_law",
+      "source": "AxiomInfer/SMC/BootstrapTape.lean",
+      "source_sha256": "bfd3a70da6392630a71168fd217e5db16d090f38e1adc45306e1899dbdbe3ae8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.terminal_filter_box_refines",
+      "source": "AxiomInfer/SMC/BootstrapTape.lean",
+      "source_sha256": "bfd3a70da6392630a71168fd217e5db16d090f38e1adc45306e1899dbdbe3ae8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.fixed_filter_box_refines",
+      "source": "AxiomInfer/SMC/BootstrapTape.lean",
+      "source_sha256": "bfd3a70da6392630a71168fd217e5db16d090f38e1adc45306e1899dbdbe3ae8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.bootstrap_box_precision_sound",
+      "source": "AxiomInfer/SMC/BootstrapTape.lean",
+      "source_sha256": "bfd3a70da6392630a71168fd217e5db16d090f38e1adc45306e1899dbdbe3ae8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.bootstrap_box_precision_finite",
+      "source": "AxiomInfer/SMC/BootstrapTape.lean",
+      "source_sha256": "bfd3a70da6392630a71168fd217e5db16d090f38e1adc45306e1899dbdbe3ae8",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.SMC.empirical_real_memLp",
       "source": "AxiomInfer/SMC/ConditionalVariance.lean",
       "source_sha256": "ce007bc2372857b7b8d01aee33e8d34f6621a78d3d52814dca05c394adf36d6b",

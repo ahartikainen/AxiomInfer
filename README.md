@@ -113,3 +113,7 @@ Round 40 adds a scoped L3 adaptive continuous SMC reference, including
 certified ESS decisions, genuine skips, same-tape interval refinement and
 conditional whole-run precision resolution. See [docs/round40.md](docs/round40.md)
 for assumptions and remaining family-level gaps.
+
+Round 41 adds scoped L3 bootstrap filtering for fixed observations, including
+forward Bayesian measure semantics, marginal-likelihood recursion, normalized
+consistency, and same-tape numerical filtering. See [docs/round41.md](docs/round41.md).
