@@ -123,13 +123,16 @@ import AxiomInfer.SMC.ContinuousRun
 import AxiomInfer.SMC.Extinction
 import AxiomInfer.SMC.FeynmanKac
 import AxiomInfer.SMC.Multistage
+import AxiomInfer.SMC.MultistageTape
 import AxiomInfer.SMC.NumericalResampling
 import AxiomInfer.SMC.ParticleStep
 import AxiomInfer.SMC.RealParticleRun
 import AxiomInfer.SMC.RealResampling
 import AxiomInfer.SMC.ResamplingResolution
+import AxiomInfer.SMC.RunResolution
 import AxiomInfer.SMC.SourceTape
 import AxiomInfer.SMC.StageResolution
+import AxiomInfer.SMC.TapeRefinement
 import AxiomInfer.SMC.Weights
 import AxiomInfer.Variational.CertifiedEstimator
 import AxiomInfer.Variational.ELBO

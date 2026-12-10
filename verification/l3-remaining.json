@@ -1,12 +1,11 @@
 {
   "schema_version": 1,
-  "baseline_commit": "ec4e696be3329a153f729ca7cded2abb84975598",
-  "policy": "Keep the same 52 reviewed scopes; extend checked concrete L3 contracts, do not promote broad families by narrowing them. All results require successful same-source audit.",
+  "baseline_commit": "492a50e5352547457a952b60c2e77c8b271c7fbd",
+  "policy": "Retain all prior reviewed scopes; add explicit checked algorithm scopes only when their mathematical and executable numerical contracts are proved. Do not promote broad families by narrowing them. All results require successful same-source audit.",
   "checked_modules": [
-    "AxiomInfer.MCMC.RMHMC.TransitionFinish",
-    "AxiomInfer.SMC.ResamplingResolution",
-    "AxiomInfer.SMC.SourceTape",
-    "AxiomInfer.SMC.StageResolution"
+    "AxiomInfer.SMC.MultistageTape",
+    "AxiomInfer.SMC.RunResolution",
+    "AxiomInfer.SMC.TapeRefinement"
   ],
   "family_gaps": [
     {
@@ -30,8 +29,8 @@
     {
       "id": "smc",
       "level": "L0",
-      "scope": "SMC family; finite-state multistage evidence expectation including real nonnegative potentials and extinction, exact rank resampling and real-weight marginal selection. Executable finite-state real-weight multistage population/evidence refinement and collapsed offspring product law. Continuous-state conditional offspring measure and one-step empirical expectation, with executable mutation-oracle stage and distinct extinction. Actual measurable population/evidence Markov kernels, independent offspring law, continuous fixed-schedule multistage unbiasedness, standard Borel uniform realization, and finite-stage interval refinement. Round 33 proves the actual half-open categorical selector and independent ancestor/mutation source lanes realize the positive-stage population law, outward-rounded prefix and mean endpoint convergence, conditional almost-sure resampling resolution, and eventual positive-stage success at common precision given eventual mutation success.",
-      "remaining": "Fixed schedule exact laws require nonempty populations, finite nonnegative measurable potentials and valid probability mutation kernels. The positive-stage source law requires a supplied jointly measurable mutation realization; no universal executable mutation construction or joint full-run tape law is claimed. Numerical progress assumes converging sound weight and draw enclosures and eventual mutation success. Zero-containing intervals with positive upper bounds cannot certify extinction. Adaptive schedules, bootstrap-specific contracts, multistage numerical resolution, variance/convergence and native refinement remain open."
+      "scope": "SMC family; finite-state multistage evidence expectation including real nonnegative potentials and extinction, exact rank resampling and real-weight marginal selection. Executable finite-state real-weight multistage population/evidence refinement and collapsed offspring product law. Continuous-state conditional offspring measure and one-step empirical expectation, with executable mutation-oracle stage and distinct extinction. Actual measurable population/evidence Markov kernels, independent offspring law, continuous fixed-schedule multistage unbiasedness, standard Borel uniform realization, and finite-stage interval refinement. Round 33 proves the actual half-open categorical selector and independent ancestor/mutation source lanes realize the positive-stage population law, outward-rounded prefix and mean endpoint convergence, conditional almost-sure resampling resolution, and eventual positive-stage success at common precision given eventual mutation success. Round 34 adds the joint measurable state-dependent ancestor/mutation tape law (including the zero-mass fallback), sequential independent stage-tape probability law, deterministic same-tape evidence replay, executable full-run precision retries and conditional finite-budget resolution from local stage certificates.",
+      "remaining": "Fixed nonempty particle population and finite fixed schedule; finite nonnegative measurable potentials and probability mutation kernels. Requires supplied jointly measurable mutation realization with the stated kernel law, sound state/weight/draw/mutation enclosures refining the same exact tape at every attempted precision, and local eventual update certificates for termination. A zero-weight stage requires a zero certificate. A successful interval encloses the ideal estimator, not a proof of unbiasedness conditional on numerical success. No universal constructive mutation sampler, one-shot product over all raw tape indices, unconditional almost-sure numerical termination, adaptive scheduling, bootstrap-specific contracts, variance/convergence guarantees, rounded point law or native refinement is claimed. The integrated fixed-schedule continuous reference is separately scoped L3; the broad SMC family remains L0."
     }
   ],
   "native_l4": {

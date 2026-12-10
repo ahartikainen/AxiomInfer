@@ -818,3 +818,25 @@ private def r33stageResult (v : Option (Option ((Fin 2 → Nat) × RatInterval))
 #guard (continuousStageBox 8 r33stageWeights r33stageDraw (fun j i => if j.val = 1 then none else some i.val)).isNone
 #guard (continuousStageBox 8 r33stageWeights (fun _ => ⟨1/8,1/2,by norm_num⟩) (fun _ i => some i.val)).isNone
 end Round33Stage
+
+section Round34SMC
+open AxiomInfer.Numerics AxiomInfer.SMC
+private def r34pt (q : ℚ) : RatInterval := RatInterval.point q
+private def r34input (w : RatInterval) : ContinuousBoxInput Nat 2 :=
+  ⟨fun _ _ => w,fun j => r34pt (if j.val = 0 then 1/4 else 3/4),fun a _ i => some (a i+1)⟩
+private def r34a : Nat → ContinuousBoxState Nat 2 := fun _ => (fun i => i.val,r34pt 1)
+private def r34stage (p : Nat) : ContinuousBoxInput Nat 2 := r34input (if p < 8 then ⟨0,2,by decide⟩ else r34pt 2)
+private def r34read (v : Option (Nat × Option (ContinuousBoxState Nat 2))) : Option (Nat × Option (Nat × Nat × ℚ × ℚ)) :=
+  v.map (fun v => (v.1,v.2.map (fun a => (a.1 0,a.1 1,a.2.lo,a.2.hi))))
+#guard r34read (continuousPrecisionRun [] r34a [1,2]) == some (1,some (0,1,1,1))
+#guard (continuousPrecisionRun [] r34a []).isNone
+#guard (continuousPrecisionRun [r34stage] r34a [2,4]).isNone
+#guard r34read (continuousPrecisionRun [r34stage] r34a [2,4,8,16]) == some (8,some (1,2,2,2))
+#guard r34read (continuousPrecisionRun [r34stage,fun _ => r34input (r34pt 3)] r34a [2,8]) == some (8,some (2,3,6,6))
+#guard r34read (continuousPrecisionRun [r34stage,fun _ => r34input (r34pt 0)] r34a [2,8]) == some (8,none)
+#guard (continuousPrecisionRun [fun _ => r34input ⟨0,1,by decide⟩] r34a [1,8,32]).isNone
+#guard (continuousPrecisionRun [fun _ => {r34input (r34pt 2) with mutate := fun _ _ _ => none}] r34a [2,8]).isNone
+#guard r34read (continuousPrecisionRun [fun _ => r34input (r34pt 0),fun _ => {r34input (r34pt 2) with mutate := fun _ _ _ => none}] r34a [8]) == some (8,none)
+#guard (boxEvidence (none : Option (ContinuousBoxState Nat 2))).lo == 0
+#guard (boxEvidence (some (r34a 8))).hi == 1
+end Round34SMC

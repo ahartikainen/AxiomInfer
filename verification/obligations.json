@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts; round14_scoped_contracts; later_scoped_advi_smc_spectral_root_and_optimizer_contracts; integrated_reference_contracts_and_retained_evidence_audit; actual_matrix_path_derivatives_automatic_rmhmc_and_safeguarded_precision_progress",
+  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts; round14_scoped_contracts; later_scoped_advi_smc_spectral_root_and_optimizer_contracts; integrated_reference_contracts_and_retained_evidence_audit; actual_matrix_path_derivatives_automatic_rmhmc_and_safeguarded_precision_progress; fixed_schedule_continuous_smc_tape_and_precision_L3",
   "obligations": [
     {
       "id": "P01",
@@ -1195,9 +1195,25 @@
         "AxiomInfer.SMC.continuous_population_lintegral",
         "AxiomInfer.SMC.continuous_stage_project",
         "AxiomInfer.SMC.continuous_stage_box_success",
-        "AxiomInfer.SMC.continuous_stage_box_extinction"
+        "AxiomInfer.SMC.continuous_stage_box_extinction",
+        "AxiomInfer.SMC.joint_tape_ancestor_measurable",
+        "AxiomInfer.SMC.joint_tape_population_measurable",
+        "AxiomInfer.SMC.tape_stage_population_law",
+        "AxiomInfer.SMC.scaled_tape_step_measurable",
+        "AxiomInfer.SMC.scaled_tape_step_law",
+        "AxiomInfer.SMC.scaled_tape_pushforward",
+        "AxiomInfer.SMC.tape_run_law",
+        "AxiomInfer.SMC.tape_run_unbiased",
+        "AxiomInfer.SMC.stage_factor_finite",
+        "AxiomInfer.SMC.stage_factor_real",
+        "AxiomInfer.SMC.scaled_tape_zero_absorbing",
+        "AxiomInfer.SMC.exact_scaled_tape_step",
+        "AxiomInfer.SMC.scaled_tape_replay_zero",
+        "AxiomInfer.SMC.exact_scaled_tape_replay",
+        "AxiomInfer.SMC.box_evidence_scaled_sound",
+        "AxiomInfer.SMC.continuous_tape_run_evidence_sound"
       ],
-      "remaining": "Real-weight resampling marginals and finite-state abstract independent population law with zero-total extinction convention. Complete executable real-weight joint law, actual RNG and continuous/adaptive filtering remain. Arbitrary-state one-stage normalized independent offspring mixture and executable ancestor/mutation-oracle refinement; full multistage continuous/adaptive kernel and mutation realization open."
+      "remaining": "State-dependent joint ancestor/mutation and fixed-stage sequential population law are checked for a supplied measurable realization. Universal constructive mutation sampling, concrete native RNG and adaptive filtering remain open."
     },
     {
       "id": "S02",
@@ -1273,9 +1289,32 @@
         "AxiomInfer.SMC.collapsed_population_law",
         "AxiomInfer.SMC.collapsed_box_sound",
         "AxiomInfer.SMC.box_real_stage_sound",
-        "AxiomInfer.SMC.box_real_run_sound"
+        "AxiomInfer.SMC.box_real_run_sound",
+        "AxiomInfer.SMC.joint_tape_ancestor_measurable",
+        "AxiomInfer.SMC.joint_tape_population_measurable",
+        "AxiomInfer.SMC.tape_stage_population_law",
+        "AxiomInfer.SMC.scaled_tape_step_measurable",
+        "AxiomInfer.SMC.scaled_tape_step_law",
+        "AxiomInfer.SMC.scaled_tape_pushforward",
+        "AxiomInfer.SMC.tape_run_law",
+        "AxiomInfer.SMC.tape_run_unbiased",
+        "AxiomInfer.SMC.continuous_extinction_eventually",
+        "AxiomInfer.SMC.continuous_update_eventually",
+        "AxiomInfer.SMC.continuous_run_eventually",
+        "AxiomInfer.SMC.continuous_precision_run_found",
+        "AxiomInfer.SMC.continuous_precision_run_none",
+        "AxiomInfer.SMC.continuous_precision_run_finite",
+        "AxiomInfer.SMC.continuous_precision_run_sound",
+        "AxiomInfer.SMC.stage_factor_finite",
+        "AxiomInfer.SMC.stage_factor_real",
+        "AxiomInfer.SMC.scaled_tape_zero_absorbing",
+        "AxiomInfer.SMC.exact_scaled_tape_step",
+        "AxiomInfer.SMC.scaled_tape_replay_zero",
+        "AxiomInfer.SMC.exact_scaled_tape_replay",
+        "AxiomInfer.SMC.box_evidence_scaled_sound",
+        "AxiomInfer.SMC.continuous_tape_run_evidence_sound"
       ],
-      "remaining": "Fixed finite-state real-potential multistage evidence law including extinction. Actual full real-weight executable stage/chain, continuous/adaptive SMC and convergence remain."
+      "remaining": "Fixed-schedule continuous SMC law, unbiasedness, exact tape evidence refinement and conditional whole-run precision resolution are checked. Unconditional numerical resolution, adaptive schedules, bootstrap-specific models, variance and convergence remain open."
     },
     {
       "id": "S03",
@@ -1315,9 +1354,24 @@
         "AxiomInfer.SMC.joint_preimage_count",
         "AxiomInfer.SMC.joint_rank_mass_eq",
         "AxiomInfer.SMC.actual_stage_mass_eq",
-        "AxiomInfer.SMC.joint_source_card"
+        "AxiomInfer.SMC.joint_source_card",
+        "AxiomInfer.SMC.joint_tape_ancestor_measurable",
+        "AxiomInfer.SMC.joint_tape_population_measurable",
+        "AxiomInfer.SMC.tape_stage_population_law",
+        "AxiomInfer.SMC.scaled_tape_step_measurable",
+        "AxiomInfer.SMC.scaled_tape_step_law",
+        "AxiomInfer.SMC.scaled_tape_pushforward",
+        "AxiomInfer.SMC.tape_run_law",
+        "AxiomInfer.SMC.tape_run_unbiased",
+        "AxiomInfer.SMC.continuous_extinction_eventually",
+        "AxiomInfer.SMC.continuous_update_eventually",
+        "AxiomInfer.SMC.continuous_run_eventually",
+        "AxiomInfer.SMC.continuous_precision_run_found",
+        "AxiomInfer.SMC.continuous_precision_run_none",
+        "AxiomInfer.SMC.continuous_precision_run_finite",
+        "AxiomInfer.SMC.continuous_precision_run_sound"
       ],
-      "remaining": "Joint independent rank batch distribution proved in pure finite reference. Native concurrency and adaptive ancestry/schedule remain."
+      "remaining": "Independent lanes, sequential stage-tape law and same-tape whole-run retries are checked. Native concurrency and adaptive ancestry/schedule remain open."
     },
     {
       "id": "AD01",
