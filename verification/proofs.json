@@ -3518,6 +3518,72 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.reversible_step_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+      "source_sha256": "f7202044410e38ce4d6be34a989917e91f0eb87a961e4050ff857100c28ee6af",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.reversible_run_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+      "source_sha256": "f7202044410e38ce4d6be34a989917e91f0eb87a961e4050ff857100c28ee6af",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.guarded_probe_admitted_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+      "source_sha256": "f7202044410e38ce4d6be34a989917e91f0eb87a961e4050ff857100c28ee6af",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.guarded_probe_excluded",
+      "source": "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+      "source_sha256": "f7202044410e38ce4d6be34a989917e91f0eb87a961e4050ff857100c28ee6af",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.guard_exclusion_forward_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+      "source_sha256": "f7202044410e38ce4d6be34a989917e91f0eb87a961e4050ff857100c28ee6af",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.complete_guarded_precision_ae",
+      "source": "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+      "source_sha256": "f7202044410e38ce4d6be34a989917e91f0eb87a961e4050ff857100c28ee6af",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.guard_exclusion_reverse_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+      "source_sha256": "f7202044410e38ce4d6be34a989917e91f0eb87a961e4050ff857100c28ee6af",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.phase_separated_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+      "source_sha256": "f7202044410e38ce4d6be34a989917e91f0eb87a961e4050ff857100c28ee6af",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.guard_exclusion_nonreturn_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+      "source_sha256": "f7202044410e38ce4d6be34a989917e91f0eb87a961e4050ff857100c28ee6af",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.complete_guarded_excluded_finite",
+      "source": "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+      "source_sha256": "f7202044410e38ce4d6be34a989917e91f0eb87a961e4050ff857100c28ee6af",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.complete_guarded_admitted_refines_ae",
+      "source": "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+      "source_sha256": "f7202044410e38ce4d6be34a989917e91f0eb87a961e4050ff857100c28ee6af",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.rat_guarded_finish_admitted_sound",
       "source": "AxiomInfer/MCMC/RMHMC/TransitionFinish.lean",
       "source_sha256": "a3a14fd852bce82aed8a9b7af14c3fe8e973c677dc10e914f44f60412277e7cb",
@@ -3557,6 +3623,24 @@
       "theorem": "AxiomInfer.RMHMC.rat_guarded_precision_ae",
       "source": "AxiomInfer/MCMC/RMHMC/TransitionFinish.lean",
       "source_sha256": "a3a14fd852bce82aed8a9b7af14c3fe8e973c677dc10e914f44f60412277e7cb",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.guarded_proposal_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/TransitionResolution.lean",
+      "source_sha256": "89cbdd90287d27985b0fc0b3cf97b7ea209773a5776a13d05f2aa10466be62ea",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.rat_guarded_transition_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/TransitionResolution.lean",
+      "source_sha256": "89cbdd90287d27985b0fc0b3cf97b7ea209773a5776a13d05f2aa10466be62ea",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.rat_guarded_search_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/TransitionResolution.lean",
+      "source_sha256": "89cbdd90287d27985b0fc0b3cf97b7ea209773a5776a13d05f2aa10466be62ea",
       "status": "authored_unchecked"
     },
     {
@@ -5405,6 +5489,60 @@
       "theorem": "AxiomInfer.Probability.box_real_select_sound",
       "source": "AxiomInfer/Probability/RealCategorical.lean",
       "source_sha256": "fe1cbd9be3656ca2f0c4895ee655c3d0d629d82497e15b7a9fa48f4fea2fb4ce",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.empirical_real_memLp",
+      "source": "AxiomInfer/SMC/ConditionalVariance.lean",
+      "source_sha256": "ce007bc2372857b7b8d01aee33e8d34f6621a78d3d52814dca05c394adf36d6b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.empirical_real_variance",
+      "source": "AxiomInfer/SMC/ConditionalVariance.lean",
+      "source_sha256": "ce007bc2372857b7b8d01aee33e8d34f6621a78d3d52814dca05c394adf36d6b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.empirical_real_expectation",
+      "source": "AxiomInfer/SMC/ConditionalVariance.lean",
+      "source_sha256": "ce007bc2372857b7b8d01aee33e8d34f6621a78d3d52814dca05c394adf36d6b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.population_conditional_variance",
+      "source": "AxiomInfer/SMC/ConditionalVariance.lean",
+      "source_sha256": "ce007bc2372857b7b8d01aee33e8d34f6621a78d3d52814dca05c394adf36d6b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.scaled_population_conditional_variance",
+      "source": "AxiomInfer/SMC/ConditionalVariance.lean",
+      "source_sha256": "ce007bc2372857b7b8d01aee33e8d34f6621a78d3d52814dca05c394adf36d6b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.population_conditional_chebyshev",
+      "source": "AxiomInfer/SMC/ConditionalVariance.lean",
+      "source_sha256": "ce007bc2372857b7b8d01aee33e8d34f6621a78d3d52814dca05c394adf36d6b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.scaled_kernel_real_variance",
+      "source": "AxiomInfer/SMC/ConditionalVariance.lean",
+      "source_sha256": "ce007bc2372857b7b8d01aee33e8d34f6621a78d3d52814dca05c394adf36d6b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.bounded_real_variance",
+      "source": "AxiomInfer/SMC/ConditionalVariance.lean",
+      "source_sha256": "ce007bc2372857b7b8d01aee33e8d34f6621a78d3d52814dca05c394adf36d6b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.population_bounded_chebyshev",
+      "source": "AxiomInfer/SMC/ConditionalVariance.lean",
+      "source_sha256": "ce007bc2372857b7b8d01aee33e8d34f6621a78d3d52814dca05c394adf36d6b",
       "status": "authored_unchecked"
     },
     {

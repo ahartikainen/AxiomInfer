@@ -840,3 +840,36 @@ private def r34read (v : Option (Nat × Option (ContinuousBoxState Nat 2))) : Op
 #guard (boxEvidence (none : Option (ContinuousBoxState Nat 2))).lo == 0
 #guard (boxEvidence (some (r34a 8))).hi == 1
 end Round34SMC
+
+namespace Round35GuardedSmoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
+
+def box (x : ℚ) : BoxVec 1 := fun _ => RatInterval.point x
+def candidate : RootCandidate 1 := ⟨fun _ => {lo := -2, hi := 2, ordered := by norm_num},0,2⟩
+def plans : FixedBranchPlan 1 := ⟨candidate,candidate⟩
+def f : BoxVec 1 → BoxVec 1 → Option (BoxVec 1) := fun q _ => some q
+def v : BoxVec 1 → BoxVec 1 → Option (BoxVec 1) := fun _ r => some r
+def jac : BoxJacobian 1 := fun _ _ _ => some (fun _ _ => RatInterval.point 0)
+def admitted : Phase (BoxVec 1) → Option Bool := fun _ => some true
+def restricted : Phase (BoxVec 1) → Option Bool := fun a =>
+  if (a.1 0).hi ≤ 1/2 then some true else if 1/2 < (a.1 0).lo then some false else none
+def input : Phase (BoxVec 1) := (box (1/2),box (1/2))
+def unpack (a : Phase (BoxVec 1)) := ((a.1 0).lo,(a.1 0).hi,(a.2 0).lo,(a.2 0).hi)
+def energyQ (a : Phase (BoxVec 1)) : RatInterval := a.1 0
+def attempt (p : Nat) : GuardedAttempt 1 := ⟨f,v,jac,jac,plans,admitted,energyQ,input,
+  if p < 8 then ⟨-1,0,by norm_num⟩ else RatInterval.point (-1)⟩
+def readSearch (o : Option (Nat × Phase (BoxVec 1))) := o.map (fun x => (x.1,unpack x.2))
+#guard (guardedProposalBox 16 1 1 f v jac jac plans admitted input).map (Option.map unpack) == some (some (3/4,3/4,1/8,1/8))
+#guard (guardedProposalBox 16 2 1 f v jac jac plans admitted input).map (Option.map unpack) == some (some (1/4,1/4,5/8,5/8))
+#guard (guardedProposalBox 16 1 1 f v jac jac plans restricted input).map (Option.map unpack) == some none
+#guard (guardedProposalBox 16 1 1 f v (fun _ _ _ => none) jac plans admitted input).isNone
+#guard (guardedProposalBox 16 1 1 f v jac jac plans (fun _ => none) input).isNone
+#guard (ratGuardedTransition 16 1 1 f v jac jac plans admitted energyQ input (RatInterval.point (-1))).map unpack == some (3/4,3/4,1/8,1/8)
+#guard (ratGuardedTransition 16 1 1 f v jac jac plans admitted energyQ input (RatInterval.point 0)).map unpack == some (1/2,1/2,1/2,1/2)
+#guard (ratGuardedTransition 16 1 1 f v jac jac plans admitted energyQ input ⟨-1,0,by norm_num⟩).isNone
+#guard (ratGuardedTransition 16 1 1 f v jac jac plans restricted energyQ input ⟨-1,0,by norm_num⟩).map unpack == some (1/2,1/2,1/2,1/2)
+#guard readSearch (ratGuardedSearch 1 1 attempt [2,4,8,16]) == some (8,(3/4,3/4,1/8,1/8))
+#guard (ratGuardedSearch 1 1 attempt [2,4]).isNone
+#guard (ratGuardedSearch 1 1 attempt []).isNone
+#guard readSearch (ratGuardedSearch 1 1 (fun p => {attempt p with domain := restricted}) [2,8]) == some (2,(1/2,1/2,1/2,1/2))
+end Round35GuardedSmoke

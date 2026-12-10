@@ -80,7 +80,9 @@ import AxiomInfer.MCMC.RMHMC.SpectralFrechet
 import AxiomInfer.MCMC.RMHMC.SpectralNumericalDerivative
 import AxiomInfer.MCMC.RMHMC.StableBranch
 import AxiomInfer.MCMC.RMHMC.Symplectic
+import AxiomInfer.MCMC.RMHMC.TrajectoryProgress
 import AxiomInfer.MCMC.RMHMC.TransitionFinish
+import AxiomInfer.MCMC.RMHMC.TransitionResolution
 import AxiomInfer.MCMC.RMHMC.UniformBranchSearch
 import AxiomInfer.MCMC.RMHMC.VectorResidual
 import AxiomInfer.MCMC.RMHMC.Volume
@@ -117,6 +119,7 @@ import AxiomInfer.Probability.GaussianRejection
 import AxiomInfer.Probability.GaussianVector
 import AxiomInfer.Probability.InvolutiveMH
 import AxiomInfer.Probability.RealCategorical
+import AxiomInfer.SMC.ConditionalVariance
 import AxiomInfer.SMC.ContinuousNumericalRun
 import AxiomInfer.SMC.ContinuousParticle
 import AxiomInfer.SMC.ContinuousRun

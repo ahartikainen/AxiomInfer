@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts; round14_scoped_contracts; later_scoped_advi_smc_spectral_root_and_optimizer_contracts; integrated_reference_contracts_and_retained_evidence_audit; actual_matrix_path_derivatives_automatic_rmhmc_and_safeguarded_precision_progress; fixed_schedule_continuous_smc_tape_and_precision_L3",
+  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts; round14_scoped_contracts; later_scoped_advi_smc_spectral_root_and_optimizer_contracts; integrated_reference_contracts_and_retained_evidence_audit; actual_matrix_path_derivatives_automatic_rmhmc_and_safeguarded_precision_progress; fixed_schedule_continuous_smc_tape_and_precision_L3; round35_guarded_precision_transition_L3_and_smc_conditional_variance",
   "obligations": [
     {
       "id": "P01",
@@ -758,9 +758,23 @@
         "AxiomInfer.RMHMC.box_drift_jacobian_sound",
         "AxiomInfer.RMHMC.velocity_path_derivative",
         "AxiomInfer.RMHMC.kick_momentum_path",
-        "AxiomInfer.RMHMC.drift_position_path"
+        "AxiomInfer.RMHMC.drift_position_path",
+        "AxiomInfer.RMHMC.guarded_proposal_box_sound",
+        "AxiomInfer.RMHMC.rat_guarded_transition_sound",
+        "AxiomInfer.RMHMC.rat_guarded_search_sound",
+        "AxiomInfer.RMHMC.reversible_step_eventually",
+        "AxiomInfer.RMHMC.reversible_run_eventually",
+        "AxiomInfer.RMHMC.guarded_probe_admitted_eventually",
+        "AxiomInfer.RMHMC.guarded_probe_excluded",
+        "AxiomInfer.RMHMC.guard_exclusion_forward_eventually",
+        "AxiomInfer.RMHMC.complete_guarded_precision_ae",
+        "AxiomInfer.RMHMC.guard_exclusion_reverse_eventually",
+        "AxiomInfer.RMHMC.phase_separated_eventually",
+        "AxiomInfer.RMHMC.guard_exclusion_nonreturn_eventually",
+        "AxiomInfer.RMHMC.complete_guarded_excluded_finite",
+        "AxiomInfer.RMHMC.complete_guarded_admitted_refines_ae"
       ],
-      "remaining": "Automatic bounded local root searches compose with the exact reference and repeated MH transition. Global ImplicitOps uniqueness and whole-domain sound oracle contracts remain hypotheses; global branch-selection/volume law for arbitrary local solvers and numeric transition invariance remain open."
+      "remaining": "Fixed measurable local branch policy and fixed finite trajectory length. Requires sound force, velocity, domain, and energy enclosure oracles, fixed root regions, and the mathematical local Hamiltonian derivative/uniqueness contracts. Precision search uses the same phase point and original uniform. Successful execution is an enclosure, not a proof of exact invariant rounded samples. Conditional progress requires eventual successful local implicit solves, strict interior reverse roots where used, and tightening energy and log-uniform enclosures; exclusion requires a certified forward/reverse exit or non-return witness. No universal finite precision bound or unconditional model-derived certificate existence is shown. Global branch coverage, construction of general model derivative/spectral enclosures, full almost-sure numerical termination without oracle hypotheses, mixing, rounded-point invariance, efficient factorization and native correspondence remain open."
     },
     {
       "id": "R04",
@@ -861,9 +875,23 @@
         "AxiomInfer.RMHMC.box_drift_jacobian_sound",
         "AxiomInfer.RMHMC.velocity_path_derivative",
         "AxiomInfer.RMHMC.kick_momentum_path",
-        "AxiomInfer.RMHMC.drift_position_path"
+        "AxiomInfer.RMHMC.drift_position_path",
+        "AxiomInfer.RMHMC.guarded_proposal_box_sound",
+        "AxiomInfer.RMHMC.rat_guarded_transition_sound",
+        "AxiomInfer.RMHMC.rat_guarded_search_sound",
+        "AxiomInfer.RMHMC.reversible_step_eventually",
+        "AxiomInfer.RMHMC.reversible_run_eventually",
+        "AxiomInfer.RMHMC.guarded_probe_admitted_eventually",
+        "AxiomInfer.RMHMC.guarded_probe_excluded",
+        "AxiomInfer.RMHMC.guard_exclusion_forward_eventually",
+        "AxiomInfer.RMHMC.complete_guarded_precision_ae",
+        "AxiomInfer.RMHMC.guard_exclusion_reverse_eventually",
+        "AxiomInfer.RMHMC.phase_separated_eventually",
+        "AxiomInfer.RMHMC.guard_exclusion_nonreturn_eventually",
+        "AxiomInfer.RMHMC.complete_guarded_excluded_finite",
+        "AxiomInfer.RMHMC.complete_guarded_admitted_refines_ae"
       ],
-      "remaining": "Analytic kick/drift coordinate Jacobian formulas and sound interval evaluations, and automatic trajectory refinement under exact reference contracts, proved. General AxiomAD model enclosure binding, totality and finite hardware semantics remain."
+      "remaining": "Fixed measurable local branch policy and fixed finite trajectory length. Requires sound force, velocity, domain, and energy enclosure oracles, fixed root regions, and the mathematical local Hamiltonian derivative/uniqueness contracts. Precision search uses the same phase point and original uniform. Successful execution is an enclosure, not a proof of exact invariant rounded samples. Conditional progress requires eventual successful local implicit solves, strict interior reverse roots where used, and tightening energy and log-uniform enclosures; exclusion requires a certified forward/reverse exit or non-return witness. No universal finite precision bound or unconditional model-derived certificate existence is shown. Global branch coverage, construction of general model derivative/spectral enclosures, full almost-sure numerical termination without oracle hypotheses, mixing, rounded-point invariance, efficient factorization and native correspondence remain open."
     },
     {
       "id": "O01",
@@ -1312,9 +1340,18 @@
         "AxiomInfer.SMC.scaled_tape_replay_zero",
         "AxiomInfer.SMC.exact_scaled_tape_replay",
         "AxiomInfer.SMC.box_evidence_scaled_sound",
-        "AxiomInfer.SMC.continuous_tape_run_evidence_sound"
+        "AxiomInfer.SMC.continuous_tape_run_evidence_sound",
+        "AxiomInfer.SMC.empirical_real_memLp",
+        "AxiomInfer.SMC.empirical_real_variance",
+        "AxiomInfer.SMC.empirical_real_expectation",
+        "AxiomInfer.SMC.population_conditional_variance",
+        "AxiomInfer.SMC.scaled_population_conditional_variance",
+        "AxiomInfer.SMC.population_conditional_chebyshev",
+        "AxiomInfer.SMC.scaled_kernel_real_variance",
+        "AxiomInfer.SMC.bounded_real_variance",
+        "AxiomInfer.SMC.population_bounded_chebyshev"
       ],
-      "remaining": "Fixed-schedule continuous SMC law, unbiasedness, exact tape evidence refinement and conditional whole-run precision resolution are checked. Unconditional numerical resolution, adaptive schedules, bootstrap-specific models, variance and convergence remain open."
+      "remaining": "Fixed-schedule continuous SMC law, unbiasedness, exact tape evidence refinement and conditional whole-run precision resolution are checked. Unconditional numerical resolution, adaptive schedules, bootstrap-specific models, variance and convergence remain open. One-stage conditional results hold at a fixed parent population, with square-integrable tests or uniformly bounded measurable tests. They do not prove independence between successive particle populations or full multistage variance, adaptive scheduling, or unconditional convergence."
     },
     {
       "id": "S03",
