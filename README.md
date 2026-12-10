@@ -133,3 +133,5 @@ polynomial models. See [docs/round44.md](docs/round44.md).
 Round 45 adds scoped L3 dense SoftAbs Hamiltonian enclosures for coupled
 polynomial models, using certified whole-box spectral residuals and
 collision-safe divided differences. See [docs/round45.md](docs/round45.md).
+
+Round 46 strengthens the dense SoftAbs Hamiltonian L3 scope with residual-aware true spectral hull, centered Frechet derivative enclosure and sound non-widening intersection. Actual model-specific position and momentum derivatives of the Hamiltonian and full Frechet differentiability of the metric. Model-derived whole-region kick and drift Jacobian contracts and refined force and velocity oracles. See [docs/round46.md](docs/round46.md).

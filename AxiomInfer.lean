@@ -46,6 +46,8 @@ import AxiomInfer.MCMC.RMHMC.CertifiedDenseMetric
 import AxiomInfer.MCMC.RMHMC.CertifiedLocalStep
 import AxiomInfer.MCMC.RMHMC.ConditionalMomentum
 import AxiomInfer.MCMC.RMHMC.CoupledDenseBox
+import AxiomInfer.MCMC.RMHMC.CoupledHamiltonianDerivatives
+import AxiomInfer.MCMC.RMHMC.CoupledImplicitJacobian
 import AxiomInfer.MCMC.RMHMC.CoupledPolynomial
 import AxiomInfer.MCMC.RMHMC.DenseConditional
 import AxiomInfer.MCMC.RMHMC.DenseForce
@@ -73,6 +75,7 @@ import AxiomInfer.MCMC.RMHMC.NumericalTrajectory
 import AxiomInfer.MCMC.RMHMC.PolynomialHamiltonian
 import AxiomInfer.MCMC.RMHMC.PolynomialModel
 import AxiomInfer.MCMC.RMHMC.PolynomialOracles
+import AxiomInfer.MCMC.RMHMC.ResidualDerivativeBox
 import AxiomInfer.MCMC.RMHMC.ResidualRefinement
 import AxiomInfer.MCMC.RMHMC.ReversibleDomain
 import AxiomInfer.MCMC.RMHMC.ScalarMetricBox

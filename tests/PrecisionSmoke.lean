@@ -1228,3 +1228,55 @@ private def coupled := coupledDensePhaseBox 20 10 16 4 1 cross q1 r0 rotations
 #guard (coupled.map (fun b => inside (b.force 0) 4 && inside (b.force 1) 5 && exactQ (b.velocity 0) 0 && exactQ (b.velocity 1) 0)) == some true
 #guard (coupledDensePhaseBox 18 10 4 4 0 cross q1 r0 rotations).isNone
 end Round45Model45Smoke
+
+-- Round 46 focused regression checks.
+
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
+namespace Round46Smoke
+private def pt := RatInterval.point
+private def exactQ (b : RatInterval) (x : ℚ) : Bool := decide (b.lo = x ∧ b.hi = x)
+private def inside (b : RatInterval) (x : ℚ) : Bool := decide (b.lo ≤ x ∧ x ≤ b.hi)
+private def tiny : RatInterval := inflate (pt 0) (1/1048576)
+private def smallH : BoxMat 2 := fun _ _ => tiny
+private def smallC := wholeBoxSpectralCandidate smallH []
+private def direction : BoxMat 2 := pointMatrix 1
+private def coarse := coarseMetricDerivativeBox direction
+private def refined := residualAwareMetricDerivativeBox 10 4 1 smallH direction smallC
+#guard smallC.radius > 0
+#guard spectralResidualCheck smallH smallC.basis smallC.values smallC.radius
+#guard inside (candidateSpectrumHull smallC) 0
+#guard inside (candidateSpectrumHull smallC) (1/1048576)
+#guard inside (candidateSpectrumHull smallC) (-1/1048576)
+#guard inside (refined 0 0) 0
+#guard (refined 0 0).width < (coarse 0 0).width
+#guard (refined 0 1).width < (coarse 0 1).width
+#guard (let b := residualAwareMetricDerivativeBox 10 4 1 smallH direction {smallC with basis := 0} 0 0;
+  decide (b.lo = (coarse 0 0).lo ∧ b.hi = (coarse 0 0).hi))
+#guard exactQ (candidateSpectrumHull (wholeBoxSpectralCandidate (fun i : Fin 0 => Fin.elim0 i) [])) 0
+#guard exactQ (intersectDerivativeBox (pt 1) (pt 2)) 1
+#guard exactQ (intersectDerivativeBox tiny (pt 0)) 0
+
+private def x : MultiPoly 2 := .var 0
+private def y : MultiPoly 2 := .var 1
+private def cubic := MultiPoly.mul (MultiPoly.mul x x) y
+private def qp : BoxVec 2 := fun _ => pt 0
+private def rp : BoxVec 2 := fun i => pt (if i = 0 then 1 else 2)
+private def cfg : CoupledDenseConfig 2 := ⟨18,10,4,4,1,[]⟩
+private def allZero (b : BoxMat 2) : Bool := decide (∀ i j, (b i j).lo = 0 ∧ (b i j).hi = 0)
+#guard ((coupledKickJacobianBox cfg cubic (1/10) qp rp rp).map allZero) == some true
+#guard ((coupledDriftJacobianBox cfg cubic (1/10) qp rp qp).map allZero) == some true
+#guard (coupledKickJacobianBox {cfg with alpha := 0} cubic (1/10) qp rp rp).isNone
+#guard (coupledDriftJacobianBox {cfg with alpha := 0} cubic (1/10) qp rp qp).isNone
+#guard ((coupledConfigForce cfg cubic qp rp).map (fun b => exactQ (b 0) 0 && exactQ (b 1) 0)) == some true
+#guard ((coupledConfigVelocity cfg cubic qp rp).map (fun b => exactQ (b 0) 1 && exactQ (b 1) 2)) == some true
+
+-- A genuinely nonzero position derivative in the metric, with a
+-- known positive kick and negative drift Jacobian at the point q=1,r=2.
+private def v : MultiPoly 1 := .var 0
+private def nonlinear : MultiPoly 1 := .mul (.constant (1/6)) (.mul (.mul v v) v)
+private def p1 : BoxVec 1 := fun _ => pt 1
+private def p2 : BoxVec 1 := fun _ => pt 2
+private def c1 : CoupledDenseConfig 1 := ⟨20,12,16,8,1,[]⟩
+#guard ((coupledKickJacobianBox c1 nonlinear (1/10) p1 p2 p2).map (fun b => decide (0 < (b 0 0).lo))) == some true
+#guard ((coupledDriftJacobianBox c1 nonlinear (1/10) p1 p2 p1).map (fun b => decide ((b 0 0).hi < 0))) == some true
+end Round46Smoke
