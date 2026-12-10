@@ -1,0 +1,11 @@
+import AxiomInfer.Variational.SourcePrecision
+set_option autoImplicit false
+namespace AxiomInfer.Variational
+
+theorem advi_search_first_resolution {S : Type*} (attempt : ADVIPrecision → Option (Option S))
+    (ps : List ADVIPrecision) (p : ADVIPrecision) (v : Option S)
+    (h : searchADVIPrecision attempt ps = some (p,v)) :
+    ∃ before after, ps = before ++ p :: after ∧ (∀ q ∈ before, attempt q = none) ∧ attempt p = some v := by
+  {{PROOF}}
+
+end AxiomInfer.Variational

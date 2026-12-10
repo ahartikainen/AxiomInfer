@@ -1,0 +1,13 @@
+import AxiomInfer.SMC.AnnealingDecision
+set_option autoImplicit false
+namespace AxiomInfer.SMC
+open AxiomInfer.Numerics
+
+theorem anneal_unresolved_first (p n : Nat) (t : ℚ) (b : Fin n → RatInterval) (ks : List Nat)
+    (h : annealChoose p n t b ks = none) :
+    ∃ before k after, ks = before ++ k :: after ∧
+      (∀ j ∈ before, essBoxChoice p n t (fun i => annealPowerBox (b i) j) = some true) ∧
+      essBoxChoice p n t (fun i => annealPowerBox (b i) k) = none := by
+  {{PROOF}}
+
+end AxiomInfer.SMC

@@ -1,0 +1,924 @@
+{
+  "schema_version": 1,
+  "batch_id": "round50-bank",
+  "description": "Round 49 recovered integration drafts plus new conditional progress, outcome provenance, and fixed-tape prefix contracts; exploratory only.",
+  "problems": [
+    {
+      "id": "coupled-force-even",
+      "module": "InferBatch.CoupledForceEven",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-guarded-run",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_force_even"
+      ],
+      "template": "research/proof-batches/templates/coupled-force-even.lean.in",
+      "depends_on": [
+        "coupled-guarded-run-definitions"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact dense_force_even _ _ _ _"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-velocity-odd",
+      "module": "InferBatch.CoupledVelocityOdd",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-guarded-run",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_velocity_odd"
+      ],
+      "template": "research/proof-batches/templates/coupled-velocity-odd.lean.in",
+      "depends_on": [
+        "coupled-guarded-run-definitions"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact dense_velocity_odd _ _"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-guarded-proposal-sound",
+      "module": "InferBatch.CoupledGuardedProposalSound",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-guarded-run",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_guarded_proposal_sound"
+      ],
+      "template": "research/proof-batches/templates/coupled-guarded-proposal-sound.lean.in",
+      "depends_on": [
+        "coupled-guarded-run-definitions",
+        "coupled-force-even",
+        "coupled-velocity-odd"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact guarded_proposal_box_sound c.bits n eps _ _ b _ _ _ _\n  (coupled_config_force_oracle c e ha) (coupled_config_velocity_oracle c e ha)\n  plan hk hd O hO (coupled_force_even e _) (coupled_velocity_odd e _) a z hz out ho"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-guarded-transition-sound",
+      "module": "InferBatch.CoupledGuardedTransitionSound",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-guarded-run",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_guarded_transition_sound"
+      ],
+      "template": "research/proof-batches/templates/coupled-guarded-transition-sound.lean.in",
+      "depends_on": [
+        "coupled-guarded-run-definitions",
+        "coupled-guarded-proposal-sound"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "cases hp : coupledGuardedProposalBox c e eps n plan O a with\n| none => simp [coupledGuardedTransitionBox,partialGuardedFinish,hp] at ho\n| some probe =>\n  have hs := coupled_guarded_proposal_sound c e eps n ha b plan hk hd O hO a z hz probe hp\n  cases probe with\n  | none =>\n    have he : a = out := by simpa [coupledGuardedTransitionBox,partialGuardedFinish,hp] using ho\n    subst out\n    unfold guardedReference\n    rw [guarded_proposal_not_mem _ _ hs]\n    simpa using hz\n  | some candidate =>\n    obtain ⟨hg,hc⟩ := hs\n    unfold guardedReference\n    rw [guarded_proposal_mem _ _ hg]\n    exact partial_guarded_finish_sound (coupledConfigEnergy c e)\n      (fun v => coupledDenseEnergy e (c.alpha : ℝ) v.1 v.2)\n      (coupled_config_energy_sound c e ha) a candidate out z (stableProposal b n z) u r hz hc hu\n      (by simpa [coupledGuardedTransitionBox,hp] using ho)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-guarded-run-definitions",
+      "module": "InferBatch.CoupledGuardedRunDefinitions",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-guarded-run",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_guarded_unresolved_probe"
+      ],
+      "template": "research/proof-batches/templates/coupled-guarded-run-definitions.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [coupledGuardedTransitionBox,partialGuardedFinish,h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-pair-momentum-measurable",
+      "module": "InferBatch.CoupledPairMomentumMeasurable",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-law",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_pair_momentum_measurable"
+      ],
+      "template": "research/proof-batches/templates/coupled-pair-momentum-measurable.lean.in",
+      "depends_on": [
+        "coupled-capped-law-definitions"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact (coupled_momentum_linear_measurable e alpha q).comp\n  (Measurable.of_eval fun i => (first_value_measurable k).comp (measurable_pi_apply i))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-capped-position-measurable",
+      "module": "InferBatch.CoupledCappedPositionMeasurable",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-law",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_capped_position_measurable"
+      ],
+      "template": "research/proof-batches/templates/coupled-capped-position-measurable.lean.in",
+      "depends_on": [
+        "coupled-capped-law-definitions",
+        "coupled-pair-momentum-measurable"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "classical\nexact ((guarded_uniform_position_measurable b n _ (coupled_energy_measurable e alpha ha) q).comp\n  (((coupled_pair_momentum_measurable (k := k) e alpha q).comp measurable_fst).prodMk measurable_snd)).ite\n  ((all_gaussian_success_measurable d k).preimage measurable_fst) measurable_const"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-capped-position-law",
+      "module": "InferBatch.CoupledCappedPositionLaw",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-law",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_capped_position_law"
+      ],
+      "template": "research/proof-batches/templates/coupled-capped-position-law.lean.in",
+      "depends_on": [
+        "coupled-capped-law-definitions",
+        "coupled-pair-momentum-measurable",
+        "coupled-capped-position-measurable"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "classical\nletI := open_uniform_probability\nletI : IsProbabilityMeasure (retryStreamLaw d k) := by unfold retryStreamLaw; infer_instance\nletI := coupled_momentum_kernel_markov e alpha ha\nlet μ := (retryStreamLaw d k).prod openUniform\nlet A : Set (RetryStream d k × ℝ) := Prod.fst ⁻¹' allGaussianSuccess d k\nlet H : Phase (Vec d) → ℝ := fun z => coupledDenseEnergy e alpha z.1 z.2\nlet f := coupledCappedPosition (k := k) e alpha eps b n q\nlet g := guardedUniformPosition b n H q\nlet T : RetryStream d k × ℝ → Vec d × ℝ := Prod.map (coupledPairMomentum e alpha q) id\nhave hA : MeasurableSet A := (all_gaussian_success_measurable d k).preimage measurable_fst\nhave hf := coupled_capped_position_measurable (k := k) e alpha eps ha b n q\nhave hg := guarded_uniform_position_measurable b n H (coupled_energy_measurable e alpha ha) q\nhave hm := coupled_pair_momentum_measurable (k := k) e alpha q\nhave hT : Measurable T := (hm.comp measurable_fst).prodMk measurable_snd\nhave he1 : f =ᵐ[μ.restrict A] g ∘ T := by\n  filter_upwards [ae_restrict_mem (μ := μ) hA] with r hr\n  exact if_pos hr\nhave he2 : f =ᵐ[μ.restrict Aᶜ] fun _ => q := by\n  filter_upwards [ae_restrict_mem (μ := μ) hA.compl] with r hr\n  exact if_neg hr\nhave hs : μ.restrict A = (successVectorSource d k).prod openUniform := by\n  unfold μ A\n  have he : Prod.fst ⁻¹' allGaussianSuccess d k = allGaussianSuccess d k ×ˢ (univ : Set ℝ) := by ext z; simp\n  rw [he,← Measure.restrict_prod_eq_prod_univ]\n  rfl\nhave hAmass : μ A = retrySuccess k ^ d := by\n  unfold μ A\n  have he : Prod.fst ⁻¹' allGaussianSuccess d k = allGaussianSuccess d k ×ˢ (univ : Set ℝ) := by ext z; simp\n  rw [he,Measure.prod_prod,measure_univ,mul_one,all_gaussian_success_mass]\nchange μ.map f = _\nhave hsplit : μ.map f = (μ.restrict A).map f + (μ.restrict Aᶜ).map f := by\n  rw [← Measure.map_add _ _ hf,Measure.restrict_add_restrict_compl hA]\nrw [hsplit,Measure.map_congr he1,Measure.map_congr he2,← Measure.map_map hg hT,hs]\nhave hmap : ((successVectorSource d k).prod openUniform).map T =\n    ((retrySuccess k ^ d) • coupledMomentumKernel e alpha q).prod openUniform := by\n  unfold T\n  rw [← Measure.map_prod_map _ _ hm measurable_id]\n  have hp : (successVectorSource d k).map (coupledPairMomentum e alpha q) =\n      (retrySuccess k ^ d) • coupledMomentumKernel e alpha q := by\n    rw [coupled_momentum_kernel_apply e alpha ha q]\n    exact coupled_momentum_success_law e alpha q k\n  rw [hp,Measure.map_id]\nrw [hmap,Measure.prod_smul_left,Measure.map_smul _ hg.aemeasurable,\n  guarded_uniform_position_law b n H (coupled_energy_measurable e alpha ha) _ hc (coupledMomentumKernel e alpha),\n  Measure.map_const,Measure.restrict_apply_univ,measure_compl hA (measure_ne_top μ _),measure_univ,hAmass]\nrfl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-capped-kernel-invariant",
+      "module": "InferBatch.CoupledCappedKernelInvariant",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-law",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_capped_kernel_invariant"
+      ],
+      "template": "research/proof-batches/templates/coupled-capped-kernel-invariant.lean.in",
+      "depends_on": [
+        "coupled-capped-law-definitions"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact lazy_kernel_invariant _ _ (coupled_guarded_kernel_invariant e alpha eps ha b n c hc)\n  _ (retry_success_pow_le_one k d)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-generated-momentum-pair",
+      "module": "InferBatch.CoupledGeneratedMomentumPair",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-law",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_generated_momentum_pair"
+      ],
+      "template": "research/proof-batches/templates/coupled-generated-momentum-pair.lean.in",
+      "depends_on": [
+        "coupled-capped-law-definitions"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "classical\nlet m : DiagonalMass d := ⟨fun _ => 1, fun _ => zero_lt_one⟩\nhave hm := raw_momentum_pair_eq m rs hr\nhave hv : (fun i => (m.variance i : ℝ)) = fun _ : Fin d => 1 := by funext i; simp [m]\nrw [hv] at hm\nunfold coupledGeneratedMomentum\nrw [hm]\nby_cases h : rawPairs rs ∈ allGaussianSuccess d k\n· simp [h,coupledPairMomentum,pairMomentum,scaleGaussian,m]\n· simp [h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-capped-law-definitions",
+      "module": "InferBatch.CoupledCappedLawDefinitions",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-law",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_capped_exhausted_position"
+      ],
+      "template": "research/proof-batches/templates/coupled-capped-law-definitions.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "classical\nsimp [coupledCappedPosition,h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-capped-position-box-sound",
+      "module": "InferBatch.CoupledCappedPositionBoxSound",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-run",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_capped_position_box_sound"
+      ],
+      "template": "research/proof-batches/templates/coupled-capped-position-box-sound.lean.in",
+      "depends_on": [
+        "coupled-guarded-run-definitions",
+        "coupled-capped-law-definitions",
+        "coupled-capped-run-definitions",
+        "coupled-guarded-transition-sound",
+        "coupled-generated-momentum-pair"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "classical\ncases hg : coupledMomentumRefreshBox c.bits c.terms c.parts c.fuel c.alpha e q c.rotations bs with\n| none => simp [coupledCappedPositionBox,hg] at ho\n| some res =>\n  have he := coupled_momentum_refresh_box_sound c.bits c.terms c.parts c.fuel c.alpha ha e q x hq c.rotations bs _ hdraws res hg\n  rw [coupled_generated_momentum_pair e (c.alpha : ℝ) x rs hr] at he\n  by_cases h : rawPairs rs ∈ allGaussianSuccess d k\n  · rw [if_pos h] at he\n    cases he with\n    | some hp =>\n      rename_i mom\n      cases ht : coupledGuardedTransitionBox c e eps n plan O (q,mom) u with\n      | none => simp [coupledCappedPositionBox,hg,ht] at ho\n      | some a =>\n        have hEq : a.1 = out := by simpa [coupledCappedPositionBox,hg,ht] using ho\n        have hs := coupled_guarded_transition_sound c e eps n ha b plan hk hd O hO\n          (q,mom) a (x,coupledPairMomentum e (c.alpha : ℝ) x (rawPairs rs)) u (Real.log ur) ⟨hq,hp⟩ hu ht\n        rw [← hEq,coupledCappedPosition,if_pos h]\n        exact hs.1\n  · rw [if_neg h] at he\n    cases he\n    have hEq : q = out := by simpa [coupledCappedPositionBox,hg] using ho\n    rw [← hEq,coupledCappedPosition,if_neg h]\n    exact hq"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-capped-search-hit",
+      "module": "InferBatch.CoupledCappedSearchHit",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-run",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_capped_search_hit"
+      ],
+      "template": "research/proof-batches/templates/coupled-capped-search-hit.lean.in",
+      "depends_on": [
+        "coupled-guarded-run-definitions",
+        "coupled-capped-law-definitions",
+        "coupled-capped-run-definitions"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction ps with\n| nil => simp [coupledCappedSearch] at h\n| cons j js ih =>\n  cases he : (attempt j).run alpha e eps n with\n  | none =>\n    obtain ⟨hm,hv⟩ := ih (by simpa [coupledCappedSearch,List.findSome?,he] using h)\n    exact ⟨List.mem_cons_of_mem _ hm,hv⟩\n  | some v =>\n    have hh : j = p ∧ v = out := by simpa [coupledCappedSearch,List.findSome?,he] using h\n    obtain ⟨rfl,rfl⟩ := hh\n    exact ⟨List.mem_cons_self,he⟩"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-capped-search-none",
+      "module": "InferBatch.CoupledCappedSearchNone",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-run",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_capped_search_none"
+      ],
+      "template": "research/proof-batches/templates/coupled-capped-search-none.lean.in",
+      "depends_on": [
+        "coupled-guarded-run-definitions",
+        "coupled-capped-law-definitions",
+        "coupled-capped-run-definitions"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction ps with\n| nil => simp [coupledCappedSearch]\n| cons p ps ih => cases he : (attempt p).run alpha e eps n <;> simp [coupledCappedSearch,List.findSome?,he,ih] at *"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-capped-search-sound",
+      "module": "InferBatch.CoupledCappedSearchSound",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-run",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_capped_search_sound"
+      ],
+      "template": "research/proof-batches/templates/coupled-capped-search-sound.lean.in",
+      "depends_on": [
+        "coupled-guarded-run-definitions",
+        "coupled-capped-law-definitions",
+        "coupled-capped-run-definitions",
+        "coupled-capped-position-box-sound",
+        "coupled-capped-search-hit"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "obtain ⟨hm,hv⟩ := coupled_capped_search_hit alpha e eps n attempt ps p out ho\nobtain ⟨hk,hd,hO,hq,hdraws,hu⟩ := hs p hm\nexact coupled_capped_position_box_sound ((attempt p).config alpha) e eps n ha b (attempt p).plan hk hd\n  (attempt p).domain hO (attempt p).initial out q hq (attempt p).draws rs hr hdraws (attempt p).logUniform u hu hv"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-capped-run-definitions",
+      "module": "InferBatch.CoupledCappedRunDefinitions",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-run",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_capped_search_empty"
+      ],
+      "template": "research/proof-batches/templates/coupled-capped-run-definitions.lean.in",
+      "depends_on": [
+        "coupled-guarded-run-definitions",
+        "coupled-capped-law-definitions"
+      ],
+      "timeout_seconds": 1800,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rfl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "partial-finish-unknown-probe",
+      "module": "InferBatch.PartialFinishUnknownProbe",
+      "group": "rmhmc",
+      "origin": "partial-energy-provenance",
+      "theorems": [
+        "AxiomInfer.RMHMC.partial_finish_unknown_probe"
+      ],
+      "template": "research/proof-batches/templates/partial-finish-unknown-probe.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 420,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rfl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "partial-finish-admitted-provenance",
+      "module": "InferBatch.PartialFinishAdmittedProvenance",
+      "group": "rmhmc",
+      "origin": "partial-energy-provenance",
+      "theorems": [
+        "AxiomInfer.RMHMC.partial_finish_admitted_provenance"
+      ],
+      "template": "research/proof-batches/templates/partial-finish-admitted-provenance.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 420,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "cases ha : E a with\n| none => simp [partialGuardedFinish,ha] at h\n| some ea =>\n  cases hb : E b with\n  | none => simp [partialGuardedFinish,ha,hb] at h\n  | some eb =>\n    cases hd : ratLogDecision u ea eb with\n    | accept => exact ⟨ea,eb,rfl,rfl,Or.inl ⟨hd,(by simpa [partialGuardedFinish,ha,hb,hd] using h.symm)⟩⟩\n    | reject => exact ⟨ea,eb,rfl,rfl,Or.inr ⟨hd,(by simpa [partialGuardedFinish,ha,hb,hd] using h.symm)⟩⟩\n    | ambiguous => simp [partialGuardedFinish,ha,hb,hd] at h"
+          }
+        }
+      ]
+    },
+    {
+      "id": "partial-finish-total-agrees",
+      "module": "InferBatch.PartialFinishTotalAgrees",
+      "group": "rmhmc",
+      "origin": "partial-energy-provenance",
+      "theorems": [
+        "AxiomInfer.RMHMC.partial_finish_total_agrees"
+      ],
+      "template": "research/proof-batches/templates/partial-finish-total-agrees.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 420,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "cases probe with\n| none => rfl\n| some v => cases v with\n  | none => rfl\n  | some b => cases h : ratLogDecision u (E a) (E b) <;> simp [partialGuardedFinish,ratGuardedFinish,h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "partial-finish-admitted-none-iff",
+      "module": "InferBatch.PartialFinishAdmittedNoneIff",
+      "group": "rmhmc",
+      "origin": "partial-energy-provenance",
+      "theorems": [
+        "AxiomInfer.RMHMC.partial_finish_admitted_none_iff"
+      ],
+      "template": "research/proof-batches/templates/partial-finish-admitted-none-iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 420,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "cases ha : E a with\n| none => simp [partialGuardedFinish,ha]\n| some ea => cases hb : E b with\n  | none => simp [partialGuardedFinish,ha,hb]\n  | some eb => cases hd : ratLogDecision u ea eb <;> simp [partialGuardedFinish,ha,hb,hd]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "partial-guarded-excluded-eventually",
+      "module": "InferBatch.PartialGuardedExcludedEventually",
+      "group": "rmhmc",
+      "origin": "partial-energy-progress",
+      "theorems": [
+        "AxiomInfer.RMHMC.partial_guarded_excluded_eventually"
+      ],
+      "template": "research/proof-batches/templates/partial-guarded-excluded-eventually.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "filter_upwards [h] with p hp\nsimp [hp,partialGuardedFinish]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "partial-guarded-precision-finite",
+      "module": "InferBatch.PartialGuardedPrecisionFinite",
+      "group": "rmhmc",
+      "origin": "partial-energy-progress",
+      "theorems": [
+        "AxiomInfer.RMHMC.partial_guarded_precision_finite"
+      ],
+      "template": "research/proof-batches/templates/partial-guarded-precision-finite.lean.in",
+      "depends_on": [
+        "partial-guarded-excluded-eventually"
+      ],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "apply guarded_precision_search_finite\nrcases hp with he | ⟨hprobe,hA,hB⟩\n· filter_upwards [partial_guarded_excluded_eventually E a u probe he] with p h\n  simp [h]\n· exact partial_guarded_admitted_eventually E a b u A B probe x y z hprobe hA hB hu ha hb hne"
+          }
+        }
+      ]
+    },
+    {
+      "id": "partial-guarded-precision-ae",
+      "module": "InferBatch.PartialGuardedPrecisionAe",
+      "group": "rmhmc",
+      "origin": "partial-energy-progress",
+      "theorems": [
+        "AxiomInfer.RMHMC.partial_guarded_precision_ae"
+      ],
+      "template": "research/proof-batches/templates/partial-guarded-precision-ae.lean.in",
+      "depends_on": [
+        "partial-guarded-precision-finite"
+      ],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "filter_upwards [hu,log_uniform_no_tie (min 0 (y-z))] with r hr hne\nexact partial_guarded_precision_finite E a b (u r) A B probe (Real.log r) y z hp hr ha hb hne"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rat-log-search-append",
+      "module": "InferBatch.RatLogSearchAppend",
+      "group": "rmhmc",
+      "origin": "log-search-prefix",
+      "theorems": [
+        "AxiomInfer.RMHMC.rat_log_search_append"
+      ],
+      "template": "research/proof-batches/templates/rat-log-search-append.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 420,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction xs with\n| nil => rfl\n| cons k ks ih => cases h : ratLogDecision (u k) (a k) (b k) <;> simp [ratLogSearch,h,ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rat-log-search-prefix-hit",
+      "module": "InferBatch.RatLogSearchPrefixHit",
+      "group": "rmhmc",
+      "origin": "log-search-prefix",
+      "theorems": [
+        "AxiomInfer.RMHMC.rat_log_search_prefix_hit"
+      ],
+      "template": "research/proof-batches/templates/rat-log-search-prefix-hit.lean.in",
+      "depends_on": [
+        "rat-log-search-append"
+      ],
+      "timeout_seconds": 420,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [rat_log_search_append,h]\nrfl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rat-log-exact-tie",
+      "module": "InferBatch.RatLogExactTie",
+      "group": "rmhmc",
+      "origin": "log-search-prefix",
+      "theorems": [
+        "AxiomInfer.RMHMC.rat_log_exact_tie"
+      ],
+      "template": "research/proof-batches/templates/rat-log-exact-tie.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 420,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [ratLogDecision,RatInterval.point]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "advi-search-append",
+      "module": "InferBatch.AdviSearchAppend",
+      "group": "vi",
+      "origin": "advi-search-prefix",
+      "theorems": [
+        "AxiomInfer.Variational.advi_search_append"
+      ],
+      "template": "research/proof-batches/templates/advi-search-append.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction xs with\n| nil => rfl\n| cons q qs ih => cases h : attempt q <;> simp [searchADVIPrecision,h,ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "advi-search-prefix-exhaustion",
+      "module": "InferBatch.AdviSearchPrefixExhaustion",
+      "group": "vi",
+      "origin": "advi-search-prefix",
+      "theorems": [
+        "AxiomInfer.Variational.advi_search_prefix_exhaustion"
+      ],
+      "template": "research/proof-batches/templates/advi-search-prefix-exhaustion.lean.in",
+      "depends_on": [
+        "advi-search-append"
+      ],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [advi_search_append,h]\nrfl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "advi-search-first-resolution",
+      "module": "InferBatch.AdviSearchFirstResolution",
+      "group": "vi",
+      "origin": "advi-search-prefix",
+      "theorems": [
+        "AxiomInfer.Variational.advi_search_first_resolution"
+      ],
+      "template": "research/proof-batches/templates/advi-search-first-resolution.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction ps with\n| nil => simp [searchADVIPrecision] at h\n| cons q qs ih =>\n  cases he : attempt q with\n  | none =>\n    obtain ⟨before,after,hh,hb,hp⟩ := ih (by simpa [searchADVIPrecision,he] using h)\n    refine ⟨q::before,after,by simp [hh],?_,hp⟩\n    intro j hj\n    rcases List.mem_cons.mp hj with rfl | hj\n    · exact he\n    · exact hb j hj\n  | some w =>\n    have heq : q = p ∧ w = v := by simpa [searchADVIPrecision,he] using h\n    obtain ⟨rfl,rfl⟩ := heq\n    exact ⟨[],qs,rfl,by simp,he⟩"
+          }
+        }
+      ]
+    },
+    {
+      "id": "anneal-no-admissible-iff",
+      "module": "InferBatch.AnnealNoAdmissibleIff",
+      "group": "smc",
+      "origin": "annealing-first-choice",
+      "theorems": [
+        "AxiomInfer.SMC.anneal_no_admissible_iff"
+      ],
+      "template": "research/proof-batches/templates/anneal-no-admissible-iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction ks with\n| nil => simp [annealChoose]\n| cons k ks ih =>\n  cases he : essBoxChoice p n t (fun i => annealPowerBox (b i) k) with\n  | none => simp [annealChoose,he]\n  | some c => cases c <;> simp [annealChoose,he,ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "anneal-choice-first",
+      "module": "InferBatch.AnnealChoiceFirst",
+      "group": "smc",
+      "origin": "annealing-first-choice",
+      "theorems": [
+        "AxiomInfer.SMC.anneal_choice_first"
+      ],
+      "template": "research/proof-batches/templates/anneal-choice-first.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction ks with\n| nil => simp [annealChoose] at h\n| cons j js ih =>\n  cases he : essBoxChoice p n t (fun i => annealPowerBox (b i) j) with\n  | none => simp [annealChoose,he] at h\n  | some c =>\n    cases c with\n    | false =>\n      have eq : j = k := by simpa [annealChoose,he] using h\n      subst j\n      exact ⟨[],js,rfl,by simp,he⟩\n    | true =>\n      obtain ⟨pre,post,hh,hpre,hk⟩ := ih (by simpa [annealChoose,he] using h)\n      refine ⟨j::pre,post,by simp [hh],?_,hk⟩\n      intro i hi\n      rcases List.mem_cons.mp hi with rfl | hi\n      · exact he\n      · exact hpre i hi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "anneal-unresolved-first",
+      "module": "InferBatch.AnnealUnresolvedFirst",
+      "group": "smc",
+      "origin": "annealing-first-choice",
+      "theorems": [
+        "AxiomInfer.SMC.anneal_unresolved_first"
+      ],
+      "template": "research/proof-batches/templates/anneal-unresolved-first.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction ks with\n| nil => simp [annealChoose] at h\n| cons j js ih =>\n  cases he : essBoxChoice p n t (fun i => annealPowerBox (b i) j) with\n  | none => exact ⟨[],j,js,rfl,by simp,he⟩\n  | some c =>\n    cases c with\n    | false => simp [annealChoose,he] at h\n    | true =>\n      obtain ⟨pre,k,post,hh,hpre,hk⟩ := ih (by simpa [annealChoose,he] using h)\n      refine ⟨j::pre,k,post,by simp [hh],?_,hk⟩\n      intro i hi\n      rcases List.mem_cons.mp hi with rfl | hi\n      · exact he\n      · exact hpre i hi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stationarity-append-budget",
+      "module": "InferBatch.StationarityAppendBudget",
+      "group": "optimization",
+      "origin": "optimizer-budget-prefix",
+      "theorems": [
+        "AxiomInfer.Optimization.stationarity_append_budget"
+      ],
+      "template": "research/proof-batches/templates/stationarity-append-budget.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction xs generalizing s with\n| nil => rfl\n| cons ps rest ih =>\n  cases he : tryLBFGSPrecisions step s ps <;> simp [runStationarity,he,ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stationarity-unresolved-prefix",
+      "module": "InferBatch.StationarityUnresolvedPrefix",
+      "group": "optimization",
+      "origin": "optimizer-budget-prefix",
+      "theorems": [
+        "AxiomInfer.Optimization.stationarity_unresolved_prefix"
+      ],
+      "template": "research/proof-batches/templates/stationarity-unresolved-prefix.lean.in",
+      "depends_on": [
+        "stationarity-append-budget"
+      ],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [stationarity_append_budget,h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stationarity-stationary-prefix",
+      "module": "InferBatch.StationarityStationaryPrefix",
+      "group": "optimization",
+      "origin": "optimizer-budget-prefix",
+      "theorems": [
+        "AxiomInfer.Optimization.stationarity_stationary_prefix"
+      ],
+      "template": "research/proof-batches/templates/stationarity-stationary-prefix.lean.in",
+      "depends_on": [
+        "stationarity-append-budget"
+      ],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [stationarity_append_budget,h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rational-point-exact-iff",
+      "module": "InferBatch.RationalPointExactIff",
+      "group": "numerics",
+      "origin": "interval-point-domain",
+      "theorems": [
+        "AxiomInfer.Numerics.rational_point_exact_iff"
+      ],
+      "template": "research/proof-batches/templates/rational-point-exact-iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "change ((q : ℝ) ≤ x ∧ x ≤ (q : ℝ)) ↔ x = (q : ℝ)\nconstructor\n· exact fun h => le_antisymm h.2 h.1\n· rintro rfl\n  exact ⟨le_rfl,le_rfl⟩"
+          }
+        }
+      ]
+    },
+    {
+      "id": "positive-reciprocal-unresolved-iff",
+      "module": "InferBatch.PositiveReciprocalUnresolvedIff",
+      "group": "numerics",
+      "origin": "interval-point-domain",
+      "theorems": [
+        "AxiomInfer.Numerics.positive_reciprocal_unresolved_iff"
+      ],
+      "template": "research/proof-batches/templates/positive-reciprocal-unresolved-iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "unfold RatInterval.recipPositive\nsplit <;> simp_all [not_lt]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "positive-division-unresolved-iff",
+      "module": "InferBatch.PositiveDivisionUnresolvedIff",
+      "group": "numerics",
+      "origin": "interval-point-domain",
+      "theorems": [
+        "AxiomInfer.Numerics.positive_division_unresolved_iff"
+      ],
+      "template": "research/proof-batches/templates/positive-division-unresolved-iff.lean.in",
+      "depends_on": [
+        "positive-reciprocal-unresolved-iff"
+      ],
+      "timeout_seconds": 180,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "unfold RatInterval.divPositive\nrw [Option.map_eq_none_iff]\nexact positive_reciprocal_unresolved_iff b"
+          }
+        },
+        {
+          "id": "alternate",
+          "proofs": {
+            "PROOF": "cases h : b.recipPositive <;> simp [RatInterval.divPositive,h,← positive_reciprocal_unresolved_iff b]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-capped-search-finite",
+      "module": "InferBatch.CoupledCappedSearchFinite",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-progress",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_capped_search_finite"
+      ],
+      "template": "research/proof-batches/templates/coupled-capped-search-finite.lean.in",
+      "depends_on": [
+        "coupled-capped-run-definitions",
+        "coupled-capped-search-none"
+      ],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "obtain ⟨k,hk⟩ := h\ncases he : coupledCappedSearch alpha e eps n attempt (List.range (k+1)) with\n| none =>\n  have hn := (coupled_capped_search_none alpha e eps n attempt _).mp he k (List.mem_range.mpr (Nat.lt_succ_self k))\n  simp [hn] at hk\n| some po => exact ⟨k,po.1,po.2,he⟩"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-capped-search-eventually",
+      "module": "InferBatch.CoupledCappedSearchEventually",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-capped-progress",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_capped_search_eventually"
+      ],
+      "template": "research/proof-batches/templates/coupled-capped-search-eventually.lean.in",
+      "depends_on": [
+        "coupled-capped-run-definitions",
+        "coupled-capped-search-finite"
+      ],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact coupled_capped_search_finite alpha e eps n attempt h.exists"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-guarded-exclusion-progress",
+      "module": "InferBatch.CoupledGuardedExclusionProgress",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-guarded-progress",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_guarded_exclusion_progress"
+      ],
+      "template": "research/proof-batches/templates/coupled-guarded-exclusion-progress.lean.in",
+      "depends_on": [
+        "coupled-guarded-run-definitions"
+      ],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "filter_upwards [h] with p hp\nsimp [coupledGuardedTransitionBox,partialGuardedFinish,hp]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupled-guarded-admission-progress",
+      "module": "InferBatch.CoupledGuardedAdmissionProgress",
+      "group": "rmhmc-model-integration",
+      "origin": "coupled-guarded-progress",
+      "theorems": [
+        "AxiomInfer.RMHMC.coupled_guarded_admission_progress"
+      ],
+      "template": "research/proof-batches/templates/coupled-guarded-admission-progress.lean.in",
+      "depends_on": [
+        "coupled-guarded-run-definitions"
+      ],
+      "timeout_seconds": 600,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact partial_guarded_admitted_eventually (fun p => coupledConfigEnergy (c p) e) a b u A B\n  (fun p => coupledGuardedProposalBox (c p) e eps n (plan p) (O p) (a p)) x y z hp hA hB hu ha hb hne"
+          }
+        }
+      ]
+    }
+  ]
+}

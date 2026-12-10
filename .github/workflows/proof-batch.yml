@@ -1,0 +1,198 @@
+name: AxiomInfer proof batch
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: Repository-relative proof-bank JSON
+        default: research/proof-batches/round50-bank.json
+        type: string
+      progress:
+        description: Repository-relative previous proof ledger
+        default: research/proof-batches/progress.json
+        type: string
+      only:
+        description: Optional comma-separated problem IDs (includes prerequisites)
+        default: ''
+        type: string
+      shards:
+        description: Maximum number of dependency-independent workers (1-32)
+        default: '16'
+        type: string
+      budget_minutes:
+        description: Candidate and targeted build budget per shard (1-270)
+        default: '180'
+        type: string
+      force:
+        description: Recheck previously proved targets
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      has_work: ${{ steps.plan.outputs.has_work }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate bank and construct exact source plan
+        id: plan
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+          PROGRESS: ${{ inputs.progress }}
+          ONLY: ${{ inputs.only }}
+          SHARDS: ${{ inputs.shards }}
+          FORCE: ${{ inputs.force }}
+          BUDGET: ${{ inputs.budget_minutes }}
+        run: |
+          python - <<'PY'
+          import os
+          assert 1 <= int(os.environ['BUDGET']) <= 270
+          PY
+          python -m unittest discover -s tests -p test_proof_batch.py -v
+          mkdir -p "$RUNNER_TEMP/plan"
+          args=(--manifest "$MANIFEST" --progress "$PROGRESS" --only "$ONLY" --shards "$SHARDS")
+          if [ "$FORCE" = true ]; then args+=(--force); fi
+          python tools/proof_batch.py plan "${args[@]}" --out "$RUNNER_TEMP/plan/plan.json"
+          python - <<'PY'
+          import json, os, pathlib
+          plan = json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'plan/plan.json').read_text())
+          ids = [s['id'] for s in plan['shards']]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('matrix=' + json.dumps({'shard': ids or [0]}) + '\n')
+              f.write('has_work=' + ('true' if ids else 'false') + '\n')
+          print('Selected:', len(plan['selected']), 'skipped:', len(plan['skipped']), 'shards:', len(ids))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: axiominfer-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/plan/
+          if-no-files-found: error
+          retention-days: 30
+  prove:
+    needs: plan
+    if: needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      SHARD: ${{ matrix.shard }}
+      BUDGET: ${{ inputs.budget_minutes }}
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create evidence directory
+        run: |
+          echo "EVIDENCE=$RUNNER_TEMP/shard-$SHARD" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/shard-$SHARD"
+          uname -a > "$RUNNER_TEMP/shard-$SHARD/runner.txt"
+          free -m >> "$RUNNER_TEMP/shard-$SHARD/runner.txt"
+          nproc >> "$RUNNER_TEMP/shard-$SHARD/runner.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          name: axiominfer-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/plan/
+      - name: Install pinned Lean toolchain
+        run: |
+          set -o pipefail
+          {
+            curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+            sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+            export PATH="$HOME/.elan/bin:$PATH"
+            toolchain=$(cat lean-toolchain)
+            elan toolchain install "$toolchain"
+            elan default "$toolchain"
+            lean --version
+            echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          } 2>&1 | tee "$EVIDENCE/setup-lean.log"
+      - name: Restore pinned Mathlib dependencies
+        run: |
+          set -o pipefail
+          {
+            test -f lake-manifest.json
+            lake exe cache get
+            git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json
+          } 2>&1 | tee "$EVIDENCE/setup-mathlib.log"
+      - name: Run independent proof candidates and retain all attempts
+        run: |
+          set -o pipefail
+          python tools/proof_batch.py run --plan "$RUNNER_TEMP/plan/plan.json" --shard "$SHARD" \
+            --out "$EVIDENCE" --budget-seconds "$(( BUDGET * 60 ))" 2>&1 | tee "$EVIDENCE/runner.log"
+      - name: Record workflow result even when setup fails
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, json
+          out = pathlib.Path(os.environ['RUNNER_TEMP'])/('shard-'+os.environ['SHARD'])
+          out.mkdir(exist_ok=True)
+          status = {'run_id':os.environ['GITHUB_RUN_ID'], 'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],
+                    'commit':os.environ['GITHUB_SHA'], 'shard':int(os.environ['SHARD']), 'job_status':os.environ['JOB_STATUS'],
+                    'summary_present':(out/'summary.json').is_file(), 'completed_marker_present':(out/'completed.json').is_file()}
+          (out/'workflow-status.json').write_text(json.dumps(status, indent=2)+'\n')
+          PY
+      - name: Upload evidence from successful and failed shards
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axiominfer-proof-${{ github.run_id }}-${{ github.run_attempt }}-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard-${{ matrix.shard }}/
+          if-no-files-found: error
+          retention-days: 30
+  collect:
+    needs: [plan, prove]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: axiominfer-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/plan/
+      - name: Download shard evidence
+        if: needs.plan.outputs.has_work == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: axiominfer-proof-${{ github.run_id }}-${{ github.run_attempt }}-shard-*
+          path: ${{ runner.temp }}/downloaded/
+      - name: Combine evidence and create incremental retry ledger
+        run: |
+          mkdir -p "$RUNNER_TEMP/combined/shards"
+          shopt -s nullglob
+          for folder in "$RUNNER_TEMP/downloaded"/axiominfer-proof-*-shard-*; do
+            n=${folder##*-shard-}
+            mv "$folder" "$RUNNER_TEMP/combined/shards/shard-$n"
+          done
+          python tools/proof_batch.py collect --plan "$RUNNER_TEMP/plan/plan.json" \
+            --artifacts "$RUNNER_TEMP/combined/shards" --out "$RUNNER_TEMP/combined"
+      - name: Upload combined ZIP even for incomplete batches
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axiominfer-proof-batch-${{ github.run_id }}-${{ github.run_attempt }}-combined
+          path: ${{ runner.temp }}/combined/
+          if-no-files-found: warn
+          retention-days: 30

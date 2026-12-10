@@ -1,0 +1,9 @@
+import AxiomInfer.Numerics.RationalInterval
+import InferBatch.PositiveReciprocalUnresolvedIff
+set_option autoImplicit false
+namespace AxiomInfer.Numerics
+
+theorem positive_division_unresolved_iff (a b : RatInterval) : a.divPositive b = none ↔ b.lo ≤ 0 := by
+  {{PROOF}}
+
+end AxiomInfer.Numerics

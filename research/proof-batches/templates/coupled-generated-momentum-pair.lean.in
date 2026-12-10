@@ -1,0 +1,21 @@
+import AxiomInfer.MCMC.RMHMC.CoupledInvariant
+import AxiomInfer.MCMC.RMHMC.GuardedRefresh
+import InferBatch.CoupledCappedLawDefinitions
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+namespace AxiomInfer.RMHMC
+open AxiomInfer.HMC AxiomInfer.Numerics AxiomInfer.Probability MeasureTheory ProbabilityTheory Set
+open scoped ENNReal NNReal
+
+/-- Connect the signed uniforms used by the numerical generator to the
+same fixed capped pair tape used in the invariant probability law. -/
+theorem coupled_generated_momentum_pair {d k : Nat} (e : MultiPoly d) (alpha : ℝ) (q : Vec d)
+    (rs : Fin d → Fin k → GaussianDraw ℝ) (hr : ∀ i j, ValidGaussianDraw (rs i j)) :
+    coupledGeneratedMomentum e alpha q (fun i => List.ofFn (rs i)) =
+      if rawPairs rs ∈ allGaussianSuccess d k then some (coupledPairMomentum e alpha q (rawPairs rs)) else none := by
+  {{PROOF}}
+
+end AxiomInfer.RMHMC

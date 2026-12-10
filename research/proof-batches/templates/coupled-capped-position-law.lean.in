@@ -1,0 +1,25 @@
+import AxiomInfer.MCMC.RMHMC.CoupledInvariant
+import AxiomInfer.MCMC.RMHMC.GuardedRefresh
+import InferBatch.CoupledCappedLawDefinitions
+import InferBatch.CoupledPairMomentumMeasurable
+import InferBatch.CoupledCappedPositionMeasurable
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+namespace AxiomInfer.RMHMC
+open AxiomInfer.HMC AxiomInfer.Numerics AxiomInfer.Probability MeasureTheory ProbabilityTheory Set
+open scoped ENNReal NNReal
+
+/-- The capped source yields exactly a lazy mixture of the actual model's
+invariant guarded kernel and a Dirac hold. No choice of eigenbasis is
+required and there is no conditioning on numerical certification. -/
+theorem coupled_capped_position_law {d k : Nat} (e : MultiPoly d) (alpha eps : ℝ) (ha : 0 < alpha)
+    (b : StableBranch (coupledDenseForce e alpha) (coupledDenseVelocity e alpha) eps)
+    (n : Nat) (c : ℝ) (hc : 0 < c * gaussianPhaseConstant d) (q : Vec d) :
+    ((retryStreamLaw d k).prod openUniform).map (coupledCappedPosition e alpha eps b n q) =
+      lazyKernel (coupledGuardedKernel e alpha eps ha b n c) (retrySuccess k ^ d) q := by
+  {{PROOF}}
+
+end AxiomInfer.RMHMC

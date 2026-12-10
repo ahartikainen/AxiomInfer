@@ -1,0 +1,19 @@
+import AxiomInfer.MCMC.RMHMC.CoupledInvariant
+import AxiomInfer.MCMC.RMHMC.GuardedRefresh
+import InferBatch.CoupledCappedLawDefinitions
+import InferBatch.CoupledPairMomentumMeasurable
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+namespace AxiomInfer.RMHMC
+open AxiomInfer.HMC AxiomInfer.Numerics AxiomInfer.Probability MeasureTheory ProbabilityTheory Set
+open scoped ENNReal NNReal
+
+theorem coupled_capped_position_measurable {d k : Nat} (e : MultiPoly d) (alpha eps : ℝ) (ha : 0 < alpha)
+    (b : StableBranch (coupledDenseForce e alpha) (coupledDenseVelocity e alpha) eps)
+    (n : Nat) (q : Vec d) : Measurable (coupledCappedPosition (k := k) e alpha eps b n q) := by
+  {{PROOF}}
+
+end AxiomInfer.RMHMC

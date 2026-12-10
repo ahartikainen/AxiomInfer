@@ -1,0 +1,14 @@
+import AxiomInfer.MCMC.RMHMC.PartialGuardFinish
+import AxiomInfer.MCMC.RMHMC.TransitionFinish
+set_option autoImplicit false
+namespace AxiomInfer.RMHMC
+open AxiomInfer.HMC AxiomInfer.Numerics
+
+theorem partial_finish_admitted_provenance {d : Nat} (E : Phase (BoxVec d) → Option RatInterval)
+    (a b out : Phase (BoxVec d)) (u : RatInterval)
+    (h : partialGuardedFinish E a u (some (some b)) = some out) :
+    ∃ ea eb, E a = some ea ∧ E b = some eb ∧
+      ((ratLogDecision u ea eb = .accept ∧ out = b) ∨ (ratLogDecision u ea eb = .reject ∧ out = a)) := by
+  {{PROOF}}
+
+end AxiomInfer.RMHMC

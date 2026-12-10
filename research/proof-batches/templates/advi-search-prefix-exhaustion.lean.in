@@ -1,0 +1,11 @@
+import AxiomInfer.Variational.SourcePrecision
+import InferBatch.AdviSearchAppend
+set_option autoImplicit false
+namespace AxiomInfer.Variational
+
+theorem advi_search_prefix_exhaustion {S : Type*} (attempt : ADVIPrecision → Option (Option S)) (xs ys : List ADVIPrecision)
+    (p : ADVIPrecision) (h : searchADVIPrecision attempt xs = some (p,none)) :
+    searchADVIPrecision attempt (xs ++ ys) = some (p,none) := by
+  {{PROOF}}
+
+end AxiomInfer.Variational

@@ -1,0 +1,8 @@
+import AxiomInfer.Numerics.RationalInterval
+set_option autoImplicit false
+namespace AxiomInfer.Numerics
+
+theorem rational_point_exact_iff (q : ℚ) (x : ℝ) : Contains (RatInterval.point q).real x ↔ x = (q : ℝ) := by
+  {{PROOF}}
+
+end AxiomInfer.Numerics
