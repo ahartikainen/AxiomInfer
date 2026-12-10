@@ -3305,8 +3305,8 @@
     {
       "id": "rmhmc_separable_polynomial_local_step",
       "level": "L3",
-      "scope": "Model-derived rational interval evaluations for arbitrary-dimensional separable rational-polynomial potentials: symbolic derivatives through order three, exact diagonal Hessian, positive and negative scalar SoftAbs metric and derivative, exact zero-curvature extension, and Hamiltonian force, velocity, mixed derivative and energy enclosures. Coordinatewise whole-box force, velocity, energy and diagonal implicit Jacobian certificates derive both local root checks and a complete generalized leapfrog local step from the same model.",
-      "limits": "Only separable rational-polynomial negative log densities; no arbitrary dense Hessian or general AD interface. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero are unresolved except for the exact zero point. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope.",
+      "scope": "Model-derived rational interval evaluations for arbitrary-dimensional separable rational-polynomial potentials: symbolic derivatives through order three, exact diagonal Hessian, positive and negative scalar SoftAbs metric and derivative, exact zero-curvature extension, and Hamiltonian force, velocity, mixed derivative and energy enclosures. Coordinatewise whole-box force, velocity, energy and diagonal implicit Jacobian certificates derive both local root checks and a complete generalized leapfrog local step from the same model. Round 44 integrates a sign-independent divided-exponential fallback enclosing both the metric and its slope on curvature boxes touching or crossing zero.",
+      "limits": "Only separable rational-polynomial negative log densities; no arbitrary dense Hessian or general AD interface. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero use a certified nonsingular fallback; it can remain unresolved if the exponential budget or positive denominator tests fail. Bounds can be conservative, and global precision resolution is not established. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope.",
       "required_theorems": [
         "AxiomInfer.RMHMC.automatic_root_sound",
         "AxiomInfer.RMHMC.local_check_root_exists_unique",
@@ -3343,7 +3343,40 @@
         "AxiomInfer.RMHMC.polynomial_drift_jacobian_valid",
         "AxiomInfer.RMHMC.polynomial_kick_root_sound",
         "AxiomInfer.RMHMC.polynomial_drift_root_sound",
-        "AxiomInfer.RMHMC.polynomial_local_step_sound"
+        "AxiomInfer.RMHMC.polynomial_local_step_sound",
+        "AxiomInfer.RMHMC.exprel_mean_value",
+        "AxiomInfer.RMHMC.exprel_slope_mean_value",
+        "AxiomInfer.RMHMC.exprel_positive",
+        "AxiomInfer.RMHMC.softabs_exprel_mass",
+        "AxiomInfer.RMHMC.softabs_exprel_slope",
+        "AxiomInfer.RMHMC.unit_segment_hull",
+        "AxiomInfer.RMHMC.exprel_segment_box_sound",
+        "AxiomInfer.RMHMC.zero_metric_box_sound",
+        "AxiomInfer.RMHMC.robust_scalar_metric_box_sound"
+      ]
+    },
+    {
+      "id": "rmhmc_coupled_polynomial_derivatives",
+      "level": "L3",
+      "scope": "Arbitrary finite-dimensional rational multivariate polynomial potential with mixed coordinate products. Whole-box value and log-density gradient, dense symmetric potential Hessian, actual Frechet derivative of the Hessian, third partials, negative Hessian-vector and directional Hessian derivative enclosures from the same symbolic tree.",
+      "limits": "Only rational-coefficient polynomial models and exact rational interval arithmetic (with dyadic regridding for vector contractions). No general AD, model normalizability, optimized derivative graph, dense spectral metric or force oracle, implicit coupled step, complete Markov transition, unconditional solver resolution, or native refinement is claimed.",
+      "required_theorems": [
+        "AxiomInfer.RMHMC.multi_poly_box_sound",
+        "AxiomInfer.RMHMC.multi_poly_linear_apply",
+        "AxiomInfer.RMHMC.multi_poly_derivative",
+        "AxiomInfer.RMHMC.multi_poly_mixed_symmetric",
+        "AxiomInfer.RMHMC.coupled_gradient_correct",
+        "AxiomInfer.RMHMC.coupled_gradient_derivative",
+        "AxiomInfer.RMHMC.coupled_hessian_vector_correct",
+        "AxiomInfer.RMHMC.coupled_hessian_symmetric",
+        "AxiomInfer.RMHMC.coupled_hessian_hermitian",
+        "AxiomInfer.RMHMC.coupled_hessian_derivative",
+        "AxiomInfer.RMHMC.coupled_hessian_linear_apply",
+        "AxiomInfer.RMHMC.coupled_hessian_entry_derivative",
+        "AxiomInfer.RMHMC.coupled_hessian_entry_differentiable",
+        "AxiomInfer.RMHMC.coupled_derivative_box_sound",
+        "AxiomInfer.RMHMC.coupled_hessian_vector_box_sound",
+        "AxiomInfer.RMHMC.coupled_hessian_rate_box_sound"
       ]
     }
   ],

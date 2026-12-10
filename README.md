@@ -124,3 +124,8 @@ See [docs/round42.md](docs/round42.md).
 
 Round 43 adds scoped L3 separable polynomial RMHMC enclosures and a certified local generalized leapfrog step.
 See [docs/round43.md](docs/round43.md).
+
+Round 44 adds sign-independent SoftAbs metric and slope bounds across
+zero curvature, integrated into the separable polynomial local solver,
+and scoped L3 dense symbolic derivative enclosures for coupled rational
+polynomial models. See [docs/round44.md](docs/round44.md).

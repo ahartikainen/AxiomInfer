@@ -2138,6 +2138,102 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.multi_poly_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.multi_poly_linear_apply",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.multi_poly_derivative",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.multi_poly_mixed_symmetric",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_gradient_correct",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_gradient_derivative",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_hessian_vector_correct",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_hessian_symmetric",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_hessian_hermitian",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_hessian_derivative",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_hessian_linear_apply",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_hessian_entry_derivative",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_hessian_entry_differentiable",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_derivative_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_hessian_vector_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_hessian_rate_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
+      "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.orthogonal_det_abs",
       "source": "AxiomInfer/MCMC/RMHMC/DenseConditional.lean",
       "source_sha256": "eda8817c2274ff88cc89d065629b030fbdc2e4debcd06ebee8a1010f43c61d1b",
@@ -2920,61 +3016,61 @@
     {
       "theorem": "AxiomInfer.RMHMC.polynomial_mass_derivative",
       "source": "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
-      "source_sha256": "af77884dfe7812d4a4b097a4c683610367c132032107812fa7f7adb759c5f1f9",
+      "source_sha256": "e98adbc29a7fadb28a46c2a75dfabb7576a3ae338e474c4886e2f60a88b77ba9",
       "status": "authored_unchecked"
     },
     {
       "theorem": "AxiomInfer.RMHMC.polynomial_force_derivative",
       "source": "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
-      "source_sha256": "af77884dfe7812d4a4b097a4c683610367c132032107812fa7f7adb759c5f1f9",
+      "source_sha256": "e98adbc29a7fadb28a46c2a75dfabb7576a3ae338e474c4886e2f60a88b77ba9",
       "status": "authored_unchecked"
     },
     {
       "theorem": "AxiomInfer.RMHMC.polynomial_velocity_derivative",
       "source": "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
-      "source_sha256": "af77884dfe7812d4a4b097a4c683610367c132032107812fa7f7adb759c5f1f9",
+      "source_sha256": "e98adbc29a7fadb28a46c2a75dfabb7576a3ae338e474c4886e2f60a88b77ba9",
       "status": "authored_unchecked"
     },
     {
       "theorem": "AxiomInfer.RMHMC.polynomial_force_momentum_derivative",
       "source": "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
-      "source_sha256": "af77884dfe7812d4a4b097a4c683610367c132032107812fa7f7adb759c5f1f9",
+      "source_sha256": "e98adbc29a7fadb28a46c2a75dfabb7576a3ae338e474c4886e2f60a88b77ba9",
       "status": "authored_unchecked"
     },
     {
       "theorem": "AxiomInfer.RMHMC.polynomial_velocity_position_derivative",
       "source": "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
-      "source_sha256": "af77884dfe7812d4a4b097a4c683610367c132032107812fa7f7adb759c5f1f9",
+      "source_sha256": "e98adbc29a7fadb28a46c2a75dfabb7576a3ae338e474c4886e2f60a88b77ba9",
       "status": "authored_unchecked"
     },
     {
       "theorem": "AxiomInfer.RMHMC.polynomial_energy_eq",
       "source": "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
-      "source_sha256": "af77884dfe7812d4a4b097a4c683610367c132032107812fa7f7adb759c5f1f9",
+      "source_sha256": "e98adbc29a7fadb28a46c2a75dfabb7576a3ae338e474c4886e2f60a88b77ba9",
       "status": "authored_unchecked"
     },
     {
       "theorem": "AxiomInfer.RMHMC.polynomial_force_even",
       "source": "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
-      "source_sha256": "af77884dfe7812d4a4b097a4c683610367c132032107812fa7f7adb759c5f1f9",
+      "source_sha256": "e98adbc29a7fadb28a46c2a75dfabb7576a3ae338e474c4886e2f60a88b77ba9",
       "status": "authored_unchecked"
     },
     {
       "theorem": "AxiomInfer.RMHMC.polynomial_velocity_odd",
       "source": "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
-      "source_sha256": "af77884dfe7812d4a4b097a4c683610367c132032107812fa7f7adb759c5f1f9",
+      "source_sha256": "e98adbc29a7fadb28a46c2a75dfabb7576a3ae338e474c4886e2f60a88b77ba9",
       "status": "authored_unchecked"
     },
     {
       "theorem": "AxiomInfer.RMHMC.polynomial_phase_box_sound",
       "source": "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
-      "source_sha256": "af77884dfe7812d4a4b097a4c683610367c132032107812fa7f7adb759c5f1f9",
+      "source_sha256": "e98adbc29a7fadb28a46c2a75dfabb7576a3ae338e474c4886e2f60a88b77ba9",
       "status": "authored_unchecked"
     },
     {
       "theorem": "AxiomInfer.RMHMC.polynomial_scalar_energy_box_sound",
       "source": "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
-      "source_sha256": "af77884dfe7812d4a4b097a4c683610367c132032107812fa7f7adb759c5f1f9",
+      "source_sha256": "e98adbc29a7fadb28a46c2a75dfabb7576a3ae338e474c4886e2f60a88b77ba9",
       "status": "authored_unchecked"
     },
     {
@@ -3917,6 +4013,60 @@
       "theorem": "AxiomInfer.RMHMC.riemannian_phase_invariant",
       "source": "AxiomInfer/MCMC/RMHMC/Volume.lean",
       "source_sha256": "102927273485b8ad0b2242141116a298914358cb3676992f75a2eb3b28b66e6b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.exprel_mean_value",
+      "source": "AxiomInfer/MCMC/RMHMC/ZeroMetricBox.lean",
+      "source_sha256": "1551503281fd4599a6fd49c33efb860739db65110cfabf0926ec335abaccff1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.exprel_slope_mean_value",
+      "source": "AxiomInfer/MCMC/RMHMC/ZeroMetricBox.lean",
+      "source_sha256": "1551503281fd4599a6fd49c33efb860739db65110cfabf0926ec335abaccff1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.exprel_positive",
+      "source": "AxiomInfer/MCMC/RMHMC/ZeroMetricBox.lean",
+      "source_sha256": "1551503281fd4599a6fd49c33efb860739db65110cfabf0926ec335abaccff1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_exprel_mass",
+      "source": "AxiomInfer/MCMC/RMHMC/ZeroMetricBox.lean",
+      "source_sha256": "1551503281fd4599a6fd49c33efb860739db65110cfabf0926ec335abaccff1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_exprel_slope",
+      "source": "AxiomInfer/MCMC/RMHMC/ZeroMetricBox.lean",
+      "source_sha256": "1551503281fd4599a6fd49c33efb860739db65110cfabf0926ec335abaccff1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.unit_segment_hull",
+      "source": "AxiomInfer/MCMC/RMHMC/ZeroMetricBox.lean",
+      "source_sha256": "1551503281fd4599a6fd49c33efb860739db65110cfabf0926ec335abaccff1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.exprel_segment_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/ZeroMetricBox.lean",
+      "source_sha256": "1551503281fd4599a6fd49c33efb860739db65110cfabf0926ec335abaccff1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.zero_metric_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/ZeroMetricBox.lean",
+      "source_sha256": "1551503281fd4599a6fd49c33efb860739db65110cfabf0926ec335abaccff1d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.robust_scalar_metric_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/ZeroMetricBox.lean",
+      "source_sha256": "1551503281fd4599a6fd49c33efb860739db65110cfabf0926ec335abaccff1d",
       "status": "authored_unchecked"
     },
     {

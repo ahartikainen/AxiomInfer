@@ -44,6 +44,7 @@ import AxiomInfer.MCMC.RMHMC.BranchConstruction
 import AxiomInfer.MCMC.RMHMC.BranchResolution
 import AxiomInfer.MCMC.RMHMC.CertifiedLocalStep
 import AxiomInfer.MCMC.RMHMC.ConditionalMomentum
+import AxiomInfer.MCMC.RMHMC.CoupledPolynomial
 import AxiomInfer.MCMC.RMHMC.DenseConditional
 import AxiomInfer.MCMC.RMHMC.DenseForce
 import AxiomInfer.MCMC.RMHMC.DenseMomentum
@@ -90,6 +91,7 @@ import AxiomInfer.MCMC.RMHMC.TransitionResolution
 import AxiomInfer.MCMC.RMHMC.UniformBranchSearch
 import AxiomInfer.MCMC.RMHMC.VectorResidual
 import AxiomInfer.MCMC.RMHMC.Volume
+import AxiomInfer.MCMC.RMHMC.ZeroMetricBox
 import AxiomInfer.MCMC.RationalMetropolis
 import AxiomInfer.MCMC.RealMetropolis
 import AxiomInfer.Numerics.Dyadic

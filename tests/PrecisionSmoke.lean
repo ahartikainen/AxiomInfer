@@ -1086,3 +1086,64 @@ private def r43dSmall : RootCandidate 1 := ⟨fun _ => ⟨0,1/4,by norm_num⟩,1
 #guard (polynomialLocalStep (fun _ : Fin 1 => r43quartic) 1 (1/8) 12 10 4 [r43k] [r43dSmall] r43initial).isSome
 
 end Round43PolynomialMetric
+
+section Round44CoupledAndZero
+open AxiomInfer.RMHMC AxiomInfer.HMC AxiomInfer.Numerics
+
+private def r44within (a : RatInterval) (x : ℚ) : Bool := decide (a.lo ≤ x ∧ x ≤ a.hi)
+private def r44cross : RatInterval := ⟨-1/4,1/4,by norm_num⟩
+private def r44narrow : RatInterval := ⟨-1/1024,1/1024,by norm_num⟩
+private def r44metric := robustScalarMetricBox 1 10 4 r44cross
+private def r44small := robustScalarMetricBox 1 10 4 r44narrow
+#guard (scalarMetricBox 1 10 4 r44cross).isNone
+#guard r44metric.isSome
+#guard (r44metric.map (fun b => decide (0 < b.mass.lo) && r44within b.mass 1 && r44within b.slope 0)) == some true
+#guard ((robustScalarMetricBox 1 10 4 ⟨0,1/4,by norm_num⟩).map (fun b => r44within b.mass 1 && r44within b.slope 0)) == some true
+#guard ((robustScalarMetricBox 1 10 4 ⟨-1/4,0,by norm_num⟩).map (fun b => r44within b.mass 1 && r44within b.slope 0)) == some true
+#guard ((zeroMetricBox 1 10 4 (RatInterval.point 0)).map (fun b => (b.mass.lo,b.mass.hi,b.slope.lo,b.slope.hi))) == some (1,1,0,0)
+#guard ((robustScalarMetricBox 2 10 4 (RatInterval.point 0)).map (fun b => (b.mass.lo,b.mass.hi,b.slope.lo,b.slope.hi))) == some (1/2,1/2,0,0)
+#guard (r44small.map (fun b => decide (b.mass.width < 1/10 ∧ b.slope.width < 1/10))) == some true
+#guard (robustScalarMetricBox 0 10 4 r44cross).isNone
+#guard (robustScalarMetricBox 1 0 4 r44cross).isNone
+#guard (robustScalarMetricBox 1 10 0 r44cross).isNone
+
+private def r44cubic : PolyExpr := .mul (.constant (1/6)) (.mul .var (.mul .var .var))
+#guard ((polynomialPhaseBox r44cubic 1 10 4 r44cross (RatInterval.point 0)).map
+  (fun b => r44within b.mass 1 && r44within b.force 0 && r44within b.velocity 0 && r44within b.cross 0)) == some true
+#guard ((polynomialScalarEnergyBox r44cubic 1 10 4 12 r44narrow (RatInterval.point 0)).map (fun b => r44within b 0)) == some true
+private def r44root : RootCandidate 1 := ⟨fun _ => ⟨-1/8,1/8,by norm_num⟩,1/2,2⟩
+private def r44initial : Phase (BoxVec 1) := (boxPoint (fun _ => 0),boxPoint (fun _ => 0))
+private def r44step := polynomialLocalStep (fun _ : Fin 1 => r44cubic) 1 (1/16) 12 10 4 [r44root] [r44root] r44initial
+#guard (r44step.map (fun b => r44within (b.1 0) 0 && r44within (b.2 0) 0)) == some true
+
+-- U(x,y) = x^2*y + 3*x*y^2 + 2. At (2,-1), U = 4.
+-- The off-diagonal Hessian is 2*x + 6*y = -2; it is not diagonalized.
+private def r44x : MultiPoly 2 := .var 0
+private def r44y : MultiPoly 2 := .var 1
+private def r44coupled : MultiPoly 2 := .add (.add (.mul (.mul r44x r44x) r44y)
+  (.mul (.constant 3) (.mul r44x (.mul r44y r44y)))) (.constant 2)
+private def r44q : Fin 2 → RatInterval := fun i => RatInterval.point (if i = 0 then 2 else -1)
+private def r44v : Fin 2 → RatInterval := fun i => RatInterval.point (if i = 0 then 1 else 2)
+private def r44D := coupledDerivativeBox r44coupled r44q
+private def r44exact (a : RatInterval) (x : ℚ) : Bool := decide (a.lo = x ∧ a.hi = x)
+#guard r44exact r44D.potential 4
+#guard r44exact (r44D.gradient 0) 1
+#guard r44exact (r44D.gradient 1) 8
+#guard r44exact (r44D.hessian 0 0) (-2)
+#guard r44exact (r44D.hessian 0 1) (-2)
+#guard r44exact (r44D.hessian 1 0) (-2)
+#guard r44exact (r44D.hessian 1 1) 12
+#guard r44exact (r44D.third 0 0 1) 2
+#guard r44exact (r44D.third 0 1 1) 6
+#guard r44exact (r44D.third 1 1 1) 0
+#guard r44exact (coupledHessianVectorBox 8 r44coupled r44q r44v 0) 6
+#guard r44exact (coupledHessianVectorBox 8 r44coupled r44q r44v 1) (-22)
+#guard r44exact (coupledHessianRateBox 8 r44coupled r44q r44v 0 0) 4
+#guard r44exact (coupledHessianRateBox 8 r44coupled r44q r44v 0 1) 14
+#guard r44exact (coupledHessianRateBox 8 r44coupled r44q r44v 1 1) 6
+private def r44wide : Fin 2 → RatInterval := fun i => if i = 0 then ⟨1,3,by decide⟩ else ⟨-2,0,by decide⟩
+#guard r44within ((coupledDerivativeBox r44coupled r44wide).hessian 0 1) (-2)
+#guard r44within ((coupledDerivativeBox r44coupled r44wide).hessian 0 1) (-10)
+#guard r44within ((coupledDerivativeBox r44coupled r44wide).hessian 0 1) 6
+#guard r44exact ((coupledDerivativeBox (.constant 7 : MultiPoly 0) (fun i => Fin.elim0 i)).potential) 7
+end Round44CoupledAndZero

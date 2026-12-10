@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts; round14_scoped_contracts; later_scoped_advi_smc_spectral_root_and_optimizer_contracts; integrated_reference_contracts_and_retained_evidence_audit; actual_matrix_path_derivatives_automatic_rmhmc_and_safeguarded_precision_progress; fixed_schedule_continuous_smc_tape_and_precision_L3; round35_guarded_precision_transition_L3_and_smc_conditional_variance; round36_scoped_safeguarded_stationarity_run",
+  "proof_status": "scoped_L3_continuous_density_mh_pathwise_vi_gaussian_rejection_dense_softabs_metric_trust_region; finite_real_weight_smc_extinction_identity; full_algorithm_and_native_obligations_open; scoped_L3_capped_diagonal_hmc_and_joint_gaussian_source; round12_scoped_contracts; round13_scoped_contracts; round14_scoped_contracts; later_scoped_advi_smc_spectral_root_and_optimizer_contracts; integrated_reference_contracts_and_retained_evidence_audit; actual_matrix_path_derivatives_automatic_rmhmc_and_safeguarded_precision_progress; fixed_schedule_continuous_smc_tape_and_precision_L3; round35_guarded_precision_transition_L3_and_smc_conditional_variance; round36_scoped_safeguarded_stationarity_run; round44_zero_crossing_softabs_and_coupled_polynomial_derivatives",
   "obligations": [
     {
       "id": "P01",
@@ -547,9 +547,18 @@
         "AxiomInfer.RMHMC.polynomial_drift_jacobian_valid",
         "AxiomInfer.RMHMC.polynomial_kick_root_sound",
         "AxiomInfer.RMHMC.polynomial_drift_root_sound",
-        "AxiomInfer.RMHMC.polynomial_local_step_sound"
+        "AxiomInfer.RMHMC.polynomial_local_step_sound",
+        "AxiomInfer.RMHMC.exprel_mean_value",
+        "AxiomInfer.RMHMC.exprel_slope_mean_value",
+        "AxiomInfer.RMHMC.exprel_positive",
+        "AxiomInfer.RMHMC.softabs_exprel_mass",
+        "AxiomInfer.RMHMC.softabs_exprel_slope",
+        "AxiomInfer.RMHMC.unit_segment_hull",
+        "AxiomInfer.RMHMC.exprel_segment_box_sound",
+        "AxiomInfer.RMHMC.zero_metric_box_sound",
+        "AxiomInfer.RMHMC.robust_scalar_metric_box_sound"
       ],
-      "remaining": "General Frechet derivative including crossings, exact rational orthogonal witness checker and backward-error bound proved. Certified approximate eigensolver and sharp coefficient enclosures remain. Only separable rational-polynomial negative log densities; no arbitrary dense Hessian or general AD interface. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero are unresolved except for the exact zero point. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope."
+      "remaining": "General Frechet derivative including crossings, exact rational orthogonal witness checker and backward-error bound proved. Certified approximate eigensolver and sharp coefficient enclosures remain. Local RMHMC step remains separable; coupled rational-polynomial dense derivative enclosures are now verified, but a model-derived dense spectral/force and coupled local-step implementation is not yet integrated. General AD remains open. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero use a certified nonsingular fallback; it can remain unresolved if the exponential budget or positive denominator tests fail. Bounds can be conservative, and global precision resolution is not established. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope."
     },
     {
       "id": "R02",
@@ -733,9 +742,25 @@
         "AxiomInfer.RMHMC.polynomial_drift_jacobian_valid",
         "AxiomInfer.RMHMC.polynomial_kick_root_sound",
         "AxiomInfer.RMHMC.polynomial_drift_root_sound",
-        "AxiomInfer.RMHMC.polynomial_local_step_sound"
+        "AxiomInfer.RMHMC.polynomial_local_step_sound",
+        "AxiomInfer.RMHMC.multi_poly_box_sound",
+        "AxiomInfer.RMHMC.multi_poly_linear_apply",
+        "AxiomInfer.RMHMC.multi_poly_derivative",
+        "AxiomInfer.RMHMC.multi_poly_mixed_symmetric",
+        "AxiomInfer.RMHMC.coupled_gradient_correct",
+        "AxiomInfer.RMHMC.coupled_gradient_derivative",
+        "AxiomInfer.RMHMC.coupled_hessian_vector_correct",
+        "AxiomInfer.RMHMC.coupled_hessian_symmetric",
+        "AxiomInfer.RMHMC.coupled_hessian_hermitian",
+        "AxiomInfer.RMHMC.coupled_hessian_derivative",
+        "AxiomInfer.RMHMC.coupled_hessian_linear_apply",
+        "AxiomInfer.RMHMC.coupled_hessian_entry_derivative",
+        "AxiomInfer.RMHMC.coupled_hessian_entry_differentiable",
+        "AxiomInfer.RMHMC.coupled_derivative_box_sound",
+        "AxiomInfer.RMHMC.coupled_hessian_vector_box_sound",
+        "AxiomInfer.RMHMC.coupled_hessian_rate_box_sound"
       ],
-      "remaining": "Actual matrix path differentiation, SoftAbs Hessian-path chain rule and Hamiltonian coordinate derivative proved; model-specific Hessian/third derivative oracle binding and efficient certified linear algebra remain. Only separable rational-polynomial negative log densities; no arbitrary dense Hessian or general AD interface. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero are unresolved except for the exact zero point. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope."
+      "remaining": "Actual matrix path differentiation, SoftAbs Hessian-path chain rule and Hamiltonian coordinate derivative proved; model-specific Hessian/third derivative oracle binding and efficient certified linear algebra remain. Local RMHMC step remains separable; coupled rational-polynomial dense derivative enclosures are now verified, but a model-derived dense spectral/force and coupled local-step implementation is not yet integrated. General AD remains open. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero use a certified nonsingular fallback; it can remain unresolved if the exponential budget or positive denominator tests fail. Bounds can be conservative, and global precision resolution is not established. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope."
     },
     {
       "id": "R03",
@@ -868,9 +893,10 @@
         "AxiomInfer.RMHMC.polynomial_drift_jacobian_valid",
         "AxiomInfer.RMHMC.polynomial_kick_root_sound",
         "AxiomInfer.RMHMC.polynomial_drift_root_sound",
-        "AxiomInfer.RMHMC.polynomial_local_step_sound"
+        "AxiomInfer.RMHMC.polynomial_local_step_sound",
+        "AxiomInfer.RMHMC.robust_scalar_metric_box_sound"
       ],
-      "remaining": "Fixed measurable local branch policy and fixed finite trajectory length. Requires sound force, velocity, domain, and energy enclosure oracles, fixed root regions, and the mathematical local Hamiltonian derivative/uniqueness contracts. Precision search uses the same phase point and original uniform. Successful execution is an enclosure, not a proof of exact invariant rounded samples. Conditional progress requires eventual successful local implicit solves, strict interior reverse roots where used, and tightening energy and log-uniform enclosures; exclusion requires a certified forward/reverse exit or non-return witness. No universal finite precision bound or unconditional model-derived certificate existence is shown. Global branch coverage, construction of general model derivative/spectral enclosures, full almost-sure numerical termination without oracle hypotheses, mixing, rounded-point invariance, efficient factorization and native correspondence remain open. Only separable rational-polynomial negative log densities; no arbitrary dense Hessian or general AD interface. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero are unresolved except for the exact zero point. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope."
+      "remaining": "Fixed measurable local branch policy and fixed finite trajectory length. Requires sound force, velocity, domain, and energy enclosure oracles, fixed root regions, and the mathematical local Hamiltonian derivative/uniqueness contracts. Precision search uses the same phase point and original uniform. Successful execution is an enclosure, not a proof of exact invariant rounded samples. Conditional progress requires eventual successful local implicit solves, strict interior reverse roots where used, and tightening energy and log-uniform enclosures; exclusion requires a certified forward/reverse exit or non-return witness. No universal finite precision bound or unconditional model-derived certificate existence is shown. Global branch coverage, construction of general model derivative/spectral enclosures, full almost-sure numerical termination without oracle hypotheses, mixing, rounded-point invariance, efficient factorization and native correspondence remain open. Local RMHMC step remains separable; coupled rational-polynomial dense derivative enclosures are now verified, but a model-derived dense spectral/force and coupled local-step implementation is not yet integrated. General AD remains open. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero use a certified nonsingular fallback; it can remain unresolved if the exponential budget or positive denominator tests fail. Bounds can be conservative, and global precision resolution is not established. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope."
     },
     {
       "id": "R04",
@@ -1017,9 +1043,18 @@
         "AxiomInfer.RMHMC.polynomial_drift_jacobian_valid",
         "AxiomInfer.RMHMC.polynomial_kick_root_sound",
         "AxiomInfer.RMHMC.polynomial_drift_root_sound",
-        "AxiomInfer.RMHMC.polynomial_local_step_sound"
+        "AxiomInfer.RMHMC.polynomial_local_step_sound",
+        "AxiomInfer.RMHMC.exprel_mean_value",
+        "AxiomInfer.RMHMC.exprel_slope_mean_value",
+        "AxiomInfer.RMHMC.exprel_positive",
+        "AxiomInfer.RMHMC.softabs_exprel_mass",
+        "AxiomInfer.RMHMC.softabs_exprel_slope",
+        "AxiomInfer.RMHMC.unit_segment_hull",
+        "AxiomInfer.RMHMC.exprel_segment_box_sound",
+        "AxiomInfer.RMHMC.zero_metric_box_sound",
+        "AxiomInfer.RMHMC.robust_scalar_metric_box_sound"
       ],
-      "remaining": "Fixed measurable local branch policy and fixed finite trajectory length. Requires sound force, velocity, domain, and energy enclosure oracles, fixed root regions, and the mathematical local Hamiltonian derivative/uniqueness contracts. Precision search uses the same phase point and original uniform. Successful execution is an enclosure, not a proof of exact invariant rounded samples. Conditional progress requires eventual successful local implicit solves, strict interior reverse roots where used, and tightening energy and log-uniform enclosures; exclusion requires a certified forward/reverse exit or non-return witness. No universal finite precision bound or unconditional model-derived certificate existence is shown. Global branch coverage, construction of general model derivative/spectral enclosures, full almost-sure numerical termination without oracle hypotheses, mixing, rounded-point invariance, efficient factorization and native correspondence remain open. Only separable rational-polynomial negative log densities; no arbitrary dense Hessian or general AD interface. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero are unresolved except for the exact zero point. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope."
+      "remaining": "Fixed measurable local branch policy and fixed finite trajectory length. Requires sound force, velocity, domain, and energy enclosure oracles, fixed root regions, and the mathematical local Hamiltonian derivative/uniqueness contracts. Precision search uses the same phase point and original uniform. Successful execution is an enclosure, not a proof of exact invariant rounded samples. Conditional progress requires eventual successful local implicit solves, strict interior reverse roots where used, and tightening energy and log-uniform enclosures; exclusion requires a certified forward/reverse exit or non-return witness. No universal finite precision bound or unconditional model-derived certificate existence is shown. Global branch coverage, construction of general model derivative/spectral enclosures, full almost-sure numerical termination without oracle hypotheses, mixing, rounded-point invariance, efficient factorization and native correspondence remain open. Local RMHMC step remains separable; coupled rational-polynomial dense derivative enclosures are now verified, but a model-derived dense spectral/force and coupled local-step implementation is not yet integrated. General AD remains open. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero use a certified nonsingular fallback; it can remain unresolved if the exponential budget or positive denominator tests fail. Bounds can be conservative, and global precision resolution is not established. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope."
     },
     {
       "id": "O01",

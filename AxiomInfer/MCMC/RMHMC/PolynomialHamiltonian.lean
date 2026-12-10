@@ -1,5 +1,5 @@
 import AxiomInfer.MCMC.RMHMC.PolynomialModel
-import AxiomInfer.MCMC.RMHMC.ScalarMetricBox
+import AxiomInfer.MCMC.RMHMC.ZeroMetricBox
 import AxiomInfer.MCMC.RMHMC.DiagonalMetric
 import AxiomInfer.MCMC.HMC.IntervalTrajectory
 
@@ -117,7 +117,7 @@ structure ScalarPhaseBox where
 same expression tree and same SoftAbs mass. No AD or metric oracle is
 supplied. The log determinant is only evaluated when needed for energy. -/
 def polynomialPhaseBox (e : PolyExpr) (alpha : ℚ) (terms parts : Nat) (q r : RatInterval) : Option ScalarPhaseBox := do
-  let m ← scalarMetricBox alpha terms parts (e.diff.diff.box q)
+  let m ← robustScalarMetricBox alpha terms parts (e.diff.diff.box q)
   let inv ← m.mass.recipPositive
   let dm := m.slope.mul (e.diff.diff.diff.box q)
   let v := r.mul inv
@@ -132,7 +132,7 @@ theorem polynomial_phase_box_sound (e : PolyExpr) (alpha : ℚ) (terms parts : N
     Contains o.velocity.real (polyVelocity e alpha x y) ∧
     Contains o.cross.real (polyCross e alpha x y) := by
   unfold polynomialPhaseBox at ho
-  cases hm : scalarMetricBox alpha terms parts (e.diff.diff.box q) with
+  cases hm : robustScalarMetricBox alpha terms parts (e.diff.diff.box q) with
   | none => simp [hm] at ho
   | some m =>
     cases hi : m.mass.recipPositive with
@@ -140,7 +140,7 @@ theorem polynomial_phase_box_sound (e : PolyExpr) (alpha : ℚ) (terms parts : N
     | some inv =>
       simp [hm,hi] at ho
       rw [← ho]
-      obtain ⟨hM,hSlope⟩ := scalar_metric_box_sound _ _ _ _ _ (poly_box_sound _ _ _ hx) _ hm
+      obtain ⟨hM,hSlope⟩ := robust_scalar_metric_box_sound _ _ _ _ _ (poly_box_sound _ _ _ hx) _ hm
       have hI := rat_recip_positive_sound _ _ _ hM hi
       have hD := rat_mul_sound _ _ _ _ hSlope (poly_box_sound e.diff.diff.diff _ _ hx)
       have hV := rat_mul_sound _ _ _ _ hy hI
