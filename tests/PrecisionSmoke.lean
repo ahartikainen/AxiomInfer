@@ -936,3 +936,43 @@ def readFR (o : Option (ADVIPrecision × Option (FullRankState 2))) :=
 #guard readFR (rawFullRankSearch (1/2) (1/16) fr grad (fun p _ _ _ => if p.bits = 0 then unclear else good : ADVIPrecision → RawBatchBoxes 2 2 1) [p0,p1]) == some (16,some (3,1/2,2))
 #guard readFR (rawFullRankSearch (1/2) (1/16) fr grad (fun _ _ i _ => if i.val = 0 then good else bad : ADVIPrecision → RawBatchBoxes 2 2 1) [p1]) == some (16,none)
 end Round37VISmoke
+
+namespace Round40AdaptiveSmoke
+open AxiomInfer.SMC AxiomInfer.Numerics
+
+def pt (x : ℚ) : RatInterval := RatInterval.point x
+def input : ContinuousBoxState Nat 2 := (fun i => 10+i.val,pt 5)
+def stage (w : ℚ) (inc : Nat) : ContinuousBoxInput Nat 2 :=
+  ⟨fun _ _ => pt w,fun j => pt (if j.val = 0 then 1/4 else 3/4),fun a _ i => some (a i+inc)⟩
+def ref : AdaptiveBoxStage Nat 2 := ⟨fun _ => some false,stage 2 1,some (stage 3 4)⟩
+def alt : AdaptiveBoxStage Nat 2 := {ref with choose := fun _ => some true}
+def skip : AdaptiveBoxStage Nat 2 := ⟨fun _ => some true,{stage 0 0 with mutate := fun _ _ _ => none},none⟩
+def extinct : AdaptiveBoxStage Nat 2 := {ref with reference := stage 0 0}
+def unclear : AdaptiveBoxStage Nat 2 := {ref with choose := fun _ => none}
+def mutateFail : AdaptiveBoxStage Nat 2 := {ref with reference := {stage 1 0 with mutate := fun _ _ _ => none}}
+def dependent : AdaptiveBoxStage Nat 2 := {ref with choose := fun a => some (decide (11 ≤ a.1 0))}
+def unpack (o : Option (Option (ContinuousBoxState Nat 2))) :=
+  o.map (Option.map (fun a => (a.1 0,a.1 1,a.2.lo,a.2.hi)))
+def unpackSearch (o : Option (Nat × Option (ContinuousBoxState Nat 2))) :=
+  o.map (fun a => (a.1,a.2.map (fun b => (b.1 0,b.1 1,b.2.lo,b.2.hi))))
+#guard strictBoxChoice (pt 1) (pt 2) == some true
+#guard strictBoxChoice (pt 2) (pt 2) == some false
+#guard strictBoxChoice ⟨0,2,by norm_num⟩ (pt 1) == none
+#guard essBoxChoice 16 2 (3/2) (fun _ => pt 1) == some false
+#guard essBoxChoice 16 2 (3/2) (fun i => pt (if i.val = 0 then 3 else 0)) == some true
+#guard essBoxChoice 16 2 2 (fun _ => pt 1) == some false
+#guard essBoxChoice 16 2 2 (fun _ => ⟨0,2,by norm_num⟩) == none
+#guard essBoxChoice 16 2 2 (fun _ => pt 0) == some false
+#guard unpack (adaptiveBoxUpdate 16 ref input) == some (some (11,12,10,10))
+#guard unpack (adaptiveBoxUpdate 16 alt input) == some (some (14,15,15,15))
+#guard unpack (adaptiveBoxUpdate 16 skip input) == some (some (10,11,5,5))
+#guard (adaptiveBoxUpdate 16 unclear input).isNone
+#guard (adaptiveBoxUpdate 16 mutateFail input).isNone
+#guard unpack (adaptiveBoxRun 16 [ref,dependent] input) == some (some (15,16,30,30))
+#guard unpack (adaptiveBoxRun 16 [extinct,unclear] input) == some none
+#guard unpack (adaptiveBoxRun 16 [skip,ref] input) == some (some (11,12,10,10))
+#guard (adaptivePrecisionRun [fun _ => unclear] (fun _ => input) [0,8,16]).isNone
+#guard unpackSearch (adaptivePrecisionRun [fun p => if p < 8 then unclear else skip,fun _ => ref] (fun _ => input) [0,4,8,16]) == some (8,some (11,12,10,10))
+#guard unpackSearch (adaptivePrecisionRun [fun _ => extinct] (fun _ => input) [4,8]) == some (4,none)
+#guard unpack (adaptiveBoxUpdate 16 (essNumericalStage 16 (stage 2 1) none (3/2) (fun _ i => pt (if i.val = 0 then 3 else 0))) input) == some (some (10,11,5,5))
+end Round40AdaptiveSmoke

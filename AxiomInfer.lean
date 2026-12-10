@@ -121,7 +121,12 @@ import AxiomInfer.Probability.GaussianVector
 import AxiomInfer.Probability.InvolutiveMH
 import AxiomInfer.Probability.RealCategorical
 import AxiomInfer.SMC.AdaptiveConvergence
+import AxiomInfer.SMC.AdaptiveDecision
+import AxiomInfer.SMC.AdaptiveNumericalRun
+import AxiomInfer.SMC.AdaptiveProgress
+import AxiomInfer.SMC.AdaptiveRawTape
 import AxiomInfer.SMC.AdaptiveSchedule
+import AxiomInfer.SMC.AdaptiveTape
 import AxiomInfer.SMC.AdaptiveVariance
 import AxiomInfer.SMC.ConditionalVariance
 import AxiomInfer.SMC.ContinuousNumericalRun

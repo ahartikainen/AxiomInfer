@@ -108,3 +108,8 @@ Round 39 adds normalized fixed-schedule SMC concentration and consistency, and
 compatible predictable adaptive scheduling with genuine stage skips and a
 multistage second-moment bound. See [docs/round39.md](docs/round39.md) for
 the precise mathematical results and open adaptive execution contracts.
+
+Round 40 adds a scoped L3 adaptive continuous SMC reference, including
+certified ESS decisions, genuine skips, same-tape interval refinement and
+conditional whole-run precision resolution. See [docs/round40.md](docs/round40.md)
+for assumptions and remaining family-level gaps.
