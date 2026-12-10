@@ -873,3 +873,33 @@ def readSearch (o : Option (Nat × Phase (BoxVec 1))) := o.map (fun x => (x.1,un
 #guard (ratGuardedSearch 1 1 attempt []).isNone
 #guard readSearch (ratGuardedSearch 1 1 (fun p => {attempt p with domain := restricted}) [2,8]) == some (2,(1/2,1/2,1/2,1/2))
 end Round35GuardedSmoke
+
+namespace Round36StationaritySmoke
+open AxiomInfer.Optimization AxiomInfer.Numerics
+
+def cfg : SafeguardedConfig := ⟨16,3,1,1/100,1/4,[],1/32,1,1/2⟩
+def init : LBFGSState 1 := ⟨fun _ => 4,[]⟩
+def eval (x : QPoint 1) := RatInterval.point (x 0*x 0/2)
+def grad (x : QPoint 1) : IVec 1 := fun i => RatInterval.point (x i)
+def wide : IVec 1 := fun _ => ⟨-4,4,by norm_num⟩
+def step (p : Nat) (s : LBFGSState 1) :=
+  toleranceStep {cfg with bits := p} eval (if p = 0 then fun _ => wide else grad) s
+def outcome (o : StationarityOutcome 1) : Nat × ℚ :=
+  match o with
+  | .stationary s => (0,s.position 0)
+  | .unresolved s => (1,s.position 0)
+  | .exhausted s => (2,s.position 0)
+#guard progressGate 1 (fun _ : Fin 1 => RatInterval.point (3/4))
+#guard progressGate 1 (fun _ : Fin 1 => RatInterval.point (-3/4))
+#guard !(progressGate 1 (fun _ : Fin 1 => RatInterval.point (1/2)))
+#guard !(progressGate 1 (fun _ : Fin 1 => RatInterval.point (-1/2)))
+#guard !(progressGate 0 (fun _ : Fin 1 => RatInterval.point 4))
+#guard outcome (runStationarity step [] init) == (2,4)
+#guard outcome (runStationarity step [[]] init) == (1,4)
+#guard outcome (runStationarity step [[0]] init) == (1,4)
+#guard outcome (runStationarity step [[0,16]] init) == (2,2)
+#guard outcome (runStationarity step [[0,16],[0]] init) == (1,2)
+#guard outcome (runStationarity step (List.replicate 11 [0,16]) init) == (0,1/128)
+#guard outcome (runStationarity step [[16]] {init with position := fun _ => 1/100}) == (0,1/100)
+#guard outcome (runStationarity step [[16]] {init with position := fun _ => -1/100}) == (0,-1/100)
+end Round36StationaritySmoke

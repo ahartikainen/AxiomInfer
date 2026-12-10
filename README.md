@@ -89,3 +89,8 @@ L4 is claimed.
 Round 11 extends Gaussian rejection to independent vector refresh and
 connects the capped static-HMC reference to the invariant ideal kernel.
 See [Round 11 contracts and limitations](docs/round11.md).
+
+Round 36 adds a certified tolerance-gated safeguarded L-BFGS runner with
+separate terminal outcomes and a conditional finite-schedule stationarity
+guarantee. See [docs/round36.md](docs/round36.md) for the exact L3 scope and
+remaining limitations.

@@ -804,8 +804,8 @@
     {
       "id": "optimization",
       "level": "L0",
-      "scope": "Optimization family; checked Armijo and bounded L-BFGS iteration, diagonal quadratic convergence, exact Cauchy-ray maximizer and trust-region acceptance certificate. Executable truncated Newton-CG with HVPs, quantitative accepted outer iteration and finite-run stationarity guarantee. Executable certified gradient fallback, quantified descent, preference combinator and clamped radius update. Integrated adaptive Newton-CG with certified fallback, bounded run and exact-point totality under an exact norm computation. Safeguarded L-BFGS with quantitative descent, exact rational rescue and history reset, precision escalation, finite-horizon stationarity budget and eventual nonzero-gradient rescue under tightening interval endpoints.",
-      "limits": "Requires valid objective/gradient enclosures, a uniform smoothness model and positive rate no greater than rescueStep/16 for the sufficient-decrease result. Oracle endpoints must converge for eventual progress. Arbitrary ordinary L-BFGS, finite hardware precision, global optimum and full optimization family coverage remain open.",
+      "scope": "Optimization family; checked Armijo and bounded L-BFGS iteration, diagonal quadratic convergence, exact Cauchy-ray maximizer and trust-region acceptance certificate. Executable truncated Newton-CG with HVPs, quantitative accepted outer iteration and finite-run stationarity guarantee. Executable certified gradient fallback, quantified descent, preference combinator and clamped radius update. Integrated adaptive Newton-CG with certified fallback, bounded run and exact-point totality under an exact norm computation. Safeguarded L-BFGS with quantitative descent, exact rational rescue and history reset, precision escalation, finite-horizon stationarity budget and eventual nonzero-gradient rescue under tightening interval endpoints. Round 36 adds a tolerance-gated safeguarded L-BFGS runner with explicit stationary, unresolved and exhausted outcomes, per-iterate same-state precision retries, a positive minimum objective decrease per accepted step, eventual step resolution and existence of a finite schedule terminating at the requested coordinatewise gradient tolerance.",
+      "limits": "Requires valid objective/gradient enclosures, a uniform smoothness model and positive rate no greater than rescueStep/16 for the sufficient-decrease result. Oracle endpoints must converge for eventual progress. Arbitrary ordinary L-BFGS, finite hardware precision, global optimum and full optimization family coverage remain open. Requires sound objective and tightening gradient interval oracles, positive tolerance and rate, a lower objective bound and uniform smoothness upper model; 0 < rescueStep, 0 <= smoothness, smoothness*rescueStep <= 1, rate <= rescueStep/16. The finite precision schedule is existential and path-dependent, not a computed universal precision cap. The executable takes a finite schedule and returns unresolved or exhausted if insufficient; only stationary certifies the requested tolerance. No global optimum, unsafeguarded optimizer convergence, general model-to-oracle construction, rounded hardware or native refinement is claimed. Broad family remains L0; the complete safeguarded stationarity runner is separately scoped L3.",
       "required_theorems": [
         "AxiomInfer.Optimization.armijo_strict_descent",
         "AxiomInfer.Optimization.gradient_step_descent",
@@ -896,7 +896,17 @@
         "AxiomInfer.Optimization.exact_rescue_eventually",
         "AxiomInfer.Optimization.zero_stationary_eventually",
         "AxiomInfer.Optimization.safeguarded_eventually_resolves",
-        "AxiomInfer.Optimization.safeguarded_finite_precision_prefix"
+        "AxiomInfer.Optimization.safeguarded_finite_precision_prefix",
+        "AxiomInfer.Optimization.progress_gate_sound",
+        "AxiomInfer.Optimization.tolerance_step_stationary",
+        "AxiomInfer.Optimization.tolerance_step_progress",
+        "AxiomInfer.Optimization.small_stationary_eventually",
+        "AxiomInfer.Optimization.tolerance_step_eventually_resolves",
+        "AxiomInfer.Optimization.stationarity_run_sound",
+        "AxiomInfer.Optimization.stationarity_exhausted_budget",
+        "AxiomInfer.Optimization.stationarity_schedule_exists",
+        "AxiomInfer.Optimization.stationarity_terminates",
+        "AxiomInfer.Optimization.tolerance_run_terminates"
       ]
     },
     {
@@ -2837,6 +2847,33 @@
         "AxiomInfer.RMHMC.guarded_precision_search_none",
         "AxiomInfer.RMHMC.guarded_precision_search_finite",
         "AxiomInfer.RMHMC.rat_guarded_precision_ae"
+      ]
+    },
+    {
+      "id": "safeguarded_stationarity_run",
+      "level": "L3",
+      "scope": "Round 36 adds a tolerance-gated safeguarded L-BFGS runner with explicit stationary, unresolved and exhausted outcomes, per-iterate same-state precision retries, a positive minimum objective decrease per accepted step, eventual step resolution and existence of a finite schedule terminating at the requested coordinatewise gradient tolerance.",
+      "limits": "Requires sound objective and tightening gradient interval oracles, positive tolerance and rate, a lower objective bound and uniform smoothness upper model; 0 < rescueStep, 0 <= smoothness, smoothness*rescueStep <= 1, rate <= rescueStep/16. The finite precision schedule is existential and path-dependent, not a computed universal precision cap. The executable takes a finite schedule and returns unresolved or exhausted if insufficient; only stationary certifies the requested tolerance. No global optimum, unsafeguarded optimizer convergence, general model-to-oracle construction, rounded hardware or native refinement is claimed.",
+      "required_theorems": [
+        "AxiomInfer.Optimization.stationary_sound",
+        "AxiomInfer.Optimization.safeguarded_stationary",
+        "AxiomInfer.Optimization.safeguarded_progress",
+        "AxiomInfer.Optimization.precision_result_witness",
+        "AxiomInfer.Optimization.precision_unresolved_iff",
+        "AxiomInfer.Optimization.safeguarded_eventually_resolves",
+        "AxiomInfer.Optimization.exact_rescue_eventually",
+        "AxiomInfer.Optimization.exact_rescue_sound",
+        "AxiomInfer.Optimization.relative_decrease_sound",
+        "AxiomInfer.Optimization.progress_gate_sound",
+        "AxiomInfer.Optimization.tolerance_step_stationary",
+        "AxiomInfer.Optimization.tolerance_step_progress",
+        "AxiomInfer.Optimization.small_stationary_eventually",
+        "AxiomInfer.Optimization.tolerance_step_eventually_resolves",
+        "AxiomInfer.Optimization.stationarity_run_sound",
+        "AxiomInfer.Optimization.stationarity_exhausted_budget",
+        "AxiomInfer.Optimization.stationarity_schedule_exists",
+        "AxiomInfer.Optimization.stationarity_terminates",
+        "AxiomInfer.Optimization.tolerance_run_terminates"
       ]
     }
   ],

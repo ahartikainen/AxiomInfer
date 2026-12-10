@@ -110,6 +110,7 @@ import AxiomInfer.Optimization.NumericalSearch
 import AxiomInfer.Optimization.PrecisionProgress
 import AxiomInfer.Optimization.SafeProgress
 import AxiomInfer.Optimization.SafeguardedLBFGS
+import AxiomInfer.Optimization.StationarityRun
 import AxiomInfer.Optimization.TrustConvergence
 import AxiomInfer.Optimization.TrustRegion
 import AxiomInfer.Probability.Categorical

@@ -1,11 +1,9 @@
 {
   "schema_version": 1,
-  "baseline_commit": "4443d2b7870a55125b4d0c99ea5afbea09c38207",
+  "baseline_commit": "261745f82c5a80c56312039ee40d2baf45b98709",
   "policy": "Retain all prior reviewed scopes; add explicit checked algorithm scopes only when their mathematical and executable numerical contracts are proved. Do not promote broad families by narrowing them. All results require successful same-source audit.",
   "checked_modules": [
-    "AxiomInfer.MCMC.RMHMC.TransitionResolution",
-    "AxiomInfer.MCMC.RMHMC.TrajectoryProgress",
-    "AxiomInfer.SMC.ConditionalVariance"
+    "AxiomInfer.Optimization.StationarityRun"
   ],
   "family_gaps": [
     {
@@ -17,8 +15,8 @@
     {
       "id": "optimization",
       "level": "L0",
-      "scope": "Optimization family; checked Armijo and bounded L-BFGS iteration, diagonal quadratic convergence, exact Cauchy-ray maximizer and trust-region acceptance certificate. Executable truncated Newton-CG with HVPs, quantitative accepted outer iteration and finite-run stationarity guarantee. Executable certified gradient fallback, quantified descent, preference combinator and clamped radius update. Integrated adaptive Newton-CG with certified fallback, bounded run and exact-point totality under an exact norm computation. Safeguarded L-BFGS with quantitative descent, exact rational rescue and history reset, precision escalation, finite-horizon stationarity budget and eventual nonzero-gradient rescue under tightening interval endpoints.",
-      "remaining": "Requires valid objective/gradient enclosures, a uniform smoothness model and positive rate no greater than rescueStep/16 for the sufficient-decrease result. Oracle endpoints must converge for eventual progress. Arbitrary ordinary L-BFGS, finite hardware precision, global optimum and full optimization family coverage remain open."
+      "scope": "Optimization family; checked Armijo and bounded L-BFGS iteration, diagonal quadratic convergence, exact Cauchy-ray maximizer and trust-region acceptance certificate. Executable truncated Newton-CG with HVPs, quantitative accepted outer iteration and finite-run stationarity guarantee. Executable certified gradient fallback, quantified descent, preference combinator and clamped radius update. Integrated adaptive Newton-CG with certified fallback, bounded run and exact-point totality under an exact norm computation. Safeguarded L-BFGS with quantitative descent, exact rational rescue and history reset, precision escalation, finite-horizon stationarity budget and eventual nonzero-gradient rescue under tightening interval endpoints. Round 36 adds a tolerance-gated safeguarded L-BFGS runner with explicit stationary, unresolved and exhausted outcomes, per-iterate same-state precision retries, a positive minimum objective decrease per accepted step, eventual step resolution and existence of a finite schedule terminating at the requested coordinatewise gradient tolerance.",
+      "remaining": "Requires valid objective/gradient enclosures, a uniform smoothness model and positive rate no greater than rescueStep/16 for the sufficient-decrease result. Oracle endpoints must converge for eventual progress. Arbitrary ordinary L-BFGS, finite hardware precision, global optimum and full optimization family coverage remain open. Requires sound objective and tightening gradient interval oracles, positive tolerance and rate, a lower objective bound and uniform smoothness upper model; 0 < rescueStep, 0 <= smoothness, smoothness*rescueStep <= 1, rate <= rescueStep/16. The finite precision schedule is existential and path-dependent, not a computed universal precision cap. The executable takes a finite schedule and returns unresolved or exhausted if insufficient; only stationary certifies the requested tolerance. No global optimum, unsafeguarded optimizer convergence, general model-to-oracle construction, rounded hardware or native refinement is claimed. Broad family L0 is retained."
     },
     {
       "id": "vi",

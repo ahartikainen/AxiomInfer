@@ -4934,6 +4934,66 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.Optimization.progress_gate_sound",
+      "source": "AxiomInfer/Optimization/StationarityRun.lean",
+      "source_sha256": "ff8e84444e65332c4019cfc4bbc300e9de20110a611787b005e1eebe45db920d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.tolerance_step_stationary",
+      "source": "AxiomInfer/Optimization/StationarityRun.lean",
+      "source_sha256": "ff8e84444e65332c4019cfc4bbc300e9de20110a611787b005e1eebe45db920d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.tolerance_step_progress",
+      "source": "AxiomInfer/Optimization/StationarityRun.lean",
+      "source_sha256": "ff8e84444e65332c4019cfc4bbc300e9de20110a611787b005e1eebe45db920d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.small_stationary_eventually",
+      "source": "AxiomInfer/Optimization/StationarityRun.lean",
+      "source_sha256": "ff8e84444e65332c4019cfc4bbc300e9de20110a611787b005e1eebe45db920d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.tolerance_step_eventually_resolves",
+      "source": "AxiomInfer/Optimization/StationarityRun.lean",
+      "source_sha256": "ff8e84444e65332c4019cfc4bbc300e9de20110a611787b005e1eebe45db920d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.stationarity_run_sound",
+      "source": "AxiomInfer/Optimization/StationarityRun.lean",
+      "source_sha256": "ff8e84444e65332c4019cfc4bbc300e9de20110a611787b005e1eebe45db920d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.stationarity_exhausted_budget",
+      "source": "AxiomInfer/Optimization/StationarityRun.lean",
+      "source_sha256": "ff8e84444e65332c4019cfc4bbc300e9de20110a611787b005e1eebe45db920d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.stationarity_schedule_exists",
+      "source": "AxiomInfer/Optimization/StationarityRun.lean",
+      "source_sha256": "ff8e84444e65332c4019cfc4bbc300e9de20110a611787b005e1eebe45db920d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.stationarity_terminates",
+      "source": "AxiomInfer/Optimization/StationarityRun.lean",
+      "source_sha256": "ff8e84444e65332c4019cfc4bbc300e9de20110a611787b005e1eebe45db920d",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Optimization.tolerance_run_terminates",
+      "source": "AxiomInfer/Optimization/StationarityRun.lean",
+      "source_sha256": "ff8e84444e65332c4019cfc4bbc300e9de20110a611787b005e1eebe45db920d",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.Optimization.squared_norm_scale",
       "source": "AxiomInfer/Optimization/TrustConvergence.lean",
       "source_sha256": "e5393d80792d6092aab4daa8a8c9c89058df2b783a537fa1b03f692054662d3a",
