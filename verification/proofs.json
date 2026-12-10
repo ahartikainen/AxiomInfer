@@ -5552,6 +5552,156 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.SMC.adaptive_run_real_moments",
+      "source": "AxiomInfer/SMC/AdaptiveConvergence.lean",
+      "source_sha256": "a2c4256a86f8f991a6d577e75be2cfac3dd4d97bddf764035c1f2cb1bbcb46dc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_run_chebyshev",
+      "source": "AxiomInfer/SMC/AdaptiveConvergence.lean",
+      "source_sha256": "a2c4256a86f8f991a6d577e75be2cfac3dd4d97bddf764035c1f2cb1bbcb46dc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_evidence_chebyshev",
+      "source": "AxiomInfer/SMC/AdaptiveConvergence.lean",
+      "source_sha256": "a2c4256a86f8f991a6d577e75be2cfac3dd4d97bddf764035c1f2cb1bbcb46dc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_normalized_chebyshev",
+      "source": "AxiomInfer/SMC/AdaptiveConvergence.lean",
+      "source_sha256": "a2c4256a86f8f991a6d577e75be2cfac3dd4d97bddf764035c1f2cb1bbcb46dc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_normalized_convergence",
+      "source": "AxiomInfer/SMC/AdaptiveConvergence.lean",
+      "source_sha256": "a2c4256a86f8f991a6d577e75be2cfac3dd4d97bddf764035c1f2cb1bbcb46dc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.unit_identity_stage_skip_compatible",
+      "source": "AxiomInfer/SMC/AdaptiveConvergence.lean",
+      "source_sha256": "a2c4256a86f8f991a6d577e75be2cfac3dd4d97bddf764035c1f2cb1bbcb46dc",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.optional_kernel_markov",
+      "source": "AxiomInfer/SMC/AdaptiveSchedule.lean",
+      "source_sha256": "372dc7a664a7ee9eadeecfe97ecaf717cc1ec86f1386be310a48776d37ee4640",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.optional_kernel_project",
+      "source": "AxiomInfer/SMC/AdaptiveSchedule.lean",
+      "source_sha256": "372dc7a664a7ee9eadeecfe97ecaf717cc1ec86f1386be310a48776d37ee4640",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_kernel_apply",
+      "source": "AxiomInfer/SMC/AdaptiveSchedule.lean",
+      "source_sha256": "372dc7a664a7ee9eadeecfe97ecaf717cc1ec86f1386be310a48776d37ee4640",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_kernel_markov",
+      "source": "AxiomInfer/SMC/AdaptiveSchedule.lean",
+      "source_sha256": "372dc7a664a7ee9eadeecfe97ecaf717cc1ec86f1386be310a48776d37ee4640",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_compatible_of_pointwise",
+      "source": "AxiomInfer/SMC/AdaptiveSchedule.lean",
+      "source_sha256": "372dc7a664a7ee9eadeecfe97ecaf717cc1ec86f1386be310a48776d37ee4640",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_kernel_project",
+      "source": "AxiomInfer/SMC/AdaptiveSchedule.lean",
+      "source_sha256": "372dc7a664a7ee9eadeecfe97ecaf717cc1ec86f1386be310a48776d37ee4640",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_run_probability",
+      "source": "AxiomInfer/SMC/AdaptiveSchedule.lean",
+      "source_sha256": "372dc7a664a7ee9eadeecfe97ecaf717cc1ec86f1386be310a48776d37ee4640",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_run_project",
+      "source": "AxiomInfer/SMC/AdaptiveSchedule.lean",
+      "source_sha256": "372dc7a664a7ee9eadeecfe97ecaf717cc1ec86f1386be310a48776d37ee4640",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_run_unbiased",
+      "source": "AxiomInfer/SMC/AdaptiveSchedule.lean",
+      "source_sha256": "372dc7a664a7ee9eadeecfe97ecaf717cc1ec86f1386be310a48776d37ee4640",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_evidence_unbiased",
+      "source": "AxiomInfer/SMC/AdaptiveSchedule.lean",
+      "source_sha256": "372dc7a664a7ee9eadeecfe97ecaf717cc1ec86f1386be310a48776d37ee4640",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.unit_stage_skip_compatible",
+      "source": "AxiomInfer/SMC/AdaptiveSchedule.lean",
+      "source_sha256": "372dc7a664a7ee9eadeecfe97ecaf717cc1ec86f1386be310a48776d37ee4640",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_kernel_evidence_bound",
+      "source": "AxiomInfer/SMC/AdaptiveVariance.lean",
+      "source_sha256": "e3399357d94e77a7e0639f05f57a5d4e48186f5ca4ebeb14d1b3ec9173771fb3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_kernel_test_bound",
+      "source": "AxiomInfer/SMC/AdaptiveVariance.lean",
+      "source_sha256": "e3399357d94e77a7e0639f05f57a5d4e48186f5ca4ebeb14d1b3ec9173771fb3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_bind_evidence_bound",
+      "source": "AxiomInfer/SMC/AdaptiveVariance.lean",
+      "source_sha256": "e3399357d94e77a7e0639f05f57a5d4e48186f5ca4ebeb14d1b3ec9173771fb3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_bind_test_bound",
+      "source": "AxiomInfer/SMC/AdaptiveVariance.lean",
+      "source_sha256": "e3399357d94e77a7e0639f05f57a5d4e48186f5ca4ebeb14d1b3ec9173771fb3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.reference_schedule_length",
+      "source": "AxiomInfer/SMC/AdaptiveVariance.lean",
+      "source_sha256": "e3399357d94e77a7e0639f05f57a5d4e48186f5ca4ebeb14d1b3ec9173771fb3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.reference_schedule_bounded",
+      "source": "AxiomInfer/SMC/AdaptiveVariance.lean",
+      "source_sha256": "e3399357d94e77a7e0639f05f57a5d4e48186f5ca4ebeb14d1b3ec9173771fb3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.adaptive_run_second_moment_bound",
+      "source": "AxiomInfer/SMC/AdaptiveVariance.lean",
+      "source_sha256": "e3399357d94e77a7e0639f05f57a5d4e48186f5ca4ebeb14d1b3ec9173771fb3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.initial_adaptive_second_moment_bound",
+      "source": "AxiomInfer/SMC/AdaptiveVariance.lean",
+      "source_sha256": "e3399357d94e77a7e0639f05f57a5d4e48186f5ca4ebeb14d1b3ec9173771fb3",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.SMC.empirical_real_memLp",
       "source": "AxiomInfer/SMC/ConditionalVariance.lean",
       "source_sha256": "ce007bc2372857b7b8d01aee33e8d34f6621a78d3d52814dca05c394adf36d6b",
@@ -6149,6 +6299,48 @@
       "theorem": "AxiomInfer.SMC.initial_run_second_moment_bound",
       "source": "AxiomInfer/SMC/MultistageVariance.lean",
       "source_sha256": "8ce2209c0f79b34b6aebdeae8cb9270efc70941757b4e936f47847e263766689",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.ratio_tolerance_positive",
+      "source": "AxiomInfer/SMC/NormalizedConvergence.lean",
+      "source_sha256": "7eec6f72ee3d27f6b02c68b248e0ec2984bbed3ba3ff76f3a8f24deac4ac1e7e",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.ratio_error_control",
+      "source": "AxiomInfer/SMC/NormalizedConvergence.lean",
+      "source_sha256": "7eec6f72ee3d27f6b02c68b248e0ec2984bbed3ba3ff76f3a8f24deac4ac1e7e",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.normalized_population_eq_ratio",
+      "source": "AxiomInfer/SMC/NormalizedConvergence.lean",
+      "source_sha256": "7eec6f72ee3d27f6b02c68b248e0ec2984bbed3ba3ff76f3a8f24deac4ac1e7e",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.normalized_bad_subset",
+      "source": "AxiomInfer/SMC/NormalizedConvergence.lean",
+      "source_sha256": "7eec6f72ee3d27f6b02c68b248e0ec2984bbed3ba3ff76f3a8f24deac4ac1e7e",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_normalized_chebyshev",
+      "source": "AxiomInfer/SMC/NormalizedConvergence.lean",
+      "source_sha256": "7eec6f72ee3d27f6b02c68b248e0ec2984bbed3ba3ff76f3a8f24deac4ac1e7e",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.variance_bound_tendsto_zero",
+      "source": "AxiomInfer/SMC/NormalizedConvergence.lean",
+      "source_sha256": "7eec6f72ee3d27f6b02c68b248e0ec2984bbed3ba3ff76f3a8f24deac4ac1e7e",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.SMC.continuous_normalized_convergence",
+      "source": "AxiomInfer/SMC/NormalizedConvergence.lean",
+      "source_sha256": "7eec6f72ee3d27f6b02c68b248e0ec2984bbed3ba3ff76f3a8f24deac4ac1e7e",
       "status": "authored_unchecked"
     },
     {

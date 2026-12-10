@@ -120,6 +120,9 @@ import AxiomInfer.Probability.GaussianRejection
 import AxiomInfer.Probability.GaussianVector
 import AxiomInfer.Probability.InvolutiveMH
 import AxiomInfer.Probability.RealCategorical
+import AxiomInfer.SMC.AdaptiveConvergence
+import AxiomInfer.SMC.AdaptiveSchedule
+import AxiomInfer.SMC.AdaptiveVariance
 import AxiomInfer.SMC.ConditionalVariance
 import AxiomInfer.SMC.ContinuousNumericalRun
 import AxiomInfer.SMC.ContinuousParticle
@@ -129,6 +132,7 @@ import AxiomInfer.SMC.FeynmanKac
 import AxiomInfer.SMC.Multistage
 import AxiomInfer.SMC.MultistageTape
 import AxiomInfer.SMC.MultistageVariance
+import AxiomInfer.SMC.NormalizedConvergence
 import AxiomInfer.SMC.NumericalResampling
 import AxiomInfer.SMC.ParticleStep
 import AxiomInfer.SMC.RealParticleRun

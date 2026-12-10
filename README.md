@@ -103,3 +103,8 @@ Round 38 strengthens the existing fixed-schedule continuous SMC L3 scope
 with multistage second-moment propagation, a nonasymptotic variance bound
 and evidence convergence in probability. See [docs/round38.md](docs/round38.md)
 for the exact hypotheses and remaining limitations.
+
+Round 39 adds normalized fixed-schedule SMC concentration and consistency, and
+compatible predictable adaptive scheduling with genuine stage skips and a
+multistage second-moment bound. See [docs/round39.md](docs/round39.md) for
+the precise mathematical results and open adaptive execution contracts.
