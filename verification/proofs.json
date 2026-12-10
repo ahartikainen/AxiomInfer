@@ -6758,6 +6758,156 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.Variational.batch_success_event_measurable",
+      "source": "AxiomInfer/Variational/RawBatch.lean",
+      "source_sha256": "69cc9b980ce765edf6ff761d1b29838c42b1df1b1e0a4cee733d4c5a69ce7725",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.pair_batch_success_restrict",
+      "source": "AxiomInfer/Variational/RawBatch.lean",
+      "source_sha256": "69cc9b980ce765edf6ff761d1b29838c42b1df1b1e0a4cee733d4c5a69ce7725",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_batch_success_measurable",
+      "source": "AxiomInfer/Variational/RawBatch.lean",
+      "source_sha256": "69cc9b980ce765edf6ff761d1b29838c42b1df1b1e0a4cee733d4c5a69ce7725",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_batch_success_pushforward",
+      "source": "AxiomInfer/Variational/RawBatch.lean",
+      "source_sha256": "69cc9b980ce765edf6ff761d1b29838c42b1df1b1e0a4cee733d4c5a69ce7725",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_batch_gaussian_law",
+      "source": "AxiomInfer/Variational/RawBatch.lean",
+      "source_sha256": "69cc9b980ce765edf6ff761d1b29838c42b1df1b1e0a4cee733d4c5a69ce7725",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_batch_values_measurable",
+      "source": "AxiomInfer/Variational/RawBatch.lean",
+      "source_sha256": "69cc9b980ce765edf6ff761d1b29838c42b1df1b1e0a4cee733d4c5a69ce7725",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_batch_success_mass",
+      "source": "AxiomInfer/Variational/RawBatch.lean",
+      "source_sha256": "69cc9b980ce765edf6ff761d1b29838c42b1df1b1e0a4cee733d4c5a69ce7725",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_batch_capped_expectation",
+      "source": "AxiomInfer/Variational/RawBatch.lean",
+      "source_sha256": "69cc9b980ce765edf6ff761d1b29838c42b1df1b1e0a4cee733d4c5a69ce7725",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_batch_ideal_eq",
+      "source": "AxiomInfer/Variational/RawBatch.lean",
+      "source_sha256": "69cc9b980ce765edf6ff761d1b29838c42b1df1b1e0a4cee733d4c5a69ce7725",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_batch_ideal_ae",
+      "source": "AxiomInfer/Variational/RawBatch.lean",
+      "source_sha256": "69cc9b980ce765edf6ff761d1b29838c42b1df1b1e0a4cee733d4c5a69ce7725",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.signed_proposal_measurable",
+      "source": "AxiomInfer/Variational/RawSource.lean",
+      "source_sha256": "ba2dc5cf67e46cb4373c8fc80a5f524b2e9095a2bb01fb7d1a3324c06f2eee2b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.signed_proposal_law",
+      "source": "AxiomInfer/Variational/RawSource.lean",
+      "source_sha256": "ba2dc5cf67e46cb4373c8fc80a5f524b2e9095a2bb01fb7d1a3324c06f2eee2b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_trial_pair_measurable",
+      "source": "AxiomInfer/Variational/RawSource.lean",
+      "source_sha256": "ba2dc5cf67e46cb4373c8fc80a5f524b2e9095a2bb01fb7d1a3324c06f2eee2b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_trial_pair_law",
+      "source": "AxiomInfer/Variational/RawSource.lean",
+      "source_sha256": "ba2dc5cf67e46cb4373c8fc80a5f524b2e9095a2bb01fb7d1a3324c06f2eee2b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_trial_valid_ae",
+      "source": "AxiomInfer/Variational/RawSource.lean",
+      "source_sha256": "ba2dc5cf67e46cb4373c8fc80a5f524b2e9095a2bb01fb7d1a3324c06f2eee2b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_batch_pairs_measurable",
+      "source": "AxiomInfer/Variational/RawSource.lean",
+      "source_sha256": "ba2dc5cf67e46cb4373c8fc80a5f524b2e9095a2bb01fb7d1a3324c06f2eee2b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_batch_pairs_law",
+      "source": "AxiomInfer/Variational/RawSource.lean",
+      "source_sha256": "ba2dc5cf67e46cb4373c8fc80a5f524b2e9095a2bb01fb7d1a3324c06f2eee2b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_batch_valid_ae",
+      "source": "AxiomInfer/Variational/RawSource.lean",
+      "source_sha256": "ba2dc5cf67e46cb4373c8fc80a5f524b2e9095a2bb01fb7d1a3324c06f2eee2b",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.box_batch_draws_sound",
+      "source": "AxiomInfer/Variational/SourcePrecision.lean",
+      "source_sha256": "8c0cb26a0f9341b31137bd9d6ff015b90c69e87275569caf8971f94c05ec9fd3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.advi_precision_witness",
+      "source": "AxiomInfer/Variational/SourcePrecision.lean",
+      "source_sha256": "8c0cb26a0f9341b31137bd9d6ff015b90c69e87275569caf8971f94c05ec9fd3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.advi_precision_none",
+      "source": "AxiomInfer/Variational/SourcePrecision.lean",
+      "source_sha256": "8c0cb26a0f9341b31137bd9d6ff015b90c69e87275569caf8971f94c05ec9fd3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.advi_precision_finite",
+      "source": "AxiomInfer/Variational/SourcePrecision.lean",
+      "source_sha256": "8c0cb26a0f9341b31137bd9d6ff015b90c69e87275569caf8971f94c05ec9fd3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_mean_field_search_sound",
+      "source": "AxiomInfer/Variational/SourcePrecision.lean",
+      "source_sha256": "8c0cb26a0f9341b31137bd9d6ff015b90c69e87275569caf8971f94c05ec9fd3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_full_rank_search_sound",
+      "source": "AxiomInfer/Variational/SourcePrecision.lean",
+      "source_sha256": "8c0cb26a0f9341b31137bd9d6ff015b90c69e87275569caf8971f94c05ec9fd3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.Variational.raw_advi_search_exhaustion",
+      "source": "AxiomInfer/Variational/SourcePrecision.lean",
+      "source_sha256": "8c0cb26a0f9341b31137bd9d6ff015b90c69e87275569caf8971f94c05ec9fd3",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.Variational.norm_sq_nonneg",
       "source": "AxiomInfer/Variational/StochasticConvergence.lean",
       "source_sha256": "63e1c3a2d685788fe1d3b9be6d58cb405577fffe88093f094e92920c6061e502",

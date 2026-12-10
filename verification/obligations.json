@@ -1099,9 +1099,27 @@
         "AxiomInfer.Probability.gaussian_trial_accept_iff",
         "AxiomInfer.Probability.gaussian_run_box_sound",
         "AxiomInfer.Probability.gaussian_variance_scale",
-        "AxiomInfer.Probability.gaussian_scale_box_sound"
+        "AxiomInfer.Probability.gaussian_scale_box_sound",
+        "AxiomInfer.Variational.signed_proposal_measurable",
+        "AxiomInfer.Variational.signed_proposal_law",
+        "AxiomInfer.Variational.raw_trial_pair_measurable",
+        "AxiomInfer.Variational.raw_trial_pair_law",
+        "AxiomInfer.Variational.raw_trial_valid_ae",
+        "AxiomInfer.Variational.raw_batch_pairs_measurable",
+        "AxiomInfer.Variational.raw_batch_pairs_law",
+        "AxiomInfer.Variational.raw_batch_valid_ae",
+        "AxiomInfer.Variational.batch_success_event_measurable",
+        "AxiomInfer.Variational.pair_batch_success_restrict",
+        "AxiomInfer.Variational.raw_batch_success_measurable",
+        "AxiomInfer.Variational.raw_batch_success_pushforward",
+        "AxiomInfer.Variational.raw_batch_gaussian_law",
+        "AxiomInfer.Variational.raw_batch_values_measurable",
+        "AxiomInfer.Variational.raw_batch_success_mass",
+        "AxiomInfer.Variational.raw_batch_capped_expectation",
+        "AxiomInfer.Variational.raw_batch_ideal_eq",
+        "AxiomInfer.Variational.raw_batch_ideal_ae"
       ],
-      "remaining": "Full-rank numerical gradient and unbiased averaging with variance law, scalar Gaussian source law. Joint Gaussian source law now available; integration into the stochastic estimator, concrete domination, numerical totality, and convergence remain."
+      "remaining": "Mathematical independent source realization and scoped numerical update refinement are checked. Requires fixed finite batch size, dimension and Gaussian trial cap, valid uniform draws (almost surely under the specified source), sound enclosures of the original indexed draws and a sound model-gradient box oracle at each attempted precision. Successful updates have coordinatewise error at most |eta| times tol relative to the ideal update from the same rational state and exact random batch. Genuine capped exhaustion is distinct from unresolved arithmetic. A finite precision prefix is guaranteed to return a result if an attempt on that schedule succeeds; no general eventual success of numerical attempts, conditioning-on-numerical-success guarantee, general model-to-oracle construction, full stochastic-process convergence, approximation quality, finite-hardware or native PRNG correspondence is proved."
     },
     {
       "id": "V02",
@@ -1154,9 +1172,34 @@
         "AxiomInfer.Variational.generated_advi_success",
         "AxiomInfer.Variational.generated_advi_exhaustion",
         "AxiomInfer.Variational.batch_gaussian_success_law",
-        "AxiomInfer.Variational.capped_ascent_bound"
+        "AxiomInfer.Variational.capped_ascent_bound",
+        "AxiomInfer.Variational.signed_proposal_measurable",
+        "AxiomInfer.Variational.signed_proposal_law",
+        "AxiomInfer.Variational.raw_trial_pair_measurable",
+        "AxiomInfer.Variational.raw_trial_pair_law",
+        "AxiomInfer.Variational.raw_trial_valid_ae",
+        "AxiomInfer.Variational.raw_batch_pairs_measurable",
+        "AxiomInfer.Variational.raw_batch_pairs_law",
+        "AxiomInfer.Variational.raw_batch_valid_ae",
+        "AxiomInfer.Variational.batch_success_event_measurable",
+        "AxiomInfer.Variational.pair_batch_success_restrict",
+        "AxiomInfer.Variational.raw_batch_success_measurable",
+        "AxiomInfer.Variational.raw_batch_success_pushforward",
+        "AxiomInfer.Variational.raw_batch_gaussian_law",
+        "AxiomInfer.Variational.raw_batch_values_measurable",
+        "AxiomInfer.Variational.raw_batch_success_mass",
+        "AxiomInfer.Variational.raw_batch_capped_expectation",
+        "AxiomInfer.Variational.raw_batch_ideal_eq",
+        "AxiomInfer.Variational.raw_batch_ideal_ae",
+        "AxiomInfer.Variational.box_batch_draws_sound",
+        "AxiomInfer.Variational.advi_precision_witness",
+        "AxiomInfer.Variational.advi_precision_none",
+        "AxiomInfer.Variational.advi_precision_finite",
+        "AxiomInfer.Variational.raw_mean_field_search_sound",
+        "AxiomInfer.Variational.raw_full_rank_search_sound",
+        "AxiomInfer.Variational.raw_advi_search_exhaustion"
       ],
-      "remaining": "Complete per-draw full-rank gradient enclosure, batch-coordinate numerical tolerance and Monte Carlo variance. Full stochastic optimization and convergence remain. Capped joint Gaussian batch law and all-or-nothing generated updates; full stochastic-process convergence open."
+      "remaining": "Mathematical independent source realization and scoped numerical update refinement are checked. Requires fixed finite batch size, dimension and Gaussian trial cap, valid uniform draws (almost surely under the specified source), sound enclosures of the original indexed draws and a sound model-gradient box oracle at each attempted precision. Successful updates have coordinatewise error at most |eta| times tol relative to the ideal update from the same rational state and exact random batch. Genuine capped exhaustion is distinct from unresolved arithmetic. A finite precision prefix is guaranteed to return a result if an attempt on that schedule succeeds; no general eventual success of numerical attempts, conditioning-on-numerical-success guarantee, general model-to-oracle construction, full stochastic-process convergence, approximation quality, finite-hardware or native PRNG correspondence is proved."
     },
     {
       "id": "S01",
@@ -1764,9 +1807,16 @@
         "AxiomInfer.Optimization.exact_rescue_eventually",
         "AxiomInfer.Optimization.zero_stationary_eventually",
         "AxiomInfer.Optimization.safeguarded_eventually_resolves",
-        "AxiomInfer.Optimization.safeguarded_finite_precision_prefix"
+        "AxiomInfer.Optimization.safeguarded_finite_precision_prefix",
+        "AxiomInfer.Variational.box_batch_draws_sound",
+        "AxiomInfer.Variational.advi_precision_witness",
+        "AxiomInfer.Variational.advi_precision_none",
+        "AxiomInfer.Variational.advi_precision_finite",
+        "AxiomInfer.Variational.raw_mean_field_search_sound",
+        "AxiomInfer.Variational.raw_full_rank_search_sound",
+        "AxiomInfer.Variational.raw_advi_search_exhaustion"
       ],
-      "remaining": "Exact signed word subtraction spec and repeated quadratic path enclosure proved. IEEE operation and model-dependent precision, success probability and posterior guarantees remain. Safeguarded optimization retries at unchanged state, with eventual resolution under arbitrarily tightening gradient enclosures; RMHMC local root search failure remains unresolved, not rejection. Actual finite format oracle contracts remain open."
+      "remaining": "Exact signed word subtraction spec and repeated quadratic path enclosure proved. IEEE operation and model-dependent precision, success probability and posterior guarantees remain. Safeguarded optimization retries at unchanged state, with eventual resolution under arbitrarily tightening gradient enclosures; RMHMC local root search failure remains unresolved, not rejection. Actual finite format oracle contracts remain open. Round 37 checks fixed-index same-draw numerical ADVI update refinement and distinguishes genuine Gaussian exhaustion from unresolved arithmetic."
     },
     {
       "id": "L201",
@@ -1961,9 +2011,34 @@
         "AxiomInfer.Optimization.gradient_fallback_progress",
         "AxiomInfer.Optimization.gradient_fallback_exact_check",
         "AxiomInfer.Optimization.prefer_progress_sound",
-        "AxiomInfer.Optimization.update_radius_bounds"
+        "AxiomInfer.Optimization.update_radius_bounds",
+        "AxiomInfer.Variational.signed_proposal_measurable",
+        "AxiomInfer.Variational.signed_proposal_law",
+        "AxiomInfer.Variational.raw_trial_pair_measurable",
+        "AxiomInfer.Variational.raw_trial_pair_law",
+        "AxiomInfer.Variational.raw_trial_valid_ae",
+        "AxiomInfer.Variational.raw_batch_pairs_measurable",
+        "AxiomInfer.Variational.raw_batch_pairs_law",
+        "AxiomInfer.Variational.raw_batch_valid_ae",
+        "AxiomInfer.Variational.batch_success_event_measurable",
+        "AxiomInfer.Variational.pair_batch_success_restrict",
+        "AxiomInfer.Variational.raw_batch_success_measurable",
+        "AxiomInfer.Variational.raw_batch_success_pushforward",
+        "AxiomInfer.Variational.raw_batch_gaussian_law",
+        "AxiomInfer.Variational.raw_batch_values_measurable",
+        "AxiomInfer.Variational.raw_batch_success_mass",
+        "AxiomInfer.Variational.raw_batch_capped_expectation",
+        "AxiomInfer.Variational.raw_batch_ideal_eq",
+        "AxiomInfer.Variational.raw_batch_ideal_ae",
+        "AxiomInfer.Variational.box_batch_draws_sound",
+        "AxiomInfer.Variational.advi_precision_witness",
+        "AxiomInfer.Variational.advi_precision_none",
+        "AxiomInfer.Variational.advi_precision_finite",
+        "AxiomInfer.Variational.raw_mean_field_search_sound",
+        "AxiomInfer.Variational.raw_full_rank_search_sound",
+        "AxiomInfer.Variational.raw_advi_search_exhaustion"
       ],
-      "remaining": "Fixed-length diagonal HMC executable reference now refines an invariant ideal capped-refresh law. Complete other inference families, dense mass and native correspondence remain incomplete."
+      "remaining": "Fixed-length diagonal HMC executable reference now refines an invariant ideal capped-refresh law. Complete other inference families, dense mass and native correspondence remain incomplete. Round 37 checks fixed-index same-draw numerical ADVI update refinement and distinguishes genuine Gaussian exhaustion from unresolved arithmetic."
     },
     {
       "id": "L401",

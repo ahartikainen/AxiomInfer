@@ -94,3 +94,7 @@ Round 36 adds a certified tolerance-gated safeguarded L-BFGS runner with
 separate terminal outcomes and a conditional finite-schedule stationarity
 guarantee. See [docs/round36.md](docs/round36.md) for the exact L3 scope and
 remaining limitations.
+
+Round 37 integrates the raw independent Gaussian source with the certified
+mean-field and full-rank ADVI parameter updates and same-tape precision
+search. See [docs/round37.md](docs/round37.md) for the scoped L3 contract.

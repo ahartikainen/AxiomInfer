@@ -903,3 +903,36 @@ def outcome (o : StationarityOutcome 1) : Nat × ℚ :=
 #guard outcome (runStationarity step [[16]] {init with position := fun _ => 1/100}) == (0,1/100)
 #guard outcome (runStationarity step [[16]] {init with position := fun _ => -1/100}) == (0,-1/100)
 end Round36StationaritySmoke
+
+namespace Round37VISmoke
+open AxiomInfer.Variational AxiomInfer.Numerics AxiomInfer.Probability
+
+def p0 : ADVIPrecision := ⟨0,0,1,0⟩
+def p1 : ADVIPrecision := ⟨16,8,2,8⟩
+def pt (x : ℚ) : RatInterval := RatInterval.point x
+def good : GaussianDraw RatInterval := ⟨false,pt (1/2),pt (1/2)⟩
+def bad : GaussianDraw RatInterval := ⟨false,pt 1,pt 1⟩
+def unclear : GaussianDraw RatInterval := ⟨false,⟨0,1,by norm_num⟩,pt (1/2)⟩
+def source (p : ADVIPrecision) : RawBatchBoxes 1 1 1 :=
+  fun _ _ _ => if p.bits = 0 then unclear else good
+def mf : MeanFieldState 1 := ⟨fun _ => 3,fun _ => 0⟩
+def fr : FullRankState 2 := ⟨fun _ => 3,fun _ => 0,fun _ _ => 2⟩
+def grad {d : Nat} (_ : ADVIPrecision) (_ : Box d) : Box d := fun _ => pt 0
+def readMF (o : Option (ADVIPrecision × Option (MeanFieldState 1))) :=
+  o.map (fun v => (v.1.bits,v.2.map (fun s => (s.location 0,s.logScale 0))))
+def readFR (o : Option (ADVIPrecision × Option (FullRankState 2))) :=
+  o.map (fun v => (v.1.bits,v.2.map (fun s => (s.location 0,s.logDiagonal 1,s.strictLower 1 0))))
+#guard (searchADVIPrecision (S := Nat) (fun _ => some (some 1)) []).isNone
+#guard (searchADVIPrecision (S := Nat) (fun _ => none) [p0,p1]).isNone
+#guard (searchADVIPrecision (S := Nat) (fun p => if p.bits = 0 then none else some (some 7)) [p0,p1]).map (fun a => (a.1.bits,a.2)) == some (16,some 7)
+#guard (searchADVIPrecision (S := Nat) (fun p => if p.bits = 0 then some none else some (some 7)) [p0,p1]).map (fun a => (a.1.bits,a.2)) == some (0,none)
+#guard (boxBatchDraws (fun _ _ _ => good : RawBatchBoxes 2 3 4) 0 0).length == 4
+#guard (rawMeanFieldSearch (1/2) (1/16) mf grad source [p0]).isNone
+#guard readMF (rawMeanFieldSearch (1/2) (1/16) mf grad source [p0,p1]) == some (16,some (3,1/2))
+#guard readMF (rawMeanFieldSearch (1/2) (1/16) mf grad (fun _ _ _ _ => bad : ADVIPrecision → RawBatchBoxes 1 1 1) [p0,p1]) == some (0,none)
+#guard readMF (rawMeanFieldSearch (1/2) (1/16) mf grad (fun _ _ _ i => Fin.elim0 i : ADVIPrecision → RawBatchBoxes 1 1 0) [p1]) == some (16,none)
+#guard (rawMeanFieldSearch (1/2) (1/16) mf grad (fun _ j _ _ => Fin.elim0 j : ADVIPrecision → RawBatchBoxes 0 1 1) [p1]).isNone
+#guard readMF (rawMeanFieldSearch (1/2) (1/16) mf grad (fun _ j _ _ => if j.val = 0 then good else bad : ADVIPrecision → RawBatchBoxes 2 1 1) [p1]) == some (16,none)
+#guard readFR (rawFullRankSearch (1/2) (1/16) fr grad (fun p _ _ _ => if p.bits = 0 then unclear else good : ADVIPrecision → RawBatchBoxes 2 2 1) [p0,p1]) == some (16,some (3,1/2,2))
+#guard readFR (rawFullRankSearch (1/2) (1/16) fr grad (fun _ _ i _ => if i.val = 0 then good else bad : ADVIPrecision → RawBatchBoxes 2 2 1) [p1]) == some (16,none)
+end Round37VISmoke

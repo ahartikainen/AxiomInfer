@@ -145,5 +145,8 @@ import AxiomInfer.Variational.GeneratedADVI
 import AxiomInfer.Variational.NumericalAffine
 import AxiomInfer.Variational.NumericalGradient
 import AxiomInfer.Variational.PathwiseGradient
+import AxiomInfer.Variational.RawBatch
+import AxiomInfer.Variational.RawSource
+import AxiomInfer.Variational.SourcePrecision
 import AxiomInfer.Variational.StochasticConvergence
 import AxiomInfer.Variational.StochasticRun

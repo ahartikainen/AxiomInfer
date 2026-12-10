@@ -1,9 +1,11 @@
 {
   "schema_version": 1,
-  "baseline_commit": "261745f82c5a80c56312039ee40d2baf45b98709",
+  "baseline_commit": "41b4362f4fa670dcc8562b4e334c2739863d0493",
   "policy": "Retain all prior reviewed scopes; add explicit checked algorithm scopes only when their mathematical and executable numerical contracts are proved. Do not promote broad families by narrowing them. All results require successful same-source audit.",
   "checked_modules": [
-    "AxiomInfer.Optimization.StationarityRun"
+    "AxiomInfer.Variational.RawSource",
+    "AxiomInfer.Variational.RawBatch",
+    "AxiomInfer.Variational.SourcePrecision"
   ],
   "family_gaps": [
     {
@@ -21,8 +23,8 @@
     {
       "id": "vi",
       "level": "L0",
-      "scope": "VI family; ELBO identity, executable interval affine maps, full-rank and mean-field pathwise gradient enclosures, conditional expected gradient, unbiased averaging and variance identities. Executable stochastic parameter updates for both Gaussian parameterizations. Expected inexact ascent and weighted finite-horizon stationarity under explicit assumptions. Gaussian-driven all-or-nothing batch and capped product source law, composed with executable parameter updates.",
-      "remaining": "Actual independent source realization, numerical success almost everywhere, unconditional process convergence and approximation quality remain open."
+      "scope": "VI family; ELBO identity, executable interval affine maps, full-rank and mean-field pathwise gradient enclosures, conditional expected gradient, unbiased averaging and variance identities. Executable stochastic parameter updates for both Gaussian parameterizations. Expected inexact ascent and weighted finite-horizon stationarity under explicit assumptions. Gaussian-driven all-or-nothing batch and capped product source law, composed with executable parameter updates. Round 37 connects independent fair sign, proposal uniform and acceptance uniform product sources to the actual capped Gaussian batch generator, including exact success mass, the genuine-exhaustion expected-gain identity, and same-raw-tape numerical precision search for both ADVI parameterizations.",
+      "remaining": "Mathematical independent source realization and scoped numerical update refinement are checked. Requires fixed finite batch size, dimension and Gaussian trial cap, valid uniform draws (almost surely under the specified source), sound enclosures of the original indexed draws and a sound model-gradient box oracle at each attempted precision. Successful updates have coordinatewise error at most |eta| times tol relative to the ideal update from the same rational state and exact random batch. Genuine capped exhaustion is distinct from unresolved arithmetic. A finite precision prefix is guaranteed to return a result if an attempt on that schedule succeeds; no general eventual success of numerical attempts, conditioning-on-numerical-success guarantee, general model-to-oracle construction, full stochastic-process convergence, approximation quality, finite-hardware or native PRNG correspondence is proved."
     },
     {
       "id": "smc",
