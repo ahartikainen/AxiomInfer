@@ -1004,3 +1004,38 @@ def unpackSearch (o : Option (Nat × Option (ContinuousBoxState Nat 2))) :=
 #guard unpackSearch (bootstrapBoxPrecision [] (fun p => if p < 8 then fun _ _ => ⟨0,2,by norm_num⟩ else finalWeights) (fun _ => uniforms) (fun _ => input) [4,8,16]) == some (8,some (11,11,1,1))
 #guard (bootstrapBoxPrecision [] (fun _ => finalWeights) (fun _ => uniforms) (fun _ => input) []).isNone
 end Round41BootstrapSmoke
+
+namespace Round42AnnealingSmoke
+open AxiomInfer.SMC AxiomInfer.Numerics
+
+def pt (x : ℚ) : RatInterval := RatInterval.point x
+def pilot : Fin 2 → RatInterval := fun i => pt (if i.val = 0 then 1 else 2)
+def ambiguous : Fin 2 → RatInterval := fun i => if i.val = 0 then pt 1 else ⟨1,2,by norm_num⟩
+def input : ContinuousBoxState Nat 2 := (fun i => 10+i.val,pt 1)
+def stage (w : ℚ) (k d : Nat) : ContinuousBoxInput Nat 2 :=
+  ⟨fun _ _ => pt w,fun j => pt (if j.val = 0 then 1/4 else 3/4),fun a _ i => some (a i+k+d)⟩
+def readRun (o : Option (Nat × Option (ContinuousBoxState Nat 2))) :=
+  o.map (fun v => (v.1,v.2.map (fun b => (b.1 0,b.1 1,b.2.lo,b.2.hi))))
+#guard (annealPowerBox ⟨1,2,by norm_num⟩ 3).hi == 8
+#guard (annealPowerBox ⟨1,2,by norm_num⟩ 3).lo == 1
+#guard annealCandidates 4 == [4,3,2,1]
+#guard annealPartition 5 2 == [2,2,1]
+#guard annealPartition 6 3 == [3,3]
+#guard guardedAnnealPlan 16 2 3 (7/5) pilot == some (some [2,1])
+#guard guardedAnnealPlan 16 2 3 (9/5) pilot == some (some [1,1,1])
+#guard guardedAnnealPlan 16 2 3 1 pilot == some (some [3])
+#guard guardedAnnealPlan 16 2 3 2 pilot == some none
+#guard guardedAnnealPlan 16 2 3 1 (fun _ => pt 0) == some none
+#guard guardedAnnealPlan 16 0 3 1 Fin.elim0 == some none
+#guard guardedAnnealPlan 16 2 0 1 pilot == some none
+#guard guardedAnnealPlan 16 2 3 (7/5) ambiguous == none
+#guard annealPilotPrecision 2 3 (7/5) (fun p => if p < 8 then ambiguous else pilot) [4,8,16] == some (8,some [2,1])
+#guard annealPilotPrecision 2 3 (7/5) (fun _ => ambiguous) [4,8,16] == none
+#guard annealPilotPrecision 2 3 2 (fun p => if p < 8 then pilot else fun _ => pt 1) [4,8] == some (4,none)
+#guard readRun (annealProductionPrecision (fun _ => stage 2) [2,1] (fun _ => input) [16]) == some (16,some (15,16,8,8))
+#guard readRun (annealProductionPrecision (fun _ => stage 2) [3] (fun _ => input) [16]) == some (16,some (13,14,8,8))
+#guard readRun (annealProductionPrecision (fun _ => stage 2) [1,1,1] (fun _ => input) [16]) == some (16,some (16,17,8,8))
+#guard readRun (annealProductionPrecision (fun _ => stage 0) [2,1] (fun _ => input) [16]) == some (16,none)
+#guard (annealProductionPrecision (fun _ k d => {stage 2 k d with mutate := fun _ _ _ => none}) [2,1] (fun _ => input) [4,8]).isNone
+#guard readRun (annealProductionPrecision (fun p k d => if p < 8 then {stage 2 k d with mutate := fun _ _ _ => none} else stage 2 k d) [2,1] (fun _ => input) [4,8,16]) == some (8,some (15,16,8,8))
+end Round42AnnealingSmoke

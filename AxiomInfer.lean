@@ -128,6 +128,10 @@ import AxiomInfer.SMC.AdaptiveRawTape
 import AxiomInfer.SMC.AdaptiveSchedule
 import AxiomInfer.SMC.AdaptiveTape
 import AxiomInfer.SMC.AdaptiveVariance
+import AxiomInfer.SMC.AnnealingConvergence
+import AxiomInfer.SMC.AnnealingDecision
+import AxiomInfer.SMC.AnnealingTape
+import AxiomInfer.SMC.AnnealingTarget
 import AxiomInfer.SMC.BootstrapConvergence
 import AxiomInfer.SMC.BootstrapFilter
 import AxiomInfer.SMC.BootstrapTape

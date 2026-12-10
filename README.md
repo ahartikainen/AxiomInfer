@@ -117,3 +117,7 @@ for assumptions and remaining family-level gaps.
 Round 41 adds scoped L3 bootstrap filtering for fixed observations, including
 forward Bayesian measure semantics, marginal-likelihood recursion, normalized
 consistency, and same-tape numerical filtering. See [docs/round41.md](docs/round41.md).
+
+Round 42 adds scoped L3 independent-pilot grid annealing, with a certified
+ESS selector, invariant tempered targets and same-tape numerical production.
+See [docs/round42.md](docs/round42.md).
