@@ -80,6 +80,7 @@ import AxiomInfer.MCMC.RMHMC.SpectralFrechet
 import AxiomInfer.MCMC.RMHMC.SpectralNumericalDerivative
 import AxiomInfer.MCMC.RMHMC.StableBranch
 import AxiomInfer.MCMC.RMHMC.Symplectic
+import AxiomInfer.MCMC.RMHMC.TransitionFinish
 import AxiomInfer.MCMC.RMHMC.UniformBranchSearch
 import AxiomInfer.MCMC.RMHMC.VectorResidual
 import AxiomInfer.MCMC.RMHMC.Volume
@@ -126,6 +127,9 @@ import AxiomInfer.SMC.NumericalResampling
 import AxiomInfer.SMC.ParticleStep
 import AxiomInfer.SMC.RealParticleRun
 import AxiomInfer.SMC.RealResampling
+import AxiomInfer.SMC.ResamplingResolution
+import AxiomInfer.SMC.SourceTape
+import AxiomInfer.SMC.StageResolution
 import AxiomInfer.SMC.Weights
 import AxiomInfer.Variational.CertifiedEstimator
 import AxiomInfer.Variational.ELBO

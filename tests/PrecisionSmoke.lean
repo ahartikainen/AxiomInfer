@@ -782,3 +782,39 @@ private def r32result (v : Option (Option (ContinuousBoxState Nat 2))) : Option 
 #guard r32result (continuousBoxRun 8 [r32input ⟨0,1,by decide⟩] r32initial) == none
 #guard r32result (continuousBoxRun 8 [{r32input (r32point 1) with mutate := fun _ _ _ => none}] r32initial) == none
 end Round32
+
+section Round33Core
+open AxiomInfer.HMC AxiomInfer.Numerics AxiomInfer.RMHMC AxiomInfer.Probability AxiomInfer.SMC
+private def r33phase (x : ℚ) : Phase (BoxVec 1) := (boxPoint (fun _ => x),boxPoint (fun _ => 0))
+private def r33energy (x : Phase (BoxVec 1)) : RatInterval := x.1 0
+private def r33probe := some (some (r33phase 1))
+private def r33get (x : Option (Phase (BoxVec 1))) := x.map (fun x => (x.1 0).lo)
+#guard r33get (ratGuardedFinish r33energy (r33phase 0) (RatInterval.point (-2)) r33probe) == some 1
+#guard r33get (ratGuardedFinish r33energy (r33phase 0) (RatInterval.point (-1/2)) r33probe) == some 0
+#guard (ratGuardedFinish r33energy (r33phase 0) ⟨-2,0,by decide⟩ r33probe).isNone
+#guard r33get (ratGuardedFinish r33energy (r33phase 0) ⟨-2,0,by decide⟩ (some none)) == some 0
+#guard (ratGuardedFinish r33energy (r33phase 0) (RatInterval.point (-2)) none).isNone
+#guard (guardedPrecisionSearch (fun p => if p < 8 then none else some (r33phase 1)) [2,4,8,16]).map (fun r => (r.1,(r.2.1 0).lo)) == some (8,1)
+#guard (guardedPrecisionSearch (fun _ => (none : Option (Phase (BoxVec 1)))) [2,4,8]).isNone
+private def r33weights (i : Nat) : RatInterval := RatInterval.point (if i = 0 then 0 else if i = 1 then 1 else 3)
+#guard boxRealSelect 8 r33weights 3 (RatInterval.point 0) == some 1
+#guard boxRealSelect 8 r33weights 3 (RatInterval.point (1/8)) == some 1
+#guard boxRealSelect 8 r33weights 3 (RatInterval.point (1/4)) == some 2
+#guard boxRealSelect 8 r33weights 3 (RatInterval.point (7/8)) == some 2
+#guard (boxRealSelect 8 r33weights 3 ⟨1/8,3/8,by norm_num⟩).isNone
+#guard (boxRealSelect 8 r33weights 3 (RatInterval.point 1)).isNone
+#guard (boxRealSelect 8 (fun _ => RatInterval.point 0) 3 (RatInterval.point (1/2))).isNone
+end Round33Core
+
+section Round33Stage
+open AxiomInfer.Numerics AxiomInfer.SMC
+private def r33stageWeights (i : Fin 2) : RatInterval := RatInterval.point (if i.val = 0 then 1 else 3)
+private def r33stageDraw (i : Fin 2) : RatInterval := RatInterval.point (if i.val = 0 then 1/8 else 7/8)
+private def r33stageResult (v : Option (Option ((Fin 2 → Nat) × RatInterval))) : Option (Option (Nat × Nat × ℚ × ℚ)) :=
+  v.map (Option.map fun a => (a.1 0,a.1 1,a.2.lo,a.2.hi))
+#guard r33stageResult (continuousStageBox 8 r33stageWeights r33stageDraw (fun j i => some (10*j.val+i.val))) == some (some (0,11,2,2))
+#guard r33stageResult (continuousStageBox 8 (fun _ => RatInterval.point 0) r33stageDraw (fun j i => some (10*j.val+i.val))) == some none
+#guard (continuousStageBox 8 (fun _ => ⟨0,1,by decide⟩) r33stageDraw (fun j i => some (10*j.val+i.val))).isNone
+#guard (continuousStageBox 8 r33stageWeights r33stageDraw (fun j i => if j.val = 1 then none else some i.val)).isNone
+#guard (continuousStageBox 8 r33stageWeights (fun _ => ⟨1/8,1/2,by norm_num⟩) (fun _ i => some i.val)).isNone
+end Round33Stage
