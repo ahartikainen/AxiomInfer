@@ -121,3 +121,6 @@ consistency, and same-tape numerical filtering. See [docs/round41.md](docs/round
 Round 42 adds scoped L3 independent-pilot grid annealing, with a certified
 ESS selector, invariant tempered targets and same-tape numerical production.
 See [docs/round42.md](docs/round42.md).
+
+Round 43 adds scoped L3 separable polynomial RMHMC enclosures and a certified local generalized leapfrog step.
+See [docs/round43.md](docs/round43.md).

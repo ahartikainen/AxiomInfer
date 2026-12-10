@@ -1039,3 +1039,50 @@ def readRun (o : Option (Nat × Option (ContinuousBoxState Nat 2))) :=
 #guard (annealProductionPrecision (fun _ k d => {stage 2 k d with mutate := fun _ _ _ => none}) [2,1] (fun _ => input) [4,8]).isNone
 #guard readRun (annealProductionPrecision (fun p k d => if p < 8 then {stage 2 k d with mutate := fun _ _ _ => none} else stage 2 k d) [2,1] (fun _ => input) [4,8,16]) == some (8,some (15,16,8,8))
 end Round42AnnealingSmoke
+
+
+section Round43PolynomialMetric
+open AxiomInfer.RMHMC AxiomInfer.HMC AxiomInfer.Numerics
+
+private def r43x : PolyExpr := .var
+private def r43q : PolyExpr := .mul (.constant (1/2)) (.mul r43x r43x)
+private def r43quartic : PolyExpr := .add r43q (.mul (.constant (1/4)) (.mul (.mul r43x r43x) (.mul r43x r43x)))
+private def r43negative : PolyExpr := .mul (.constant (-1)) r43q
+private def r43within (a : RatInterval) (x : ℚ) : Bool := decide (a.lo ≤ x ∧ x ≤ a.hi)
+private def r43inside (a : RatInterval) (lo hi : ℚ) : Bool := decide (lo ≤ a.lo ∧ a.hi ≤ hi)
+private def r43signed (x : ℚ) := scalarMetricBox 1 10 4 (RatInterval.point x)
+
+-- Exact polynomial derivatives are evaluated from the same tree.
+#guard r43within (r43quartic.box (RatInterval.point 2)) 6
+#guard r43within (r43quartic.diff.box (RatInterval.point 2)) 10
+#guard r43within (r43quartic.diff.diff.box (RatInterval.point 2)) 13
+#guard r43within (r43quartic.diff.diff.diff.box (RatInterval.point 2)) 12
+#guard r43inside (r43quartic.diff.diff.box (RatInterval.point 2)) 13 13
+#guard (r43signed 1).isSome
+#guard (r43signed (-1)).isSome
+#guard ((r43signed 1).map (fun b => (b.mass.lo,b.mass.hi))) == ((r43signed (-1)).map (fun b => (b.mass.lo,b.mass.hi)))
+#guard ((r43signed 1).map (fun b => (b.slope.lo,b.slope.hi))) == ((r43signed (-1)).map (fun b => (-b.slope.hi,-b.slope.lo)))
+#guard ((r43signed 1).map (fun b => r43inside b.mass 1 2 && r43inside b.slope 0 1)) == some true
+#guard ((r43signed 0).map (fun b => r43inside b.mass 1 1 && r43inside b.slope 0 0)) == some true
+#guard (scalarMetricBox 1 10 4 ⟨-1,1,by decide⟩).isNone
+#guard (scalarMetricBox 0 10 4 (RatInterval.point 1)).isNone
+#guard (scalarMetricBox 1 0 4 (RatInterval.point 1)).isNone
+#guard (scalarMetricBox 1 10 0 (RatInterval.point 1)).isNone
+
+#guard ((polynomialPhaseBox r43quartic 1 10 4 (RatInterval.point 0) (RatInterval.point 2)).map
+  (fun b => r43inside b.force 0 0 && r43inside b.cross 0 0 && r43inside b.velocity 1 2)) == some true
+#guard ((polynomialPhaseBox r43negative 1 10 4 (RatInterval.point 2) (RatInterval.point 0)).map
+  (fun b => r43inside b.force (-2) (-2) && r43inside b.velocity 0 0 && r43inside b.cross 0 0)) == some true
+#guard ((polynomialScalarEnergyBox r43x 1 10 4 2 (RatInterval.point 2) (RatInterval.point 3)).map
+  (fun b => r43inside b (13/2) (13/2))) == some true
+
+private def r43k : RootCandidate 1 := ⟨fun _ => ⟨0,2,by decide⟩,1/2,2⟩
+private def r43d : RootCandidate 1 := ⟨fun _ => ⟨0,1,by decide⟩,1/2,2⟩
+private def r43initial : Phase (BoxVec 1) := (boxPoint (fun _ => 0),boxPoint (fun _ => 1))
+private def r43linearStep := polynomialLocalStep (fun _ : Fin 1 => r43x) 1 (1/2) 12 10 4 [r43k] [r43d] r43initial
+#guard (r43linearStep.map (fun b => r43inside (b.1 0) (3/8) (3/8) && r43inside (b.2 0) (1/2) (1/2))) == some true
+#guard (polynomialLocalStep (fun _ : Fin 1 => r43x) 1 (1/2) 12 10 4 [] [r43d] r43initial).isNone
+private def r43dSmall : RootCandidate 1 := ⟨fun _ => ⟨0,1/4,by norm_num⟩,1/2,2⟩
+#guard (polynomialLocalStep (fun _ : Fin 1 => r43quartic) 1 (1/8) 12 10 4 [r43k] [r43dSmall] r43initial).isSome
+
+end Round43PolynomialMetric

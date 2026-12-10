@@ -66,8 +66,12 @@ import AxiomInfer.MCMC.RMHMC.MatrixCalculus
 import AxiomInfer.MCMC.RMHMC.MatrixCertificate
 import AxiomInfer.MCMC.RMHMC.NumericalSoftAbs
 import AxiomInfer.MCMC.RMHMC.NumericalTrajectory
+import AxiomInfer.MCMC.RMHMC.PolynomialHamiltonian
+import AxiomInfer.MCMC.RMHMC.PolynomialModel
+import AxiomInfer.MCMC.RMHMC.PolynomialOracles
 import AxiomInfer.MCMC.RMHMC.ResidualRefinement
 import AxiomInfer.MCMC.RMHMC.ReversibleDomain
+import AxiomInfer.MCMC.RMHMC.ScalarMetricBox
 import AxiomInfer.MCMC.RMHMC.SoftAbs
 import AxiomInfer.MCMC.RMHMC.SoftAbsBox
 import AxiomInfer.MCMC.RMHMC.SoftAbsDerivative
