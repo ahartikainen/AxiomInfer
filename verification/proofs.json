@@ -3446,6 +3446,30 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.partial_guarded_finish_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/PartialGuardFinish.lean",
+      "source_sha256": "6fa292cb00c120f0fe66a44f2cebdc1db6dc14d9e8528d1a9ef657c0d5b890f1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.partial_guarded_finish_excluded",
+      "source": "AxiomInfer/MCMC/RMHMC/PartialGuardFinish.lean",
+      "source_sha256": "6fa292cb00c120f0fe66a44f2cebdc1db6dc14d9e8528d1a9ef657c0d5b890f1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.partial_guarded_finish_missing_energy",
+      "source": "AxiomInfer/MCMC/RMHMC/PartialGuardFinish.lean",
+      "source_sha256": "6fa292cb00c120f0fe66a44f2cebdc1db6dc14d9e8528d1a9ef657c0d5b890f1",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.partial_guarded_admitted_eventually",
+      "source": "AxiomInfer/MCMC/RMHMC/PartialGuardFinish.lean",
+      "source_sha256": "6fa292cb00c120f0fe66a44f2cebdc1db6dc14d9e8528d1a9ef657c0d5b890f1",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.polynomial_mass_derivative",
       "source": "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
       "source_sha256": "e98adbc29a7fadb28a46c2a75dfabb7576a3ae338e474c4886e2f60a88b77ba9",

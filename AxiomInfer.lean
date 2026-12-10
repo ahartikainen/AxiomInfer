@@ -77,6 +77,7 @@ import AxiomInfer.MCMC.RMHMC.MatrixCalculus
 import AxiomInfer.MCMC.RMHMC.MatrixCertificate
 import AxiomInfer.MCMC.RMHMC.NumericalSoftAbs
 import AxiomInfer.MCMC.RMHMC.NumericalTrajectory
+import AxiomInfer.MCMC.RMHMC.PartialGuardFinish
 import AxiomInfer.MCMC.RMHMC.PolynomialHamiltonian
 import AxiomInfer.MCMC.RMHMC.PolynomialModel
 import AxiomInfer.MCMC.RMHMC.PolynomialOracles

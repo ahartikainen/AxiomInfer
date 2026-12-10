@@ -1338,3 +1338,27 @@ private def c := wholeBoxSpectralCandidate hess rs
 #guard (coupledMomentumRefreshBox 20 12 16 12 1 cross q rs (fun i => good (i=1))).map Option.isSome == some true
 #guard (coupledMomentumFactorBox (d := 0) 20 12 16 12 1 (.constant 0) (fun i => Fin.elim0 i) []).isSome
 end Round47MomentumSmoke
+
+-- Round 49: a failed energy oracle is not a rejection.
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
+namespace Round49PartialSmoke
+private def pt := RatInterval.point
+private def a : Phase (BoxVec 1) := (fun _ => pt 0, fun _ => pt 0)
+private def b : Phase (BoxVec 1) := (fun _ => pt 1, fun _ => pt 0)
+private def E (z : Phase (BoxVec 1)) : Option RatInterval := some (z.1 0)
+private def missInitial (z : Phase (BoxVec 1)) : Option RatInterval :=
+  if (z.1 0).lo = 0 then none else E z
+private def missCandidate (z : Phase (BoxVec 1)) : Option RatInterval :=
+  if (z.1 0).lo = 1 then none else E z
+private def which (v : Option (Phase (BoxVec 1))) : Option ℚ := v.map fun z => (z.1 0).lo
+#guard (which (partialGuardedFinish E a (pt (-2)) (some (some b)))) == some 1
+#guard (which (partialGuardedFinish E a (pt (-1)) (some (some b)))) == some 1
+#guard (which (partialGuardedFinish E a (pt (-1/2)) (some (some b)))) == some 0
+#guard (partialGuardedFinish E a ⟨-2,0,by norm_num⟩ (some (some b))).isNone
+#guard (partialGuardedFinish missInitial a (pt (-2)) (some (some b))).isNone
+#guard (partialGuardedFinish missCandidate a (pt (-1/2)) (some (some b))).isNone
+#guard (which (partialGuardedFinish (fun _ => none) a (pt (-2)) (some none))) == some 0
+#guard (partialGuardedFinish E a (pt (-2)) none).isNone
+#guard (partialGuardedFinish (fun _ => none) a (pt (-2)) (some (some b))).isNone
+#guard (which (partialGuardedFinish E b (pt 0) (some (some a)))) == some 0
+end Round49PartialSmoke

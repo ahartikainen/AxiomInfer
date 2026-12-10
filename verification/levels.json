@@ -2913,8 +2913,8 @@
     {
       "id": "rmhmc_guarded_precision_transition",
       "level": "L3",
-      "scope": "Fixed-policy, fixed-length guarded RMHMC phase transition: exact local branch and invariant guarded MH law, executable forward/reverse-root checks and exclusion, rational acceptance, same-draw finite precision search, complete soundness and conditional almost-sure admitted-trajectory resolution from finite local certificate traces.",
-      "limits": "Fixed measurable local branch policy and fixed finite trajectory length. Requires sound force, velocity, domain, and energy enclosure oracles, fixed root regions, and the mathematical local Hamiltonian derivative/uniqueness contracts. Precision search uses the same phase point and original uniform. Successful execution is an enclosure, not a proof of exact invariant rounded samples. Conditional progress requires eventual successful local implicit solves, strict interior reverse roots where used, and tightening energy and log-uniform enclosures; exclusion requires a certified forward/reverse exit or non-return witness. No universal finite precision bound or unconditional model-derived certificate existence is shown. Global branch coverage, construction of general model derivative/spectral enclosures, full almost-sure numerical termination without oracle hypotheses, mixing, rounded-point invariance, efficient factorization and native correspondence remain open.",
+      "scope": "Fixed-policy, fixed-length guarded RMHMC phase transition: exact local branch and invariant guarded MH law, executable forward/reverse-root checks and exclusion, rational acceptance, same-draw finite precision search, complete soundness and conditional almost-sure admitted-trajectory resolution from finite local certificate traces. Round 49 verifies a partial-energy acceptance finisher: unavailable endpoint energies remain unresolved and certified exclusion requires no energy evaluation. The admitted case has conditional eventual strict-decision resolution when both partial energy calls return tightening bounds.",
+      "limits": "Fixed measurable local branch policy and fixed finite trajectory length. Requires sound force, velocity, domain, and energy enclosure oracles, fixed root regions, and the mathematical local Hamiltonian derivative/uniqueness contracts. Precision search uses the same phase point and original uniform. Successful execution is an enclosure, not a proof of exact invariant rounded samples. Conditional progress requires eventual successful local implicit solves, strict interior reverse roots where used, and tightening energy and log-uniform enclosures; exclusion requires a certified forward/reverse exit or non-return witness. No universal finite precision bound or unconditional model-derived certificate existence is shown. Global branch coverage, construction of general model derivative/spectral enclosures, full almost-sure numerical termination without oracle hypotheses, mixing, rounded-point invariance, efficient factorization and native correspondence remain open. The partial-energy proof is at the finishing boundary; model-specific complete guarded numerical trajectory and capped-source integration are not established by this addition.",
       "required_theorems": [
         "AxiomInfer.RMHMC.generalized_reverse_kick",
         "AxiomInfer.RMHMC.generalized_reverse_drift",
@@ -3081,7 +3081,11 @@
         "AxiomInfer.RMHMC.guarded_precision_search_sound",
         "AxiomInfer.RMHMC.guarded_precision_search_none",
         "AxiomInfer.RMHMC.guarded_precision_search_finite",
-        "AxiomInfer.RMHMC.rat_guarded_precision_ae"
+        "AxiomInfer.RMHMC.rat_guarded_precision_ae",
+        "AxiomInfer.RMHMC.partial_guarded_finish_sound",
+        "AxiomInfer.RMHMC.partial_guarded_finish_excluded",
+        "AxiomInfer.RMHMC.partial_guarded_finish_missing_energy",
+        "AxiomInfer.RMHMC.partial_guarded_admitted_eventually"
       ]
     },
     {
