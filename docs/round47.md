@@ -1,0 +1,13 @@
+# Round 47: Coupled generalized leapfrog and dense momentum refresh
+
+Model-derived coupled rational-polynomial generalized leapfrog: both local implicit roots certified using whole-region model force, velocity and Jacobians, with retained root plans, half momentum and full output phase. Partial energy enclosure. Canonical symmetric spectral square root of the actual dense SoftAbs metric with exact factor product; checked residual inflation for the entire Hessian box, including repeated eigenvalues. Same-tape capped numerical Gaussian refresh, explicit exhaustion versus unresolved arithmetic, and fixed-position successful trial-pair pushforward law with constant success mass.
+
+The scalar square root of SoftAbs is globally Lipschitz with conservative constant 1+2*alpha for alpha>0. Mixed orthogonal bases give a matrix backward-error bound d^4*(1+2*alpha)*delta in the entrywise max norm. This makes the symmetric covariance factor independent of the approximate eigenvector ordering. Successful fixed-cap trial-pair refresh is retrySuccess(n)^d times the pushforward of the independent standard-normal product. Numerical refinement is to the same exact raw list, not to a newly drawn vector.
+
+## Scope and limitations
+
+Positive rational alpha, supplied finite numerical budgets, rational rotations and candidate root regions. Successful solves are unique within the selected domains, not globally. The conservative square-root residual radius d^4*(1+2*alpha)*delta can be wide. No universal convergence of the spectral sweep, interval widths, or root searches. The normalized momentum law is specified as a linear image of independent standard normals; this increment does not separately identify its Lebesgue density with the Hamiltonian conditional density or re-prove the signed-uniform to trial-pair bridge. No fixed guarded trajectory instantiation, global reversible policy, full transition invariance for this model, unconditional numerical resolution, normalization of arbitrary polynomial targets, or native implementation is claimed. The broad family remains L0.
+
+## Validation
+
+15 new theorem declarations compiled and audited in Lean 4.36.0; 20 new focused executable guards passed. 110 Python regression tests passed. The previous 183 Lean module source hashes and dependency locks match Round 46. Previous audits and guards are retained records, not freshly replayed. Full clean Lake rebuild not performed. The heavier two-dimensional coupled-step fixtures were stopped before completion; the local-step smoke suite uses a lightweight one-dimensional and empty-dimensional fixture. Nonzero spectral residual is tested in the momentum suite.

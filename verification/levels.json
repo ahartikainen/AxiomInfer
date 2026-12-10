@@ -3383,7 +3383,7 @@
       "id": "rmhmc_coupled_dense_hamiltonian_boxes",
       "level": "L3",
       "scope": "Coupled rational polynomial dense SoftAbs Hamiltonian boxes: collision-safe divided differences; orthogonal rational candidate checked over the entire Hessian box; eigenvalue coverage, backward-error metric, inverse and logdet; actual metric coordinate derivatives, force formula, velocity and energy from the original symbolic model. Round 46: Residual-aware true spectral hull, centered Frechet derivative enclosure and sound non-widening intersection. Actual model-specific position and momentum derivatives of the Hamiltonian and full Frechet differentiability of the metric. Model-derived whole-region kick and drift Jacobian contracts and refined force and velocity oracles.",
-      "limits": "The residual-aware bound uses a common scalar divided-difference interval on the true spectral hull. It is not a general eigenvector perturbation estimate and need not narrow when the spectrum is wide. Positive alpha and successful determinant/logarithm certification required. Rational rotation list and finite budgets supplied; no general eigensolver convergence. No complete coupled local step, guarded trajectory, momentum refresh, unconditional resolution, normalization or native correspondence is established.",
+      "limits": "The residual-aware bound uses a common scalar divided-difference interval on the true spectral hull. It is not a general eigenvector perturbation estimate and need not narrow when the spectrum is wide. Positive alpha and successful determinant/logarithm certification required. Rational rotation list and finite budgets supplied; no general eigensolver convergence. This scope is limited to enclosure oracles; Round 47 separately certifies the coupled local step and fixed-position momentum refresh. Full guarded trajectory, unconditional resolution, normalization and native correspondence remain open.",
       "required_theorems": [
         "AxiomInfer.RMHMC.scalar_divdiff_swap",
         "AxiomInfer.RMHMC.scalar_divdiff_in_segment",
@@ -3436,6 +3436,29 @@
         "AxiomInfer.RMHMC.coupled_drift_jacobian_valid",
         "AxiomInfer.RMHMC.coupled_config_force_oracle",
         "AxiomInfer.RMHMC.coupled_config_velocity_oracle"
+      ]
+    },
+    {
+      "id": "rmhmc_coupled_local_step_refresh",
+      "level": "L3",
+      "scope": "Model-derived coupled rational-polynomial generalized leapfrog: both local implicit roots certified using whole-region model force, velocity and Jacobians, with retained root plans, half momentum and full output phase. Partial energy enclosure. Canonical symmetric spectral square root of the actual dense SoftAbs metric with exact factor product; checked residual inflation for the entire Hessian box, including repeated eigenvalues. Same-tape capped numerical Gaussian refresh, explicit exhaustion versus unresolved arithmetic, and fixed-position successful trial-pair pushforward law with constant success mass.",
+      "limits": "Positive rational alpha, supplied finite numerical budgets, rational rotations and candidate root regions. Successful solves are unique within the selected domains, not globally. The conservative square-root residual radius d^4*(1+2*alpha)*delta can be wide. No universal convergence of the spectral sweep, interval widths, or root searches. The normalized momentum law is specified as a linear image of independent standard normals; this increment does not separately identify its Lebesgue density with the Hamiltonian conditional density or re-prove the signed-uniform to trial-pair bridge. No fixed guarded trajectory instantiation, global reversible policy, full transition invariance for this model, unconditional numerical resolution, normalization of arbitrary polynomial targets, or native implementation is claimed.",
+      "required_theorems": [
+        "AxiomInfer.RMHMC.coupled_kick_root_sound",
+        "AxiomInfer.RMHMC.coupled_drift_root_sound",
+        "AxiomInfer.RMHMC.coupled_local_step_sound",
+        "AxiomInfer.RMHMC.coupled_config_energy_sound",
+        "AxiomInfer.RMHMC.softabs_root_lower",
+        "AxiomInfer.RMHMC.softabs_root_lipschitz",
+        "AxiomInfer.RMHMC.softabs_root_matrix_lipschitz",
+        "AxiomInfer.RMHMC.softabs_root_backward_error",
+        "AxiomInfer.RMHMC.dense_root_box_sound",
+        "AxiomInfer.RMHMC.coupled_momentum_factor_product",
+        "AxiomInfer.RMHMC.coupled_momentum_factor_box_sound",
+        "AxiomInfer.RMHMC.coupled_momentum_refresh_box_sound",
+        "AxiomInfer.RMHMC.coupled_momentum_linear_measurable",
+        "AxiomInfer.RMHMC.coupled_gaussian_probability",
+        "AxiomInfer.RMHMC.coupled_momentum_success_law"
       ]
     }
   ],

@@ -1280,3 +1280,61 @@ private def c1 : CoupledDenseConfig 1 := ⟨20,12,16,8,1,[]⟩
 #guard ((coupledKickJacobianBox c1 nonlinear (1/10) p1 p2 p2).map (fun b => decide (0 < (b 0 0).lo))) == some true
 #guard ((coupledDriftJacobianBox c1 nonlinear (1/10) p1 p2 p1).map (fun b => decide ((b 0 0).hi < 0))) == some true
 end Round46Smoke
+
+-- Round 47 focused regression checks.
+
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
+namespace Round47LocalSmoke
+private def pt := RatInterval.point
+private def inside (b : RatInterval) (x : ℚ) : Bool := decide (b.lo ≤ x ∧ x ≤ b.hi)
+private def cfg : CoupledDenseConfig 1 := ⟨12,4,1,0,1,[]⟩
+private def q : BoxVec 1 := fun _ => pt 0
+private def p : BoxVec 1 := fun _ => pt 1
+private def roots : RootCandidate 1 := ⟨fun _ => ⟨-2,2,by norm_num⟩,1/2,0⟩
+private def flat : MultiPoly 1 := .constant 0
+#guard (coupledLocalStep cfg flat (1/2) [] [roots] (q,p)).isNone
+#guard (coupledKickRoot cfg flat (1/2) q p []).isNone
+#guard (coupledDriftRoot cfg flat (1/2) q p []).isNone
+#guard ((coupledConfigEnergy cfg flat (q,p)).map fun b => inside b (1/2)) == some true
+#guard (coupledConfigEnergy {cfg with alpha := 0} flat (q,p)).isNone
+private def flatStep := coupledLocalStep cfg flat (1/2) [roots] [roots] (q,p)
+#guard (flatStep.map fun s => inside (s.output.1 0) (1/2) && inside (s.output.2 0) 1 && inside (s.half 0) 1) == some true
+private def c0 : CoupledDenseConfig 0 := ⟨8,4,1,0,1,[]⟩
+private def b0 : BoxVec 0 := fun i => Fin.elim0 i
+private def r0 : RootCandidate 0 := ⟨b0,0,0⟩
+#guard (coupledLocalStep c0 (.constant 0) (1/2) [r0] [r0] (b0,b0)).isSome
+end Round47LocalSmoke
+
+
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC AxiomInfer.Probability
+namespace Round47MomentumSmoke
+private def pt := RatInterval.point
+private def inside (b : RatInterval) (x : ℚ) : Bool := decide (b.lo ≤ x ∧ x ≤ b.hi)
+private def flat : MultiPoly 2 := .constant 0
+private def q : BoxVec 2 := fun _ => pt 0
+private def root := coupledMomentumFactorBox 20 10 16 12 1 flat q []
+#guard (root.map fun b => inside (b 0 0) 1 && inside (b 1 1) 1 && inside (b 0 1) 0 && inside (b 1 0) 0) == some true
+#guard (coupledMomentumFactorBox 20 10 16 12 0 flat q []).isNone
+private def good (neg : Bool) : List (GaussianDraw RatInterval) := [⟨neg,pt (1/2),pt (1/2)⟩]
+private def bad : List (GaussianDraw RatInterval) := [⟨false,pt 1,pt 1⟩]
+private def unclear : List (GaussianDraw RatInterval) := [⟨false,pt 1,⟨1/2,1,by norm_num⟩⟩]
+private def r := coupledMomentumRefreshBox 20 12 16 12 1 flat q [] (fun i => good (i=1))
+#guard r.map Option.isSome == some true
+#guard (r.map (Option.map fun b => decide (0 < (b 0).lo ∧ (b 1).hi < 0))) == some (some true)
+#guard (coupledMomentumRefreshBox 20 12 16 12 1 flat q [] (fun _ => [])).map Option.isNone == some true
+#guard (coupledMomentumRefreshBox 20 12 16 12 1 flat q [] (fun i => if i=0 then bad else good true)).map Option.isNone == some true
+#guard (coupledMomentumRefreshBox 20 12 16 12 1 flat q [] (fun i => if i=0 then bad else unclear)).isNone
+#guard (coupledMomentumRefreshBox 20 12 16 12 0 flat q [] (fun i => good (i=1))).isNone
+-- A genuinely coupled Hessian and nonzero backward residual.
+private def x : MultiPoly 2 := .var 0
+private def y : MultiPoly 2 := .var 1
+private def cross : MultiPoly 2 := .add (.mul x y) (.add (.mul x x) (.mul y y))
+private def rs : List (Rotation 2) := [{i := 0,j := 1,t := 414214/1000000}]
+private def hess := (coupledDerivativeBox cross q).hessian
+private def c := wholeBoxSpectralCandidate hess rs
+#guard c.radius > 0
+#guard (coupledMomentumFactorBox 20 12 16 12 1 cross q rs).isSome
+#guard (denseRootBox 20 12 16 12 1 hess {c with basis := 0}).isNone
+#guard (coupledMomentumRefreshBox 20 12 16 12 1 cross q rs (fun i => good (i=1))).map Option.isSome == some true
+#guard (coupledMomentumFactorBox (d := 0) 20 12 16 12 1 (.constant 0) (fun i => Fin.elim0 i) []).isSome
+end Round47MomentumSmoke

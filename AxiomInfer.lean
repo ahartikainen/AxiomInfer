@@ -48,6 +48,9 @@ import AxiomInfer.MCMC.RMHMC.ConditionalMomentum
 import AxiomInfer.MCMC.RMHMC.CoupledDenseBox
 import AxiomInfer.MCMC.RMHMC.CoupledHamiltonianDerivatives
 import AxiomInfer.MCMC.RMHMC.CoupledImplicitJacobian
+import AxiomInfer.MCMC.RMHMC.CoupledLocalStep
+import AxiomInfer.MCMC.RMHMC.CoupledMomentum
+import AxiomInfer.MCMC.RMHMC.CoupledMomentumLaw
 import AxiomInfer.MCMC.RMHMC.CoupledPolynomial
 import AxiomInfer.MCMC.RMHMC.DenseConditional
 import AxiomInfer.MCMC.RMHMC.DenseForce

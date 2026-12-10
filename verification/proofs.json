@@ -2366,6 +2366,96 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.coupled_kick_root_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledLocalStep.lean",
+      "source_sha256": "a1111be73bd2e17a17da3cd900631961de2a42f5277f8fb4764ff4814ff13826",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_drift_root_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledLocalStep.lean",
+      "source_sha256": "a1111be73bd2e17a17da3cd900631961de2a42f5277f8fb4764ff4814ff13826",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_local_step_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledLocalStep.lean",
+      "source_sha256": "a1111be73bd2e17a17da3cd900631961de2a42f5277f8fb4764ff4814ff13826",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_config_energy_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledLocalStep.lean",
+      "source_sha256": "a1111be73bd2e17a17da3cd900631961de2a42f5277f8fb4764ff4814ff13826",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_root_lower",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledMomentum.lean",
+      "source_sha256": "082079b402bf7e87a2ba75ccde571cf30c9502e28598ee5183d743a3a40d9b37",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_root_lipschitz",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledMomentum.lean",
+      "source_sha256": "082079b402bf7e87a2ba75ccde571cf30c9502e28598ee5183d743a3a40d9b37",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_root_matrix_lipschitz",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledMomentum.lean",
+      "source_sha256": "082079b402bf7e87a2ba75ccde571cf30c9502e28598ee5183d743a3a40d9b37",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.softabs_root_backward_error",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledMomentum.lean",
+      "source_sha256": "082079b402bf7e87a2ba75ccde571cf30c9502e28598ee5183d743a3a40d9b37",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.dense_root_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledMomentum.lean",
+      "source_sha256": "082079b402bf7e87a2ba75ccde571cf30c9502e28598ee5183d743a3a40d9b37",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_momentum_factor_product",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledMomentum.lean",
+      "source_sha256": "082079b402bf7e87a2ba75ccde571cf30c9502e28598ee5183d743a3a40d9b37",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_momentum_factor_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledMomentum.lean",
+      "source_sha256": "082079b402bf7e87a2ba75ccde571cf30c9502e28598ee5183d743a3a40d9b37",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_momentum_refresh_box_sound",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledMomentum.lean",
+      "source_sha256": "082079b402bf7e87a2ba75ccde571cf30c9502e28598ee5183d743a3a40d9b37",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_momentum_linear_measurable",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledMomentumLaw.lean",
+      "source_sha256": "d982949bf46beaf66290620d7fa2cf03a542d642175a852b50eafc7a5987afe3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_gaussian_probability",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledMomentumLaw.lean",
+      "source_sha256": "d982949bf46beaf66290620d7fa2cf03a542d642175a852b50eafc7a5987afe3",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_momentum_success_law",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledMomentumLaw.lean",
+      "source_sha256": "d982949bf46beaf66290620d7fa2cf03a542d642175a852b50eafc7a5987afe3",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.multi_poly_box_sound",
       "source": "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean",
       "source_sha256": "95dfd2d68c87a2c29f04db35689b6bffec5c3a5bed53c4ea303890336da3a0b8",
