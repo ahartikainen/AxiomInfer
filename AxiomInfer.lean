@@ -46,8 +46,10 @@ import AxiomInfer.MCMC.RMHMC.CertifiedDenseMetric
 import AxiomInfer.MCMC.RMHMC.CertifiedLocalStep
 import AxiomInfer.MCMC.RMHMC.ConditionalMomentum
 import AxiomInfer.MCMC.RMHMC.CoupledDenseBox
+import AxiomInfer.MCMC.RMHMC.CoupledDensity
 import AxiomInfer.MCMC.RMHMC.CoupledHamiltonianDerivatives
 import AxiomInfer.MCMC.RMHMC.CoupledImplicitJacobian
+import AxiomInfer.MCMC.RMHMC.CoupledInvariant
 import AxiomInfer.MCMC.RMHMC.CoupledLocalStep
 import AxiomInfer.MCMC.RMHMC.CoupledMomentum
 import AxiomInfer.MCMC.RMHMC.CoupledMomentumLaw

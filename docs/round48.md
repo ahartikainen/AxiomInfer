@@ -1,0 +1,11 @@
+# Round 48: Model-specific coupled RMHMC density and guarded invariance
+
+For the coupled rational-polynomial model and positive SoftAbs parameter, the canonical symmetric spectral factor maps the independent standard-normal product to the normalized Lebesgue momentum density with the actual model inverse metric and determinant. Orthogonal invariance is proved pointwise, without any measurable eigenbasis selection. The density defines a measurable Markov kernel. The position measure composed with this momentum kernel equals the joint Boltzmann measure for the same coupled Hamiltonian. For any supplied valid fixed StableBranch contract of the actual model, the guarded position kernel preserves the normalized target.
+
+## Scope and limitations
+
+Positive alpha and normalized target required. Numerical local solves remain conditional on finite budgets and supplied candidate root regions. The conservative square-root residual radius d^4*(1+2*alpha)*delta can be wide. No universal convergence of the spectral sweep, interval widths, or root searches. No new signed-uniform to trial-pair bridge. StableBranch is an explicit hypothesis, including strict full Hamiltonian block derivatives, mixed adjoint/symmetry, local root interior/uniqueness and contraction assumptions. No proof that arbitrary coupled polynomial targets are normalizable or that these branch contracts can always be constructed. No global branch coverage or unconditional numerical termination. No claim that rounded points exactly preserve the ideal invariant measure, or native implementation. The model-specific complete numerical guarded trajectory and same-tape precision driver drafts were not compiled and are excluded. Full capped model-specific source-to-transition probability law remains open; its draft is excluded. The existing L3 scope is strengthened. The broad family remains L0.
+
+## Validation
+
+13 new theorem declarations compiled and audited in Lean 4.36.0; 0 new focused executable guards passed. 110 Python regression tests passed. All 186 previous Lean module source hashes and dependency locks match Round 47. Previous audits and guards are retained records, not freshly replayed. Full clean Lake rebuild not performed.

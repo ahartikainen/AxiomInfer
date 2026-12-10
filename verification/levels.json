@@ -3441,8 +3441,8 @@
     {
       "id": "rmhmc_coupled_local_step_refresh",
       "level": "L3",
-      "scope": "Model-derived coupled rational-polynomial generalized leapfrog: both local implicit roots certified using whole-region model force, velocity and Jacobians, with retained root plans, half momentum and full output phase. Partial energy enclosure. Canonical symmetric spectral square root of the actual dense SoftAbs metric with exact factor product; checked residual inflation for the entire Hessian box, including repeated eigenvalues. Same-tape capped numerical Gaussian refresh, explicit exhaustion versus unresolved arithmetic, and fixed-position successful trial-pair pushforward law with constant success mass.",
-      "limits": "Positive rational alpha, supplied finite numerical budgets, rational rotations and candidate root regions. Successful solves are unique within the selected domains, not globally. The conservative square-root residual radius d^4*(1+2*alpha)*delta can be wide. No universal convergence of the spectral sweep, interval widths, or root searches. The normalized momentum law is specified as a linear image of independent standard normals; this increment does not separately identify its Lebesgue density with the Hamiltonian conditional density or re-prove the signed-uniform to trial-pair bridge. No fixed guarded trajectory instantiation, global reversible policy, full transition invariance for this model, unconditional numerical resolution, normalization of arbitrary polynomial targets, or native implementation is claimed.",
+      "scope": "Model-derived coupled rational-polynomial generalized leapfrog: both local implicit roots certified using whole-region model force, velocity and Jacobians, with retained root plans, half momentum and full output phase. Partial energy enclosure. Canonical symmetric spectral square root of the actual dense SoftAbs metric with exact factor product; checked residual inflation for the entire Hessian box, including repeated eigenvalues. Same-tape capped numerical Gaussian refresh, explicit exhaustion versus unresolved arithmetic, and fixed-position successful trial-pair pushforward law with constant success mass. Round 48: For the coupled rational-polynomial model and positive SoftAbs parameter, the canonical symmetric spectral factor maps the independent standard-normal product to the normalized Lebesgue momentum density with the actual model inverse metric and determinant. Orthogonal invariance is proved pointwise, without any measurable eigenbasis selection. The density defines a measurable Markov kernel. The position measure composed with this momentum kernel equals the joint Boltzmann measure for the same coupled Hamiltonian. For any supplied valid fixed StableBranch contract of the actual model, the guarded position kernel preserves the normalized target.",
+      "limits": "Positive alpha and normalized target required. Numerical local solves remain conditional on finite budgets and supplied candidate root regions. The conservative square-root residual radius d^4*(1+2*alpha)*delta can be wide. No universal convergence of the spectral sweep, interval widths, or root searches. No new signed-uniform to trial-pair bridge. StableBranch is an explicit hypothesis, including strict full Hamiltonian block derivatives, mixed adjoint/symmetry, local root interior/uniqueness and contraction assumptions. No proof that arbitrary coupled polynomial targets are normalizable or that these branch contracts can always be constructed. No global branch coverage or unconditional numerical termination. No claim that rounded points exactly preserve the ideal invariant measure, or native implementation. The model-specific complete numerical guarded trajectory and same-tape precision driver drafts were not compiled and are excluded. Full capped model-specific source-to-transition probability law remains open; its draft is excluded.",
       "required_theorems": [
         "AxiomInfer.RMHMC.coupled_kick_root_sound",
         "AxiomInfer.RMHMC.coupled_drift_root_sound",
@@ -3458,7 +3458,20 @@
         "AxiomInfer.RMHMC.coupled_momentum_refresh_box_sound",
         "AxiomInfer.RMHMC.coupled_momentum_linear_measurable",
         "AxiomInfer.RMHMC.coupled_gaussian_probability",
-        "AxiomInfer.RMHMC.coupled_momentum_success_law"
+        "AxiomInfer.RMHMC.coupled_momentum_success_law",
+        "AxiomInfer.RMHMC.standard_gaussian_orthogonal",
+        "AxiomInfer.RMHMC.coupled_gaussian_spectral_factor",
+        "AxiomInfer.RMHMC.coupled_gaussian_density",
+        "AxiomInfer.RMHMC.coupled_density_velocity_measurable",
+        "AxiomInfer.RMHMC.coupled_logdet_measurable",
+        "AxiomInfer.RMHMC.coupled_kinetic_measurable",
+        "AxiomInfer.RMHMC.coupled_conditional_density_measurable",
+        "AxiomInfer.RMHMC.coupled_momentum_kernel_apply",
+        "AxiomInfer.RMHMC.coupled_momentum_kernel_markov",
+        "AxiomInfer.RMHMC.coupled_energy_measurable",
+        "AxiomInfer.RMHMC.coupled_joint_density_factor",
+        "AxiomInfer.RMHMC.coupled_joint_law",
+        "AxiomInfer.RMHMC.coupled_guarded_kernel_invariant"
       ]
     }
   ],

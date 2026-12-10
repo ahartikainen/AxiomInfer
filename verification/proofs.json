@@ -2252,6 +2252,78 @@
       "status": "authored_unchecked"
     },
     {
+      "theorem": "AxiomInfer.RMHMC.standard_gaussian_orthogonal",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_gaussian_spectral_factor",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_gaussian_density",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_density_velocity_measurable",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_logdet_measurable",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_kinetic_measurable",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_conditional_density_measurable",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_momentum_kernel_apply",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_momentum_kernel_markov",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_energy_measurable",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_joint_density_factor",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_joint_law",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+      "source_sha256": "6eda31772b9e00cea9daf3ff029f5801ff26e5bf26bc257c8d9a0dc6704a1a18",
+      "status": "authored_unchecked"
+    },
+    {
       "theorem": "AxiomInfer.RMHMC.coupled_metric_det_pos",
       "source": "AxiomInfer/MCMC/RMHMC/CoupledHamiltonianDerivatives.lean",
       "source_sha256": "fecac6a009aef99746dab93087361004e3dd5164aee3aa14b358c416527d5496",
@@ -2363,6 +2435,12 @@
       "theorem": "AxiomInfer.RMHMC.coupled_config_velocity_oracle",
       "source": "AxiomInfer/MCMC/RMHMC/CoupledImplicitJacobian.lean",
       "source_sha256": "38f2e3c5ddb9b30db7b58150f8bb0758d15fa5b2f1b86793019938ba575aaf81",
+      "status": "authored_unchecked"
+    },
+    {
+      "theorem": "AxiomInfer.RMHMC.coupled_guarded_kernel_invariant",
+      "source": "AxiomInfer/MCMC/RMHMC/CoupledInvariant.lean",
+      "source_sha256": "55fa662b7faca6fcfe3fbfdb6ce17524b154d9d3828a65ac1485c936f4221209",
       "status": "authored_unchecked"
     },
     {

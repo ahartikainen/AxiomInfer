@@ -137,3 +137,5 @@ collision-safe divided differences. See [docs/round45.md](docs/round45.md).
 Round 46 strengthens the dense SoftAbs Hamiltonian L3 scope with residual-aware true spectral hull, centered Frechet derivative enclosure and sound non-widening intersection. Actual model-specific position and momentum derivatives of the Hamiltonian and full Frechet differentiability of the metric. Model-derived whole-region kick and drift Jacobian contracts and refined force and velocity oracles. See [docs/round46.md](docs/round46.md).
 
 Round 47 certifies a coupled polynomial generalized leapfrog local step and canonical dense momentum refresh with a scoped L3 claim. See [docs/round47.md](docs/round47.md).
+
+Round 48 identifies the symmetric-factor momentum density and model-specific guarded invariant kernel. See [docs/round48.md](docs/round48.md).
