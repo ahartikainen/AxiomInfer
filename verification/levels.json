@@ -1001,8 +1001,8 @@
     {
       "id": "smc",
       "level": "L0",
-      "scope": "SMC family; finite-state multistage evidence expectation including real nonnegative potentials and extinction, exact rank resampling and real-weight marginal selection. Executable finite-state real-weight multistage population/evidence refinement and collapsed offspring product law. Continuous-state conditional offspring measure and one-step empirical expectation, with executable mutation-oracle stage and distinct extinction. Round 32 establishes actual measurable population and evidence kernels, fixed-schedule continuous multistage unbiasedness, standard Borel uniform source existence, and finite-stage same-tape rational interval refinement. Round 33 proves the actual half-open categorical selector and independent ancestor/mutation source lanes realize the positive-stage population law, outward-rounded prefix and mean endpoint convergence, conditional almost-sure resampling resolution, and eventual positive-stage success at common precision given eventual mutation success. Round 34 adds the joint measurable state-dependent ancestor/mutation tape law (including the zero-mass fallback), sequential independent stage-tape probability law, deterministic same-tape evidence replay, executable full-run precision retries and conditional finite-budget resolution from local stage certificates. Round 35 establishes the real-valued independent offspring average expectation, exact conditional variance, evidence-scaled conditional variance under the actual scaled kernel, and conditional Chebyshev bounds for square-integrable and bounded tests.",
-      "limits": "Fixed nonempty particle population and finite fixed schedule; finite nonnegative measurable potentials and probability mutation kernels. Requires supplied jointly measurable mutation realization with the stated kernel law, sound state/weight/draw/mutation enclosures refining the same exact tape at every attempted precision, and local eventual update certificates for termination. A zero-weight stage requires a zero certificate. A successful interval encloses the ideal estimator, not a proof of unbiasedness conditional on numerical success. No universal constructive mutation sampler, one-shot product over all raw tape indices, unconditional almost-sure numerical termination, adaptive scheduling, bootstrap-specific contracts, full multistage variance/convergence guarantees, rounded point law or native refinement is claimed. One-stage conditional results hold at a fixed parent population, with square-integrable tests or uniformly bounded measurable tests. They do not prove independence between successive particle populations or full multistage variance, adaptive scheduling, or unconditional convergence.",
+      "scope": "SMC family; finite-state multistage evidence expectation including real nonnegative potentials and extinction, exact rank resampling and real-weight marginal selection. Executable finite-state real-weight multistage population/evidence refinement and collapsed offspring product law. Continuous-state conditional offspring measure and one-step empirical expectation, with executable mutation-oracle stage and distinct extinction. Round 32 establishes actual measurable population and evidence kernels, fixed-schedule continuous multistage unbiasedness, standard Borel uniform source existence, and finite-stage same-tape rational interval refinement. Round 33 proves the actual half-open categorical selector and independent ancestor/mutation source lanes realize the positive-stage population law, outward-rounded prefix and mean endpoint convergence, conditional almost-sure resampling resolution, and eventual positive-stage success at common precision given eventual mutation success. Round 34 adds the joint measurable state-dependent ancestor/mutation tape law (including the zero-mass fallback), sequential independent stage-tape probability law, deterministic same-tape evidence replay, executable full-run precision retries and conditional finite-budget resolution from local stage certificates. Round 35 establishes the real-valued independent offspring average expectation, exact conditional variance, evidence-scaled conditional variance under the actual scaled kernel, and conditional Chebyshev bounds for square-integrable and bounded tests. Round 38 establishes the full fixed-horizon second-moment bound for the actual scaled Markov population kernels, real L2 integrability and variance at most (T+1)(M^T B)^2/N, a Chebyshev bound for bounded nonnegative tests, and convergence in probability of the evidence estimator under a fixed finite schedule with uniformly bounded potentials.",
+      "limits": "Fixed nonempty particle population and finite fixed schedule; finite nonnegative measurable potentials and probability mutation kernels. Requires supplied jointly measurable mutation realization with the stated kernel law, sound state/weight/draw/mutation enclosures refining the same exact tape at every attempted precision, and local eventual update certificates for termination. A zero-weight stage requires a zero certificate. A successful interval encloses the ideal estimator, not a proof of unbiasedness conditional on numerical success. Round 38 covers fixed-horizon ideal unnormalized estimator variance and concentration for bounded measurable nonnegative tests with finite common potential bound M, including extinction and potentials below one. It proves evidence convergence in probability as N tends to infinity for a fixed schedule. Normalized-ratio convergence, adaptive schedules, bootstrap-specific contracts, growing-horizon bounds, general unbounded test/potential convergence, CLTs, and unconditional numerical resolution remain open. No result on rounded point outputs or conditioning on successful numerical evaluation is claimed. The broad family remains L0; the fixed-schedule scope is L3. Universal constructive mutation sampling, a one-shot product over all raw tape indices, and native refinement remain open.",
       "required_theorems": [
         "AxiomInfer.SMC.normalize_nonneg",
         "AxiomInfer.SMC.normalize_sum_one",
@@ -1121,7 +1121,24 @@
         "AxiomInfer.SMC.population_conditional_chebyshev",
         "AxiomInfer.SMC.scaled_kernel_real_variance",
         "AxiomInfer.SMC.bounded_real_variance",
-        "AxiomInfer.SMC.population_bounded_chebyshev"
+        "AxiomInfer.SMC.population_bounded_chebyshev",
+        "AxiomInfer.SMC.empirical_test_le_bound",
+        "AxiomInfer.SMC.probability_lintegral_le_bound",
+        "AxiomInfer.SMC.empirical_test_toReal",
+        "AxiomInfer.SMC.empirical_second_moment_bound",
+        "AxiomInfer.SMC.scaled_kernel_second_moment_bound",
+        "AxiomInfer.SMC.fk_backward_le_bound",
+        "AxiomInfer.SMC.scaled_update_le_bound",
+        "AxiomInfer.SMC.scaled_kernel_evidence_second_moment",
+        "AxiomInfer.SMC.bound_evidence_second_moment",
+        "AxiomInfer.SMC.bind_scaled_second_moment_bound",
+        "AxiomInfer.SMC.continuous_run_second_moment_bound",
+        "AxiomInfer.SMC.initial_run_second_moment_bound",
+        "AxiomInfer.SMC.initial_population_probability",
+        "AxiomInfer.SMC.run_real_moments",
+        "AxiomInfer.SMC.continuous_run_chebyshev",
+        "AxiomInfer.SMC.continuous_evidence_chebyshev",
+        "AxiomInfer.SMC.continuous_evidence_convergence"
       ]
     },
     {
@@ -2545,8 +2562,8 @@
     {
       "id": "smc_fixed_schedule_continuous",
       "level": "L3",
-      "scope": "Fixed finite schedule continuous SMC with independent ancestor/mutation lanes: actual sequential product-pushforward population/evidence law, Feynman-Kac unbiasedness, deterministic exact tape replay, certified rational interval evidence refinement, certified extinction and executable complete-run same-tape precision search with conditional finite-budget resolution and local tightening evidence factors. Round 35 establishes the real-valued independent offspring average expectation, exact conditional variance, evidence-scaled conditional variance under the actual scaled kernel, and conditional Chebyshev bounds for square-integrable and bounded tests.",
-      "limits": "Fixed nonempty particle population and finite fixed schedule; finite nonnegative measurable potentials and probability mutation kernels. Requires supplied jointly measurable mutation realization with the stated kernel law, sound state/weight/draw/mutation enclosures refining the same exact tape at every attempted precision, and local eventual update certificates for termination. A zero-weight stage requires a zero certificate. A successful interval encloses the ideal estimator, not a proof of unbiasedness conditional on numerical success. No universal constructive mutation sampler, one-shot product over all raw tape indices, unconditional almost-sure numerical termination, adaptive scheduling, bootstrap-specific contracts, full multistage variance/convergence guarantees, rounded point law or native refinement is claimed. One-stage conditional results hold at a fixed parent population, with square-integrable tests or uniformly bounded measurable tests. They do not prove independence between successive particle populations or full multistage variance, adaptive scheduling, or unconditional convergence.",
+      "scope": "Fixed finite schedule continuous SMC with independent ancestor/mutation lanes: actual sequential product-pushforward population/evidence law, Feynman-Kac unbiasedness, deterministic exact tape replay, certified rational interval evidence refinement, certified extinction and executable complete-run same-tape precision search with conditional finite-budget resolution and local tightening evidence factors. Round 35 establishes the real-valued independent offspring average expectation, exact conditional variance, evidence-scaled conditional variance under the actual scaled kernel, and conditional Chebyshev bounds for square-integrable and bounded tests. Round 38 establishes the full fixed-horizon second-moment bound for the actual scaled Markov population kernels, real L2 integrability and variance at most (T+1)(M^T B)^2/N, a Chebyshev bound for bounded nonnegative tests, and convergence in probability of the evidence estimator under a fixed finite schedule with uniformly bounded potentials.",
+      "limits": "Fixed nonempty particle population and finite fixed schedule; finite nonnegative measurable potentials and probability mutation kernels. Requires supplied jointly measurable mutation realization with the stated kernel law, sound state/weight/draw/mutation enclosures refining the same exact tape at every attempted precision, and local eventual update certificates for termination. A zero-weight stage requires a zero certificate. A successful interval encloses the ideal estimator, not a proof of unbiasedness conditional on numerical success. Round 38 covers fixed-horizon ideal unnormalized estimator variance and concentration for bounded measurable nonnegative tests with finite common potential bound M, including extinction and potentials below one. It proves evidence convergence in probability as N tends to infinity for a fixed schedule. Normalized-ratio convergence, adaptive schedules, bootstrap-specific contracts, growing-horizon bounds, general unbounded test/potential convergence, CLTs, and unconditional numerical resolution remain open. No result on rounded point outputs or conditioning on successful numerical evaluation is claimed. Universal constructive mutation sampling, a one-shot product over all raw tape indices, and native refinement remain open.",
       "required_theorems": [
         "AxiomInfer.SMC.fk_step_nonneg",
         "AxiomInfer.SMC.fk_step_total",
@@ -2697,7 +2714,24 @@
         "AxiomInfer.SMC.population_conditional_chebyshev",
         "AxiomInfer.SMC.scaled_kernel_real_variance",
         "AxiomInfer.SMC.bounded_real_variance",
-        "AxiomInfer.SMC.population_bounded_chebyshev"
+        "AxiomInfer.SMC.population_bounded_chebyshev",
+        "AxiomInfer.SMC.empirical_test_le_bound",
+        "AxiomInfer.SMC.probability_lintegral_le_bound",
+        "AxiomInfer.SMC.empirical_test_toReal",
+        "AxiomInfer.SMC.empirical_second_moment_bound",
+        "AxiomInfer.SMC.scaled_kernel_second_moment_bound",
+        "AxiomInfer.SMC.fk_backward_le_bound",
+        "AxiomInfer.SMC.scaled_update_le_bound",
+        "AxiomInfer.SMC.scaled_kernel_evidence_second_moment",
+        "AxiomInfer.SMC.bound_evidence_second_moment",
+        "AxiomInfer.SMC.bind_scaled_second_moment_bound",
+        "AxiomInfer.SMC.continuous_run_second_moment_bound",
+        "AxiomInfer.SMC.initial_run_second_moment_bound",
+        "AxiomInfer.SMC.initial_population_probability",
+        "AxiomInfer.SMC.run_real_moments",
+        "AxiomInfer.SMC.continuous_run_chebyshev",
+        "AxiomInfer.SMC.continuous_evidence_chebyshev",
+        "AxiomInfer.SMC.continuous_evidence_convergence"
       ]
     },
     {

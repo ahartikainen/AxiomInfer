@@ -98,3 +98,8 @@ remaining limitations.
 Round 37 integrates the raw independent Gaussian source with the certified
 mean-field and full-rank ADVI parameter updates and same-tape precision
 search. See [docs/round37.md](docs/round37.md) for the scoped L3 contract.
+
+Round 38 strengthens the existing fixed-schedule continuous SMC L3 scope
+with multistage second-moment propagation, a nonasymptotic variance bound
+and evidence convergence in probability. See [docs/round38.md](docs/round38.md)
+for the exact hypotheses and remaining limitations.

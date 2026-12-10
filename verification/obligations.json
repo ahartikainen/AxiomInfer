@@ -1402,9 +1402,26 @@
         "AxiomInfer.SMC.population_conditional_chebyshev",
         "AxiomInfer.SMC.scaled_kernel_real_variance",
         "AxiomInfer.SMC.bounded_real_variance",
-        "AxiomInfer.SMC.population_bounded_chebyshev"
+        "AxiomInfer.SMC.population_bounded_chebyshev",
+        "AxiomInfer.SMC.empirical_test_le_bound",
+        "AxiomInfer.SMC.probability_lintegral_le_bound",
+        "AxiomInfer.SMC.empirical_test_toReal",
+        "AxiomInfer.SMC.empirical_second_moment_bound",
+        "AxiomInfer.SMC.scaled_kernel_second_moment_bound",
+        "AxiomInfer.SMC.fk_backward_le_bound",
+        "AxiomInfer.SMC.scaled_update_le_bound",
+        "AxiomInfer.SMC.scaled_kernel_evidence_second_moment",
+        "AxiomInfer.SMC.bound_evidence_second_moment",
+        "AxiomInfer.SMC.bind_scaled_second_moment_bound",
+        "AxiomInfer.SMC.continuous_run_second_moment_bound",
+        "AxiomInfer.SMC.initial_run_second_moment_bound",
+        "AxiomInfer.SMC.initial_population_probability",
+        "AxiomInfer.SMC.run_real_moments",
+        "AxiomInfer.SMC.continuous_run_chebyshev",
+        "AxiomInfer.SMC.continuous_evidence_chebyshev",
+        "AxiomInfer.SMC.continuous_evidence_convergence"
       ],
-      "remaining": "Fixed-schedule continuous SMC law, unbiasedness, exact tape evidence refinement and conditional whole-run precision resolution are checked. Unconditional numerical resolution, adaptive schedules, bootstrap-specific models, variance and convergence remain open. One-stage conditional results hold at a fixed parent population, with square-integrable tests or uniformly bounded measurable tests. They do not prove independence between successive particle populations or full multistage variance, adaptive scheduling, or unconditional convergence."
+      "remaining": "Fixed-schedule continuous SMC law, unbiasedness, exact tape evidence refinement and conditional whole-run precision resolution are checked. Round 38 covers fixed-horizon ideal unnormalized estimator variance and concentration for bounded measurable nonnegative tests with finite common potential bound M, including extinction and potentials below one. It proves evidence convergence in probability as N tends to infinity for a fixed schedule. Normalized-ratio convergence, adaptive schedules, bootstrap-specific contracts, growing-horizon bounds, general unbounded test/potential convergence, CLTs, and unconditional numerical resolution remain open. No result on rounded point outputs or conditioning on successful numerical evaluation is claimed."
     },
     {
       "id": "S03",
