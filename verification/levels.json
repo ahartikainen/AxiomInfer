@@ -3378,6 +3378,39 @@
         "AxiomInfer.RMHMC.coupled_hessian_vector_box_sound",
         "AxiomInfer.RMHMC.coupled_hessian_rate_box_sound"
       ]
+    },
+    {
+      "id": "rmhmc_coupled_dense_hamiltonian_boxes",
+      "level": "L3",
+      "scope": "Coupled rational polynomial dense SoftAbs Hamiltonian boxes: collision-safe divided differences; orthogonal rational candidate checked over the entire Hessian box; eigenvalue coverage, backward-error metric, inverse and logdet; actual metric coordinate derivatives, force formula, velocity and energy from the original symbolic model.",
+      "limits": "Positive alpha and successful determinant/logarithm certification required. Rational rotation list and finite budgets supplied; no general eigensolver convergence. Exact residual zero permits refined derivative coefficients; nonzero residual uses a conservative basis-independent bound. No dense implicit root Jacobian, local step, complete guarded trajectory, momentum refresh, unconditional resolution, normalization or native correspondence is established. The position and momentum derivative identification for the full model-specific Hamiltonian is not independently re-established in this increment; enclosure is of the stated algebraic formulas.",
+      "required_theorems": [
+        "AxiomInfer.RMHMC.scalar_divdiff_swap",
+        "AxiomInfer.RMHMC.scalar_divdiff_in_segment",
+        "AxiomInfer.RMHMC.softabs_hull_dd_sound",
+        "AxiomInfer.RMHMC.softabs_ordered_quotient_sound",
+        "AxiomInfer.RMHMC.softabs_dd_box_sound",
+        "AxiomInfer.RMHMC.refined_spectral_derivative_box_sound",
+        "AxiomInfer.RMHMC.spectral_entry_budget_nonneg",
+        "AxiomInfer.RMHMC.spectral_residual_budget_nonneg",
+        "AxiomInfer.RMHMC.spectral_entry_budget_le",
+        "AxiomInfer.RMHMC.spectral_residual_budget_check",
+        "AxiomInfer.RMHMC.whole_box_spectral_candidate_checked",
+        "AxiomInfer.RMHMC.zero_spectral_residual_exact",
+        "AxiomInfer.RMHMC.refined_point_mass_sound",
+        "AxiomInfer.RMHMC.refined_dense_metric_box_sound",
+        "AxiomInfer.RMHMC.orthogonal_column_large",
+        "AxiomInfer.RMHMC.spectral_residual_value_coverage",
+        "AxiomInfer.RMHMC.checked_candidate_value_coverage",
+        "AxiomInfer.RMHMC.coupled_coordinate_path_zero",
+        "AxiomInfer.RMHMC.coupled_coordinate_path_derivative",
+        "AxiomInfer.RMHMC.coupled_matrix_path_derivative",
+        "AxiomInfer.RMHMC.coupled_metric_path_witness",
+        "AxiomInfer.RMHMC.coupled_metric_path_derivative",
+        "AxiomInfer.RMHMC.coupled_metric_partial_witness",
+        "AxiomInfer.RMHMC.checked_coupled_metric_partial_box_sound",
+        "AxiomInfer.RMHMC.coupled_dense_phase_box_sound"
+      ]
     }
   ],
   "native_l4": []

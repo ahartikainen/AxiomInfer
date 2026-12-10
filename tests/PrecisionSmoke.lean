@@ -1147,3 +1147,84 @@ private def r44wide : Fin 2 → RatInterval := fun i => if i = 0 then ⟨1,3,by 
 #guard r44within ((coupledDerivativeBox r44coupled r44wide).hessian 0 1) 6
 #guard r44exact ((coupledDerivativeBox (.constant 7 : MultiPoly 0) (fun i => Fin.elim0 i)).potential) 7
 end Round44CoupledAndZero
+
+-- Round 45 dense SoftAbs checks.
+
+namespace Round45DD45Smoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics
+private def pt := RatInterval.point
+private def exactQ (b : RatInterval) (x : ℚ) : Bool := decide (b.lo = x ∧ b.hi = x)
+private def inside (b : RatInterval) (x : ℚ) : Bool := decide (b.lo ≤ x ∧ x ≤ b.hi)
+private def tight (b : RatInterval) (w : ℚ) : Bool := decide (b.width < w)
+#guard exactQ (softAbsDDBox 1 10 4 (pt 0) (pt 0)) 0
+#guard (softAbsOrderedQuotient 1 10 4 (pt 1) (pt 1)).isNone
+#guard (softAbsOrderedQuotient 1 10 4 (pt 1) (pt 2)).isSome
+#guard (softAbsOrderedQuotient 1 10 4 (pt 2) (pt 1)).isNone
+#guard tight (softAbsDDBox 1 10 4 (pt 1) (pt 2)) (1/100)
+#guard tight (softAbsDDBox 1 10 4 (pt 2) (pt 1)) (1/100)
+#guard inside (softAbsDDBox 1 10 4 (pt (-1)) (pt 1)) 0
+#guard tight (softAbsDDBox 1 10 4 (pt (-1)) (pt 1)) (1/100)
+private def small : RatInterval := ⟨-1/1024,1/1024,by norm_num⟩
+#guard inside (softAbsDDBox 1 10 4 small small) 0
+#guard tight (softAbsDDBox 1 10 4 small small) (1/10)
+#guard (let b := softAbsDDBox 1 0 0 (pt 1) (pt 2); decide (b.lo = -1 ∧ b.hi = 1))
+end Round45DD45Smoke
+
+namespace Round45Metric45Smoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics
+private def pt := RatInterval.point
+private def exactQ (b : RatInterval) (x : ℚ) : Bool := decide (b.lo = x ∧ b.hi = x)
+private def inside (b : RatInterval) (x : ℚ) : Bool := decide (b.lo ≤ x ∧ x ≤ b.hi)
+private def exactBasis : RatMat 2 := rationalRotation 0 1 (1/2)
+private def exactSpectrum : Fin 2 → ℚ := fun i => if i = 0 then 1 else 2
+private def exactHess := pointMatrix (rationalSpectralMatrix exactBasis exactSpectrum)
+private def exactC := wholeBoxSpectralCandidate exactHess [{i := 0,j := 1,t := 1/2}]
+#guard exactC.radius == 0
+#guard spectralResidualCheck exactHess exactC.basis exactC.values exactC.radius
+#guard (refinedDenseMetricBox 18 10 4 1 exactHess exactC).isSome
+#guard (wholeBoxSpectralCandidate exactHess []).radius > 0
+#guard (refinedDenseMetricBox 18 10 4 1 exactHess {exactC with basis := 0}).isNone
+#guard (refinedDenseMetricBox 18 10 4 0 exactHess exactC).isNone
+private def widened : BoxMat 2 := fun i j => inflate (exactHess i j) (1/1000)
+private def wideC := wholeBoxSpectralCandidate widened [{i := 0,j := 1,t := 1/2}]
+#guard wideC.radius > 0
+#guard spectralResidualCheck widened wideC.basis wideC.values wideC.radius
+#guard !(spectralResidualCheck widened wideC.basis wideC.values 0)
+private def repeatedHess : BoxMat 2 := pointMatrix (0 : RatMat 2)
+private def repeatedC := wholeBoxSpectralCandidate repeatedHess []
+#guard repeatedC.radius == 0
+#guard ((refinedDenseMetricBox 18 10 4 1 repeatedHess repeatedC).map
+    (fun m => exactQ (m 0 0) 1 && exactQ (m 0 1) 0 && exactQ (m 1 1) 1)) == some true
+private def emptyHess : BoxMat 0 := fun i => Fin.elim0 i
+private def emptyC := wholeBoxSpectralCandidate emptyHess []
+#guard emptyC.radius == 0
+#guard spectralResidualCheck emptyHess emptyC.basis emptyC.values emptyC.radius
+end Round45Metric45Smoke
+
+namespace Round45Model45Smoke
+open AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.HMC
+private def pt := RatInterval.point
+private def exactQ (b : RatInterval) (x : ℚ) : Bool := decide (b.lo = x ∧ b.hi = x)
+private def inside (b : RatInterval) (x : ℚ) : Bool := decide (b.lo ≤ x ∧ x ≤ b.hi)
+private def x : MultiPoly 2 := .var 0
+private def y : MultiPoly 2 := .var 1
+private def cubic := MultiPoly.mul (MultiPoly.mul x x) y
+private def qp : BoxVec 2 := fun _ => pt 0
+private def rp : BoxVec 2 := fun i => pt (if i = 0 then 1 else 2)
+private def cstep := coupledDensePhaseBox 18 10 4 4 1 cubic qp rp []
+#guard (cstep.map (fun b => b.candidate.radius)) == some 0
+#guard (cstep.map (fun b => exactQ (b.metric 0 0) 1 && exactQ (b.metric 0 1) 0 && exactQ (b.metric 1 1) 1)) == some true
+#guard (cstep.map (fun b => exactQ (b.metricPartial 0 0 1) 0 && exactQ (b.metricPartial 1 0 0) 0)) == some true
+#guard (cstep.map (fun b => exactQ (b.force 0) 0 && exactQ (b.force 1) 0)) == some true
+#guard (cstep.map (fun b => exactQ (b.velocity 0) 1 && exactQ (b.velocity 1) 2)) == some true
+#guard (cstep.map (fun b => exactQ b.energy (5/2))) == some true
+-- U = x*y + x^2 + y^2, Hessian [[2,1],[1,2]], irrational basis.
+private def cross := MultiPoly.add (.mul x y) (.add (.mul x x) (.mul y y))
+private def q1 : BoxVec 2 := fun i => pt (if i = 0 then 1 else 2)
+private def r0 : BoxVec 2 := fun _ => pt 0
+private def rotations : List (Rotation 2) := [{i := 0,j := 1,t := 414214/1000000}]
+private def coupled := coupledDensePhaseBox 20 10 16 4 1 cross q1 r0 rotations
+#guard (coupled.map (fun b => decide (0 < b.candidate.radius ∧ b.candidate.radius < 1/1000))) == some true
+#guard (coupled.map (fun b => inside (b.force 0) 4 && inside (b.force 1) 5 && exactQ (b.velocity 0) 0 && exactQ (b.velocity 1) 0)) == some true
+#guard (coupledDensePhaseBox 18 10 4 4 0 cross q1 r0 rotations).isNone
+end Round45Model45Smoke

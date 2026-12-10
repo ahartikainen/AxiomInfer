@@ -42,8 +42,10 @@ import AxiomInfer.MCMC.RMHMC.AutomaticRoot
 import AxiomInfer.MCMC.RMHMC.AutomaticTrajectory
 import AxiomInfer.MCMC.RMHMC.BranchConstruction
 import AxiomInfer.MCMC.RMHMC.BranchResolution
+import AxiomInfer.MCMC.RMHMC.CertifiedDenseMetric
 import AxiomInfer.MCMC.RMHMC.CertifiedLocalStep
 import AxiomInfer.MCMC.RMHMC.ConditionalMomentum
+import AxiomInfer.MCMC.RMHMC.CoupledDenseBox
 import AxiomInfer.MCMC.RMHMC.CoupledPolynomial
 import AxiomInfer.MCMC.RMHMC.DenseConditional
 import AxiomInfer.MCMC.RMHMC.DenseForce
@@ -51,6 +53,7 @@ import AxiomInfer.MCMC.RMHMC.DenseMomentum
 import AxiomInfer.MCMC.RMHMC.DenseSpectral
 import AxiomInfer.MCMC.RMHMC.DerivativeBlocks
 import AxiomInfer.MCMC.RMHMC.DiagonalMetric
+import AxiomInfer.MCMC.RMHMC.DividedDifferenceBox
 import AxiomInfer.MCMC.RMHMC.GeneralizedLeapfrog
 import AxiomInfer.MCMC.RMHMC.GuardExclusion
 import AxiomInfer.MCMC.RMHMC.GuardedNumerical

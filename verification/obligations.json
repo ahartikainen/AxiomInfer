@@ -556,7 +556,24 @@
         "AxiomInfer.RMHMC.unit_segment_hull",
         "AxiomInfer.RMHMC.exprel_segment_box_sound",
         "AxiomInfer.RMHMC.zero_metric_box_sound",
-        "AxiomInfer.RMHMC.robust_scalar_metric_box_sound"
+        "AxiomInfer.RMHMC.robust_scalar_metric_box_sound",
+        "AxiomInfer.RMHMC.scalar_divdiff_swap",
+        "AxiomInfer.RMHMC.scalar_divdiff_in_segment",
+        "AxiomInfer.RMHMC.softabs_hull_dd_sound",
+        "AxiomInfer.RMHMC.softabs_ordered_quotient_sound",
+        "AxiomInfer.RMHMC.softabs_dd_box_sound",
+        "AxiomInfer.RMHMC.refined_spectral_derivative_box_sound",
+        "AxiomInfer.RMHMC.spectral_entry_budget_nonneg",
+        "AxiomInfer.RMHMC.spectral_residual_budget_nonneg",
+        "AxiomInfer.RMHMC.spectral_entry_budget_le",
+        "AxiomInfer.RMHMC.spectral_residual_budget_check",
+        "AxiomInfer.RMHMC.whole_box_spectral_candidate_checked",
+        "AxiomInfer.RMHMC.zero_spectral_residual_exact",
+        "AxiomInfer.RMHMC.refined_point_mass_sound",
+        "AxiomInfer.RMHMC.refined_dense_metric_box_sound",
+        "AxiomInfer.RMHMC.orthogonal_column_large",
+        "AxiomInfer.RMHMC.spectral_residual_value_coverage",
+        "AxiomInfer.RMHMC.checked_candidate_value_coverage"
       ],
       "remaining": "General Frechet derivative including crossings, exact rational orthogonal witness checker and backward-error bound proved. Certified approximate eigensolver and sharp coefficient enclosures remain. Local RMHMC step remains separable; coupled rational-polynomial dense derivative enclosures are now verified, but a model-derived dense spectral/force and coupled local-step implementation is not yet integrated. General AD remains open. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero use a certified nonsingular fallback; it can remain unresolved if the exponential budget or positive denominator tests fail. Bounds can be conservative, and global precision resolution is not established. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope."
     },
@@ -1052,7 +1069,15 @@
         "AxiomInfer.RMHMC.unit_segment_hull",
         "AxiomInfer.RMHMC.exprel_segment_box_sound",
         "AxiomInfer.RMHMC.zero_metric_box_sound",
-        "AxiomInfer.RMHMC.robust_scalar_metric_box_sound"
+        "AxiomInfer.RMHMC.robust_scalar_metric_box_sound",
+        "AxiomInfer.RMHMC.coupled_coordinate_path_zero",
+        "AxiomInfer.RMHMC.coupled_coordinate_path_derivative",
+        "AxiomInfer.RMHMC.coupled_matrix_path_derivative",
+        "AxiomInfer.RMHMC.coupled_metric_path_witness",
+        "AxiomInfer.RMHMC.coupled_metric_path_derivative",
+        "AxiomInfer.RMHMC.coupled_metric_partial_witness",
+        "AxiomInfer.RMHMC.checked_coupled_metric_partial_box_sound",
+        "AxiomInfer.RMHMC.coupled_dense_phase_box_sound"
       ],
       "remaining": "Fixed measurable local branch policy and fixed finite trajectory length. Requires sound force, velocity, domain, and energy enclosure oracles, fixed root regions, and the mathematical local Hamiltonian derivative/uniqueness contracts. Precision search uses the same phase point and original uniform. Successful execution is an enclosure, not a proof of exact invariant rounded samples. Conditional progress requires eventual successful local implicit solves, strict interior reverse roots where used, and tightening energy and log-uniform enclosures; exclusion requires a certified forward/reverse exit or non-return witness. No universal finite precision bound or unconditional model-derived certificate existence is shown. Global branch coverage, construction of general model derivative/spectral enclosures, full almost-sure numerical termination without oracle hypotheses, mixing, rounded-point invariance, efficient factorization and native correspondence remain open. Local RMHMC step remains separable; coupled rational-polynomial dense derivative enclosures are now verified, but a model-derived dense spectral/force and coupled local-step implementation is not yet integrated. General AD remains open. Positive alpha and successful interval evaluations are required. Curvature boxes touching or crossing zero use a certified nonsingular fallback; it can remain unresolved if the exponential budget or positive denominator tests fail. Bounds can be conservative, and global precision resolution is not established. No universal precision or width bound, unconditional certificate existence, or normalization of arbitrary polynomial targets is claimed. No native implementation or correspondence is claimed. Candidate local root regions and numerical budgets are supplied. Successful root plans certify uniqueness within the selected domains and enclose a local exact step. No global root uniqueness, fixed reversible branch selection, complete guarded trajectory or momentum-refresh instantiation for this model is claimed. Those remain separate from this local-step scope."
     },

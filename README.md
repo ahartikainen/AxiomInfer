@@ -129,3 +129,7 @@ Round 44 adds sign-independent SoftAbs metric and slope bounds across
 zero curvature, integrated into the separable polynomial local solver,
 and scoped L3 dense symbolic derivative enclosures for coupled rational
 polynomial models. See [docs/round44.md](docs/round44.md).
+
+Round 45 adds scoped L3 dense SoftAbs Hamiltonian enclosures for coupled
+polynomial models, using certified whole-box spectral residuals and
+collision-safe divided differences. See [docs/round45.md](docs/round45.md).
