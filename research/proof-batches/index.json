@@ -1,7 +1,8 @@
 {
-  "schema_version": 1,
   "banks": [
     "research/proof-batches/round50-bank.json",
-    "research/proof-batches/l4-bank-01-index.json"
-  ]
+    "research/proof-batches/l4-bank-01-index.json",
+    "research/proof-batches/l4-bank-02-index.json"
+  ],
+  "schema_version": 1
 }

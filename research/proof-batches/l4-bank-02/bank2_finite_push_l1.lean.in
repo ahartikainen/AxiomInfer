@@ -1,0 +1,14 @@
+import AxiomInfer.Probability.FiniteKernel
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+open scoped BigOperators
+namespace AxiomInfer.Finite
+
+
+
+theorem bank2_finite_push_l1 {X : Type*} [Fintype X] (K : Kernel X) (v : X → ℝ) :
+  (∑ y, |∑ x, v x * K.mass x y|) ≤ ∑ x, |v x| := by
+  {{PROOF}}
+
+end AxiomInfer.Finite

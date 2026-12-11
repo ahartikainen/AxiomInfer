@@ -1,0 +1,15 @@
+import AxiomInfer.Execution.Tape
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+open scoped BigOperators
+namespace AxiomInfer.Execution
+
+def bank2SelectBackend (admissible : Backend → Bool) : List Backend → Option Backend
+  | [] => none
+  | b::bs => if admissible b then some b else bank2SelectBackend admissible bs
+
+theorem bank2_planner_only_admitted (admissible : Backend → Bool) (choices : List Backend) (out : Backend)
+    (h : bank2SelectBackend admissible choices = some out) : out ∈ choices ∧ admissible out = true := by
+  {{PROOF}}
+
+end AxiomInfer.Execution

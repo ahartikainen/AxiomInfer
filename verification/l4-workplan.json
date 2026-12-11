@@ -1,0 +1,611 @@
+{
+  "obligations": [
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "aad-bank2-beta-reflection-probability",
+        "aad-bank2-logit-complement",
+        "aad-bank2-sigmoid-complement",
+        "bank2-finite-push-mass"
+      ],
+      "baseline_status": "partial",
+      "id": "P01",
+      "next_work": "Integrate remaining continuous density, proposal support and failure-policy proofs; bind exact normalized proposal to the numerical/native kernel.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Continuous density/support normalization, general MH kernel with measurable proposals and reverse flux, invariant probability."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "bank2-finite-minorization-contract",
+        "bank2-finite-minorization-iterate",
+        "bank2-finite-push-l1",
+        "bank2-finite-push-mass"
+      ],
+      "baseline_status": "open",
+      "id": "P02",
+      "next_work": "Finite minorization chain is in Bank 02. Prove conditions on actual kernels, residual minorization construction, irreducibility/aperiodicity and general-state drift/mixing as appropriate.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Ergodicity, irreducibility, aperiodicity and quantitative mixing under explicit assumptions."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "bank2-hmc-zero-shears"
+      ],
+      "baseline_status": "proved_exact",
+      "id": "H01",
+      "next_work": "Retain exact theorem coverage; bind actual native shear, flip and trajectory ordering including zero steps and exceptional paths.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Shears preserve Lebesgue measure; exact Hamiltonian proposal measurable, reversible and volume preserving."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "bank2-decision-accept-margin",
+        "bank2-decision-reject-margin",
+        "bank2-hmc-kinetic-nonnegative",
+        "bank2-hmc-kinetic-zero-iff",
+        "bank2-hmc-logaccept-lipschitz"
+      ],
+      "baseline_status": "partial",
+      "id": "H02",
+      "next_work": "Complete native Gaussian source contract, state-independent exhaustion and momentum/acceptance transition; certify kinetic/mass enclosures.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Gaussian momentum refresh, phase-space MH acceptance and marginal position kernel invariance."
+    },
+    {
+      "aad_capability_candidates": [
+        "primal-gradient-hvp"
+      ],
+      "bank02_candidates": [
+        "aad-bank2-ode-error-step",
+        "aad-bank2-variance-shift-invariance",
+        "bank2-hmc-logaccept-lipschitz",
+        "bank2-hmc-zero-shears",
+        "bank2-mh-energy-error",
+        "bank2-numerical-energy-error",
+        "bank2-provider-gradient-directional-error"
+      ],
+      "baseline_status": "partial",
+      "id": "H03",
+      "next_work": "Compose AAD gradient, dot and rounding bounds with actual leapfrog recurrence and cache trace; prove bounded native call count.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Symplecticity, local/global integration error, gradient caching and cost count."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "aad-bank2-ode-error-step",
+        "aad-bank2-variance-shift-invariance",
+        "bank2-adaptation-dual-average-convex",
+        "bank2-adaptation-dual-average-step-positive",
+        "bank2-adaptation-variance-positive"
+      ],
+      "baseline_status": "open",
+      "id": "H04",
+      "next_work": "Implement frozen warmup reference with actual dual averaging, mass adaptation and valid restart semantics; positivity lemmas alone do not prove adaptation.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Dual averaging, mass adaptation and frozen warmup/sample boundary."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "bank2-nuts-bounded-stack-nodes",
+        "bank2-nuts-weight-zero-branch"
+      ],
+      "baseline_status": "partial",
+      "id": "N01",
+      "next_work": "Complete exact dynamic tree representation, stop/divergence tests, direction and depth/cap policy; extract native tree builder.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Specify exact dynamic multinomial tree construction, valid subtrees, direction law, U-turn/cross-subtree tests, divergence and budget."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "bank2-nuts-three-way-weight",
+        "bank2-nuts-weight-zero-branch"
+      ],
+      "baseline_status": "partial",
+      "id": "N02",
+      "next_work": "Prove actual selection law including all truncation and reroot cases and same-draw numerical decisions; use stable weight arithmetic.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Prove actual trajectory-selection invariance and candidate distribution, including stopping and truncation."
+    },
+    {
+      "aad_capability_candidates": [
+        "reductions-and-matrix"
+      ],
+      "bank02_candidates": [
+        "aad-bank2-cholesky-diagonal-positive",
+        "aad-bank2-inverse-residual",
+        "aad-bank2-triangular-pivot-error",
+        "bank2-rmhmc-metric-ridge-spd"
+      ],
+      "baseline_status": "partial",
+      "id": "R01",
+      "next_work": "Integrate dense SoftAbs calculus; cover repeated eigenvalues/crossings and stable zero, then prove actual chosen spectral solver contract.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "SoftAbs zero limit, evenness, derivatives, orthogonal eigendecomposition SPD and repeated-eigenvalue handling."
+    },
+    {
+      "aad_capability_candidates": [
+        "primal-gradient-hvp",
+        "reductions-and-matrix"
+      ],
+      "bank02_candidates": [
+        "aad-bank2-cholesky-diagonal-positive",
+        "aad-bank2-inverse-residual",
+        "aad-bank2-triangular-pivot-error",
+        "bank2-provider-hvp-directional-error",
+        "bank2-provider-hvp-transport",
+        "bank2-rmhmc-force-cast-error",
+        "bank2-rmhmc-metric-ridge-spd"
+      ],
+      "baseline_status": "partial",
+      "id": "R02",
+      "next_work": "Bind AAD Hessian/HVP and third derivatives to inference model and metric. Prove actual solve/logdet, dense momentum and force consistency.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Metric logdet/solve consistency, derivative of Hessian, Gaussian conditional momentum and energy."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "bank2-rmhmc-implicit-residual-error"
+      ],
+      "baseline_status": "partial",
+      "id": "R03",
+      "next_work": "Finish coupled model-derived local implicit branches, guarded reverse, volume preservation and actual capped position kernel. Review running Bank 01 outcomes before integration.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Implicit generalized leapfrog existence, branch uniqueness, reversibility, volume preservation and MH kernel."
+    },
+    {
+      "aad_capability_candidates": [
+        "reductions-and-matrix"
+      ],
+      "bank02_candidates": [
+        "aad-bank2-cholesky-diagonal-positive",
+        "aad-bank2-inverse-residual",
+        "aad-bank2-triangular-pivot-error",
+        "bank2-decision-accept-margin",
+        "bank2-decision-reject-margin",
+        "bank2-rmhmc-force-cast-error",
+        "bank2-rmhmc-implicit-residual-error"
+      ],
+      "baseline_status": "partial",
+      "id": "R04",
+      "next_work": "Prove residual and spectral numerical budgets, same-source escalation, true exclusion versus unresolved and source-to-position law.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Finite solver residual, stable SoftAbs, approximate transition validity and failure semantics."
+    },
+    {
+      "aad_capability_candidates": [
+        "primal-gradient-hvp"
+      ],
+      "bank02_candidates": [
+        "bank2-armijo-with-gradient-error",
+        "bank2-optimization-finite-progress-bound",
+        "bank2-provider-gradient-directional-error"
+      ],
+      "baseline_status": "partial",
+      "id": "O01",
+      "next_work": "Integrate certified line search and gradient descent with model smoothness, lower bound and finite progress; bind real objective/gradient.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Full gradient descent with bounded Armijo search, convergence under smoothness and lower bound."
+    },
+    {
+      "aad_capability_candidates": [
+        "primal-gradient-hvp"
+      ],
+      "bank02_candidates": [
+        "bank2-armijo-with-gradient-error",
+        "bank2-optimization-finite-progress-bound"
+      ],
+      "baseline_status": "partial",
+      "id": "O02",
+      "next_work": "Complete safeguarded L-BFGS memory and curvature handling, line search and convergence; prove actual native history updates.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "L-BFGS two-loop equivalence, SPD curvature, line search and convergence."
+    },
+    {
+      "aad_capability_candidates": [
+        "primal-gradient-hvp",
+        "reductions-and-matrix"
+      ],
+      "bank02_candidates": [
+        "bank2-optimization-finite-progress-bound",
+        "bank2-provider-hvp-directional-error",
+        "bank2-provider-hvp-transport",
+        "bank2-trust-region-negative-curvature-bound"
+      ],
+      "baseline_status": "partial",
+      "id": "O03",
+      "next_work": "Complete trust-region Newton-CG negative curvature, radius updates, HVP and accepted reduction proofs; bind native CG and stop.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Trust-region Newton-CG, negative curvature, sufficient decrease and convergence."
+    },
+    {
+      "aad_capability_candidates": [
+        "primal-gradient-hvp"
+      ],
+      "bank02_candidates": [
+        "aad-bank2-quadrature-weighted-error",
+        "aad-bank2-reduction-mean-error",
+        "bank2-vi-affine-scale-error",
+        "bank2-vi-affine-shift-equivariance",
+        "bank2-vi-logdiag-positive"
+      ],
+      "baseline_status": "partial",
+      "id": "V01",
+      "next_work": "Finish model-specific Gaussian reparameterization, entropy/Jacobian, ELBO and interchange of expectation/derivative under explicit hypotheses.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Measure-level Gaussian reparameterization, entropy/ELBO/KL, unbiased gradient conditions."
+    },
+    {
+      "aad_capability_candidates": [
+        "primal-gradient-hvp",
+        "reductions-and-matrix"
+      ],
+      "bank02_candidates": [
+        "aad-bank2-quadrature-weighted-error",
+        "aad-bank2-reduction-mean-error",
+        "bank2-vi-affine-scale-error",
+        "bank2-vi-gradient-update-error",
+        "bank2-vi-logdiag-positive"
+      ],
+      "baseline_status": "partial",
+      "id": "V02",
+      "next_work": "Complete raw-source full ADVI, numerical update and convergence under explicit stochastic assumptions; native gradient/noise/parameter trace.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Mean-field/full-rank ADVI, stochastic optimization assumptions, error diagnostics."
+    },
+    {
+      "aad_capability_candidates": [
+        "reductions-and-matrix"
+      ],
+      "bank02_candidates": [
+        "bank2-bounded-rank-exact-divisibility",
+        "bank2-smc-ess-square-lower",
+        "bank2-smc-positive-weight-nonextinct",
+        "bank2-smc-resampling-probability-error",
+        "bank2-smc-zero-weight-no-mass"
+      ],
+      "baseline_status": "partial",
+      "id": "S01",
+      "next_work": "Bind actual source words and ancestor ranks to normalized weights and mutation; handle zero total and invalid ranks explicitly.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Executable multinomial resampling and correct conditional offspring law, finite RNG mapping."
+    },
+    {
+      "aad_capability_candidates": [
+        "reductions-and-matrix"
+      ],
+      "bank02_candidates": [
+        "aad-bank2-logsumexp-two-shift",
+        "aad-bank2-softmax-two-shift",
+        "bank2-smc-ess-scale-invariant",
+        "bank2-smc-ess-square-lower",
+        "bank2-smc-positive-weight-nonextinct",
+        "bank2-smc-resampling-probability-error",
+        "bank2-smc-zero-weight-no-mass"
+      ],
+      "baseline_status": "partial",
+      "id": "S02",
+      "next_work": "Complete adaptive/pilot annealing and bootstrap evidence/convergence, weight/ESS arithmetic and same-ancestor/mutation resolution.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Annealed SMC and bootstrap filter Feynman-Kac law, evidence estimator and convergence."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "bank2-smc-particle-batch-failed-lane",
+        "bank2-smc-particle-batch-unique"
+      ],
+      "baseline_status": "partial",
+      "id": "S03",
+      "next_work": "Verify immutable population snapshots, barriers, ancestry and adaptive schedule law in the real parallel implementation.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Parallel resampling, synchronized snapshots, ancestry and adaptive schedule validity."
+    },
+    {
+      "aad_capability_candidates": [
+        "scalar-and-interval",
+        "primal-gradient-hvp",
+        "source-ir-and-wire"
+      ],
+      "bank02_candidates": [
+        "aad-bank-horner-append",
+        "aad-bank-solve-adjoint-identity",
+        "aad-bank2-exp-derivative-rescale",
+        "aad-bank2-fixed-select-branch-jvp",
+        "aad-bank2-gaussian-density-slope",
+        "aad-bank2-lambert-derivative-denom",
+        "aad-bank2-reciprocal-slope-error",
+        "aad-bank2-sigmoid-curvature-bound",
+        "bank2-adapter-payload-shape-success",
+        "bank2-adapter-wrong-input-shape",
+        "bank2-adapter-wrong-output-shape",
+        "bank2-provider-gradient-directional-error",
+        "bank2-provider-gradient-transport",
+        "bank2-provider-hvp-directional-error",
+        "bank2-provider-hvp-transport",
+        "bank2-validation-empty-model-gradient",
+        "bank2-validation-zero-vector-direction"
+      ],
+      "baseline_status": "open",
+      "id": "AD01",
+      "next_work": "Acquire exact AAD revision and audit selected operation-level source/IR contracts; prove actual graph and model mapping, values, derivative order, parameter/data shape and coordinatewise numerical budgets.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Bind actual AxiomAD revision and prove primal/gradient/HVP/Hessian/metric derivative oracle contracts."
+    },
+    {
+      "aad_capability_candidates": [
+        "tape-ownership-and-schedule",
+        "source-ir-and-wire"
+      ],
+      "bank02_candidates": [
+        "bank2-adapter-payload-shape-success",
+        "bank2-adapter-wrong-input-shape",
+        "bank2-adapter-wrong-output-shape",
+        "bank2-address-word-pair-injective",
+        "bank2-native-checked-index-injective",
+        "bank2-native-checked-index-roundtrip"
+      ],
+      "baseline_status": "partial",
+      "id": "AD02",
+      "next_work": "Bind actual AAD/native tape and FFI. Prove ownership, reset, immutable sharing and lifetime/frame conditions, full input identity and derivative/shape contracts.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Native tape lifetime, immutable graph sharing, mutable buffers, resets, cache and batched trace refinement."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "bank2-address-counter-overflow",
+        "bank2-address-word-pair-decode",
+        "bank2-address-word-pair-injective",
+        "bank2-bounded-rank-exact-divisibility",
+        "bank2-schedule-checkpoint-append"
+      ],
+      "baseline_status": "partial",
+      "id": "E01",
+      "next_work": "Design actual counter-based native PRNG, prove checked counter packing and replay, specify ideal-versus-pseudorandom semantics without asserting independence from injectivity.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Counter-based RNG address packing and variate law, bounded counters, checkpoint replay."
+    },
+    {
+      "aad_capability_candidates": [
+        "tape-ownership-and-schedule"
+      ],
+      "bank02_candidates": [
+        "bank2-native-checked-index-bound",
+        "bank2-native-checked-index-injective",
+        "bank2-native-checked-index-roundtrip",
+        "bank2-nuts-bounded-stack-nodes",
+        "bank2-planner-only-admitted",
+        "bank2-schedule-checkpoint-append",
+        "bank2-schedule-masked-zero-work",
+        "bank2-schedule-owner-injective",
+        "bank2-schedule-owner-surjective",
+        "bank2-smc-particle-batch-failed-lane",
+        "bank2-smc-particle-batch-unique"
+      ],
+      "baseline_status": "partial",
+      "id": "E02",
+      "next_work": "Implement serial native reference first; prove lane ownership, failure atomicity and serial/parallel scheduling refinement against actual extracted code.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "CPU serial/parallel native work ownership, no races, barriers, schedule and reduction refinement."
+    },
+    {
+      "aad_capability_candidates": [
+        "tape-ownership-and-schedule"
+      ],
+      "bank02_candidates": [
+        "bank2-native-checked-index-bound",
+        "bank2-native-checked-index-injective",
+        "bank2-planner-only-admitted",
+        "bank2-schedule-masked-zero-work",
+        "bank2-schedule-owner-injective",
+        "bank2-schedule-owner-surjective"
+      ],
+      "baseline_status": "partial",
+      "id": "E03",
+      "next_work": "Implement and verify GPU/hybrid transfer/aliasing/bounds/masking/failure and reduction policies independently. Keep unsupported until proven.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "GPU and hybrid memory/transfer/masking/reduction/exception refinement."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "bank2-planner-head-priority",
+        "bank2-planner-none-iff",
+        "bank2-planner-only-admitted"
+      ],
+      "baseline_status": "open",
+      "id": "E04",
+      "next_work": "Implement explicit fail-closed capability planner, validate certificates against selected model/backend, prove adaptive kernel choice cannot invalidate the target law.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Certified planner admissibility and any adaptive kernel-selection correctness."
+    },
+    {
+      "aad_capability_candidates": [
+        "scalar-and-interval",
+        "reductions-and-matrix"
+      ],
+      "bank02_candidates": [
+        "aad-bank-horner-append",
+        "aad-bank-solve-adjoint-identity",
+        "aad-bank2-bessel-series-ratio",
+        "aad-bank2-beta-reflection-probability",
+        "aad-bank2-cast-error-compose",
+        "aad-bank2-cholesky-diagonal-positive",
+        "aad-bank2-exp-derivative-rescale",
+        "aad-bank2-exp-shift-ratio",
+        "aad-bank2-fixed-select-branch-jvp",
+        "aad-bank2-gamma-series-ratio",
+        "aad-bank2-gamma-shift-tail-bound",
+        "aad-bank2-gaussian-density-slope",
+        "aad-bank2-geometric-step-invariant",
+        "aad-bank2-hypergeom-ratio-majorant",
+        "aad-bank2-inverse-complement-error",
+        "aad-bank2-inverse-residual",
+        "aad-bank2-lambert-derivative-denom",
+        "aad-bank2-local-lipschitz-compose",
+        "aad-bank2-log-ratio-reconstruct",
+        "aad-bank2-log-scale-reconstruct",
+        "aad-bank2-logdiffexp-domain",
+        "aad-bank2-logit-complement",
+        "aad-bank2-logsumexp-two-shift",
+        "aad-bank2-ode-error-step",
+        "aad-bank2-quadrature-weighted-error",
+        "aad-bank2-reciprocal-slope-error",
+        "aad-bank2-reduction-mean-error",
+        "aad-bank2-sigmoid-complement",
+        "aad-bank2-sigmoid-curvature-bound",
+        "aad-bank2-softmax-two-shift",
+        "aad-bank2-triangular-pivot-error",
+        "aad-bank2-variance-shift-invariance",
+        "aad-error-finite-sum",
+        "aad-error-mul",
+        "aad-error-round-compose",
+        "bank2-address-counter-overflow",
+        "bank2-checked-add64-overflow",
+        "bank2-checked-add64-sound",
+        "bank2-checked-mul64-overflow",
+        "bank2-checked-mul64-sound",
+        "bank2-numerical-energy-error",
+        "bank2-provider-gradient-directional-error",
+        "bank2-provider-hvp-directional-error",
+        "bank2-rmhmc-force-cast-error",
+        "bank2-smc-resampling-probability-error",
+        "bank2-vi-affine-scale-error"
+      ],
+      "baseline_status": "partial",
+      "id": "F01",
+      "next_work": "Reuse only audited AAD arithmetic and special-function/reduction/AD provider operations with matching numerical formats and domain; finish uncovered FloatSpec and inference operations.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "FloatSpec and AxiomAD operation-level binary32/64/128 error bounds, special values, elementary functions, reduction and mixed precision."
+    },
+    {
+      "aad_capability_candidates": [
+        "scalar-and-interval"
+      ],
+      "bank02_candidates": [
+        "bank2-armijo-with-gradient-error",
+        "bank2-decision-accept-margin",
+        "bank2-decision-reject-margin",
+        "bank2-hmc-kinetic-nonnegative",
+        "bank2-hmc-kinetic-zero-iff",
+        "bank2-hmc-logaccept-lipschitz",
+        "bank2-mh-energy-error",
+        "bank2-numerical-energy-error",
+        "bank2-smc-ess-scale-invariant",
+        "bank2-smc-resampling-probability-error",
+        "bank2-vi-gradient-update-error"
+      ],
+      "baseline_status": "partial",
+      "id": "F02",
+      "next_work": "Prove concrete algorithm tolerance/precision policies and same-random-source resolution for actual native arithmetic and failure branches.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Per-algorithm model-dependent precision certificates, same-draw escalation and valid failure policy."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "bank2-native-fallible-composition",
+        "bank2-native-fallible-failure"
+      ],
+      "baseline_status": "partial",
+      "id": "L201",
+      "next_work": "Integrate reviewed exploratory proofs into the normal Lean library and complete actual executable semantics and reference boundaries.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Executable Lean reference transitions and semantic refinement for each algorithm."
+    },
+    {
+      "aad_capability_candidates": [
+        "source-ir-and-wire"
+      ],
+      "bank02_candidates": [
+        "bank2-adapter-payload-shape-success",
+        "bank2-adapter-wrong-input-shape",
+        "bank2-adapter-wrong-output-shape",
+        "bank2-checked-add64-overflow",
+        "bank2-checked-add64-sound",
+        "bank2-checked-mul64-overflow",
+        "bank2-checked-mul64-sound",
+        "bank2-native-checked-index-bound",
+        "bank2-native-checked-index-injective",
+        "bank2-native-checked-index-roundtrip",
+        "bank2-native-fallible-composition",
+        "bank2-native-fallible-failure"
+      ],
+      "baseline_status": "open",
+      "id": "L401",
+      "next_work": "No Rust source exists in this checkout. Implement a small CPU-serial native core first, then checked extraction and all-input native-to-reference refinement; enumerate every actual function and used dependency.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Individual Rust implementations, source/IR binding, extraction and refinement; no native code in initial patch."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [
+        "bank2-validation-empty-model-gradient",
+        "bank2-validation-uniform-mean",
+        "bank2-validation-zero-vector-direction"
+      ],
+      "baseline_status": "open",
+      "id": "B01",
+      "next_work": "Freeze analytic and PosteriorDB fixtures and baseline versions; SBC, invariance, negative mutation and edge/zero-size tests. This is validation, not a proof replacement.",
+      "not_closed_by_candidate_success": true,
+      "status": "open-for-l4",
+      "target": "Freeze model fixtures, nuts-rs baseline, SBC/analytic reference tests and benchmark protocol."
+    },
+    {
+      "aad_capability_candidates": [],
+      "bank02_candidates": [],
+      "baseline_status": "open",
+      "id": "B02",
+      "next_work": "Blocked until native implementations, source/IR, numerical correctness and accuracy gates pass. Run reproducible same-model/same-seed benchmarks and compare supported backends against frozen reference/baseline. No synthetic theorem can discharge performance measurement.",
+      "not_closed_by_candidate_success": true,
+      "status": "blocked-on-native-and-measurement",
+      "target": "Compare native algorithms and backends on benchmark suite after proof/accuracy gates."
+    }
+  ],
+  "policy": "All obligation rows are planned, not certificates. Counts of scope gates and obligations are not counts of independent missing theorems. Existing L3 and L0 scopes are unchanged.",
+  "schema_version": 1,
+  "stages": [
+    "Review and integrate successful reference/numerical candidates, close actual family-wide L0 gaps",
+    "Select audited AAD provider revision and narrow covered serial CPU interface; prove model and numerical adapter",
+    "Implement CPU-serial native kernels, actual source/IR and all-input refinement",
+    "Discharge actual RNG/memory/build dependency closure, then each additional parallel/GPU/hybrid backend separately",
+    "Run source-bound correctness and benchmark/SBC validation; only then promote scopes"
+  ]
+}

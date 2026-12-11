@@ -1,0 +1,19 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+open scoped BigOperators
+namespace AxiomInfer.RMHMC
+
+
+
+theorem bank2_rmhmc_metric_ridge_spd {d : Nat} (x : Fin d → ℝ) (ridge : ℝ) (quad : ℝ) (hq : 0 ≤ quad) (hr : 0 < ridge)
+    (hne : ∃ i, x i ≠ 0) : 0 < quad+ridge*(∑ i, (x i)^2) := by
+  {{PROOF}}
+
+end AxiomInfer.RMHMC

@@ -1,0 +1,19 @@
+import AxiomInfer.Probability.FiniteKernel
+import InferBatch.Bank2FiniteMinorizationContract
+import InferBatch.Bank2FinitePushMass
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+open scoped BigOperators
+namespace AxiomInfer.Finite
+
+noncomputable def bank2PushIter {X : Type*} [Fintype X] (K : Kernel X) (v : X → ℝ) : Nat → X → ℝ
+  | 0 => v
+  | n+1 => fun y => ∑ x, bank2PushIter K v n x * K.mass x y
+
+theorem bank2_finite_minorization_iterate {X : Type*} [Fintype X] (K R : Kernel X) (a : ℝ) (nu v : X → ℝ)
+    (ha1 : a ≤ 1) (hz : ∑ x, v x = 0)
+    (hm : ∀ x y, K.mass x y = a*nu y+(1-a)*R.mass x y) (n : Nat) :
+    (∑ y, |bank2PushIter K v n y|) ≤ (1-a)^n*(∑ x, |v x|) := by
+  {{PROOF}}
+
+end AxiomInfer.Finite

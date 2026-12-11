@@ -1,0 +1,19 @@
+import AxiomInfer.MCMC.HMC.Specification
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+open scoped BigOperators
+namespace AxiomInfer.HMC
+
+
+
+theorem bank2_hmc_logaccept_lipschitz (o n o' n' : ℝ) : |logAcceptance o n-logAcceptance o' n'| ≤ |(o-n)-(o'-n')| := by
+  {{PROOF}}
+
+end AxiomInfer.HMC

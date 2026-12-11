@@ -1,0 +1,11 @@
+import Mathlib.Data.Nat.Basic
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+namespace AxiomInfer
+
+
+
+theorem bank2_native_checked_index_roundtrip (cols i j : Nat) (hj : j < cols) : (i*cols+j)/cols = i ∧ (i*cols+j)%cols = j := by
+  {{PROOF}}
+
+end AxiomInfer

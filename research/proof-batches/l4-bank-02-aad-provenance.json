@@ -1,0 +1,1097 @@
+{
+  "policy": "Exact source replay; no proof ledger entry imported from AAD. Recheck all in AxiomInfer.",
+  "records": [
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "error-finite-sum",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 2,
+      "archive_member": "artifacts/0002-16460369268.zip",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.error_finite_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-error-finite-sum",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/error-finite-sum/001-designed/Wave1ErrorFiniteSum.lean",
+      "source_sha256": "8ef52854153302de344de49ffc2f8474df7748084a882ae2a4273f0b63d69248",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.error_finite_sum": "b54dc14bebdb8cb128425ec6eda58dc1d915702253bfa440788fe73634ac1949"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_finite_sum"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "retry1",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "error-mul",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 2,
+      "archive_member": "artifacts/0002-16460369268.zip",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.error_mul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-error-mul",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/error-mul/001-retry1/Wave1ErrorMul.lean",
+      "source_sha256": "3075e97ebdae1e600c99fecfe006eb846cf9e17d09729d0da1ec8dd905ebc749",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.error_mul": "d00be9fce5d35253eab938ef703363defe85e65b22a226f26fded641f2e68d6f"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_mul"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "error-round-compose",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 2,
+      "archive_member": "artifacts/0002-16460369268.zip",
+      "axioms": {
+        "AxiomADBatch.L4Wave1.error_round_compose": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-error-round-compose",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/error-round-compose/001-designed/Wave1ErrorRoundCompose.lean",
+      "source_sha256": "a5b7405f9513d82d6c053306d9770f22d94352d12ad7fb24b0c5f44f7ea98811",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Wave1.error_round_compose": "07a61a7bc482de01f3722c281493ed98390ab5988df4ddd146f4bab7a36671eb"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_round_compose"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank-horner-append",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 3,
+      "archive_member": "artifacts/0003-16462052814.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank1.horner_append": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank-horner-append",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank-horner-append/001-designed/BankHornerAppend.lean",
+      "source_sha256": "8792007884cf00b63e3eae594488df91ba6ac9a3a1c44b16d87e29d727d1af48",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.horner_append": "6401603f2a36f255c793620c64595689e052fe17bc8b3efed7611f1765b1a9fe"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank1.horner_append"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "alternative",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-fixed-select-branch-jvp",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 3,
+      "archive_member": "artifacts/0003-16462052814.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.fixed_select_branch_jvp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-fixed-select-branch-jvp",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-fixed-select-branch-jvp/002-alternative/Bank2FixedSelectBranchJvp.lean",
+      "source_sha256": "1379648a78f0881f29b71e4cbf7e38f4b97cc23153c52369e4fd386df5904e51",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.fixed_select_branch_jvp": "222f17d9f6569508df92429b483c968bf4f9853dd3ccd1e8a382e7b0797ae3d5"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.fixed_select_branch_jvp"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-softmax-two-shift",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 4,
+      "archive_member": "artifacts/0004-16462578830.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.softmax_two_shift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-softmax-two-shift",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-softmax-two-shift/001-designed/Bank2SoftmaxTwoShift.lean",
+      "source_sha256": "fd0626dee0f48946c25e7ca644b33d1b688c5d78d85f1d02449d3f8269393a69",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.softmax_two_shift": "794b9e57c4044b8ba4aaff9a9bb15c0e5797dbb590c68779442588ac0889dbe5"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.softmax_two_shift"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-local-lipschitz-compose",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 5,
+      "archive_member": "artifacts/0005-16462660871.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.local_lipschitz_compose": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-local-lipschitz-compose",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-local-lipschitz-compose/001-designed/Bank2LocalLipschitzCompose.lean",
+      "source_sha256": "d88875556702dabb28ff7ce4f2d3c0633b7655a1211dea7bbfd9c41742e69930",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.local_lipschitz_compose": "732b3b804ec911ec84676794c3713b1f21b4b25d7dce924ab34a96e7efcf08a7"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.local_lipschitz_compose"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank-solve-adjoint-identity",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 6,
+      "archive_member": "artifacts/0006-16462770441.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank1.solve_adjoint_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank-solve-adjoint-identity",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank-solve-adjoint-identity/001-designed/BankSolveAdjointIdentity.lean",
+      "source_sha256": "a240a4f1444eaac28efad33d78770e384de421af61ef77dac4a148f1b87cb017",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank1.solve_adjoint_identity": "2ba4e3fab2733b05275b651cf51920f34000e3ea549d3f6101c74d563f9feefb"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank1.solve_adjoint_identity"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-beta-reflection-probability",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 6,
+      "archive_member": "artifacts/0006-16462770441.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.beta_reflection_probability": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-beta-reflection-probability",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-beta-reflection-probability/001-designed/Bank2BetaReflectionProbability.lean",
+      "source_sha256": "21f5bfdb2f3b51b474253d7fc27b8a19dbd44a2abc14f3cd9f687b1970d196e4",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.beta_reflection_probability": "0f4f3d129612d296477cde8dbaa5d8aff01f49e18c6fb6f04993566675398636"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.beta_reflection_probability"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-gamma-series-ratio",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 6,
+      "archive_member": "artifacts/0006-16462770441.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.gamma_series_ratio": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-gamma-series-ratio",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-gamma-series-ratio/001-designed/Bank2GammaSeriesRatio.lean",
+      "source_sha256": "4b6113489d09fff857622d1949d9172fbedf2ebb3325c5fb319b642a000d9f84",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.gamma_series_ratio": "3871a0b20b19714af99d939f5e093f8b1d1f9667b931881bccc88a112c921cb6"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gamma_series_ratio"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-log-ratio-reconstruct",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 6,
+      "archive_member": "artifacts/0006-16462770441.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.log_ratio_reconstruct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-log-ratio-reconstruct",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-log-ratio-reconstruct/001-designed/Bank2LogRatioReconstruct.lean",
+      "source_sha256": "0c4a2fb41041f88e95c27d2c9d40161c796509fd90e9a6bafb4929d54fd9ab9d",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.log_ratio_reconstruct": "1ef372645e134573156e4db0c4f69feb7f068fa4a2e6a25cf50090d7ba422228"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.log_ratio_reconstruct"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-quadrature-weighted-error",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 6,
+      "archive_member": "artifacts/0006-16462770441.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.quadrature_weighted_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-quadrature-weighted-error",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-quadrature-weighted-error/001-designed/Bank2QuadratureWeightedError.lean",
+      "source_sha256": "cb009ee150e1cb5f0d041f5b1c7a38bb2ff01bd786b59cc1ee5a79ad7a36d26c",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.quadrature_weighted_error": "3012d15c06ac3cf5b348ec02fd94f03c45855fb6eec1e265043531b2e43ab348"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.quadrature_weighted_error"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-triangular-pivot-error",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 6,
+      "archive_member": "artifacts/0006-16462770441.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.triangular_pivot_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-triangular-pivot-error",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-triangular-pivot-error/001-designed/Bank2TriangularPivotError.lean",
+      "source_sha256": "dad5847bd08b9fcd870b6fd633d294ff73e08b56d13ad46d5118f08171d94244",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.triangular_pivot_error": "24c72988c9e7d89c2021953038441bfe1494b1915f46c5d0c5a482d8905853c9"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.triangular_pivot_error"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-cast-error-compose",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 7,
+      "archive_member": "artifacts/0007-16460949792.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.cast_error_compose": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-cast-error-compose",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-cast-error-compose/001-designed/Bank2CastErrorCompose.lean",
+      "source_sha256": "85307612f8c4d5707fb3ab5d5b21df67b6fe1803a1977cc55d9b2ec575e43962",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.cast_error_compose": "bf1da0518063aa5a8673af6349c1ff6c967658c9790d3afd219ba39f423f9ecb"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.cast_error_compose"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-gamma-shift-tail-bound",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 7,
+      "archive_member": "artifacts/0007-16460949792.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.gamma_shift_tail_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-gamma-shift-tail-bound",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-gamma-shift-tail-bound/001-designed/Bank2GammaShiftTailBound.lean",
+      "source_sha256": "d4bce7c23c3e172d7fdcd45816e07dd3c64e7bb6d9d1c783405f2ff11bf096b9",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.gamma_shift_tail_bound": "9d21a4df047f17c4c7e47e361b42ae2e146b772fee67c2ac65c97a112c18b094"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gamma_shift_tail_bound"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-log-scale-reconstruct",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 7,
+      "archive_member": "artifacts/0007-16460949792.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.log_scale_reconstruct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-log-scale-reconstruct",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-log-scale-reconstruct/001-designed/Bank2LogScaleReconstruct.lean",
+      "source_sha256": "9acdc36fb0e72e57584f8b73b5fec6037bdfd99162b95a6f2a02f6c77b7b7a24",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.log_scale_reconstruct": "d3815932ff295c67b4692fc334078fb5f224c9b1942e1def3bcdb629e728b5f3"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.log_scale_reconstruct"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-variance-shift-invariance",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 7,
+      "archive_member": "artifacts/0007-16460949792.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.variance_shift_invariance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-variance-shift-invariance",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-variance-shift-invariance/001-designed/Bank2VarianceShiftInvariance.lean",
+      "source_sha256": "6b142a8bd5369562123139405ad3ba08ea868c059d60422d306b82a4ec80c820",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.variance_shift_invariance": "5c8f43e810c3f5d74859976dc87a5e4c3ea2235f4629948f8e94e63792ac512a"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.variance_shift_invariance"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-logdiffexp-domain",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 8,
+      "archive_member": "artifacts/0008-16463620660.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.logdiffexp_domain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-logdiffexp-domain",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-logdiffexp-domain/001-designed/Bank2LogdiffexpDomain.lean",
+      "source_sha256": "db8465b1c5440f88dfc32f0d6a52007f44170b175e2ffbaf0bdf2ef0420f7055",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.logdiffexp_domain": "6818eb7d2bf65ed7dfb25280ff216e345f0545b31474ddcc06eb798a4d0f705a"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.logdiffexp_domain"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-reciprocal-slope-error",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 8,
+      "archive_member": "artifacts/0008-16463620660.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.reciprocal_slope_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-reciprocal-slope-error",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-reciprocal-slope-error/001-designed/Bank2ReciprocalSlopeError.lean",
+      "source_sha256": "4820ebb753a75e8a30bcf4bfe4e4b15be1eadde1d683cb308b4a115f9a42e31c",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.reciprocal_slope_error": "d403c460c62d3a1c9ed1c65c947ccf60f1190b640e2f272a6b3ecd53106a53e0"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.reciprocal_slope_error"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-cholesky-diagonal-positive",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 9,
+      "archive_member": "artifacts/0009-16463626108.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.cholesky_diagonal_positive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-cholesky-diagonal-positive",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-cholesky-diagonal-positive/001-designed/Bank2CholeskyDiagonalPositive.lean",
+      "source_sha256": "08472e0d80ee69af9f3627e2eb754afb48dc2b22acbfd1bdca2a078028fa573f",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.cholesky_diagonal_positive": "998fd45ca861f2bbcd444407a0db6ae1c149f9823534771083dadd54eb3736ef"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.cholesky_diagonal_positive"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-gaussian-density-slope",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 9,
+      "archive_member": "artifacts/0009-16463626108.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.gaussian_density_slope": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-gaussian-density-slope",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-gaussian-density-slope/001-designed/Bank2GaussianDensitySlope.lean",
+      "source_sha256": "cc69b8398403cf8d5a74324af4d49225be93ae69ce5865c997aaa4cc06f72b42",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.gaussian_density_slope": "d09d099b822c5badb915c888b8ab526e16252eed24a452b5202ea543a837c8de"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gaussian_density_slope"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-logit-complement",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 9,
+      "archive_member": "artifacts/0009-16463626108.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.logit_complement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-logit-complement",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-logit-complement/001-designed/Bank2LogitComplement.lean",
+      "source_sha256": "ea6ca1a3815f05931c9e20166c53ba90a0eaaad55a70133a2d7ef0a6edb47417",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.logit_complement": "b9b1182c5658f94450a48fc368ec995ced8399f8c826fbddba92785304d12de3"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.logit_complement"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-reduction-mean-error",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 9,
+      "archive_member": "artifacts/0009-16463626108.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.reduction_mean_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-reduction-mean-error",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-reduction-mean-error/001-designed/Bank2ReductionMeanError.lean",
+      "source_sha256": "7867d3885e105c17ac58d6589405627a5d8951e2f05857791b00ce4f182714f8",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.reduction_mean_error": "b7d44ea44da00152922f067d73feafa1784fb79be80231217d2cd1b1cec829d9"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.reduction_mean_error"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-geometric-step-invariant",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 10,
+      "archive_member": "artifacts/0010-16461973360.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.geometric_step_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-geometric-step-invariant",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-geometric-step-invariant/001-designed/Bank2GeometricStepInvariant.lean",
+      "source_sha256": "5c6a4dd44b88f82057d3af9c68b3eb96168377d9161f1a22721e204c969ffc55",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.geometric_step_invariant": "a69f4df438b618eb665ca9aaaf657579287599a3d295e7c5b8852dac93ec88bd"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.geometric_step_invariant"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-logsumexp-two-shift",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 10,
+      "archive_member": "artifacts/0010-16461973360.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.logsumexp_two_shift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-logsumexp-two-shift",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-logsumexp-two-shift/001-designed/Bank2LogsumexpTwoShift.lean",
+      "source_sha256": "88f5f572f29b2df308dafc146b15ce501289ffcdda65b5ccf589c4c737fa0bcc",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.logsumexp_two_shift": "d6d2e2a476d6ba835286d5e56de0c6f8cea6e4a259de96d2066dedbf30c0090b"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.logsumexp_two_shift"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-exp-derivative-rescale",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 12,
+      "archive_member": "artifacts/0012-16461259886.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.exp_derivative_rescale": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-exp-derivative-rescale",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-exp-derivative-rescale/001-designed/Bank2ExpDerivativeRescale.lean",
+      "source_sha256": "4b4df3b97824e50cd831239be134939c1fd1903e6b7c76819152c9c5180391df",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.exp_derivative_rescale": "fc0462c98ada3c0ed6abce84ce29d5268015e968946bdcfc67af55e092d2e92d"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.exp_derivative_rescale"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-hypergeom-ratio-majorant",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 12,
+      "archive_member": "artifacts/0012-16461259886.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.hypergeom_ratio_majorant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-hypergeom-ratio-majorant",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-hypergeom-ratio-majorant/001-designed/Bank2HypergeomRatioMajorant.lean",
+      "source_sha256": "09ec12a59bac9e28e4e4a47d8fe80c710b066a958e0660c4f418a47970b1a345",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.hypergeom_ratio_majorant": "0cb8484f5a602490c5bb1609944fbf68bba5c0fb6d1acf340c9eda6e5ab1d74e"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.hypergeom_ratio_majorant"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-sigmoid-complement",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 12,
+      "archive_member": "artifacts/0012-16461259886.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.sigmoid_complement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-sigmoid-complement",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-sigmoid-complement/001-designed/Bank2SigmoidComplement.lean",
+      "source_sha256": "ed1edebdb8d6f20682b5e55756e171d5ecac8aa7e528ce83856aa52d707981b3",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.sigmoid_complement": "d699d246eb6af8f78e41a4855d4476f4e7c3694dc7c2abb279ad1cd9f60b4987"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.sigmoid_complement"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-exp-shift-ratio",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 13,
+      "archive_member": "artifacts/0013-16461319853.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.exp_shift_ratio": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-exp-shift-ratio",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-exp-shift-ratio/001-designed/Bank2ExpShiftRatio.lean",
+      "source_sha256": "5ed401333889aaf3bf0acaabce66adc39750757c4083455359cdfdd4ecb2e810",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.exp_shift_ratio": "9c26af86990e68f74339a01cc903f3bf9cbc42e0fbd873753968a7c8753c3ca0"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.exp_shift_ratio"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-inverse-complement-error",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 13,
+      "archive_member": "artifacts/0013-16461319853.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.inverse_complement_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-inverse-complement-error",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-inverse-complement-error/001-designed/Bank2InverseComplementError.lean",
+      "source_sha256": "6d928fd39e178466455537f059b8d1995431ba12b84fa354604bbcb4040b6876",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.inverse_complement_error": "f8655073eaccd061f83b70f69d0e8fd21ee2bcc9abdd312bcab897202628da97"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.inverse_complement_error"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-sigmoid-curvature-bound",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 13,
+      "archive_member": "artifacts/0013-16461319853.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.sigmoid_curvature_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-sigmoid-curvature-bound",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-sigmoid-curvature-bound/001-designed/Bank2SigmoidCurvatureBound.lean",
+      "source_sha256": "75719b541fc286fc5cb0d7f79cae9e7807c8392108114a24045acb167b9bebc0",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.sigmoid_curvature_bound": "f25f1052eb0f66406dab9515b7373854418a7c403fca4fd6316793c4fbaab27a"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.sigmoid_curvature_bound"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-bessel-series-ratio",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 14,
+      "archive_member": "artifacts/0014-16463180521.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.bessel_series_ratio": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-bessel-series-ratio",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-bessel-series-ratio/001-designed/Bank2BesselSeriesRatio.lean",
+      "source_sha256": "e9cbe020b7721056da5758f8983f317a4fdab5f759a8fb74f7061b95a09d7485",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.bessel_series_ratio": "4c44139ff241305ed306f6989844dd2afad2bf3652d0967489fc42b126b21de8"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.bessel_series_ratio"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-inverse-residual",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 14,
+      "archive_member": "artifacts/0014-16463180521.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.inverse_residual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-inverse-residual",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-inverse-residual/001-designed/Bank2InverseResidual.lean",
+      "source_sha256": "ecd09827d8da60ae4f110da381eea8fb98c6baf7d6da6397cc48f2ffd59f7b5c",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.inverse_residual": "ebe141dd78aeba23ce2e97cc17f7c178f39a78ea195518bde190dbf5cca7a0c6"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.inverse_residual"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-lambert-derivative-denom",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 15,
+      "archive_member": "artifacts/0015-16463555520.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.lambert_derivative_denom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-lambert-derivative-denom",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-lambert-derivative-denom/001-designed/Bank2LambertDerivativeDenom.lean",
+      "source_sha256": "0c80b898ac86ba6688cbe987601b6751bbe62e4e94208ff221d4148836be00f4",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.lambert_derivative_denom": "67d9d83b2caf52abeacd362bea75716e0d9adc36faa35806ca61d808b8c342e2"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.lambert_derivative_denom"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    },
+    {
+      "aad_candidate_id": "designed",
+      "aad_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+      "aad_problem_id": "bank2-ode-error-step",
+      "aad_run_attempt": 1,
+      "aad_run_id": 48660831170,
+      "aad_shard": 15,
+      "archive_member": "artifacts/0015-16463555520.zip",
+      "axioms": {
+        "AxiomADBatch.L4Bank2.ode_error_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "problem_id": "aad-bank2-ode-error-step",
+      "reuse_scope": "exact Lean source, requires AxiomInfer recheck; no inherited native proof status",
+      "source_member": "results/problems/bank2-ode-error-step/001-designed/Bank2OdeErrorStep.lean",
+      "source_sha256": "6f5c68348ee8699261a43ad40e4857bead6bdf00084ce2eecb57bdb76db65517",
+      "theorem_type_sha256": {
+        "AxiomADBatch.L4Bank2.ode_error_step": "786c7b78e956d70e098d0bfb139decb80ba916e43c3ce088461c283ce89c925d"
+      },
+      "theorems": [
+        "AxiomADBatch.L4Bank2.ode_error_step"
+      ],
+      "toolchain": {
+        "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "source_archive": "axiomad-proof-batch-define-whole-library-l4-coverage-gates-and-expand-proof-bank--371fc331b254--48660831170-1-combined.zip",
+  "source_archive_sha256": "5820c83415fbef098b8d8e2b709b7a6948626deb362dabdb91bcd9a7fea2b1a3",
+  "source_commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+  "source_repository": "ahartikainen/AxiomAD",
+  "source_run": 48660831170,
+  "verified_portable_source_count": 35
+}

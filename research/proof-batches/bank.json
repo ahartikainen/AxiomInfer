@@ -2903,6 +2903,2242 @@
         "AxiomInfer.Execution.bank_warmup_frozen_sampling_independence"
       ],
       "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "rw [← Finset.sum_sub_distrib]\nexact (Finset.abs_sum_le_sum_abs ..).trans (Finset.sum_le_sum (fun i _ => h i))"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-error-finite-sum",
+      "module": "InferBatch.AadErrorFiniteSum",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma error-finite-sum; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-error-finite-sum.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_finite_sum"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "rw [show a*b-x*y = a*(b-y)+(a-x)*y by ring]\ncalc\n  _ ≤ |a*(b-y)|+|(a-x)*y| := abs_add_le ..\n  _ ≤ _ := by\n    rw [abs_mul, abs_mul]\n    have h : |a-x| * |y| ≤ ea * |y| := mul_le_mul_of_nonneg_right ha (abs_nonneg _)\n    exact add_le_add (mul_le_mul_of_nonneg_left hb (abs_nonneg _)) (by simpa only [mul_comm ea |y|] using h)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-error-mul",
+      "module": "InferBatch.AadErrorMul",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma error-mul; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-error-mul.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_mul"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "rw [show rounded-truth = (rounded-estimate)+(estimate-truth) by ring]\nexact (abs_add_le ..).trans (add_le_add hr ht)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-error-round-compose",
+      "module": "InferBatch.AadErrorRoundCompose",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma error-round-compose; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-error-round-compose.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Wave1.error_round_compose"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "simp [hornerEval,List.foldl_append]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "aad-bank-horner-append",
+      "module": "InferBatch.AadBankHornerAppend",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank-horner-append; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank-horner-append.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank1.horner_append"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "cases choose\n· simpa using hg\n· simpa using hf"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "aad-bank2-fixed-select-branch-jvp",
+      "module": "InferBatch.AadBank2FixedSelectBranchJvp",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-fixed-select-branch-jvp; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-fixed-select-branch-jvp.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.fixed_select_branch_jvp"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "rw [Real.exp_sub,Real.exp_sub]\nfield_simp [ne_of_gt (Real.exp_pos m),ne_of_gt (by positivity : 0 < Real.exp x+Real.exp y)]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "smc",
+      "id": "aad-bank2-softmax-two-shift",
+      "module": "InferBatch.AadBank2SoftmaxTwoShift",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-softmax-two-shift; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-softmax-two-shift.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.softmax_two_shift"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "have h1 : |v-r| ≤ eRound := by simpa [abs_sub_comm] using hround\nhave h2 : |r-y| ≤ eProvider+L*eIn := calc\n  _ = |(r-exactValue)+(exactValue-y)| := by congr 1 <;> ring\n  _ ≤ |r-exactValue|+|exactValue-y| := abs_add_le _ _\n  _ ≤ _ := add_le_add hp (hf.trans (mul_le_mul_of_nonneg_left hi hL))\ncalc\n  _ = |(v-r)+(r-y)| := by congr 1 <;> ring\n  _ ≤ |v-r|+|r-y| := abs_add_le _ _\n  _ ≤ _ := by linarith"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-local-lipschitz-compose",
+      "module": "InferBatch.AadBank2LocalLipschitzCompose",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-local-lipschitz-compose; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-local-lipschitz-compose.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.local_lipschitz_compose"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "calc\n _ = ∑ j, (∑ i, a i j*lam i)*dx j := by simp [ht]\n _ = ∑ i, lam i*(∑ j, a i j*dx j) := by\n   simp only [Finset.sum_mul,Finset.mul_sum]\n   rw [Finset.sum_comm]\n   apply Finset.sum_congr rfl; intro i hi\n   apply Finset.sum_congr rfl; intro j hj; ring\n _ = _ := by simp [h]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "aad-bank-solve-adjoint-identity",
+      "module": "InferBatch.AadBankSolveAdjointIdentity",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank-solve-adjoint-identity; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank-solve-adjoint-identity.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank1.solve_adjoint_identity"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "constructor <;> linarith [h.1,h.2]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "probability",
+      "id": "aad-bank2-beta-reflection-probability",
+      "module": "InferBatch.AadBank2BetaReflectionProbability",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-beta-reflection-probability; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-beta-reflection-probability.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.beta_reflection_probability"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "exact div_le_div_of_nonneg_left hx (by linarith) (by linarith)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-gamma-series-ratio",
+      "module": "InferBatch.AadBank2GammaSeriesRatio",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-gamma-series-ratio; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-gamma-series-ratio.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gamma_series_ratio"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "exact Real.log_div (ne_of_gt hx) (ne_of_gt hy)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-log-ratio-reconstruct",
+      "module": "InferBatch.AadBank2LogRatioReconstruct",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-log-ratio-reconstruct; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-log-ratio-reconstruct.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.log_ratio_reconstruct"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "rw [← Finset.sum_sub_distrib]\ncalc\n  _ ≤ ∑ i : Fin n, |w i*a i-w i*b i| := Finset.abs_sum_le_sum_abs _ _\n  _ ≤ _ := by\n    apply Finset.sum_le_sum\n    intro i hi\n    rw [← mul_sub,abs_mul,abs_of_nonneg (hw i)]\n    exact mul_le_mul_of_nonneg_left (h i) (hw i)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "vi",
+      "id": "aad-bank2-quadrature-weighted-error",
+      "module": "InferBatch.AadBank2QuadratureWeightedError",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-quadrature-weighted-error; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-quadrature-weighted-error.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.quadrature_weighted_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "apply (le_div_iff₀ ha).2\nrw [mul_comm,← abs_of_pos ha,← abs_mul,mul_sub,hx]\nexact hy"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rmhmc",
+      "id": "aad-bank2-triangular-pivot-error",
+      "module": "InferBatch.AadBank2TriangularPivotError",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-triangular-pivot-error; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-triangular-pivot-error.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.triangular_pivot_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "calc\n  _ = |(b-a)+(a-x)| := by congr 1 <;> ring\n  _ ≤ |b-a|+|a-x| := abs_add_le _ _\n  _ ≤ _ := by linarith"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-cast-error-compose",
+      "module": "InferBatch.AadBank2CastErrorCompose",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-cast-error-compose; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-cast-error-compose.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.cast_error_compose"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "rw [← mul_sub,abs_mul,abs_of_nonneg hx]\nexact mul_le_mul_of_nonneg_left h hx"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-gamma-shift-tail-bound",
+      "module": "InferBatch.AadBank2GammaShiftTailBound",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-gamma-shift-tail-bound; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-gamma-shift-tail-bound.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gamma_shift_tail_bound"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "exact Real.log_mul (ne_of_gt hs) (ne_of_gt hx)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-log-scale-reconstruct",
+      "module": "InferBatch.AadBank2LogScaleReconstruct",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-log-scale-reconstruct; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-log-scale-reconstruct.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.log_scale_reconstruct"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "apply Finset.sum_congr rfl\nintro i hi\nring"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "hmc",
+      "id": "aad-bank2-variance-shift-invariance",
+      "module": "InferBatch.AadBank2VarianceShiftInvariance",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-variance-shift-invariance; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-variance-shift-invariance.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.variance_shift_invariance"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "apply sub_pos.mpr\ncalc\n  Real.exp (y-x) < Real.exp 0 := Real.exp_lt_exp.mpr (sub_neg.mpr h)\n  _ = 1 := Real.exp_zero"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-logdiffexp-domain",
+      "module": "InferBatch.AadBank2LogdiffexpDomain",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-logdiffexp-domain; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-logdiffexp-domain.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.logdiffexp_domain"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "rw [show -u^2- -v^2=-(u-v)*(u+v) by ring,abs_mul,abs_neg]\ncalc\n  _ ≤ e*|u+v| := mul_le_mul_of_nonneg_right h (abs_nonneg _)\n  _ ≤ _ := mul_le_mul_of_nonneg_left (abs_add_le _ _) ((abs_nonneg _).trans h)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "aad-bank2-reciprocal-slope-error",
+      "module": "InferBatch.AadBank2ReciprocalSlopeError",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-reciprocal-slope-error; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-reciprocal-slope-error.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.reciprocal_slope_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "exact mul_pos hx hx"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rmhmc",
+      "id": "aad-bank2-cholesky-diagonal-positive",
+      "module": "InferBatch.AadBank2CholeskyDiagonalPositive",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-cholesky-diagonal-positive; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-cholesky-diagonal-positive.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.cholesky_diagonal_positive"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "have h := ((hasDerivAt_id x).pow 2).neg.div_const 2\nconvert h.exp using 1 <;> simp <;> ring"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "aad-bank2-gaussian-density-slope",
+      "module": "InferBatch.AadBank2GaussianDensitySlope",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-gaussian-density-slope; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-gaussian-density-slope.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.gaussian_density_slope"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "rw [Real.log_div (ne_of_gt (sub_pos.mpr h1)) (ne_of_gt hp),Real.log_div (ne_of_gt hp) (ne_of_gt (sub_pos.mpr h1))]\nring"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "probability",
+      "id": "aad-bank2-logit-complement",
+      "module": "InferBatch.AadBank2LogitComplement",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-logit-complement; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-logit-complement.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.logit_complement"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "have hnR : (0:ℝ) < n := by exact_mod_cast hn\nrw [← sub_div,← Finset.sum_sub_distrib,abs_div,abs_of_pos hnR]\napply (div_le_iff₀ hnR).2\ncalc\n  _ ≤ ∑ i : Fin n, |x i-y i| := Finset.abs_sum_le_sum_abs _ _\n  _ ≤ ∑ _ : Fin n, e := Finset.sum_le_sum (fun i _ => h i)\n  _ = _ := by simp [mul_comm]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "vi",
+      "id": "aad-bank2-reduction-mean-error",
+      "module": "InferBatch.AadBank2ReductionMeanError",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-reduction-mean-error; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-reduction-mean-error.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.reduction_mean_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "exact hnext.trans (mul_le_mul_of_nonneg_left h hq)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-geometric-step-invariant",
+      "module": "InferBatch.AadBank2GeometricStepInvariant",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-geometric-step-invariant; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-geometric-step-invariant.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.geometric_step_invariant"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "have h : Real.exp m*(Real.exp (x-m)+Real.exp (y-m))=Real.exp x+Real.exp y := by\n  rw [mul_add,← Real.exp_add,← Real.exp_add]\n  rw [show m+(x-m)=x by ring,show m+(y-m)=y by ring]\nrw [← h,Real.log_mul (by positivity) (by positivity),Real.log_exp]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "smc",
+      "id": "aad-bank2-logsumexp-two-shift",
+      "module": "InferBatch.AadBank2LogsumexpTwoShift",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-logsumexp-two-shift; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-logsumexp-two-shift.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.logsumexp_two_shift"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "exact (Real.hasDerivAt_exp x).const_mul scale"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "aad-bank2-exp-derivative-rescale",
+      "module": "InferBatch.AadBank2ExpDerivativeRescale",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-exp-derivative-rescale; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-exp-derivative-rescale.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.exp_derivative_rescale"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "apply le_trans (div_le_div_of_nonneg_right ?_ (lt_of_lt_of_le hC hc).le)\n· exact div_le_div_of_nonneg_left (mul_nonneg (mul_nonneg hz (ha.trans hA)) (hb.trans hB)) hC hc\n· exact mul_le_mul (mul_le_mul_of_nonneg_left hA hz) hB hb (mul_nonneg hz (ha.trans hA))"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-hypergeom-ratio-majorant",
+      "module": "InferBatch.AadBank2HypergeomRatioMajorant",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-hypergeom-ratio-majorant; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-hypergeom-ratio-majorant.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.hypergeom_ratio_majorant"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "have h : 1+Real.exp x ≠ 0 := by positivity\nfield_simp\n<;> ring"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "probability",
+      "id": "aad-bank2-sigmoid-complement",
+      "module": "InferBatch.AadBank2SigmoidComplement",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-sigmoid-complement; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-sigmoid-complement.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.sigmoid_complement"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "rw [← Real.exp_add]\ncongr 1 <;> ring"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-exp-shift-ratio",
+      "module": "InferBatch.AadBank2ExpShiftRatio",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-exp-shift-ratio; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-exp-shift-ratio.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.exp_shift_ratio"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "convert h using 1\nrw [show (1-p)-(1-q) = -(p-q) by ring,abs_neg]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-inverse-complement-error",
+      "module": "InferBatch.AadBank2InverseComplementError",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-inverse-complement-error; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-inverse-complement-error.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.inverse_complement_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "constructor\n· exact mul_nonneg hp (sub_nonneg.mpr h1)\n· nlinarith [sq_nonneg (p-1/2)]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "aad-bank2-sigmoid-curvature-bound",
+      "module": "InferBatch.AadBank2SigmoidCurvatureBound",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-sigmoid-curvature-bound; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-sigmoid-curvature-bound.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.sigmoid_curvature_bound"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "apply div_le_div_of_nonneg_left (sq_nonneg x)\n· positivity\n· have h := mul_le_mul (show n+1 ≤ k+1 by linarith) (show a+n+1 ≤ a+k+1 by linarith) (by linarith : 0 ≤ a+n+1) (by linarith : 0 ≤ k+1)\n  nlinarith"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "aad-bank2-bessel-series-ratio",
+      "module": "InferBatch.AadBank2BesselSeriesRatio",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-bessel-series-ratio; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-bessel-series-ratio.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.bessel_series_ratio"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "apply (le_div_iff₀ hm).2\nrw [mul_comm]\nexact hsep.trans (by simpa [hy] using hx)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rmhmc",
+      "id": "aad-bank2-inverse-residual",
+      "module": "InferBatch.AadBank2InverseResidual",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-inverse-residual; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-inverse-residual.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.inverse_residual"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "exact mul_pos (Real.exp_pos _) (by linarith)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "aad-bank2-lambert-derivative-denom",
+      "module": "InferBatch.AadBank2LambertDerivativeDenom",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-lambert-derivative-denom; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-lambert-derivative-denom.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.lambert_derivative_denom"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "aad-winner",
+          "proofs": {
+            "PROOF": "nlinarith"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "hmc",
+      "id": "aad-bank2-ode-error-step",
+      "module": "InferBatch.AadBank2OdeErrorStep",
+      "origin": "axiomad-actions-48660831170",
+      "purpose": "Recheck the source-exact AxiomAD mathematical lemma bank2-ode-error-step; not a native certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/aad-bank2-ode-error-step.lean.in",
+      "theorems": [
+        "AxiomADBatch.L4Bank2.ode_error_step"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "calc\n  (∑ y, |∑ x, v x * K.mass x y|) ≤ ∑ y, ∑ x, |v x * K.mass x y| := by\n    apply Finset.sum_le_sum\n    intro y _\n    exact Finset.abs_sum_le_sum_abs ..\n  _ = ∑ x, ∑ y, |v x| * K.mass x y := by\n    simp_rw [abs_mul, abs_of_nonneg (K.nonneg _ _)]\n    rw [Finset.sum_comm]\n  _ = ∑ x, |v x| := by\n    apply Finset.sum_congr rfl\n    intro x _\n    rw [← Finset.mul_sum, K.row_sum, mul_one]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "probability",
+      "id": "bank2-finite-push-l1",
+      "module": "InferBatch.Bank2FinitePushL1",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "A Markov transition is nonexpansive in finite-state L1 distance, including signed measures.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_finite_push_l1.lean.in",
+      "theorems": [
+        "AxiomInfer.Finite.bank2_finite_push_l1"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have h : ∀ y, (∑ x, v x*K.mass x y) = (1-a)*(∑ x, v x*R.mass x y) := by\n  intro y\n  calc\n    (∑ x, v x*K.mass x y) = ∑ x, (v x*(a*nu y)+(1-a)*(v x*R.mass x y)) := by\n      apply Finset.sum_congr rfl\n      intro x _\n      rw [hm]\n      ring\n    _ = (1-a)*(∑ x, v x*R.mass x y) := by\n      rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum, hz]\n      ring\nhave he : (∑ y, |∑ x, v x*K.mass x y|) = (1-a)*(∑ y, |∑ x, v x*R.mass x y|) := by\n  simp_rw [h, abs_mul, abs_of_nonneg (sub_nonneg.mpr ha1)]\n  rw [Finset.mul_sum]\nrw [he]\nexact mul_le_mul_of_nonneg_left (bank2_finite_push_l1 R v) (sub_nonneg.mpr ha1)"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank2-finite-push-l1"
+      ],
+      "group": "probability",
+      "id": "bank2-finite-minorization-contract",
+      "module": "InferBatch.Bank2FiniteMinorizationContract",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Doeblin decomposition gives one-step contraction of zero-total signed measures; no unconditional ergodicity claim.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_finite_minorization_contract.lean.in",
+      "theorems": [
+        "AxiomInfer.Finite.bank2_finite_minorization_contract"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "rw [Finset.sum_comm]\napply Finset.sum_congr rfl\nintro x _\nrw [← Finset.mul_sum, K.row_sum, mul_one]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "probability",
+      "id": "bank2-finite-push-mass",
+      "module": "InferBatch.Bank2FinitePushMass",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Finite transition preserves total signed mass, the invariant needed to iterate contraction.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_finite_push_mass.lean.in",
+      "theorems": [
+        "AxiomInfer.Finite.bank2_finite_push_mass"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have hmass : ∀ k, (∑ x, bank2PushIter K v k x) = 0 := by\n  intro k\n  induction k with\n  | zero => exact hz\n  | succ k ih => simpa only [bank2PushIter, bank2_finite_push_mass] using ih\ninduction n with\n| zero => simp [bank2PushIter]\n| succ n ih =>\n  calc\n    (∑ y, |bank2PushIter K v (n+1) y|) ≤ (1-a)*(∑ x, |bank2PushIter K v n x|) :=\n      bank2_finite_minorization_contract K R a nu (bank2PushIter K v n) ha1 (hmass n) hm\n    _ ≤ (1-a)*((1-a)^n*(∑ x, |v x|)) := mul_le_mul_of_nonneg_left ih (sub_nonneg.mpr ha1)\n    _ = (1-a)^(n+1)*(∑ x, |v x|) := by rw [pow_succ]; ring"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank2-finite-minorization-contract",
+        "bank2-finite-push-mass"
+      ],
+      "group": "probability",
+      "id": "bank2-finite-minorization-iterate",
+      "module": "InferBatch.Bank2FiniteMinorizationIterate",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Geometric mixing bound under an explicit finite minorization, with signed zero-mass invariant preserved.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_finite_minorization_iterate.lean.in",
+      "theorems": [
+        "AxiomInfer.Finite.bank2_finite_minorization_iterate"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have hn : 0 ≤ (∑ i, (samples i-center)^2)/(n:ℝ) :=\n  div_nonneg (Finset.sum_nonneg (fun i _ => sq_nonneg _)) (by positivity)\nlinarith"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "hmc",
+      "id": "bank2-adaptation-variance-positive",
+      "module": "InferBatch.Bank2AdaptationVariancePositive",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Regularized mass diagonal is strictly positive even for an empty or constant warmup window.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_adaptation_variance_positive.lean.in",
+      "theorems": [
+        "AxiomInfer.HMC.bank2_adaptation_variance_positive"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "exact Real.exp_pos _"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "hmc",
+      "id": "bank2-adaptation-dual-average-step-positive",
+      "module": "InferBatch.Bank2AdaptationDualAverageStepPositive",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Positive step size from log-space dual averaging; numerical exp admissibility still needs checking.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_adaptation_dual_average_step_positive.lean.in",
+      "theorems": [
+        "AxiomInfer.HMC.bank2_adaptation_dual_average_step_positive"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have h0 := sub_nonneg.mpr hw1\nconstructor\n· nlinarith [mul_nonneg hw (sub_nonneg.mpr hn.1), mul_nonneg h0 (sub_nonneg.mpr ho.1)]\n· nlinarith [mul_nonneg hw (sub_nonneg.mpr hn.2), mul_nonneg h0 (sub_nonneg.mpr ho.2)]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "hmc",
+      "id": "bank2-adaptation-dual-average-convex",
+      "module": "InferBatch.Bank2AdaptationDualAverageConvex",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Smoothed log-step stays in a certified interval; adaptation can be clamped without breaking positivity.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_adaptation_dual_average_convex.lean.in",
+      "theorems": [
+        "AxiomInfer.HMC.bank2_adaptation_dual_average_convex"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "intro q\nunfold GradientAt\nrw [← hbind]\nexact hprovider q"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "bank2-provider-gradient-transport",
+      "module": "InferBatch.Bank2ProviderGradientTransport",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Bind an independently verified AD provider primal to the inference model and transport its gradient certificate.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_provider_gradient_transport.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_provider_gradient_transport"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold HessianVectorAt\nrw [← hbind]\nexact hp"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "bank2-provider-hvp-transport",
+      "module": "InferBatch.Bank2ProviderHvpTransport",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "HVP is about derivative of the bound gradient, not merely a provider with matching dimensions.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_provider_hvp_transport.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_provider_hvp_transport"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "rw [hg.2 v]\napply AxiomADBatch.L4Wave1.error_finite_sum\nintro i\nrw [← sub_mul, abs_mul]\nexact mul_le_mul_of_nonneg_right (he i) (abs_nonneg _)"
+          }
+        }
+      ],
+      "depends_on": [
+        "aad-error-finite-sum"
+      ],
+      "group": "ad",
+      "id": "bank2-provider-gradient-directional-error",
+      "module": "InferBatch.Bank2ProviderGradientDirectionalError",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Use AAD finite-sum error to bound actual model directional derivative error from certified coordinatewise gradient errors.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_provider_gradient_directional_error.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_provider_gradient_directional_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "rw [h.2]\napply AxiomADBatch.L4Wave1.error_finite_sum\nintro i\nrw [← sub_mul, abs_mul]\nexact mul_le_mul_of_nonneg_right (he i) (abs_nonneg _)"
+          }
+        }
+      ],
+      "depends_on": [
+        "aad-error-finite-sum"
+      ],
+      "group": "ad",
+      "id": "bank2-provider-hvp-directional-error",
+      "module": "InferBatch.Bank2ProviderHvpDirectionalError",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Use the portable AAD error lemma for actual HVP quadratic and bilinear contractions.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_provider_hvp_directional_error.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_provider_hvp_directional_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold bank2CheckedAdd64 at h\nsplit at h\nnext hf =>\n  rw [← Option.some.inj h, Int64.toInt_add]\n  exact Int.bmod_eq_of_le hf.1 hf.2\nnext => contradiction"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "bank2-checked-add64-sound",
+      "module": "InferBatch.Bank2CheckedAdd64Sound",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Proposed checked i64 addition reference: exact returned machine word for every representable sum.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_checked_add64_sound.lean.in",
+      "theorems": [
+        "AxiomInfer.Numerics.bank2_checked_add64_sound"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold bank2CheckedAdd64\nsplit <;> simp_all"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank2-checked-add64-sound"
+      ],
+      "group": "numerics",
+      "id": "bank2-checked-add64-overflow",
+      "module": "InferBatch.Bank2CheckedAdd64Overflow",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "checked add64 overflow",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_checked_add64_overflow.lean.in",
+      "theorems": [
+        "AxiomInfer.Numerics.bank2_checked_add64_overflow"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold bank2CheckedMul64 at h\nsplit at h\nnext hf =>\n  rw [← Option.some.inj h, Int64.toInt_mul]\n  exact Int.bmod_eq_of_le hf.1 hf.2\nnext => contradiction"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "bank2-checked-mul64-sound",
+      "module": "InferBatch.Bank2CheckedMul64Sound",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "checked mul64 sound",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_checked_mul64_sound.lean.in",
+      "theorems": [
+        "AxiomInfer.Numerics.bank2_checked_mul64_sound"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold bank2CheckedMul64\nsplit <;> simp_all"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank2-checked-mul64-sound"
+      ],
+      "group": "numerics",
+      "id": "bank2-checked-mul64-overflow",
+      "module": "InferBatch.Bank2CheckedMul64Overflow",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "checked mul64 overflow",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_checked_mul64_overflow.lean.in",
+      "theorems": [
+        "AxiomInfer.Numerics.bank2_checked_mul64_overflow"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold dot\napply AxiomADBatch.L4Wave1.error_finite_sum\nintro i\nexact AxiomADBatch.L4Wave1.error_mul _ _ _ _ _ _ (hp i) (hv i)"
+          }
+        }
+      ],
+      "depends_on": [
+        "aad-error-mul",
+        "aad-error-finite-sum"
+      ],
+      "group": "hmc",
+      "id": "bank2-numerical-energy-error",
+      "module": "InferBatch.Bank2NumericalEnergyError",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Concrete AAD error composition for HMC kinetic dot products with momentum and velocity error.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_numerical_energy_error.lean.in",
+      "theorems": [
+        "AxiomInfer.HMC.bank2_numerical_energy_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "rw [show (oldHat-newHat)-(old-new)=(oldHat-old)-(newHat-new) by ring]\nexact (abs_sub _ _).trans (add_le_add ho hn)"
+          }
+        },
+        {
+          "id": "alternative",
+          "proofs": {
+            "PROOF": "calc\n  |(oldHat-newHat)-(old-new)| = |(oldHat-old)-(newHat-new)| := by congr 1 <;> ring\n  _ ≤ |oldHat-old| + |newHat-new| := by exact abs_sub_le _ _ _\n  _ ≤ eo+en := add_le_add ho hn"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "hmc",
+      "id": "bank2-mh-energy-error",
+      "module": "InferBatch.Bank2MhEnergyError",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Energy-difference error before clamping the log-acceptance threshold.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_mh_energy_error.lean.in",
+      "theorems": [
+        "AxiomInfer.HMC.bank2_mh_energy_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "obtain ⟨h11,h12⟩ := pack_pair_decode radix run chain w1 h1\nobtain ⟨h21,h22⟩ := pack_pair_decode radix transition purpose w2 h2\nrw [h11,h12,h21,h22]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rng",
+      "id": "bank2-address-word-pair-decode",
+      "module": "InferBatch.Bank2AddressWordPairDecode",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Multiword address layout roundtrip; draw remains a separate exact counter, not a proof of PRNG independence.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_address_word_pair_decode.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_address_word_pair_decode"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "obtain ⟨hr,hc⟩ := pack_pair_injective radix r c r' c' w1 h1 h1'\nobtain ⟨ht,hp⟩ := pack_pair_injective radix t p t' p' w2 h2 h2'\nrw [hr,hc,ht,hp,hd]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rng",
+      "id": "bank2-address-word-pair-injective",
+      "module": "InferBatch.Bank2AddressWordPairInjective",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Collision-free logical address mapping for checked counter words and draw.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_address_word_pair_injective.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_address_word_pair_injective"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold packPair\nsplit\nnext hc => omega\nnext => rfl"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rng",
+      "id": "bank2-address-counter-overflow",
+      "module": "InferBatch.Bank2AddressCounterOverflow",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "address counter overflow",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_address_counter_overflow.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_address_counter_overflow"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have he : capacity/bound*bound = capacity := Nat.div_mul_cancel hd\nsimp [boundedRank,hb,he,hw]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rng",
+      "id": "bank2-bounded-rank-exact-divisibility",
+      "module": "InferBatch.Bank2BoundedRankExactDivisibility",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "No rejection when the native source word capacity is a multiple of the requested bound.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_bounded_rank_exact_divisibility.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_bounded_rank_exact_divisibility"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "intro i j hij\nrw [← h i, ← h j, hij]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "execution",
+      "id": "bank2-schedule-owner-injective",
+      "module": "InferBatch.Bank2ScheduleOwnerInjective",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Validated gather schedule has unique source slot for every logical chain, prerequisite for race-free write ownership.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_schedule_owner_injective.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_schedule_owner_injective"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "intro i\nexact ⟨inverse i,h i⟩"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "execution",
+      "id": "bank2-schedule-owner-surjective",
+      "module": "InferBatch.Bank2ScheduleOwnerSurjective",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "schedule owner surjective",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_schedule_owner_surjective.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_schedule_owner_surjective"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "induction b with\n| zero => rfl\n| succ b ih =>\n  rw [Nat.add_succ, serialRounds, serialRounds, ih]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "execution",
+      "id": "bank2-schedule-checkpoint-append",
+      "module": "InferBatch.Bank2ScheduleCheckpointAppend",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Restart after a rounds uses offset random addresses, yielding exactly the uninterrupted reference trace.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_schedule_checkpoint_append.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_schedule_checkpoint_append"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "funext i\nexact masked_array_inactive order (fun _ => false) step xs random i rfl"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "execution",
+      "id": "bank2-schedule-masked-zero-work",
+      "module": "InferBatch.Bank2ScheduleMaskedZeroWork",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Entirely masked GPU/CPU round preserves input; actual side-effect suppression remains native obligation.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_schedule_masked_zero_work.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_schedule_masked_zero_work"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have h : a+b ≠ 0 := by positivity\nhave h' : a+b+c ≠ 0 := by positivity\nfield_simp [h,h']"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "nuts",
+      "id": "bank2-nuts-three-way-weight",
+      "module": "InferBatch.Bank2NutsThreeWayWeight",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Nested subtree multinomial selection assigns each positive child exactly its flat mass.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_nuts_three_way_weight.lean.in",
+      "theorems": [
+        "AxiomInfer.NUTS.bank2_nuts_three_way_weight"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have hd : w+other ≠ 0 := by positivity\nconstructor\n· intro h\n  exact (div_eq_zero_iff.mp h).resolve_right hd\n· rintro rfl\n  simp"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "nuts",
+      "id": "bank2-nuts-weight-zero-branch",
+      "module": "InferBatch.Bank2NutsWeightZeroBranch",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Zero-mass subtree cannot be selected when other subtree has positive mass.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_nuts_weight_zero_branch.lean.in",
+      "theorems": [
+        "AxiomInfer.NUTS.bank2_nuts_weight_zero_branch"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have h := capacity_positive depth\nomega"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "nuts",
+      "id": "bank2-nuts-bounded-stack-nodes",
+      "module": "InferBatch.Bank2NutsBoundedStackNodes",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Complete binary tree node bound for checked native stack allocation.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_nuts_bounded_stack_nodes.lean.in",
+      "theorems": [
+        "AxiomInfer.NUTS.bank2_nuts_bounded_stack_nodes"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "exact AxiomADBatch.L4Bank2.inverse_residual f approx root target m residual hm hsep hroot hres"
+          }
+        }
+      ],
+      "depends_on": [
+        "aad-bank2-inverse-residual"
+      ],
+      "group": "rmhmc",
+      "id": "bank2-rmhmc-implicit-residual-error",
+      "module": "InferBatch.Bank2RmhmcImplicitResidualError",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Link AAD inverse residual lemma to a certified implicit-root error. Existence/uniqueness premises remain explicit.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_rmhmc_implicit_residual_error.lean.in",
+      "theorems": [
+        "AxiomInfer.RMHMC.bank2_rmhmc_implicit_residual_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "exact AxiomADBatch.L4Wave1.error_round_compose _ _ _ _ _ h1 h2"
+          }
+        }
+      ],
+      "depends_on": [
+        "aad-error-round-compose"
+      ],
+      "group": "rmhmc",
+      "id": "bank2-rmhmc-force-cast-error",
+      "module": "InferBatch.Bank2RmhmcForceCastError",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "rmhmc force cast error",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_rmhmc_force_cast_error.lean.in",
+      "theorems": [
+        "AxiomInfer.RMHMC.bank2_rmhmc_force_cast_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "obtain ⟨i,hi⟩ := hne\nhave hs : 0 < ∑ j, (x j)^2 := lt_of_lt_of_le (sq_pos_of_ne_zero hi) (Finset.single_le_sum (fun j _ => sq_nonneg (x j)) (Finset.mem_univ i))\nexact add_pos_of_nonneg_of_pos hq (mul_pos hr hs)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rmhmc",
+      "id": "bank2-rmhmc-metric-ridge-spd",
+      "module": "InferBatch.Bank2RmhmcMetricRidgeSpd",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Regularized PSD quadratic form is positive on nonzero vectors; useful for mass and metric fallback.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_rmhmc_metric_ridge_spd.lean.in",
+      "theorems": [
+        "AxiomInfer.RMHMC.bank2_rmhmc_metric_ridge_spd"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold essBelow\nhave hsum : (∑ i, c*w i) = c*(∑ i,w i) := (Finset.mul_sum _ _ _).symm\nhave hsq : (∑ i, (c*w i)*(c*w i)) = c^2*(∑ i,w i*w i) := by\n  rw [Finset.mul_sum]\n  apply Finset.sum_congr rfl\n  intro i _\n  ring\nrw [hsum,hsq]\nhave hl : (c*(∑ i,w i))*(c*(∑ i,w i)) = c^2*((∑ i,w i)*(∑ i,w i)) := by ring\nhave hr : (t:ℝ)*(c^2*(∑ i,w i*w i)) = c^2*((t:ℝ)*(∑ i,w i*w i)) := by ring\nrw [hl,hr]\nexact mul_lt_mul_left (by positivity : 0 < c^2)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "smc",
+      "id": "bank2-smc-ess-scale-invariant",
+      "module": "InferBatch.Bank2SmcEssScaleInvariant",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "The actual ESS comparison must be unchanged by positive common weight rescaling.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_smc_ess_scale_invariant.lean.in",
+      "theorems": [
+        "AxiomInfer.SMC.bank2_smc_ess_scale_invariant"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "calc\n  (∑ i, w i^2) ≤ ∑ i, w i*(∑ j, w j) := by\n    apply Finset.sum_le_sum\n    intro i _\n    rw [pow_two]\n    exact mul_le_mul_of_nonneg_left (Finset.single_le_sum (fun j _ => hw j) (Finset.mem_univ i)) (hw i)\n  _ = (∑ i, w i)^2 := by rw [← Finset.sum_mul, pow_two]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "smc",
+      "id": "bank2-smc-ess-square-lower",
+      "module": "InferBatch.Bank2SmcEssSquareLower",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Nonnegative weights imply ESS at least one whenever a positive denominator exists.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_smc_ess_square_lower.lean.in",
+      "theorems": [
+        "AxiomInfer.SMC.bank2_smc_ess_square_lower"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "obtain ⟨i,h⟩ := hi\nexact h.trans_le (Finset.single_le_sum (fun j _ => hw j) (Finset.mem_univ i))"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "smc",
+      "id": "bank2-smc-positive-weight-nonextinct",
+      "module": "InferBatch.Bank2SmcPositiveWeightNonextinct",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Any strictly positive weight rules out genuine extinction; cannot silently equate numerical ambiguity with extinction.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_smc_positive_weight_nonextinct.lean.in",
+      "theorems": [
+        "AxiomInfer.SMC.bank2_smc_positive_weight_nonextinct"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "intro i\nhave h : w i ≤ total w := Finset.single_le_sum (fun j _ => hw j) (Finset.mem_univ i)\nexact le_antisymm (ht ▸ h) (hw i)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "smc",
+      "id": "bank2-smc-zero-weight-no-mass",
+      "module": "InferBatch.Bank2SmcZeroWeightNoMass",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "smc zero weight no mass",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_smc_zero_weight_no_mass.lean.in",
+      "theorems": [
+        "AxiomInfer.SMC.bank2_smc_zero_weight_no_mass"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have hl : approxSlope-err ≤ trueSlope := by linarith [(abs_le.mp he).2]\nhave ht : trueSlope < 0 := by linarith [(abs_le.mp he).1]\nhave hprod := mul_le_mul_of_nonneg_left hl (mul_nonneg hc.le hs.le)\nhave hb : new ≤ old+c*step*trueSlope := by linarith\nexact ⟨lt_of_le_of_lt hb (by have := mul_neg_of_pos_of_neg (mul_pos hc hs) ht; linarith),hb⟩"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "optimization",
+      "id": "bank2-armijo-with-gradient-error",
+      "module": "InferBatch.Bank2ArmijoWithGradientError",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Certified Armijo decrease is robust to a gradient error only with sufficient acceptance margin.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_armijo_with_gradient_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Optimization.bank2_armijo_with_gradient_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have hb : ∀ k : Nat, f k ≤ f 0-(k:ℝ)*delta := by\n  intro k\n  induction k with\n  | zero => simp\n  | succ k ih =>\n    rw [Nat.cast_succ]\n    linarith [h k, ih]\nlinarith [hl n, hb n]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "optimization",
+      "id": "bank2-optimization-finite-progress-bound",
+      "module": "InferBatch.Bank2OptimizationFiniteProgressBound",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Finite nonstationary progress under an explicit uniform decrease and lower objective bound.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_optimization_finite_progress_bound.lean.in",
+      "theorems": [
+        "AxiomInfer.Optimization.bank2_optimization_finite_progress_bound"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have ht : 0 < radius/norm := div_pos hr hn\nhave h1 : (radius/norm)*g ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ht.le hg\nhave h2 : (radius/norm)^2*curvature < 0 := mul_neg_of_pos_of_neg (sq_pos_of_ne_zero ht.ne') hc\nlinarith"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "optimization",
+      "id": "bank2-trust-region-negative-curvature-bound",
+      "module": "InferBatch.Bank2TrustRegionNegativeCurvatureBound",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Taking a trust-region boundary step along nonpositive slope and strictly negative curvature gives positive predicted reduction.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_trust_region_negative_curvature_bound.lean.in",
+      "theorems": [
+        "AxiomInfer.Optimization.bank2_trust_region_negative_curvature_bound"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "funext i\nunfold reparameterize\nring"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "vi",
+      "id": "bank2-vi-affine-shift-equivariance",
+      "module": "InferBatch.Bank2ViAffineShiftEquivariance",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "vi affine shift equivariance",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_vi_affine_shift_equivariance.lean.in",
+      "theorems": [
+        "AxiomInfer.Variational.bank2_vi_affine_shift_equivariance"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold reparameterize\nrw [show muHat i+sigmaHat i*epsHat i-(mu i+sigma i*eps i)=(muHat i-mu i)+(sigmaHat i*epsHat i-sigma i*eps i) by ring]\nexact (abs_add_le ..).trans (add_le_add (hm i) (AxiomADBatch.L4Wave1.error_mul _ _ _ _ _ _ (hs i) (he i)))"
+          }
+        }
+      ],
+      "depends_on": [
+        "aad-error-mul"
+      ],
+      "group": "vi",
+      "id": "bank2-vi-affine-scale-error",
+      "module": "InferBatch.Bank2ViAffineScaleError",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Reuse AAD product error for mean-field pathwise sampling with simultaneous mean, scale and noise enclosures.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_vi_affine_scale_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Variational.bank2_vi_affine_scale_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "rw [show thetaHat+step*gradHat-(theta+step*grad)=(thetaHat-theta)+step*(gradHat-grad) by ring]\napply (abs_add_le ..).trans\nrw [abs_mul]\nexact add_le_add ht (mul_le_mul_of_nonneg_left hg (abs_nonneg _))"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "vi",
+      "id": "bank2-vi-gradient-update-error",
+      "module": "InferBatch.Bank2ViGradientUpdateError",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Bound stochastic update numerical error for the same noise realization, independent of gradient unbiasedness.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_vi_gradient_update_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Variational.bank2_vi_gradient_update_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "exact Finset.prod_pos (fun i _ => Real.exp_pos _)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "vi",
+      "id": "bank2-vi-logdiag-positive",
+      "module": "InferBatch.Bank2ViLogdiagPositive",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Full-rank positive log-diagonal affine transform has nonzero triangular determinant, including zero dimension.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_vi_logdiag_positive.lean.in",
+      "theorems": [
+        "AxiomInfer.Variational.bank2_vi_logdiag_positive"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have hc : 0 < cols := by omega\nhave h1 : (i*cols+j)/cols = i := by rw [Nat.add_comm, Nat.add_mul_div_right j i hc, Nat.div_eq_of_lt hj, Nat.zero_add]\nhave h2 : (i'*cols+j')/cols = i' := by rw [Nat.add_comm, Nat.add_mul_div_right j' i' hc, Nat.div_eq_of_lt hj', Nat.zero_add]\nhave he : i=i' := h1.symm.trans ((congrArg (fun x : Nat => x/cols) h).trans h2)\nsubst i'\nexact ⟨rfl,Nat.add_left_cancel h⟩"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "native-bridge",
+      "id": "bank2-native-checked-index-injective",
+      "module": "InferBatch.Bank2NativeCheckedIndexInjective",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Row-major buffer address injectivity for a future native matrix adapter.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_native_checked_index_injective.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_native_checked_index_injective"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "calc\n  i*cols+j < (i+1)*cols := by rw [Nat.add_mul, Nat.one_mul]; omega\n  _ ≤ rows*cols := Nat.mul_le_mul_right _ (by omega)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "native-bridge",
+      "id": "bank2-native-checked-index-bound",
+      "module": "InferBatch.Bank2NativeCheckedIndexBound",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Every valid matrix coordinate lies in the allocated row-major storage envelope; zero shape is vacuous.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_native_checked_index_bound.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_native_checked_index_bound"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have hc : 0 < cols := by omega\nconstructor\n· rw [Nat.add_comm, Nat.add_mul_div_right j i hc, Nat.div_eq_of_lt hj, Nat.zero_add]\n· simp [Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt hj]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "native-bridge",
+      "id": "bank2-native-checked-index-roundtrip",
+      "module": "InferBatch.Bank2NativeCheckedIndexRoundtrip",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Layout decode roundtrip before proving concrete Rust ABI shape and stride checks.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_native_checked_index_roundtrip.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_native_checked_index_roundtrip"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "cases f x <;> simp"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "native-bridge",
+      "id": "bank2-native-fallible-composition",
+      "module": "InferBatch.Bank2NativeFallibleComposition",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Exact success/failure witness for sequential native/reference stage composition.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_native_fallible_composition.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_native_fallible_composition"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "cases f x <;> simp"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "native-bridge",
+      "id": "bank2-native-fallible-failure",
+      "module": "InferBatch.Bank2NativeFallibleFailure",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "native fallible failure",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_native_fallible_failure.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_native_fallible_failure"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have h : (n:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)\nsimp [h]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "validation",
+      "id": "bank2-validation-uniform-mean",
+      "module": "InferBatch.Bank2ValidationUniformMean",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Exact constant-function expectation for a finite uniform fixture.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_validation_uniform_mean.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_validation_uniform_mean"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "rw [h.2]\nsimp"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "validation",
+      "id": "bank2-validation-zero-vector-direction",
+      "module": "InferBatch.Bank2ValidationZeroVectorDirection",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Analytic model fixture: zero direction derivative must vanish in every dimension.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_validation_zero_vector_direction.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_validation_zero_vector_direction"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "rw [h.2]\nsimp"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "validation",
+      "id": "bank2-validation-empty-model-gradient",
+      "module": "InferBatch.Bank2ValidationEmptyModelGradient",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Zero-dimensional model directional derivative is exactly zero; enforce shape edge-case rather than assume nonempty inputs.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_validation_empty_model_gradient.lean.in",
+      "theorems": [
+        "AxiomInfer.bank2_validation_empty_model_gradient"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "induction n with\n| zero => rfl\n| succ n ih => rw [integrate, ih]; simp [leapfrog,kick,drift]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "hmc",
+      "id": "bank2-hmc-zero-shears",
+      "module": "InferBatch.Bank2HmcZeroShears",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Reference trajectory degenerates to identity for zero force and zero drift, independently of length.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_hmc_zero_shears.lean.in",
+      "theorems": [
+        "AxiomInfer.HMC.bank2_hmc_zero_shears"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "apply div_nonneg _ (by norm_num)\nunfold dot diagonalVelocity\napply Finset.sum_nonneg\nintro i _\nrw [← mul_div_assoc, ← pow_two]\npositivity"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "hmc",
+      "id": "bank2-hmc-kinetic-nonnegative",
+      "module": "InferBatch.Bank2HmcKineticNonnegative",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "hmc kinetic nonnegative",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_hmc_kinetic_nonnegative.lean.in",
+      "theorems": [
+        "AxiomInfer.HMC.bank2_hmc_kinetic_nonnegative"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "constructor\n· intro h\n  funext i\n  by_contra hn\n  exact (ne_of_gt (diagonal_kinetic_positive m p i hn)) h\n· rintro rfl\n  simp [dot,diagonalVelocity]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "hmc",
+      "id": "bank2-hmc-kinetic-zero-iff",
+      "module": "InferBatch.Bank2HmcKineticZeroIff",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Positive diagonal metric has zero kinetic energy precisely at zero momentum; covers zero dimensions.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_hmc_kinetic_zero_iff.lean.in",
+      "theorems": [
+        "AxiomInfer.HMC.bank2_hmc_kinetic_zero_iff"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold logAcceptance\nby_cases h1 : o-n ≤ 0 <;> by_cases h2 : o'-n' ≤ 0\n· rw [min_eq_right h1,min_eq_right h2]\n· rw [min_eq_right h1,min_eq_left (le_of_lt (lt_of_not_ge h2)),abs_of_nonpos (sub_nonpos.mpr h1),abs_of_nonpos (by linarith : o-n-(o'-n') ≤ 0)]\n  linarith\n· rw [min_eq_left (le_of_lt (lt_of_not_ge h1)),min_eq_right h2,abs_of_nonneg (by linarith : 0-(o'-n') ≥ 0),abs_of_nonneg (by linarith : o-n-(o'-n') ≥ 0)]\n  linarith\n· rw [min_eq_left (le_of_lt (lt_of_not_ge h1)),min_eq_left (le_of_lt (lt_of_not_ge h2)),sub_self,abs_zero]\n  exact abs_nonneg _"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "hmc",
+      "id": "bank2-hmc-logaccept-lipschitz",
+      "module": "InferBatch.Bank2HmcLogacceptLipschitz",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Log MH acceptance clamp is nonexpansive; transfers certified energy error bounds without adding error.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_hmc_logaccept_lipschitz.lean.in",
+      "theorems": [
+        "AxiomInfer.HMC.bank2_hmc_logaccept_lipschitz"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "funext i\nexact Option.some.inj ((particle_batch_refines A Q pop out ancestors mutations h i).symm.trans (h' i))"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "smc",
+      "id": "bank2-smc-particle-batch-unique",
+      "module": "InferBatch.Bank2SmcParticleBatchUnique",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Each lane of a parallel resampling result is uniquely determined by the frozen original population and its logical rank inputs.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_smc_particle_batch_unique.lean.in",
+      "theorems": [
+        "AxiomInfer.SMC.bank2_smc_particle_batch_unique"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "cases he : particleBatch A Q pop ancestors mutations with\n| none => rfl\n| some out =>\n  have hs := particle_batch_refines A Q pop out ancestors mutations he i\n  rw [h] at hs\n  contradiction"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "smc",
+      "id": "bank2-smc-particle-batch-failed-lane",
+      "module": "InferBatch.Bank2SmcParticleBatchFailedLane",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "A failing resampling lane cannot publish a partially updated population.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_smc_particle_batch_failed_lane.lean.in",
+      "theorems": [
+        "AxiomInfer.SMC.bank2_smc_particle_batch_failed_lane"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "induction choices with\n| nil => simp [bank2SelectBackend] at h\n| cons b bs ih =>\n  by_cases hb : admissible b = true\n  · have he : b=out := Option.some.inj (by simpa [bank2SelectBackend,hb] using h)\n    subst out\n    exact ⟨by simp,hb⟩\n  · have hs : bank2SelectBackend admissible bs = some out := by simpa [bank2SelectBackend,hb] using h\n    obtain ⟨hm,ha⟩ := ih hs\n    exact ⟨List.mem_cons_of_mem _ hm,ha⟩"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "execution",
+      "id": "bank2-planner-only-admitted",
+      "module": "InferBatch.Bank2PlannerOnlyAdmitted",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Proposed backend planner always returns an explicitly admissible backend from its priority list.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_planner_only_admitted.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_planner_only_admitted"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "induction choices with\n| nil => simp [bank2SelectBackend]\n| cons b bs ih =>\n  by_cases hb : admissible b = true\n  · simp [bank2SelectBackend,hb]\n  · have hf : admissible b = false := Bool.eq_false_of_not_eq_true hb\n    simp [bank2SelectBackend,hf,ih]"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank2-planner-only-admitted"
+      ],
+      "group": "execution",
+      "id": "bank2-planner-none-iff",
+      "module": "InferBatch.Bank2PlannerNoneIff",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "If no certified backend is available the planner fails explicitly, never selects an unsupported backend.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_planner_none_iff.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_planner_none_iff"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "simp [bank2SelectBackend,h]"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank2-planner-only-admitted"
+      ],
+      "group": "execution",
+      "id": "bank2-planner-head-priority",
+      "module": "InferBatch.Bank2PlannerHeadPriority",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Deterministic priority when several certified backends are available; selection invariance remains a separate obligation.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_planner_head_priority.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_planner_head_priority"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold bank2ReadGradient at h\nsplit at h\nnext hd =>\n  cases he : lookupTape t key input with\n  | none => simp [he] at h\n  | some v =>\n    rw [he] at h\n    change (if v.size = d then some v else none) = some out at h\n    split at h\n    next hs =>\n      obtain ⟨hk,hi,_⟩ := lookup_tape_sound t key input v he\n      have hv := Option.some.inj h\n      exact ⟨hk,hi,hv ▸ hs,hd⟩\n    next => contradiction\nnext => contradiction"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "bank2-adapter-payload-shape-success",
+      "module": "InferBatch.Bank2AdapterPayloadShapeSuccess",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "Adapter shape contract requires exact key/input identity and matching input and output dimension, including empty arrays.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_adapter_payload_shape_success.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_adapter_payload_shape_success"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "simp [bank2ReadGradient,h]"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank2-adapter-payload-shape-success"
+      ],
+      "group": "ad",
+      "id": "bank2-adapter-wrong-input-shape",
+      "module": "InferBatch.Bank2AdapterWrongInputShape",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "adapter wrong input shape",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_adapter_wrong_input_shape.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_adapter_wrong_input_shape"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "unfold bank2ReadGradient\nby_cases hd : input.size = d\n· simp only [if_pos hd]\n  unfold lookupTape\n  split <;> simp [h]\n· simp [hd]"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank2-adapter-payload-shape-success"
+      ],
+      "group": "ad",
+      "id": "bank2-adapter-wrong-output-shape",
+      "module": "InferBatch.Bank2AdapterWrongOutputShape",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "adapter wrong output shape",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_adapter_wrong_output_shape.lean.in",
+      "theorems": [
+        "AxiomInfer.Execution.bank2_adapter_wrong_output_shape"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "linarith [(abs_le.mp hu).1,(abs_le.mp ht).2]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "bank2-decision-accept-margin",
+      "module": "InferBatch.Bank2DecisionAcceptMargin",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "decision accept margin",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_decision_accept_margin.lean.in",
+      "theorems": [
+        "AxiomInfer.Numerics.bank2_decision_accept_margin"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "linarith [(abs_le.mp hu).2,(abs_le.mp ht).1]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "bank2-decision-reject-margin",
+      "module": "InferBatch.Bank2DecisionRejectMargin",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "decision reject margin",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_decision_reject_margin.lean.in",
+      "theorems": [
+        "AxiomInfer.Numerics.bank2_decision_reject_margin"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "designed",
+          "proofs": {
+            "PROOF": "have hden : 0 < zHat*z := mul_pos hh hz\nhave heq : aHat/zHat-a/z = ((aHat-a)*z-a*(zHat-z))/(zHat*z) := by field_simp [hz.ne',hh.ne'] <;> ring\nrw [heq,abs_div,abs_of_pos hden]\napply div_le_div_of_nonneg_right _ hden.le\ncalc\n  |(aHat-a)*z-a*(zHat-z)| ≤ |(aHat-a)*z| + |a*(zHat-z)| := abs_sub _ _\n  _ ≤ z*ea+|a| * ez := by\n    rw [abs_mul,abs_mul,abs_of_pos hz]\n    exact add_le_add (by simpa [mul_comm] using mul_le_mul_of_nonneg_right ha hz.le) (mul_le_mul_of_nonneg_left he (abs_nonneg _))"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "smc",
+      "id": "bank2-smc-resampling-probability-error",
+      "module": "InferBatch.Bank2SmcResamplingProbabilityError",
+      "origin": "l4-bank-02-coverage-gaps",
+      "purpose": "A normalized weight error bound accounting for both numerator and total-weight error; positive denominators required.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-02/bank2_smc_resampling_probability_error.lean.in",
+      "theorems": [
+        "AxiomInfer.SMC.bank2_smc_resampling_probability_error"
+      ],
+      "timeout_seconds": 300
     }
   ],
   "schema_version": 1

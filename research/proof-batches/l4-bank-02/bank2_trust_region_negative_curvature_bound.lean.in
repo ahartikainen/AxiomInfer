@@ -1,0 +1,19 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+open scoped BigOperators
+namespace AxiomInfer.Optimization
+
+
+
+theorem bank2_trust_region_negative_curvature_bound (g curvature radius norm : ℝ) (hg : g ≤ 0) (hc : curvature < 0) (hr : 0 < radius) (hn : 0 < norm) :
+    0 < -(radius/norm)*g-(radius/norm)^2*curvature/2 := by
+  {{PROOF}}
+
+end AxiomInfer.Optimization

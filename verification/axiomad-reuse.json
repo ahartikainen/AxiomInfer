@@ -1,0 +1,257 @@
+{
+  "capabilities": [
+    {
+      "id": "scalar-and-interval",
+      "obligations": [
+        "F01",
+        "F02",
+        "AD01"
+      ],
+      "required_adapter_work": "Use exact rounding/interval contracts for covered primitives. Bind formats, exception semantics, actual arithmetic flags, input domains and per-operation error budgets.",
+      "source_candidates": {
+        "research/runtime/rust/src/checked_scalar.rs": {
+          "blob": "c1d789cd9900a0ef483cb575fbfaf3e3ecf9f269",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/rounded_arithmetic.rs": {
+          "blob": "44ce796e238ed01d881c0917f5c42ae69f89ffd7",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/rounded_ssa.rs": {
+          "blob": "3ef91c76b81980af46891c021b614f078a08b2e0",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/wide_rounded_arithmetic.rs": {
+          "blob": "a530edb516de1f8150d5bfc44ab075390ab0642b",
+          "mode": "100644"
+        },
+        "research/verification/FloatSpecContracts.lean": {
+          "blob": "e07a22450c3d3c58fa1a610ab0a73c4d195f0153",
+          "mode": "100644"
+        },
+        "research/verification/NativeBinary64Refinement.lean": {
+          "blob": "88f796133edbbe9db187bcddc03cc1640d6eae16",
+          "mode": "100644"
+        },
+        "research/verification/rounded-ssa-bounds/NativeRoundedNumericalBounds.lean": {
+          "blob": "af893d2b6aa11d38e43cd237017c2ae88941b2e8",
+          "mode": "100644"
+        },
+        "research/verification/wide-rounded-arithmetic/NativeWideRoundedProof.lean": {
+          "blob": "17af5a17da28ab170f733f6e764e7e5c6c515e55",
+          "mode": "100644"
+        }
+      },
+      "status": "unbound"
+    },
+    {
+      "id": "primal-gradient-hvp",
+      "obligations": [
+        "AD01",
+        "R02",
+        "O01",
+        "O02",
+        "O03",
+        "V01",
+        "V02",
+        "H03"
+      ],
+      "required_adapter_work": "Bind the actual model/data graph and parameter order. Use only covered primal, gradient, and HVP theorems; prove Hessian assembly and any required third derivatives separately.",
+      "source_candidates": {
+        "AxiomAD/Compiler.lean": {
+          "blob": "a8db4b3a1c4ff343e136b749402e57c06a9661d6",
+          "mode": "100644"
+        },
+        "research/mathlib/cases/NativeGraphJets.lean": {
+          "blob": "5804a56165f904e8782325e6d823ed9ed24b8fb2",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/exact_matvec_graph.rs": {
+          "blob": "9a22c9ed54e282e30a93af81af0bea001b98b209",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/exact_ssa.rs": {
+          "blob": "966a86f064fd84541b63a15cf270933b5464e9a2",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/exact_ssa_extended.rs": {
+          "blob": "4953496a766857a9d10ff81b3e988b54d4ac800e",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/v4.rs": {
+          "blob": "56b8f234b35b2402e056f163c1fa8ee4cf1dec4d",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/v4_probability.rs": {
+          "blob": "ba2aaa050cd02aed23bf76dd51e7dd23d635e269",
+          "mode": "100644"
+        },
+        "research/verification/NativeV4GradientExport.lean": {
+          "blob": "f9b6d4a9a40b89fc606eefc05ad8533dea8d215b",
+          "mode": "100644"
+        },
+        "research/verification/exact-matvec-hvp/NativeExactMatvecHvpProof.lean": {
+          "blob": "419afd8109ef7577c3fd43c204c03e07840945d9",
+          "mode": "100644"
+        },
+        "research/verification/rounded-ssa-graph/NativeRoundedReverse.lean": {
+          "blob": "4a9bb3f5bf4011c2e0817f592d541ecfb0437d0b",
+          "mode": "100644"
+        }
+      },
+      "status": "unbound"
+    },
+    {
+      "id": "reductions-and-matrix",
+      "obligations": [
+        "F01",
+        "R01",
+        "R02",
+        "R04",
+        "S01",
+        "S02",
+        "O03",
+        "V02"
+      ],
+      "required_adapter_work": "Reuse certified dot/sum/matvec and linear solve primitives where precise contracts match. Verify positive-domain logdet and SoftAbs spectral/root solver obligations in AxiomInfer.",
+      "source_candidates": {
+        "research/runtime/rust/src/exact_dot.rs": {
+          "blob": "565e0dedaedf00cfb867686cff325bbd9a2da75f",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/exact_matvec.rs": {
+          "blob": "8a2fc16381052e38817952a3fdbae1fc32621e3d",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/exact_sum.rs": {
+          "blob": "9d4cceddeaaf52a33ef24b98069f870a57facae3",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/structured/solve.rs": {
+          "blob": "5bdc159788c0269fc2aeb2e222676257e660af32",
+          "mode": "100644"
+        },
+        "research/verification/exact-dot/NativeExactDotProof.lean": {
+          "blob": "ad6f6bb3cf752bc9a7f66a6e0a170f622eda46fe",
+          "mode": "100644"
+        },
+        "research/verification/exact-matvec/NativeExactMatvecProof.lean": {
+          "blob": "f44bf7d07cae561c30095029ebbc18ba3f8dedbb",
+          "mode": "100644"
+        },
+        "research/verification/exact-sum/NativeExactSumProof.lean": {
+          "blob": "1f4f1a01ad60c09680ed002003fe265eeb44020a",
+          "mode": "100644"
+        }
+      },
+      "status": "unbound"
+    },
+    {
+      "id": "tape-ownership-and-schedule",
+      "obligations": [
+        "AD02",
+        "E02",
+        "E03"
+      ],
+      "required_adapter_work": "Reuse compatible graph/tape safety evidence for actual chosen backend. Bind model revision, data and position, precision/order, ownership, reset, shape, and no shared mutable gradient buffers. Parallel/GPU/hybrid require separate implementation proof.",
+      "source_candidates": {
+        "research/mathlib/cases/NativeTapeReference.lean": {
+          "blob": "a702cf6321f8ea476cf0f39d85e2ff808d03dd7c",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/native_guards.rs": {
+          "blob": "6dda47f4428d759b9012e28951de61b721484645",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/structured/execution.rs": {
+          "blob": "b7cf0482e95ec6e590bf40fbff7bb02d18ad6c7d",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/v4_bulk/checked.rs": {
+          "blob": "d46bd23e508bce3073e108a1a263ff43349148f2",
+          "mode": "100644"
+        },
+        "research/verification/NativeShapedTape.lean": {
+          "blob": "f0a12c4bc0ef561c76704fe70724a9cdf0e7fae4",
+          "mode": "100644"
+        },
+        "research/verification/NativeV4ExecutionSchedule.lean": {
+          "blob": "924ca464fea9038b6f33dbaa7b17229f8b910c6a",
+          "mode": "100644"
+        },
+        "research/verification/NativeV4ForwardLifetimes.lean": {
+          "blob": "5354196470830ace5ca95220601f9eef073a5706",
+          "mode": "100644"
+        },
+        "research/verification/NativeV4ReverseLifetimes.lean": {
+          "blob": "fcb21907f27402f6b664c53f12cc2dd6bf38a1c6",
+          "mode": "100644"
+        }
+      },
+      "status": "unbound"
+    },
+    {
+      "id": "source-ir-and-wire",
+      "obligations": [
+        "L401",
+        "AD01",
+        "AD02"
+      ],
+      "required_adapter_work": "Pin complete dependency revision and lockfiles. Inspect exact exported signatures, source-to-IR semantics, feature flags, ABI and audited proof coverage before using provider evidence.",
+      "source_candidates": {
+        "research/runtime/rust/Cargo.lock": {
+          "blob": "fd309c265c91a82e54a77c4e4f43da3418954b1b",
+          "mode": "100644"
+        },
+        "research/runtime/rust/Cargo.toml": {
+          "blob": "e7ad3d8235e3a90b06ec0b47d94d5681be9d073c",
+          "mode": "100644"
+        },
+        "research/runtime/rust/src/ffi.rs": {
+          "blob": "7209d553c42feb290a1eb93bcb404c9c4a961dbc",
+          "mode": "100644"
+        },
+        "research/verification/NativeReceiptBinding.lean": {
+          "blob": "156377c58e4de84a55c1440f9009f133917ecaab",
+          "mode": "100644"
+        },
+        "research/verification/NativeTraceBinding.lean": {
+          "blob": "2d80ec942ed8de35a5469eefdc72c98f9b1b9db6",
+          "mode": "100644"
+        },
+        "research/verification/NativeV4BuildRequirements.lean": {
+          "blob": "9e6d2604304d74066b2121f7035a0bad2bd52ce5",
+          "mode": "100644"
+        },
+        "research/verification/wire-refinement/NativePublicResultProof.lean": {
+          "blob": "88ebfd6d3549092b68f3a4d639a30a121910572d",
+          "mode": "100644"
+        },
+        "research/verification/wire-refinement/NativeWireRefinement.lean": {
+          "blob": "1c47450ad7d217b90083351b30f76891b6ec5857",
+          "mode": "100644"
+        }
+      },
+      "status": "unbound"
+    }
+  ],
+  "evidence": {
+    "archive": "axiomad-proof-batch-define-whole-library-l4-coverage-gates-and-expand-proof-bank--371fc331b254--48660831170-1-combined.zip",
+    "commit": "371fc331b254610f6715d9e3c118af8c18eb84ef",
+    "run_id": 48660831170,
+    "sha256": "5820c83415fbef098b8d8e2b709b7a6948626deb362dabdb91bcd9a7fea2b1a3",
+    "verification_context_sha256": "f7b4bf46bb8e774af28c5b42c1cb784217bd4418614c35a1738e6784396d6994"
+  },
+  "nontransferable": [
+    "Ideal distribution laws, actual counter-based PRNG and independence semantics",
+    "Markov invariance/mixing, HMC/NUTS/RMHMC tree and trajectory acceptance",
+    "Optimization/stochastic VI/SMC convergence and population law",
+    "AxiomInfer-specific Rust sampler implementations and source-to-IR refinement",
+    "Actual hardware execution, cross-language memory ownership, benchmark/SBC protocol"
+  ],
+  "policy": "Recorded Git blob identities from the archived run plan are discovery targets. They are not a checked dependency, proof of coverage, or cryptographic build attestation. Do not promote any AxiomInfer scope until the exact provider revision and used operations have independently replayed proof evidence and an all-input adapter/refinement theorem.",
+  "provider_backend_initial_target": "cpuSerial",
+  "repository": "https://github.com/ahartikainen/AxiomAD",
+  "schema_version": 1,
+  "status": "unbound-planning-only"
+}

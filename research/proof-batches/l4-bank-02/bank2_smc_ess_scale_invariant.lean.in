@@ -1,0 +1,13 @@
+import AxiomInfer.SMC.AdaptiveDecision
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+open scoped BigOperators
+namespace AxiomInfer.SMC
+
+
+
+theorem bank2_smc_ess_scale_invariant {n : Nat} (w : Fin n → ℝ) (c : ℝ) (t : ℚ) (hc : 0 < c) :
+    essBelow t (fun i => c*w i) ↔ essBelow t w := by
+  {{PROOF}}
+
+end AxiomInfer.SMC

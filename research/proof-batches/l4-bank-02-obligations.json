@@ -1,0 +1,410 @@
+{
+  "mapping": {
+    "aad-bank-horner-append": [
+      "F01",
+      "AD01"
+    ],
+    "aad-bank-solve-adjoint-identity": [
+      "F01",
+      "AD01"
+    ],
+    "aad-bank2-bessel-series-ratio": [
+      "F01"
+    ],
+    "aad-bank2-beta-reflection-probability": [
+      "F01",
+      "P01"
+    ],
+    "aad-bank2-cast-error-compose": [
+      "F01"
+    ],
+    "aad-bank2-cholesky-diagonal-positive": [
+      "F01",
+      "R01",
+      "R02",
+      "R04"
+    ],
+    "aad-bank2-exp-derivative-rescale": [
+      "F01",
+      "AD01"
+    ],
+    "aad-bank2-exp-shift-ratio": [
+      "F01"
+    ],
+    "aad-bank2-fixed-select-branch-jvp": [
+      "F01",
+      "AD01"
+    ],
+    "aad-bank2-gamma-series-ratio": [
+      "F01"
+    ],
+    "aad-bank2-gamma-shift-tail-bound": [
+      "F01"
+    ],
+    "aad-bank2-gaussian-density-slope": [
+      "F01",
+      "AD01"
+    ],
+    "aad-bank2-geometric-step-invariant": [
+      "F01"
+    ],
+    "aad-bank2-hypergeom-ratio-majorant": [
+      "F01"
+    ],
+    "aad-bank2-inverse-complement-error": [
+      "F01"
+    ],
+    "aad-bank2-inverse-residual": [
+      "F01",
+      "R01",
+      "R02",
+      "R04"
+    ],
+    "aad-bank2-lambert-derivative-denom": [
+      "F01",
+      "AD01"
+    ],
+    "aad-bank2-local-lipschitz-compose": [
+      "F01"
+    ],
+    "aad-bank2-log-ratio-reconstruct": [
+      "F01"
+    ],
+    "aad-bank2-log-scale-reconstruct": [
+      "F01"
+    ],
+    "aad-bank2-logdiffexp-domain": [
+      "F01"
+    ],
+    "aad-bank2-logit-complement": [
+      "F01",
+      "P01"
+    ],
+    "aad-bank2-logsumexp-two-shift": [
+      "F01",
+      "S02"
+    ],
+    "aad-bank2-ode-error-step": [
+      "F01",
+      "H03",
+      "H04"
+    ],
+    "aad-bank2-quadrature-weighted-error": [
+      "F01",
+      "V01",
+      "V02"
+    ],
+    "aad-bank2-reciprocal-slope-error": [
+      "F01",
+      "AD01"
+    ],
+    "aad-bank2-reduction-mean-error": [
+      "F01",
+      "V01",
+      "V02"
+    ],
+    "aad-bank2-sigmoid-complement": [
+      "F01",
+      "P01"
+    ],
+    "aad-bank2-sigmoid-curvature-bound": [
+      "F01",
+      "AD01"
+    ],
+    "aad-bank2-softmax-two-shift": [
+      "F01",
+      "S02"
+    ],
+    "aad-bank2-triangular-pivot-error": [
+      "F01",
+      "R01",
+      "R02",
+      "R04"
+    ],
+    "aad-bank2-variance-shift-invariance": [
+      "F01",
+      "H03",
+      "H04"
+    ],
+    "aad-error-finite-sum": [
+      "F01"
+    ],
+    "aad-error-mul": [
+      "F01"
+    ],
+    "aad-error-round-compose": [
+      "F01"
+    ],
+    "bank2-adaptation-dual-average-convex": [
+      "H04"
+    ],
+    "bank2-adaptation-dual-average-step-positive": [
+      "H04"
+    ],
+    "bank2-adaptation-variance-positive": [
+      "H04"
+    ],
+    "bank2-adapter-payload-shape-success": [
+      "AD01",
+      "AD02",
+      "L401"
+    ],
+    "bank2-adapter-wrong-input-shape": [
+      "AD01",
+      "AD02",
+      "L401"
+    ],
+    "bank2-adapter-wrong-output-shape": [
+      "AD01",
+      "AD02",
+      "L401"
+    ],
+    "bank2-address-counter-overflow": [
+      "E01",
+      "F01"
+    ],
+    "bank2-address-word-pair-decode": [
+      "E01"
+    ],
+    "bank2-address-word-pair-injective": [
+      "E01",
+      "AD02"
+    ],
+    "bank2-armijo-with-gradient-error": [
+      "O01",
+      "O02",
+      "F02"
+    ],
+    "bank2-bounded-rank-exact-divisibility": [
+      "E01",
+      "S01"
+    ],
+    "bank2-checked-add64-overflow": [
+      "F01",
+      "L401"
+    ],
+    "bank2-checked-add64-sound": [
+      "F01",
+      "L401"
+    ],
+    "bank2-checked-mul64-overflow": [
+      "F01",
+      "L401"
+    ],
+    "bank2-checked-mul64-sound": [
+      "F01",
+      "L401"
+    ],
+    "bank2-decision-accept-margin": [
+      "F02",
+      "H02",
+      "R04"
+    ],
+    "bank2-decision-reject-margin": [
+      "F02",
+      "H02",
+      "R04"
+    ],
+    "bank2-finite-minorization-contract": [
+      "P02"
+    ],
+    "bank2-finite-minorization-iterate": [
+      "P02"
+    ],
+    "bank2-finite-push-l1": [
+      "P02"
+    ],
+    "bank2-finite-push-mass": [
+      "P02",
+      "P01"
+    ],
+    "bank2-hmc-kinetic-nonnegative": [
+      "H02",
+      "F02"
+    ],
+    "bank2-hmc-kinetic-zero-iff": [
+      "H02",
+      "F02"
+    ],
+    "bank2-hmc-logaccept-lipschitz": [
+      "H02",
+      "H03",
+      "F02"
+    ],
+    "bank2-hmc-zero-shears": [
+      "H01",
+      "H03"
+    ],
+    "bank2-mh-energy-error": [
+      "H03",
+      "F02"
+    ],
+    "bank2-native-checked-index-bound": [
+      "E02",
+      "E03",
+      "L401"
+    ],
+    "bank2-native-checked-index-injective": [
+      "AD02",
+      "E02",
+      "E03",
+      "L401"
+    ],
+    "bank2-native-checked-index-roundtrip": [
+      "AD02",
+      "E02",
+      "L401"
+    ],
+    "bank2-native-fallible-composition": [
+      "L201",
+      "L401"
+    ],
+    "bank2-native-fallible-failure": [
+      "L201",
+      "L401"
+    ],
+    "bank2-numerical-energy-error": [
+      "H03",
+      "F01",
+      "F02"
+    ],
+    "bank2-nuts-bounded-stack-nodes": [
+      "N01",
+      "E02"
+    ],
+    "bank2-nuts-three-way-weight": [
+      "N02"
+    ],
+    "bank2-nuts-weight-zero-branch": [
+      "N01",
+      "N02"
+    ],
+    "bank2-optimization-finite-progress-bound": [
+      "O01",
+      "O02",
+      "O03"
+    ],
+    "bank2-planner-head-priority": [
+      "E04"
+    ],
+    "bank2-planner-none-iff": [
+      "E04"
+    ],
+    "bank2-planner-only-admitted": [
+      "E04",
+      "E02",
+      "E03"
+    ],
+    "bank2-provider-gradient-directional-error": [
+      "AD01",
+      "F01",
+      "O01",
+      "H03"
+    ],
+    "bank2-provider-gradient-transport": [
+      "AD01"
+    ],
+    "bank2-provider-hvp-directional-error": [
+      "AD01",
+      "F01",
+      "O03",
+      "R02"
+    ],
+    "bank2-provider-hvp-transport": [
+      "AD01",
+      "R02",
+      "O03"
+    ],
+    "bank2-rmhmc-force-cast-error": [
+      "R02",
+      "R04",
+      "F01"
+    ],
+    "bank2-rmhmc-implicit-residual-error": [
+      "R03",
+      "R04"
+    ],
+    "bank2-rmhmc-metric-ridge-spd": [
+      "R01",
+      "R02"
+    ],
+    "bank2-schedule-checkpoint-append": [
+      "E01",
+      "E02"
+    ],
+    "bank2-schedule-masked-zero-work": [
+      "E02",
+      "E03"
+    ],
+    "bank2-schedule-owner-injective": [
+      "E02",
+      "E03"
+    ],
+    "bank2-schedule-owner-surjective": [
+      "E02",
+      "E03"
+    ],
+    "bank2-smc-ess-scale-invariant": [
+      "S02",
+      "F02"
+    ],
+    "bank2-smc-ess-square-lower": [
+      "S01",
+      "S02"
+    ],
+    "bank2-smc-particle-batch-failed-lane": [
+      "S03",
+      "E02"
+    ],
+    "bank2-smc-particle-batch-unique": [
+      "S03",
+      "E02"
+    ],
+    "bank2-smc-positive-weight-nonextinct": [
+      "S01",
+      "S02"
+    ],
+    "bank2-smc-resampling-probability-error": [
+      "S01",
+      "S02",
+      "F01",
+      "F02"
+    ],
+    "bank2-smc-zero-weight-no-mass": [
+      "S01",
+      "S02"
+    ],
+    "bank2-trust-region-negative-curvature-bound": [
+      "O03"
+    ],
+    "bank2-validation-empty-model-gradient": [
+      "B01",
+      "AD01"
+    ],
+    "bank2-validation-uniform-mean": [
+      "B01"
+    ],
+    "bank2-validation-zero-vector-direction": [
+      "B01",
+      "AD01"
+    ],
+    "bank2-vi-affine-scale-error": [
+      "V01",
+      "V02",
+      "F01"
+    ],
+    "bank2-vi-affine-shift-equivariance": [
+      "V01"
+    ],
+    "bank2-vi-gradient-update-error": [
+      "V02",
+      "F02"
+    ],
+    "bank2-vi-logdiag-positive": [
+      "V01",
+      "V02"
+    ]
+  },
+  "policy": "Candidate-to-obligation planning links; not discharge evidence.",
+  "schema_version": 1
+}

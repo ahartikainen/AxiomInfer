@@ -1,0 +1,12 @@
+import AxiomInfer.MCMC.HMC.Leapfrog
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+open scoped BigOperators
+namespace AxiomInfer.HMC
+
+
+
+theorem bank2_hmc_zero_shears {X : Type*} [AddCommGroup X] (n : Nat) (z : Phase X) : integrate (fun _ => 0) (fun _ => 0) n z = z := by
+  {{PROOF}}
+
+end AxiomInfer.HMC

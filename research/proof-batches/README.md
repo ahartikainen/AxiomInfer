@@ -262,3 +262,57 @@ The initial Round 54 plan matches Round 53: 130 bank entries, 33 previously
 proved, 97 unresolved/new targets, ten rechecked prerequisites, 23 skipped,
 107 selected, and 16 shards. No additional theorem claims or proof-context
 changes are made by this orchestration update.
+
+## Round 55: Bank 02, portable AxiomAD proofs and the native dependency plan
+
+Bank 02 is additive: 100 targets (35 source-exact winning AxiomAD mathematical
+lemmas and 65 newly authored AxiomInfer candidates). The AxiomAD sources are
+from Actions run 48660831170 attempt 1, commit
+`371fc331b254610f6715d9e3c118af8c18eb84ef`. Each selected winner imports only
+Mathlib, and the archive records the same Lean 4.36.0 and Mathlib revision as
+AxiomInfer. `l4-bank-02-aad-provenance.json` records its exact original source
+SHA-256, theorem names/type hashes, original axiom audit, source archive and
+shard path. `test_l4_bank02.py` checks the source-exact replay candidates.
+**No AxiomAD proof record is inserted into the AxiomInfer progress ledger.**
+The imported source is a candidate that must be kernel-checked here. Source
+hashes, original evidence and numerical error lemmas are not native L4
+certificates.
+
+New reference tasks cover all 13 work groups, including the finite-state
+minorization/contraction chain, real AD provider/model binding, coordinate
+error transport using the imported finite-sum and product error lemmas,
+checked integer arithmetic, address packing and restart, shape-checked tape
+access (including empty arrays), parallel snapshot/ownership, certified planner
+admission, HMC energy/step-size, NUTS weights, RMHMC implicit residuals, SMC
+normalization/ancestry, optimization and VI errors. Assumptions of each
+mathematical statement remain explicit. Newly proposed executable functions
+live in exploratory templates only. They are not yet real native functions.
+
+`verification/l4-workplan.json` records the remaining work for all 32 research
+obligations. Bank 02 provides planned prerequisite targets for 31 of them.
+B02 is blocked on actual native implementations, proof and accuracy gates,
+and measured benchmark evidence; it is not a Lean theorem to be fabricated.
+`verification/axiomad-reuse.json` identifies potential reusable AAD numerical,
+AD, reduction, tape and source/IR contracts by recorded Git blob identities
+from the archived run plan. This inventory is not a checked AAD dependency.
+Obtain the actual provider source at that revision, audit the exact theorem
+scope of used operations and bind the actual graph/data/parameter ordering,
+derivative order, formats, failure semantics and ABI to AxiomInfer. Do not
+copy an AAD native certificate into AxiomInfer without the adapter and exact
+source/build/refinement evidence. Algorithm-level measure laws, RNG, native
+sampler execution and backend-specific obligations remain AxiomInfer work.
+
+The 63 scopes still have six open L4 gates each; the 59 scoped L3 and four
+broader L0 entries are unchanged. This is a gate inventory, not a count of
+independent missing theorems. CPU serial is the first native target. Parallel,
+GPU and hybrid require distinct checked implementation evidence. Benchmark
+and SBC validation never substitutes for the native proof obligations.
+
+The next numbered `current` snapshot is prepared without new run evidence;
+it retains the 33 previously reviewed records from snapshot 01. The old
+workflow remains pinned to its own checkout. After receiving the in-flight
+Bank 01 result, import it at the exact historical commit and regenerate the
+next snapshot with `python -m tools.proof_batch_resume prepare --evidence ...`
+before dispatching, to avoid repeating now-solved tasks. The previous
+snapshots and candidate fingerprints are preserved. No library source,
+Lean runner, toolchain or verification context change is required.
