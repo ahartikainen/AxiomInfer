@@ -128,3 +128,81 @@ returns nonzero when proofs are incomplete, and solver jobs may remain red.
 The Actions collection entry point does not change `tools/proof_batch.py`, so
 its conservative proof-context hash and Round 51 progress ledger are unchanged.
 The independent post-upload self-check and bounded retry schedule are unchanged.
+
+## Round 53: cumulative banks and readable artifacts
+
+The default workflow manifest is now `research/proof-batches/bank.json`.
+Like AxiomAD, the bank catalogue is additive: `index.json` lists the
+component bank manifests, `current.txt` identifies the active aggregate,
+and `l4-bank-01-index.json` indexes the new native-prerequisite candidates.
+Keep the original Round 50 bank and successful problem IDs. To extend the
+catalogue, add `l4-bank-02-index.json` (or later) to `index.json`, place its
+fixed templates in the corresponding bank directory, and run:
+
+```sh
+python -m tools.proof_bank build
+python -m tools.l4_coverage
+```
+
+Commit the manifests, templates and regenerated aggregate together. The
+planner rejects stale aggregates, duplicate IDs, missing prerequisites and
+cycles. Existing candidate/template fingerprints and the underlying proof
+context do not change merely because another bank is added. Revise failed
+candidates in their component bank, not the generated aggregate; regenerate
+it before the next dispatch. Keep the reviewed progress ledger cumulative.
+The original `tools/proof_batch.py` CLI default stays on the historical
+Round 50 bank to preserve its proof-context hash; pass `--manifest
+research/proof-batches/bank.json` for the whole programme when using it locally.
+The Actions default already uses the cumulative bank.
+
+Artifact names follow AxiomAD's sanitized commit-subject convention:
+
+```
+axiominfer-proof-batch-<subject-slug>--<12-char-commit>--<run-id>-<attempt>-combined.zip
+```
+
+The plan and shard artifacts use the same prefix (`-plan`, `-s0`, etc.).
+A slug is at most 64 ASCII characters. The verifier derives the prefix again
+from the checked-out Git commit, checks the plan commit, and verifies the exact
+published ZIP and all file hashes with the unchanged bounded retry schedule.
+The combined job succeeds even with unresolved or blocked mathematical
+proofs; invalid evidence, exhausted artifact retrieval, and missing-all
+shards remain visible infrastructure failures. Do not mix artifacts from
+multiple runs or attempts. The original legacy combined-name verification
+API remains supported for previously returned bundles.
+
+### Whole-library L4 programme
+
+`verification/l4-coverage.json` records every scoped claim and obligation from
+`verification/levels.json` and `verification/obligations.json`, their groups,
+actual reference source files, and six explicit required gates per scope.
+`python -m tools.l4_coverage --out /tmp/coverage.json` validates the inventory
+and reports open gates and available bank candidates. `--require-l4` fails
+until the native proof verifier is implemented. The coverage summary is
+included in each new combined Actions artifact.
+
+Bank 01 adds 88 exploratory candidate theorems in 12 groups. They target
+complete result/failure contracts, integer and interval boundaries,
+checkpoint/trace composition, immutable tapes, logical random addressing,
+finite kernel algebra, HMC and NUTS execution, SoftAbs metrics, optimization,
+VI and SMC. Generic lifting theorems are conditional on independently proved
+native step refinements and are not themselves Rust correspondence proofs.
+All 63 scopes and 32 existing obligations are catalogued; there are 378 open
+scope gates. The 59 scoped L3 claims and four broader L0 claims are unchanged.
+The broad RMHMC, optimization, VI and SMC families still need completion of
+their actual mathematical/numerical contracts. Rust source/IR, AxiomAD and
+FloatSpec integration, RNG, CPU serial correspondence, and later optional
+parallel/GPU/hybrid correspondence still require concrete implementations and
+proofs. No native L4 is awarded by passing this bank. The registry prevents
+silent omission of a new scope and rejects attempts to mark an unimplemented
+native gate as verified. It is not a native verification engine.
+
+Develop additional problem banks against the current scope gaps and the
+actual implementation as it appears, rather than inventing generic theorems
+that merely assume the desired native result. Preserve all successful
+candidates and return only the combined ZIP after each Actions run.
+
+When running a subset, prefer the cumulative manifest with `--only` (or the
+Actions `only` input). It retains progress for all previously known targets.
+Do not replace the cumulative ledger with the output from an isolated
+manifest that omits other bank IDs.

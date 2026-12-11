@@ -1,0 +1,15 @@
+import AxiomInfer.Numerics.NativeContract
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Lean.Elab.Tactic.Omega
+set_option autoImplicit false
+open scoped BigOperators
+namespace AxiomInfer.Numerics
+
+
+
+theorem bank_narrow64_exact_iff (x : Int) (y : Int64) : narrow64 x = some y ↔ y.toInt = x := by
+  {{PROOF}}
+
+end AxiomInfer.Numerics

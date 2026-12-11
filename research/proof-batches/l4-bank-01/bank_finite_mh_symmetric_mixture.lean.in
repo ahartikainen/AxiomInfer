@@ -1,0 +1,16 @@
+import AxiomInfer.Probability.FiniteKernel
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Lean.Elab.Tactic.Omega
+set_option autoImplicit false
+open scoped BigOperators
+namespace AxiomInfer.Finite
+
+
+
+theorem bank_finite_mh_symmetric_mixture {T : Type*} [Fintype T] (w : T → ℝ) (K L : Kernel T) (a : ℝ) (ha : 0 ≤ a) (hb : a ≤ 1)
+    (hk : DetailedBalance w K) (hl : DetailedBalance w L) : DetailedBalance w (mixture K L a ha hb) := by
+  {{PROOF}}
+
+end AxiomInfer.Finite

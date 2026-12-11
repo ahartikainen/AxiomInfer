@@ -1,0 +1,16 @@
+import AxiomInfer.Variational.NumericalAffine
+import InferBatch.PositiveDivisionUnresolvedIff
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Lean.Elab.Tactic.Omega
+set_option autoImplicit false
+open scoped BigOperators
+namespace AxiomInfer.Variational
+
+
+
+theorem bank_vi_zero_batch_mean (p n : Nat) (xs : Fin n → AxiomInfer.Numerics.RatInterval) : boxMean p n xs = none ↔ n = 0 := by
+  {{PROOF}}
+
+end AxiomInfer.Variational

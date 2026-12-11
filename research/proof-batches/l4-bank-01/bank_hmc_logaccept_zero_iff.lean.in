@@ -1,0 +1,15 @@
+import AxiomInfer.MCMC.HMC.Specification
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Lean.Elab.Tactic.Omega
+set_option autoImplicit false
+open scoped BigOperators
+namespace AxiomInfer.HMC
+
+
+
+theorem bank_hmc_logaccept_zero_iff (old new : ℝ) : logAcceptance old new = 0 ↔ new ≤ old := by
+  {{PROOF}}
+
+end AxiomInfer.HMC

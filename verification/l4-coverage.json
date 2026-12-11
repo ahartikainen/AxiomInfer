@@ -1,0 +1,2599 @@
+{
+  "schema_version": 1,
+  "policy": "Planning registry, not an assurance certificate. No native L4 is awarded by a successful exploratory proof batch. Current L3 claims remain scoped. CPU serial first; parallel/GPU/hybrid must each have separate checked evidence before support is claimed. Every concrete native function must be enumerated as implementation appears. Validation obligations are not theorem substitutes.",
+  "source_registry": "verification/levels.json",
+  "obligation_registry": "verification/obligations.json",
+  "gates": {
+    "reference-completeness": "Reviewed scope and assumptions, actual algorithm and checked source-hashed mathematical/executable refinement proofs, including all relevant existing registry requirements. L0 family gaps must be discharged before L3 or L4.",
+    "numerical-completeness": "Checked finite-precision and exact reference correspondence of the concrete algorithm including termination/failure policy, all supported precisions and exceptional values; a scoped L3 baseline is not full backend evidence.",
+    "native-source-ir": "Identify exact native functions, revision, target ABI, features, source hashes and independently checked extraction/IR. No unimplemented source may be declared verified.",
+    "native-refinement": "All-input checked relation of actual extracted native execution (including failure, state changes, ownership and trace) to the reference, with theorem IDs and audit evidence; no premise may simply assume this relation.",
+    "transitive-dependencies": "Discharge the numeric, AD, RNG, execution, memory, FFI and external library contracts actually used, with hashes and theorem evidence; document trust boundary and unsupported features.",
+    "build-attestation": "Same-source proof audit with approved axioms, exact toolchain/build flags, target and backend provenance, source/IR-to-build binding and regression evidence. A hash, build or benchmark alone never establishes correspondence."
+  },
+  "groups": {
+    "probability": {
+      "reference": "Prove measurable normalized target and actual proposal law; reverse-flux, zero mass, invalid rank, acceptance tie and rejection, composition and state-independent mixture; ergodicity/mixing only for explicit irreducibility, minorization and drift assumptions.",
+      "numeric": "Show finite RNG and rounded probability/energy computations refine the exact branch (or explicitly fail); no unconditional inference from finite-rank tests.",
+      "native": "Extract actual MH transition/acceptance code and prove branch-by-branch exact state update including rejection and invalid-input status; bind uniform/RNG and reduction implementations.",
+      "initial_candidate_ids": [
+        "l4-finite-mass-upper",
+        "l4-finite-invariant-scale",
+        "l4-finite-compose-assoc",
+        "l4-finite-mh-symmetric-mixture",
+        "l4-integer-accept-reject-iff",
+        "l4-integer-accept-invalid-rank"
+      ]
+    },
+    "hmc": {
+      "reference": "Prove fixed-length trajectory with cached and uncached oracle calls, dense mass refresh and momentum law; warmup dual averaging and mass adaptation with frozen sampling; include zero length and invalid/overflow cases.",
+      "numeric": "Bound per-step force, momentum, integration and energy errors; establish same-draw MH escalation and its failure semantics; prove the actual trajectory contract, not just endpoint accuracy.",
+      "native": "Prove extracted leapfrog/cache/integrator/refresh/warmup/acceptance trace refines the executable reference, including gradient-call count, immutable model, restart and random address.",
+      "initial_candidate_ids": [
+        "l4-hmc-integrate-append",
+        "l4-hmc-cached-chunking",
+        "l4-hmc-cached-proposal-reverse",
+        "l4-hmc-logaccept-monotone",
+        "l4-hmc-logaccept-zero-iff",
+        "l4-hmc-zero-step-energy",
+        "l4-warmup-frozen-sampling-append",
+        "l4-warmup-frozen-sampling-independence"
+      ]
+    },
+    "nuts": {
+      "reference": "Complete stopped dynamic multinomial tree, direction law, U-turn and cross-subtree tests, reroot law, candidate mass, depth/truncation/divergence and exact stopped kernel invariance.",
+      "numeric": "Prove stable subtree weight accumulation, range/overflow bounds, same-draw tree selection and conservative stop/continue/ambiguous decisions for the actual tree builder.",
+      "native": "Prove native stack/tree layout, iteration order, candidate merge/rank, stopping flags and depth limit refine the actual tree transition; cover allocation failure and padded lanes.",
+      "initial_candidate_ids": [
+        "l4-nuts-tree-capacity-add",
+        "l4-nuts-depth-cap-monotone",
+        "l4-nuts-merge-associative-mass",
+        "l4-nuts-orbit-prefix",
+        "l4-nuts-tree-count-capacity"
+      ]
+    },
+    "rmhmc": {
+      "reference": "Complete broad family: model-derived dense SoftAbs derivative/oracle, repeated eigenvalues and crossings; actual local branches, reversible domains, volume, conditional momentum, guarded capped source-to-position law and progress. State explicit conditions where existence/termination is conditional.",
+      "numeric": "Enclose Hessian and derivative, metric/logdet/inverse, force and velocity, spectral residual, implicit roots, reversal and energy decision for the same phase point; distinguish genuine exclusion from unresolved; prove near-zero and ill-conditioned behavior under stated bounds.",
+      "native": "Extract actual dense matrix/factorization/eigensolver, root search, generalized leapfrog and momentum refresh; prove local solver certificates, branch policy, fallback/exhaustion, memory layout and dependency-oracle refinement to the selected model scope.",
+      "initial_candidate_ids": [
+        "coupled-force-even",
+        "coupled-velocity-odd",
+        "coupled-guarded-proposal-sound",
+        "coupled-guarded-transition-sound",
+        "coupled-guarded-run-definitions",
+        "coupled-pair-momentum-measurable",
+        "coupled-capped-position-measurable",
+        "coupled-capped-position-law",
+        "coupled-capped-kernel-invariant",
+        "coupled-generated-momentum-pair",
+        "coupled-capped-law-definitions",
+        "coupled-capped-position-box-sound",
+        "coupled-capped-search-hit",
+        "coupled-capped-search-none",
+        "coupled-capped-search-sound",
+        "coupled-capped-run-definitions",
+        "partial-finish-unknown-probe",
+        "partial-finish-admitted-provenance",
+        "partial-finish-total-agrees",
+        "partial-finish-admitted-none-iff",
+        "partial-guarded-excluded-eventually",
+        "partial-guarded-precision-finite",
+        "partial-guarded-precision-ae",
+        "rat-log-search-append",
+        "rat-log-search-prefix-hit",
+        "rat-log-exact-tie",
+        "coupled-capped-search-finite",
+        "coupled-capped-search-eventually",
+        "coupled-guarded-exclusion-progress",
+        "coupled-guarded-admission-progress",
+        "l4-softabs-recip-positive",
+        "l4-softabs-diagonal-zero-iff",
+        "l4-softabs-diagonal-inverse-law",
+        "l4-softabs-zero-metric-energy"
+      ]
+    },
+    "optimization": {
+      "reference": "Complete bounded Armijo, L-BFGS memory/curvature and trust-region Newton-CG with stationarity/termination and convergence under explicit smoothness, curvature and lower bound; no general global optimum claim.",
+      "numeric": "Prove objective, gradient/HVP, dot/norm and curvature boxes; accepted sufficient decrease and verified stationarity, budget failure and fallback; preserve exact candidate/state across retries.",
+      "native": "Extract native line search, history updates and two-loop/CG/trust-radius drivers; prove exact step/failure, stopping and history/ownership semantics against the certified executable reference.",
+      "initial_candidate_ids": [
+        "stationarity-append-budget",
+        "stationarity-unresolved-prefix",
+        "stationarity-stationary-prefix",
+        "l4-armijo-search-none-iff",
+        "l4-armijo-search-append",
+        "l4-trust-search-none-iff",
+        "l4-diagonal-run-chunking",
+        "l4-diagonal-objective-zero-iff",
+        "l4-trust-certificate-impossible-radius"
+      ]
+    },
+    "vi": {
+      "reference": "Complete full-rank and mean-field ELBO/reparameterization, entropy/Jacobian, Gaussian source law, unbiased gradient conditions, stochastic update and convergence under explicit integrability and schedule assumptions.",
+      "numeric": "Prove affine/scale/gradient batch enclosure, same-noise finite precision update and genuine exhaustion versus unresolved; bound accumulated update error and avoid conditioning on numerical success.",
+      "native": "Extract native sampling, parameter transforms, gradient batching, update and stochastic runner; prove source/parameter order, batch dimensions, reductions, checkpoint replay and failure refinement.",
+      "initial_candidate_ids": [
+        "advi-search-append",
+        "advi-search-prefix-exhaustion",
+        "advi-search-first-resolution",
+        "l4-stochastic-run-trace-complete",
+        "l4-stochastic-run-chunking",
+        "l4-stochastic-run-failed-prefix",
+        "l4-stochastic-run-step-refinement",
+        "l4-vi-zero-batch-mean"
+      ]
+    },
+    "smc": {
+      "reference": "Complete finite/continuous fixed, adaptive, bootstrap and annealed population law with explicit mutation assumptions, resampling, zero-weight extinction, evidence estimator and convergence/variance conditions; account for state-dependent decisions and population independence.",
+      "numeric": "Prove normalized real weights, rank and ESS/temperature decision bounds, same-ancestor/mutation tape, unquantized weight and evidence enclosures; distinguish zero evidence from unresolved.",
+      "native": "Extract native particle buffers, ancestor selection, mutation, normalization and evidence update; prove immutable source population, synchronization, index safety, weight arithmetic, ancestry and restart semantics.",
+      "initial_candidate_ids": [
+        "anneal-no-admissible-iff",
+        "anneal-choice-first",
+        "anneal-unresolved-first",
+        "l4-smc-normalize-upper",
+        "l4-smc-normalize-scale",
+        "l4-smc-resample-batch-append",
+        "l4-smc-resample-zero-weights",
+        "l4-smc-resample-failed-word",
+        "l4-smc-resample-no-zero-ancestor",
+        "l4-smc-real-resample-chunking",
+        "l4-smc-ancestor-refinement-transitive"
+      ]
+    },
+    "ad": {
+      "reference": "Bind primal, gradient, HVP, Hessian and metric derivative to actual model/data identity, input order, shapes and precision; prove cache/tape key, immutable graph and mutable buffer lifecycle, including stale-key failure.",
+      "numeric": "Prove AxiomAD oracle outputs satisfy actual coordinatewise model derivative enclosures for each supported precision, shape and special value policy; no unbound oracle contract accepted.",
+      "native": "Pin AxiomAD source/IR and verified operation coverage; prove FFI argument/layout, lifetime, ownership, reset, invalidation and backend selection; verify real native oracle bridge against the reference.",
+      "initial_candidate_ids": [
+        "l4-tape-lookup-complete",
+        "l4-tape-cache-miss-complete",
+        "l4-tape-changed-modelrevision",
+        "l4-tape-changed-inputrevision",
+        "l4-tape-changed-evaluation",
+        "l4-tape-changed-run",
+        "l4-tape-changed-chain",
+        "l4-tape-changed-device",
+        "l4-tape-changed-order",
+        "l4-tape-changed-precision",
+        "l4-oracle-gradient-unique",
+        "l4-hvp-unique"
+      ]
+    },
+    "rng": {
+      "reference": "Prove injective bounded draw-address encoding, unbiased finite rejection rank mapping, actual variate law or explicit statistical assumption/error model, new draw on rejection and same draw on precision escalation.",
+      "numeric": "Prove finite-word capacity, arithmetic overflow/failure, conversions and variate generation error; distinguish source exhaustion, rejection and arithmetic ambiguity.",
+      "native": "Extract actual counter-based PRNG, stream addressing, bounded draws and checkpoint serialization; prove replay/disjointness and state transitions. Treat independence assumptions/statistical claims separately from deterministic address injectivity.",
+      "initial_candidate_ids": [
+        "l4-draw-address-injection",
+        "l4-draw-range-disjoint",
+        "l4-bounded-rank-exact-iff",
+        "l4-bounded-rank-too-large",
+        "l4-bounded-rank-zero",
+        "l4-bounded-rank-full-word",
+        "l4-pack-pair-failure-iff",
+        "l4-pack-pair-exact-iff"
+      ]
+    },
+    "execution": {
+      "reference": "Prove pure serial transition and legal schedule, ownership/masks, immutable snapshots, checkpoint/resume and fallback/planner contracts, including zero lanes and fail-closed behavior.",
+      "numeric": "Prove reductions enclose a common ideal result for all supported orders; preserve logical draw and state under scheduling and precision changes; verify error and refusal propagation.",
+      "native": "Prove extracted CPU serial state machine first; separately prove CPU parallel ownership/no races/barriers, GPU and hybrid memory transfers, synchronization, padding, reduction and exception behavior only for explicitly supported backends.",
+      "initial_candidate_ids": [
+        "l4-certified-lane-inactive",
+        "l4-validated-batch-output-iff",
+        "l4-validated-batch-schedule-invariant",
+        "l4-validated-batch-inactive-frame",
+        "l4-validated-batch-empty"
+      ]
+    },
+    "numerics": {
+      "reference": "Prove exact finite-word arithmetic and conversion domains, interval arithmetic, rational reductions, elementary functions, local and global rounding/ties and explicit nonrepresentability.",
+      "numeric": "Bridge actual IEEE binary32/64/128 operations using FloatSpec or checked equivalent, covering subnormals, infinities, NaNs, signed zero, FMA, overflow, special functions, mixed precision and reduction error; unsupported modes must refuse.",
+      "native": "Extract real arithmetic and bit-level instructions; prove all-input result and failure relation, format/rounding mode and compiler flags (no hidden fast-math), library special-function implementation and platform bindings.",
+      "initial_candidate_ids": [
+        "rational-point-exact-iff",
+        "positive-reciprocal-unresolved-iff",
+        "positive-division-unresolved-iff",
+        "l4-narrow64-exact-iff",
+        "l4-checked-sub64-exact-iff",
+        "l4-subtract64-failure-iff",
+        "l4-mh64-failure-iff",
+        "l4-mh64-fallback-success",
+        "l4-mh64-fallback-overflow",
+        "l4-compare-disjoint-decisions",
+        "l4-interval-width-error",
+        "l4-interval-mixed-precision-dot",
+        "l4-nearest-even-integer",
+        "l4-clamp-integer-idempotent",
+        "l4-zero-vector-dot",
+        "l4-zero-matrix-contraction",
+        "l4-first-decisive-append",
+        "l4-first-decisive-prefix-stable",
+        "l4-first-decisive-agrees"
+      ]
+    },
+    "native-bridge": {
+      "reference": "Define portable finite-step and trace semantics including success/failure, memory/ownership events and exact logical random addresses; prove compositional lifting to full runs and backend equivalence from independently proved step contracts.",
+      "numeric": "Establish transitive per-operation error/refinement contracts; preserve full trace and failure status on fallback, escalation and resume; prove what the native checker actually checks.",
+      "native": "Introduce actual Rust implementations and source-to-IR extraction, machine semantics and all-input refinement theorem for each claimed function/backend. Bind executable build, target and compiler assumptions to proof evidence.",
+      "initial_candidate_ids": [
+        "l4-native-step-to-run",
+        "l4-native-run-composition",
+        "l4-native-refinement-transitive",
+        "l4-native-backend-equivalence",
+        "l4-native-failure-preserved"
+      ]
+    },
+    "validation": {
+      "reference": "Freeze analytic and posterior benchmark fixtures and expected result contracts, SBC and transition/gradient test protocols.",
+      "numeric": "Compare accuracy against analytic/exact reference and baseline; cover failure, boundary and metamorphic cases. Tests are diagnostic evidence, not proof.",
+      "native": "Run checked build/target and feature matrix, reproducible benchmark and mutation/regression tests only after native correspondence. Keep benchmark performance outside the theorem promotion decision.",
+      "initial_candidate_ids": []
+    }
+  },
+  "components": [
+    {
+      "id": "finite_mh",
+      "baseline_level": "L3",
+      "group": "probability",
+      "reference_sources": [
+        "AxiomInfer/MCMC/Metropolis.lean",
+        "AxiomInfer/MCMC/RealMetropolis.lean",
+        "AxiomInfer/Numerics/ExpBox.lean",
+        "AxiomInfer/Probability/FiniteKernel.lean",
+        "AxiomInfer/Probability/RealCategorical.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "continuous_mh",
+      "baseline_level": "L3",
+      "group": "probability",
+      "reference_sources": [
+        "AxiomInfer/MCMC/ContinuousMetropolis.lean",
+        "AxiomInfer/Probability/InvolutiveMH.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "hmc_exact",
+      "baseline_level": "L3",
+      "group": "hmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/HMC/CappedRefresh.lean",
+        "AxiomInfer/MCMC/HMC/Gaussian.lean",
+        "AxiomInfer/MCMC/HMC/GeneratedKernel.lean",
+        "AxiomInfer/MCMC/HMC/GeneratedMomentum.lean",
+        "AxiomInfer/MCMC/HMC/Kernel.lean",
+        "AxiomInfer/MCMC/HMC/RawRefresh.lean",
+        "AxiomInfer/MCMC/HMC/Symplectic.lean",
+        "AxiomInfer/MCMC/HMC/Volume.lean",
+        "AxiomInfer/Probability/GaussianRejection.lean",
+        "AxiomInfer/Probability/GaussianVector.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "hmc_cache",
+      "baseline_level": "L3",
+      "group": "hmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/HMC/Cached.lean",
+        "AxiomInfer/MCMC/HMC/IntervalTrajectory.lean",
+        "AxiomInfer/MCMC/HMC/IntervalTransition.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "hmc_error",
+      "baseline_level": "L3",
+      "group": "hmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/HMC/Error.lean",
+        "AxiomInfer/MCMC/HMC/GeneralRepeated.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "categorical_rank",
+      "baseline_level": "L3",
+      "group": "rng",
+      "reference_sources": [
+        "AxiomInfer/Execution/BoundedRandom.lean",
+        "AxiomInfer/Probability/Categorical.lean",
+        "AxiomInfer/SMC/NumericalResampling.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "grid_mh",
+      "baseline_level": "L3",
+      "group": "numerics",
+      "reference_sources": [
+        "AxiomInfer/Numerics/Dyadic.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "word64_mh",
+      "baseline_level": "L3",
+      "group": "numerics",
+      "reference_sources": [
+        "AxiomInfer/Numerics/Dyadic.lean",
+        "AxiomInfer/Numerics/Escalation.lean",
+        "AxiomInfer/Numerics/NativeContract.lean",
+        "AxiomInfer/Numerics/Word64.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "independent_schedule",
+      "baseline_level": "L3",
+      "group": "execution",
+      "reference_sources": [
+        "AxiomInfer/Execution/CertifiedBatch.lean",
+        "AxiomInfer/Execution/FiniteBatch.lean",
+        "AxiomInfer/Execution/Schedule.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "ad_tape",
+      "baseline_level": "L3",
+      "group": "ad",
+      "reference_sources": [
+        "AxiomInfer/Execution/CertifiedBatch.lean",
+        "AxiomInfer/Execution/FiniteBatch.lean",
+        "AxiomInfer/Execution/Tape.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "nuts",
+      "baseline_level": "L3",
+      "group": "nuts",
+      "reference_sources": [
+        "AxiomInfer/MCMC/NUTS/DyadicStopping.lean",
+        "AxiomInfer/MCMC/NUTS/DynamicKernel.lean",
+        "AxiomInfer/MCMC/NUTS/HamiltonianWindow.lean",
+        "AxiomInfer/MCMC/NUTS/NumericalTree.lean",
+        "AxiomInfer/MCMC/NUTS/NumericalWindow.lean",
+        "AxiomInfer/MCMC/NUTS/Weights.lean",
+        "AxiomInfer/Numerics/ExpBox.lean",
+        "AxiomInfer/Probability/RealCategorical.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "softabs_rmhmc",
+      "baseline_level": "L0",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/ApproximateSpectral.lean",
+        "AxiomInfer/MCMC/RMHMC/AutomaticRoot.lean",
+        "AxiomInfer/MCMC/RMHMC/AutomaticTrajectory.lean",
+        "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+        "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/CertifiedLocalStep.lean",
+        "AxiomInfer/MCMC/RMHMC/ConditionalMomentum.lean",
+        "AxiomInfer/MCMC/RMHMC/DenseConditional.lean",
+        "AxiomInfer/MCMC/RMHMC/DenseForce.lean",
+        "AxiomInfer/MCMC/RMHMC/DenseMomentum.lean",
+        "AxiomInfer/MCMC/RMHMC/DenseSpectral.lean",
+        "AxiomInfer/MCMC/RMHMC/DerivativeBlocks.lean",
+        "AxiomInfer/MCMC/RMHMC/DiagonalMetric.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardExclusion.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedNumerical.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedRefresh.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedRun.lean",
+        "AxiomInfer/MCMC/RMHMC/HamiltonianCalculus.lean",
+        "AxiomInfer/MCMC/RMHMC/ImplicitChart.lean",
+        "AxiomInfer/MCMC/RMHMC/ImplicitJacobian.lean",
+        "AxiomInfer/MCMC/RMHMC/ImplicitResidual.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalCertificate.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalDifferential.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalImplicitStep.lean",
+        "AxiomInfer/MCMC/RMHMC/MatrixCalculus.lean",
+        "AxiomInfer/MCMC/RMHMC/MatrixCertificate.lean",
+        "AxiomInfer/MCMC/RMHMC/NumericalSoftAbs.lean",
+        "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
+        "AxiomInfer/MCMC/RMHMC/PolynomialModel.lean",
+        "AxiomInfer/MCMC/RMHMC/PolynomialOracles.lean",
+        "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+        "AxiomInfer/MCMC/RMHMC/ReversibleDomain.lean",
+        "AxiomInfer/MCMC/RMHMC/ScalarMetricBox.lean",
+        "AxiomInfer/MCMC/RMHMC/SoftAbs.lean",
+        "AxiomInfer/MCMC/RMHMC/SoftAbsBox.lean",
+        "AxiomInfer/MCMC/RMHMC/SoftAbsDerivative.lean",
+        "AxiomInfer/MCMC/RMHMC/SoftAbsSmooth.lean",
+        "AxiomInfer/MCMC/RMHMC/Spectral.lean",
+        "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+        "AxiomInfer/MCMC/RMHMC/SpectralDifferentiability.lean",
+        "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+        "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean",
+        "AxiomInfer/MCMC/RMHMC/StableBranch.lean",
+        "AxiomInfer/MCMC/RMHMC/Symplectic.lean",
+        "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+        "AxiomInfer/MCMC/RMHMC/TransitionFinish.lean",
+        "AxiomInfer/MCMC/RMHMC/TransitionResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/UniformBranchSearch.lean",
+        "AxiomInfer/MCMC/RMHMC/Volume.lean",
+        "AxiomInfer/Probability/GaussianRejection.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "optimization",
+      "baseline_level": "L0",
+      "group": "optimization",
+      "reference_sources": [
+        "AxiomInfer/Optimization/AdaptiveDriver.lean",
+        "AxiomInfer/Optimization/Descent.lean",
+        "AxiomInfer/Optimization/LBFGS.lean",
+        "AxiomInfer/Optimization/NewtonCG.lean",
+        "AxiomInfer/Optimization/NumericalSearch.lean",
+        "AxiomInfer/Optimization/PrecisionProgress.lean",
+        "AxiomInfer/Optimization/SafeProgress.lean",
+        "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+        "AxiomInfer/Optimization/StationarityRun.lean",
+        "AxiomInfer/Optimization/TrustConvergence.lean",
+        "AxiomInfer/Optimization/TrustRegion.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "vi",
+      "baseline_level": "L0",
+      "group": "vi",
+      "reference_sources": [
+        "AxiomInfer/Probability/GaussianRejection.lean",
+        "AxiomInfer/Variational/CertifiedEstimator.lean",
+        "AxiomInfer/Variational/ELBO.lean",
+        "AxiomInfer/Variational/ExpectedGradient.lean",
+        "AxiomInfer/Variational/GeneratedADVI.lean",
+        "AxiomInfer/Variational/NumericalAffine.lean",
+        "AxiomInfer/Variational/RawBatch.lean",
+        "AxiomInfer/Variational/RawSource.lean",
+        "AxiomInfer/Variational/SourcePrecision.lean",
+        "AxiomInfer/Variational/StochasticConvergence.lean",
+        "AxiomInfer/Variational/StochasticRun.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "smc",
+      "baseline_level": "L0",
+      "group": "smc",
+      "reference_sources": [
+        "AxiomInfer/Probability/Categorical.lean",
+        "AxiomInfer/SMC/AdaptiveConvergence.lean",
+        "AxiomInfer/SMC/AdaptiveDecision.lean",
+        "AxiomInfer/SMC/AdaptiveNumericalRun.lean",
+        "AxiomInfer/SMC/AdaptiveProgress.lean",
+        "AxiomInfer/SMC/AdaptiveRawTape.lean",
+        "AxiomInfer/SMC/AdaptiveSchedule.lean",
+        "AxiomInfer/SMC/AdaptiveTape.lean",
+        "AxiomInfer/SMC/AdaptiveVariance.lean",
+        "AxiomInfer/SMC/AnnealingConvergence.lean",
+        "AxiomInfer/SMC/AnnealingDecision.lean",
+        "AxiomInfer/SMC/AnnealingTape.lean",
+        "AxiomInfer/SMC/AnnealingTarget.lean",
+        "AxiomInfer/SMC/BootstrapConvergence.lean",
+        "AxiomInfer/SMC/BootstrapFilter.lean",
+        "AxiomInfer/SMC/BootstrapTape.lean",
+        "AxiomInfer/SMC/ConditionalVariance.lean",
+        "AxiomInfer/SMC/ContinuousParticle.lean",
+        "AxiomInfer/SMC/Extinction.lean",
+        "AxiomInfer/SMC/FeynmanKac.lean",
+        "AxiomInfer/SMC/MultistageTape.lean",
+        "AxiomInfer/SMC/MultistageVariance.lean",
+        "AxiomInfer/SMC/NormalizedConvergence.lean",
+        "AxiomInfer/SMC/NumericalResampling.lean",
+        "AxiomInfer/SMC/RealParticleRun.lean",
+        "AxiomInfer/SMC/RealResampling.lean",
+        "AxiomInfer/SMC/ResamplingResolution.lean",
+        "AxiomInfer/SMC/RunConvergence.lean",
+        "AxiomInfer/SMC/RunResolution.lean",
+        "AxiomInfer/SMC/SecondMoment.lean",
+        "AxiomInfer/SMC/SourceTape.lean",
+        "AxiomInfer/SMC/StageResolution.lean",
+        "AxiomInfer/SMC/TapeRefinement.lean",
+        "AxiomInfer/SMC/Weights.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "integer_mh",
+      "baseline_level": "L3",
+      "group": "probability",
+      "reference_sources": [
+        "AxiomInfer/Execution/BoundedRandom.lean",
+        "AxiomInfer/MCMC/IntegerMetropolis.lean",
+        "AxiomInfer/MCMC/Metropolis.lean",
+        "AxiomInfer/Probability/Categorical.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "rational_interval",
+      "baseline_level": "L3",
+      "group": "numerics",
+      "reference_sources": [
+        "AxiomInfer/Numerics/RationalInterval.lean",
+        "AxiomInfer/Numerics/VectorInterval.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "exp_interval",
+      "baseline_level": "L3",
+      "group": "numerics",
+      "reference_sources": [
+        "AxiomInfer/Numerics/ExpInterval.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "local_binary_round",
+      "baseline_level": "L3",
+      "group": "numerics",
+      "reference_sources": [
+        "AxiomInfer/Numerics/LocalBinaryRound.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "random_pair_codec",
+      "baseline_level": "L3",
+      "group": "rng",
+      "reference_sources": [
+        "AxiomInfer/Execution/BoundedRandom.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "hmc_interval_transition",
+      "baseline_level": "L3",
+      "group": "hmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/HMC/IntervalTrajectory.lean",
+        "AxiomInfer/MCMC/HMC/IntervalTransition.lean",
+        "AxiomInfer/Numerics/Dyadic.lean",
+        "AxiomInfer/Numerics/RationalInterval.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "nuts_local_numeric",
+      "baseline_level": "L3",
+      "group": "nuts",
+      "reference_sources": [
+        "AxiomInfer/MCMC/NUTS/NumericalTree.lean",
+        "AxiomInfer/Numerics/VectorInterval.lean",
+        "AxiomInfer/Probability/Categorical.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "softabs_scalar_numeric",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/NumericalSoftAbs.lean",
+        "AxiomInfer/Numerics/ExpInterval.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "scalar_residual",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/ImplicitResidual.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "armijo_numeric",
+      "baseline_level": "L3",
+      "group": "optimization",
+      "reference_sources": [
+        "AxiomInfer/Optimization/NumericalSearch.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "lbfgs_numeric",
+      "baseline_level": "L3",
+      "group": "optimization",
+      "reference_sources": [
+        "AxiomInfer/Optimization/LBFGS.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "vi_numeric",
+      "baseline_level": "L3",
+      "group": "vi",
+      "reference_sources": [
+        "AxiomInfer/Numerics/VectorInterval.lean",
+        "AxiomInfer/Variational/NumericalAffine.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "smc_numeric",
+      "baseline_level": "L3",
+      "group": "smc",
+      "reference_sources": [
+        "AxiomInfer/Execution/BoundedRandom.lean",
+        "AxiomInfer/Probability/Categorical.lean",
+        "AxiomInfer/SMC/NumericalResampling.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "smc_fk_step",
+      "baseline_level": "L3",
+      "group": "smc",
+      "reference_sources": [
+        "AxiomInfer/SMC/ConditionalVariance.lean",
+        "AxiomInfer/SMC/ContinuousRun.lean",
+        "AxiomInfer/SMC/Extinction.lean",
+        "AxiomInfer/SMC/FeynmanKac.lean",
+        "AxiomInfer/SMC/Multistage.lean",
+        "AxiomInfer/SMC/MultistageTape.lean",
+        "AxiomInfer/SMC/ResamplingResolution.lean",
+        "AxiomInfer/SMC/RunResolution.lean",
+        "AxiomInfer/SMC/SourceTape.lean",
+        "AxiomInfer/SMC/StageResolution.lean",
+        "AxiomInfer/SMC/TapeRefinement.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "permuted_reduction",
+      "baseline_level": "L3",
+      "group": "execution",
+      "reference_sources": [
+        "AxiomInfer/Execution/FiniteBatch.lean",
+        "AxiomInfer/Numerics/VectorInterval.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "elementary_enclosures",
+      "baseline_level": "L3",
+      "group": "numerics",
+      "reference_sources": [
+        "AxiomInfer/Numerics/ElementaryInterval.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "global_finite_round",
+      "baseline_level": "L3",
+      "group": "numerics",
+      "reference_sources": [
+        "AxiomInfer/Numerics/GlobalBinaryRound.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "quadratic_hmc_point",
+      "baseline_level": "L3",
+      "group": "hmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/HMC/QuadraticTransition.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "nuts_ordered_tree",
+      "baseline_level": "L3",
+      "group": "nuts",
+      "reference_sources": [
+        "AxiomInfer/MCMC/NUTS/TreeBuilder.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "rmhmc_generalized_inverse",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/AutomaticRoot.lean",
+        "AxiomInfer/MCMC/RMHMC/AutomaticTrajectory.lean",
+        "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+        "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/CertifiedLocalStep.lean",
+        "AxiomInfer/MCMC/RMHMC/DerivativeBlocks.lean",
+        "AxiomInfer/MCMC/RMHMC/GeneralizedLeapfrog.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardExclusion.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedNumerical.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedRefresh.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedRun.lean",
+        "AxiomInfer/MCMC/RMHMC/ImplicitChart.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalCertificate.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalDifferential.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalImplicitStep.lean",
+        "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+        "AxiomInfer/MCMC/RMHMC/ReversibleDomain.lean",
+        "AxiomInfer/MCMC/RMHMC/StableBranch.lean",
+        "AxiomInfer/MCMC/RMHMC/Symplectic.lean",
+        "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+        "AxiomInfer/MCMC/RMHMC/TransitionResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/UniformBranchSearch.lean",
+        "AxiomInfer/MCMC/RMHMC/Volume.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "rmhmc_vector_residual",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+        "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/NumericalTrajectory.lean",
+        "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+        "AxiomInfer/MCMC/RMHMC/UniformBranchSearch.lean",
+        "AxiomInfer/MCMC/RMHMC/VectorResidual.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "lbfgs_iteration",
+      "baseline_level": "L3",
+      "group": "optimization",
+      "reference_sources": [
+        "AxiomInfer/Optimization/CertifiedRun.lean",
+        "AxiomInfer/Optimization/PrecisionProgress.lean",
+        "AxiomInfer/Optimization/SafeguardedLBFGS.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "finite_particle_step",
+      "baseline_level": "L3",
+      "group": "smc",
+      "reference_sources": [
+        "AxiomInfer/SMC/ParticleStep.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "vi_pathwise",
+      "baseline_level": "L3",
+      "group": "vi",
+      "reference_sources": [
+        "AxiomInfer/Variational/CertifiedEstimator.lean",
+        "AxiomInfer/Variational/ExpectedGradient.lean",
+        "AxiomInfer/Variational/PathwiseGradient.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "vi_gradient_enclosure",
+      "baseline_level": "L3",
+      "group": "vi",
+      "reference_sources": [
+        "AxiomInfer/Variational/CertifiedEstimator.lean",
+        "AxiomInfer/Variational/GeneratedADVI.lean",
+        "AxiomInfer/Variational/NumericalGradient.lean",
+        "AxiomInfer/Variational/StochasticConvergence.lean",
+        "AxiomInfer/Variational/StochasticRun.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "rational_mh",
+      "baseline_level": "L3",
+      "group": "probability",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RationalMetropolis.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "quadratic_hmc_run",
+      "baseline_level": "L3",
+      "group": "hmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/HMC/RepeatedTransition.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "finite_reroot_checker",
+      "baseline_level": "L3",
+      "group": "nuts",
+      "reference_sources": [
+        "AxiomInfer/MCMC/NUTS/Reroot.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "diagonal_qp_convergence",
+      "baseline_level": "L3",
+      "group": "optimization",
+      "reference_sources": [
+        "AxiomInfer/Optimization/DiagonalConvergence.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "nuts_certified_stopping",
+      "baseline_level": "L3",
+      "group": "nuts",
+      "reference_sources": [
+        "AxiomInfer/MCMC/NUTS/CertifiedStopping.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "rmhmc_box_run",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/AcceptanceResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/AutomaticTrajectory.lean",
+        "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+        "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardExclusion.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedNumerical.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedRefresh.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedRun.lean",
+        "AxiomInfer/MCMC/RMHMC/ImplicitChart.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalDifferential.lean",
+        "AxiomInfer/MCMC/RMHMC/NumericalTrajectory.lean",
+        "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+        "AxiomInfer/MCMC/RMHMC/ReversibleDomain.lean",
+        "AxiomInfer/MCMC/RMHMC/StableBranch.lean",
+        "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+        "AxiomInfer/MCMC/RMHMC/TransitionFinish.lean",
+        "AxiomInfer/MCMC/RMHMC/TransitionResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/UniformBranchSearch.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "softabs_diagonal_geometry",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/ConditionalMomentum.lean",
+        "AxiomInfer/MCMC/RMHMC/DiagonalMetric.lean",
+        "AxiomInfer/MCMC/RMHMC/SoftAbsBox.lean",
+        "AxiomInfer/MCMC/RMHMC/SoftAbsDerivative.lean",
+        "AxiomInfer/MCMC/RMHMC/SoftAbsSmooth.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "real_categorical",
+      "baseline_level": "L3",
+      "group": "rng",
+      "reference_sources": [
+        "AxiomInfer/Numerics/ExpBox.lean",
+        "AxiomInfer/Probability/RealCategorical.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "smc_real_resampling",
+      "baseline_level": "L3",
+      "group": "smc",
+      "reference_sources": [
+        "AxiomInfer/SMC/ContinuousNumericalRun.lean",
+        "AxiomInfer/SMC/ContinuousParticle.lean",
+        "AxiomInfer/SMC/MultistageTape.lean",
+        "AxiomInfer/SMC/RealParticleRun.lean",
+        "AxiomInfer/SMC/RealResampling.lean",
+        "AxiomInfer/SMC/ResamplingResolution.lean",
+        "AxiomInfer/SMC/RunResolution.lean",
+        "AxiomInfer/SMC/SourceTape.lean",
+        "AxiomInfer/SMC/StageResolution.lean",
+        "AxiomInfer/SMC/TapeRefinement.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "gaussian_rejection",
+      "baseline_level": "L3",
+      "group": "rng",
+      "reference_sources": [
+        "AxiomInfer/MCMC/HMC/GeneratedMomentum.lean",
+        "AxiomInfer/Probability/GaussianRejection.lean",
+        "AxiomInfer/Probability/GaussianVector.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "dense_softabs_metric",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/ApproximateSpectral.lean",
+        "AxiomInfer/MCMC/RMHMC/DenseConditional.lean",
+        "AxiomInfer/MCMC/RMHMC/DenseForce.lean",
+        "AxiomInfer/MCMC/RMHMC/DenseMomentum.lean",
+        "AxiomInfer/MCMC/RMHMC/DenseSpectral.lean",
+        "AxiomInfer/MCMC/RMHMC/HamiltonianCalculus.lean",
+        "AxiomInfer/MCMC/RMHMC/ImplicitJacobian.lean",
+        "AxiomInfer/MCMC/RMHMC/MatrixCalculus.lean",
+        "AxiomInfer/MCMC/RMHMC/MatrixCertificate.lean",
+        "AxiomInfer/MCMC/RMHMC/SpectralCertificate.lean",
+        "AxiomInfer/MCMC/RMHMC/SpectralDifferentiability.lean",
+        "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+        "AxiomInfer/MCMC/RMHMC/SpectralNumericalDerivative.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "trust_region_certificate",
+      "baseline_level": "L3",
+      "group": "optimization",
+      "reference_sources": [
+        "AxiomInfer/Optimization/AdaptiveDriver.lean",
+        "AxiomInfer/Optimization/NewtonCG.lean",
+        "AxiomInfer/Optimization/SafeProgress.lean",
+        "AxiomInfer/Optimization/TrustConvergence.lean",
+        "AxiomInfer/Optimization/TrustRegion.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "smc_fixed_schedule_continuous",
+      "baseline_level": "L3",
+      "group": "smc",
+      "reference_sources": [
+        "AxiomInfer/SMC/ConditionalVariance.lean",
+        "AxiomInfer/SMC/ContinuousNumericalRun.lean",
+        "AxiomInfer/SMC/ContinuousParticle.lean",
+        "AxiomInfer/SMC/ContinuousRun.lean",
+        "AxiomInfer/SMC/Extinction.lean",
+        "AxiomInfer/SMC/FeynmanKac.lean",
+        "AxiomInfer/SMC/Multistage.lean",
+        "AxiomInfer/SMC/MultistageTape.lean",
+        "AxiomInfer/SMC/MultistageVariance.lean",
+        "AxiomInfer/SMC/NormalizedConvergence.lean",
+        "AxiomInfer/SMC/RealParticleRun.lean",
+        "AxiomInfer/SMC/RealResampling.lean",
+        "AxiomInfer/SMC/ResamplingResolution.lean",
+        "AxiomInfer/SMC/RunConvergence.lean",
+        "AxiomInfer/SMC/RunResolution.lean",
+        "AxiomInfer/SMC/SecondMoment.lean",
+        "AxiomInfer/SMC/SourceTape.lean",
+        "AxiomInfer/SMC/StageResolution.lean",
+        "AxiomInfer/SMC/TapeRefinement.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "rmhmc_guarded_precision_transition",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/AcceptanceResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/AutomaticRoot.lean",
+        "AxiomInfer/MCMC/RMHMC/AutomaticTrajectory.lean",
+        "AxiomInfer/MCMC/RMHMC/BranchConstruction.lean",
+        "AxiomInfer/MCMC/RMHMC/BranchResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/CertifiedLocalStep.lean",
+        "AxiomInfer/MCMC/RMHMC/DerivativeBlocks.lean",
+        "AxiomInfer/MCMC/RMHMC/GeneralizedLeapfrog.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardExclusion.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedNumerical.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedRefresh.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedRun.lean",
+        "AxiomInfer/MCMC/RMHMC/ImplicitChart.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalCertificate.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalDifferential.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalImplicitStep.lean",
+        "AxiomInfer/MCMC/RMHMC/NumericalTrajectory.lean",
+        "AxiomInfer/MCMC/RMHMC/PartialGuardFinish.lean",
+        "AxiomInfer/MCMC/RMHMC/ResidualRefinement.lean",
+        "AxiomInfer/MCMC/RMHMC/ReversibleDomain.lean",
+        "AxiomInfer/MCMC/RMHMC/StableBranch.lean",
+        "AxiomInfer/MCMC/RMHMC/Symplectic.lean",
+        "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+        "AxiomInfer/MCMC/RMHMC/TransitionFinish.lean",
+        "AxiomInfer/MCMC/RMHMC/TransitionResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/UniformBranchSearch.lean",
+        "AxiomInfer/MCMC/RMHMC/Volume.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "safeguarded_stationarity_run",
+      "baseline_level": "L3",
+      "group": "optimization",
+      "reference_sources": [
+        "AxiomInfer/Optimization/CertifiedRun.lean",
+        "AxiomInfer/Optimization/PrecisionProgress.lean",
+        "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+        "AxiomInfer/Optimization/StationarityRun.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "vi_raw_source_precision_update",
+      "baseline_level": "L3",
+      "group": "vi",
+      "reference_sources": [
+        "AxiomInfer/Variational/ExpectedGradient.lean",
+        "AxiomInfer/Variational/GeneratedADVI.lean",
+        "AxiomInfer/Variational/RawBatch.lean",
+        "AxiomInfer/Variational/RawSource.lean",
+        "AxiomInfer/Variational/SourcePrecision.lean",
+        "AxiomInfer/Variational/StochasticRun.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "smc_adaptive_continuous",
+      "baseline_level": "L3",
+      "group": "smc",
+      "reference_sources": [
+        "AxiomInfer/SMC/AdaptiveConvergence.lean",
+        "AxiomInfer/SMC/AdaptiveDecision.lean",
+        "AxiomInfer/SMC/AdaptiveNumericalRun.lean",
+        "AxiomInfer/SMC/AdaptiveProgress.lean",
+        "AxiomInfer/SMC/AdaptiveRawTape.lean",
+        "AxiomInfer/SMC/AdaptiveSchedule.lean",
+        "AxiomInfer/SMC/AdaptiveTape.lean",
+        "AxiomInfer/SMC/AdaptiveVariance.lean",
+        "AxiomInfer/SMC/ContinuousNumericalRun.lean",
+        "AxiomInfer/SMC/StageResolution.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "smc_bootstrap_filter",
+      "baseline_level": "L3",
+      "group": "smc",
+      "reference_sources": [
+        "AxiomInfer/SMC/AdaptiveNumericalRun.lean",
+        "AxiomInfer/SMC/AdaptiveProgress.lean",
+        "AxiomInfer/SMC/AdaptiveRawTape.lean",
+        "AxiomInfer/SMC/BootstrapConvergence.lean",
+        "AxiomInfer/SMC/BootstrapFilter.lean",
+        "AxiomInfer/SMC/BootstrapTape.lean",
+        "AxiomInfer/SMC/ContinuousRun.lean",
+        "AxiomInfer/SMC/NormalizedConvergence.lean",
+        "AxiomInfer/SMC/RunConvergence.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "smc_independent_pilot_annealing",
+      "baseline_level": "L3",
+      "group": "smc",
+      "reference_sources": [
+        "AxiomInfer/SMC/AdaptiveNumericalRun.lean",
+        "AxiomInfer/SMC/AdaptiveProgress.lean",
+        "AxiomInfer/SMC/AdaptiveRawTape.lean",
+        "AxiomInfer/SMC/AnnealingConvergence.lean",
+        "AxiomInfer/SMC/AnnealingDecision.lean",
+        "AxiomInfer/SMC/AnnealingTape.lean",
+        "AxiomInfer/SMC/AnnealingTarget.lean",
+        "AxiomInfer/SMC/ContinuousRun.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "rmhmc_separable_polynomial_local_step",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/AutomaticRoot.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalCertificate.lean",
+        "AxiomInfer/MCMC/RMHMC/LocalImplicitStep.lean",
+        "AxiomInfer/MCMC/RMHMC/PolynomialHamiltonian.lean",
+        "AxiomInfer/MCMC/RMHMC/PolynomialModel.lean",
+        "AxiomInfer/MCMC/RMHMC/PolynomialOracles.lean",
+        "AxiomInfer/MCMC/RMHMC/ScalarMetricBox.lean",
+        "AxiomInfer/MCMC/RMHMC/ZeroMetricBox.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "rmhmc_coupled_polynomial_derivatives",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/CoupledPolynomial.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "rmhmc_coupled_dense_hamiltonian_boxes",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/CertifiedDenseMetric.lean",
+        "AxiomInfer/MCMC/RMHMC/CoupledDenseBox.lean",
+        "AxiomInfer/MCMC/RMHMC/CoupledHamiltonianDerivatives.lean",
+        "AxiomInfer/MCMC/RMHMC/CoupledImplicitJacobian.lean",
+        "AxiomInfer/MCMC/RMHMC/DividedDifferenceBox.lean",
+        "AxiomInfer/MCMC/RMHMC/ResidualDerivativeBox.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    },
+    {
+      "id": "rmhmc_coupled_local_step_refresh",
+      "baseline_level": "L3",
+      "group": "rmhmc",
+      "reference_sources": [
+        "AxiomInfer/MCMC/RMHMC/CoupledDensity.lean",
+        "AxiomInfer/MCMC/RMHMC/CoupledInvariant.lean",
+        "AxiomInfer/MCMC/RMHMC/CoupledLocalStep.lean",
+        "AxiomInfer/MCMC/RMHMC/CoupledMomentum.lean",
+        "AxiomInfer/MCMC/RMHMC/CoupledMomentumLaw.lean"
+      ],
+      "required_gates": [
+        "reference-completeness",
+        "numerical-completeness",
+        "native-source-ir",
+        "native-refinement",
+        "transitive-dependencies",
+        "build-attestation"
+      ],
+      "gate_status": {
+        "reference-completeness": "open",
+        "numerical-completeness": "open",
+        "native-source-ir": "open",
+        "native-refinement": "open",
+        "transitive-dependencies": "open",
+        "build-attestation": "open"
+      },
+      "native_evidence": null,
+      "target_backend": "cpuSerial",
+      "additional_backends": "separate proof obligations before claiming support"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "P01",
+      "group": "probability",
+      "baseline_status": "partial",
+      "goal": "Continuous density/support normalization, general MH kernel with measurable proposals and reverse flux, invariant probability.",
+      "depends": [],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "P02",
+      "group": "probability",
+      "baseline_status": "open",
+      "goal": "Ergodicity, irreducibility, aperiodicity and quantitative mixing under explicit assumptions.",
+      "depends": [
+        "P01"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "H01",
+      "group": "hmc",
+      "baseline_status": "proved_exact",
+      "goal": "Shears preserve Lebesgue measure; exact Hamiltonian proposal measurable, reversible and volume preserving.",
+      "depends": [],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "H02",
+      "group": "hmc",
+      "baseline_status": "partial",
+      "goal": "Gaussian momentum refresh, phase-space MH acceptance and marginal position kernel invariance.",
+      "depends": [
+        "H01"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "H03",
+      "group": "hmc",
+      "baseline_status": "partial",
+      "goal": "Symplecticity, local/global integration error, gradient caching and cost count.",
+      "depends": [
+        "H01"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "H04",
+      "group": "hmc",
+      "baseline_status": "open",
+      "goal": "Dual averaging, mass adaptation and frozen warmup/sample boundary.",
+      "depends": [
+        "H02"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "N01",
+      "group": "nuts",
+      "baseline_status": "partial",
+      "goal": "Specify exact dynamic multinomial tree construction, valid subtrees, direction law, U-turn/cross-subtree tests, divergence and budget.",
+      "depends": [
+        "H02"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "N02",
+      "group": "nuts",
+      "baseline_status": "partial",
+      "goal": "Prove actual trajectory-selection invariance and candidate distribution, including stopping and truncation.",
+      "depends": [
+        "N01"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "R01",
+      "group": "rmhmc",
+      "baseline_status": "partial",
+      "goal": "SoftAbs zero limit, evenness, derivatives, orthogonal eigendecomposition SPD and repeated-eigenvalue handling.",
+      "depends": [],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "R02",
+      "group": "rmhmc",
+      "baseline_status": "partial",
+      "goal": "Metric logdet/solve consistency, derivative of Hessian, Gaussian conditional momentum and energy.",
+      "depends": [
+        "R01",
+        "AD01"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "R03",
+      "group": "rmhmc",
+      "baseline_status": "partial",
+      "goal": "Implicit generalized leapfrog existence, branch uniqueness, reversibility, volume preservation and MH kernel.",
+      "depends": [
+        "R02",
+        "H02"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "R04",
+      "group": "rmhmc",
+      "baseline_status": "partial",
+      "goal": "Finite solver residual, stable SoftAbs, approximate transition validity and failure semantics.",
+      "depends": [
+        "R03",
+        "F01"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "O01",
+      "group": "optimization",
+      "baseline_status": "partial",
+      "goal": "Full gradient descent with bounded Armijo search, convergence under smoothness and lower bound.",
+      "depends": [],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "O02",
+      "group": "optimization",
+      "baseline_status": "partial",
+      "goal": "L-BFGS two-loop equivalence, SPD curvature, line search and convergence.",
+      "depends": [
+        "O01"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "O03",
+      "group": "optimization",
+      "baseline_status": "partial",
+      "goal": "Trust-region Newton-CG, negative curvature, sufficient decrease and convergence.",
+      "depends": [
+        "O01",
+        "AD01"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "V01",
+      "group": "vi",
+      "baseline_status": "partial",
+      "goal": "Measure-level Gaussian reparameterization, entropy/ELBO/KL, unbiased gradient conditions.",
+      "depends": [],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "V02",
+      "group": "vi",
+      "baseline_status": "partial",
+      "goal": "Mean-field/full-rank ADVI, stochastic optimization assumptions, error diagnostics.",
+      "depends": [
+        "V01",
+        "O01",
+        "AD01"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "S01",
+      "group": "smc",
+      "baseline_status": "partial",
+      "goal": "Executable multinomial resampling and correct conditional offspring law, finite RNG mapping.",
+      "depends": [],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "S02",
+      "group": "smc",
+      "baseline_status": "partial",
+      "goal": "Annealed SMC and bootstrap filter Feynman-Kac law, evidence estimator and convergence.",
+      "depends": [
+        "S01",
+        "H02"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "S03",
+      "group": "smc",
+      "baseline_status": "partial",
+      "goal": "Parallel resampling, synchronized snapshots, ancestry and adaptive schedule validity.",
+      "depends": [
+        "S02",
+        "E02"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "AD01",
+      "group": "ad",
+      "baseline_status": "open",
+      "goal": "Bind actual AxiomAD revision and prove primal/gradient/HVP/Hessian/metric derivative oracle contracts.",
+      "depends": [],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "AD02",
+      "group": "ad",
+      "baseline_status": "partial",
+      "goal": "Native tape lifetime, immutable graph sharing, mutable buffers, resets, cache and batched trace refinement.",
+      "depends": [
+        "AD01"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "E01",
+      "group": "rng",
+      "baseline_status": "partial",
+      "goal": "Counter-based RNG address packing and variate law, bounded counters, checkpoint replay.",
+      "depends": [],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "E02",
+      "group": "execution",
+      "baseline_status": "partial",
+      "goal": "CPU serial/parallel native work ownership, no races, barriers, schedule and reduction refinement.",
+      "depends": [
+        "E01",
+        "AD02"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "E03",
+      "group": "execution",
+      "baseline_status": "partial",
+      "goal": "GPU and hybrid memory/transfer/masking/reduction/exception refinement.",
+      "depends": [
+        "E02",
+        "F01"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "E04",
+      "group": "execution",
+      "baseline_status": "open",
+      "goal": "Certified planner admissibility and any adaptive kernel-selection correctness.",
+      "depends": [
+        "E02",
+        "E03",
+        "P02"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "F01",
+      "group": "numerics",
+      "baseline_status": "partial",
+      "goal": "FloatSpec and AxiomAD operation-level binary32/64/128 error bounds, special values, elementary functions, reduction and mixed precision.",
+      "depends": [],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "F02",
+      "group": "numerics",
+      "baseline_status": "partial",
+      "goal": "Per-algorithm model-dependent precision certificates, same-draw escalation and valid failure policy.",
+      "depends": [
+        "F01",
+        "E01",
+        "H03"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "L201",
+      "group": "native-bridge",
+      "baseline_status": "partial",
+      "goal": "Executable Lean reference transitions and semantic refinement for each algorithm.",
+      "depends": [
+        "H02",
+        "N02",
+        "R03",
+        "O02",
+        "V02",
+        "S02"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "L401",
+      "group": "native-bridge",
+      "baseline_status": "open",
+      "goal": "Individual Rust implementations, source/IR binding, extraction and refinement; no native code in initial patch.",
+      "depends": [
+        "L201",
+        "F02",
+        "AD02",
+        "E02"
+      ],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "B01",
+      "group": "validation",
+      "baseline_status": "open",
+      "goal": "Freeze model fixtures, nuts-rs baseline, SBC/analytic reference tests and benchmark protocol.",
+      "depends": [],
+      "work_status": "open-for-l4"
+    },
+    {
+      "id": "B02",
+      "group": "validation",
+      "baseline_status": "open",
+      "goal": "Compare native algorithms and backends on benchmark suite after proof/accuracy gates.",
+      "depends": [
+        "L401",
+        "B01"
+      ],
+      "work_status": "open-for-l4"
+    }
+  ]
+}

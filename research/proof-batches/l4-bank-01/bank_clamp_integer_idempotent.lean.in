@@ -1,0 +1,15 @@
+import AxiomInfer.Numerics.GlobalBinaryRound
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Lean.Elab.Tactic.Omega
+set_option autoImplicit false
+open scoped BigOperators
+namespace AxiomInfer.Numerics
+
+
+
+theorem bank_clamp_integer_idempotent (lo hi k : Int) (h : lo ≤ hi) : clampInteger lo hi (clampInteger lo hi k) = clampInteger lo hi k := by
+  {{PROOF}}
+
+end AxiomInfer.Numerics

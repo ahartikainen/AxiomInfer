@@ -1,0 +1,16 @@
+import AxiomInfer.Execution.BoundedRandom
+import InferBatch.BankBoundedRankExactIff
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Lean.Elab.Tactic.Omega
+set_option autoImplicit false
+open scoped BigOperators
+namespace AxiomInfer.Execution
+
+
+
+theorem bank_bounded_rank_full_word (capacity word : Nat) (hw : word < capacity) : boundedRank capacity capacity word = some word := by
+  {{PROOF}}
+
+end AxiomInfer.Execution

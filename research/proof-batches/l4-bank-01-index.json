@@ -1,0 +1,1992 @@
+{
+  "schema_version": 1,
+  "batch_id": "l4-bank-01",
+  "description": "Native L4 prerequisites and algorithm-specific reference/failure contracts. All are exploratory.",
+  "problems": [
+    {
+      "id": "l4-narrow64-exact-iff",
+      "module": "InferBatch.BankNarrow64ExactIff",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "Complete success correspondence for a Rust checked i64 conversion.",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_narrow64_exact_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_narrow64_exact_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "constructor\n· exact narrow64_some x y\n· intro h\n  have hf : fits64 x := by rw [← h]; exact ⟨Int64.le_toInt y, Int64.toInt_lt y⟩\n  rw [narrow64, if_pos hf]\n  congr 1\n  apply Int64.toInt_inj.mp\n  rw [Int64.toInt_ofInt_of_le hf.1 hf.2, h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-checked-sub64-exact-iff",
+      "module": "InferBatch.BankCheckedSub64ExactIff",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "checked sub64 exact iff",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_checked_sub64_exact_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_checked_sub64_exact_iff.lean.in",
+      "depends_on": [
+        "l4-narrow64-exact-iff"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [checked_sub64_exact, bank_narrow64_exact_iff]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-subtract64-failure-iff",
+      "module": "InferBatch.BankSubtract64FailureIff",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "subtract64 failure iff",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_subtract64_failure_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_subtract64_failure_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "cases hl : checkedSub64 a.lo b.hi <;> cases hh : checkedSub64 a.hi b.lo <;>\n  simp [subtract64, hl, hh, ← checked_sub64_none]"
+          }
+        },
+        {
+          "id": "alternative",
+          "proofs": {
+            "PROOF": "unfold subtract64; split <;> simp_all [← checked_sub64_none]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-mh64-failure-iff",
+      "module": "InferBatch.BankMh64FailureIff",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "mh64 failure iff",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_mh64_failure_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_mh64_failure_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "cases h : subtract64 a b <;> simp [mh64, h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-mh64-fallback-success",
+      "module": "InferBatch.BankMh64FallbackSuccess",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "mh64 fallback success",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_mh64_fallback_success"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_mh64_fallback_success.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [mhWithFallback, h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-mh64-fallback-overflow",
+      "module": "InferBatch.BankMh64FallbackOverflow",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "mh64 fallback overflow",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_mh64_fallback_overflow"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_mh64_fallback_overflow.lean.in",
+      "depends_on": [
+        "l4-subtract64-failure-iff",
+        "l4-mh64-failure-iff"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact ⟨(bank_mh64_failure_iff _ _ _).mpr ((bank_subtract64_failure_iff _ _).mpr h), mh_fallback_refines _ _ _⟩"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-compare-disjoint-decisions",
+      "module": "InferBatch.BankCompareDisjointDecisions",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "compare disjoint decisions",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_compare_disjoint_decisions"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_compare_disjoint_decisions.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "intro hr\nexact (not_lt_of_ge (accept_sound ha hb h)) (reject_sound hc hd hr)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-interval-width-error",
+      "module": "InferBatch.BankIntervalWidthError",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "interval width error",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_interval_width_error"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_interval_width_error.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "change (a.lo : ℝ) ≤ x ∧ x ≤ (a.hi : ℝ) at hx\nchange (a.lo : ℝ) ≤ y ∧ y ≤ (a.hi : ℝ) at hy\nrw [abs_le]\nconstructor <;> linarith [hx.1, hx.2, hy.1, hy.2]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-interval-mixed-precision-dot",
+      "module": "InferBatch.BankIntervalMixedPrecisionDot",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "interval mixed precision dot",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_interval_mixed_precision_dot"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_interval_mixed_precision_dot.lean.in",
+      "depends_on": [
+        "l4-interval-width-error"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact ⟨bank_interval_width_error _ _ _ hu (vector_dot_sound p a b x y hx hy), vector_dot_sound q a b x y hx hy⟩"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-nearest-even-integer",
+      "module": "InferBatch.BankNearestEvenInteger",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "nearest even integer",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_nearest_even_integer"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_nearest_even_integer.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have h := nearest_even_optimal (k : ℚ) k\nsimp only [sub_self, abs_zero, abs_nonpos_iff, sub_eq_zero] at h\nexact_mod_cast h"
+          }
+        },
+        {
+          "id": "alternative",
+          "proofs": {
+            "PROOF": "simp [nearestEven]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-clamp-integer-idempotent",
+      "module": "InferBatch.BankClampIntegerIdempotent",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "clamp integer idempotent",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_clamp_integer_idempotent"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_clamp_integer_idempotent.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "obtain ⟨hl, hh⟩ := clamp_integer_bounds lo hi k h\nunfold clampInteger at *\nrw [min_eq_right hh, max_eq_right hl]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-zero-vector-dot",
+      "module": "InferBatch.BankZeroVectorDot",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "zero vector dot",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_zero_vector_dot"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_zero_vector_dot.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rfl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-zero-matrix-contraction",
+      "module": "InferBatch.BankZeroMatrixContraction",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "zero matrix contraction",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_zero_matrix_contraction"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_zero_matrix_contraction.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rfl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-first-decisive-append",
+      "module": "InferBatch.BankFirstDecisiveAppend",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "first decisive append",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_first_decisive_append"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_first_decisive_append.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction as with\n| nil => rfl\n| cons a as ih => cases h : eval a <;> simp [firstDecisive, h, ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-first-decisive-prefix-stable",
+      "module": "InferBatch.BankFirstDecisivePrefixStable",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "first decisive prefix stable",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_first_decisive_prefix_stable"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_first_decisive_prefix_stable.lean.in",
+      "depends_on": [
+        "l4-first-decisive-append"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [bank_first_decisive_append, h]\nrfl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-first-decisive-agrees",
+      "module": "InferBatch.BankFirstDecisiveAgrees",
+      "group": "numerics",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "first decisive agrees",
+      "theorems": [
+        "AxiomInfer.Numerics.bank_first_decisive_agrees"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_first_decisive_agrees.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "intro hb\nexact (not_lt_of_ge (escalation_accept_sound _ _ _ _ _ _ _ hp ha)) (escalation_reject_sound _ _ _ _ _ _ _ hq hb)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-draw-address-injection",
+      "module": "InferBatch.BankDrawAddressInjection",
+      "group": "rng",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "draw address injection",
+      "theorems": [
+        "AxiomInfer.Execution.bank_draw_address_injection"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_draw_address_injection.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "constructor\n· intro h\n  exact ⟨congrArg DrawAddress.run h, congrArg DrawAddress.chain h, congrArg DrawAddress.transition h, congrArg DrawAddress.purpose h, congrArg DrawAddress.draw h⟩\n· rintro ⟨rfl, rfl, rfl, rfl, rfl⟩\n  rfl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-draw-range-disjoint",
+      "module": "InferBatch.BankDrawRangeDisjoint",
+      "group": "rng",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "draw range disjoint",
+      "theorems": [
+        "AxiomInfer.Execution.bank_draw_range_disjoint"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_draw_range_disjoint.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "apply different_draws_distinct\nomega"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-bounded-rank-exact-iff",
+      "module": "InferBatch.BankBoundedRankExactIff",
+      "group": "rng",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "bounded rank exact iff",
+      "theorems": [
+        "AxiomInfer.Execution.bank_bounded_rank_exact_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_bounded_rank_exact_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "constructor\n· intro h\n  exact ⟨(bounded_rank_success _ _ _ _ h).1, (bounded_rank_success _ _ _ _ h).2.1, (bounded_rank_success _ _ _ _ h).2.2.1⟩\n· rintro ⟨hb, hw, rfl⟩\n  simp [boundedRank, hb, hw]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-bounded-rank-too-large",
+      "module": "InferBatch.BankBoundedRankTooLarge",
+      "group": "rng",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "bounded rank too large",
+      "theorems": [
+        "AxiomInfer.Execution.bank_bounded_rank_too_large"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_bounded_rank_too_large.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [bounded_rank_none, Nat.div_eq_of_lt h]\nsimp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-bounded-rank-zero",
+      "module": "InferBatch.BankBoundedRankZero",
+      "group": "rng",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "bounded rank zero",
+      "theorems": [
+        "AxiomInfer.Execution.bank_bounded_rank_zero"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_bounded_rank_zero.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [boundedRank]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-bounded-rank-full-word",
+      "module": "InferBatch.BankBoundedRankFullWord",
+      "group": "rng",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "bounded rank full word",
+      "theorems": [
+        "AxiomInfer.Execution.bank_bounded_rank_full_word"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_bounded_rank_full_word.lean.in",
+      "depends_on": [
+        "l4-bounded-rank-exact-iff"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hp : 0 < capacity := by omega\napply (bank_bounded_rank_exact_iff _ _ _ _).mpr\nsimp [hp.ne', hp, hw, Nat.mod_eq_of_lt hw]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-pack-pair-failure-iff",
+      "module": "InferBatch.BankPackPairFailureIff",
+      "group": "rng",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "pack pair failure iff",
+      "theorems": [
+        "AxiomInfer.Execution.bank_pack_pair_failure_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_pack_pair_failure_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "unfold packPair\nsplit <;> simp_all [not_and_or, not_lt]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-pack-pair-exact-iff",
+      "module": "InferBatch.BankPackPairExactIff",
+      "group": "rng",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "pack pair exact iff",
+      "theorems": [
+        "AxiomInfer.Execution.bank_pack_pair_exact_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_pack_pair_exact_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "constructor\n· exact pack_pair_value radix high low w\n· rintro ⟨hl, hw⟩\n  have hf : high*radix+low < 2^64 := by rw [← hw]; exact w.toFin.isLt\n  unfold packPair\n  rw [if_pos ⟨hl,hf⟩]\n  congr 1\n  apply UInt64.toNat_inj.mp\n  rw [UInt64.toNat_ofNat', Nat.mod_eq_of_lt hf, hw]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-certified-lane-inactive",
+      "module": "InferBatch.BankCertifiedLaneInactive",
+      "group": "execution",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "certified lane inactive",
+      "theorems": [
+        "AxiomInfer.Execution.bank_certified_lane_inactive"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_certified_lane_inactive.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [certifiedLane,h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-validated-batch-output-iff",
+      "module": "InferBatch.BankValidatedBatchOutputIff",
+      "group": "execution",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "validated batch output iff",
+      "theorems": [
+        "AxiomInfer.Execution.bank_validated_batch_output_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_validated_batch_output_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "constructor\n· exact validated_batch_refines order inverse active step xs out random\n· rintro ⟨he,hs⟩\n  have ht : ∀ i, (certifiedLane active step i (xs i) (random i)).isSome := by intro i; simp [hs i]\n  obtain ⟨out', ho⟩ := certified_batch_total order inverse he active step xs random ht\n  have eq : out' = out := by\n    funext i\n    exact Option.some.inj ((certified_batch_refines order inverse he active step xs out' random ho i).symm.trans (hs i))\n  simpa [validatedBatch, he, eq] using ho"
+          }
+        },
+        {
+          "id": "alternative",
+          "proofs": {
+            "PROOF": "classical; unfold validatedBatch; split <;> simp_all [certifiedBatch]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-validated-batch-schedule-invariant",
+      "module": "InferBatch.BankValidatedBatchScheduleInvariant",
+      "group": "execution",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "validated batch schedule invariant",
+      "theorems": [
+        "AxiomInfer.Execution.bank_validated_batch_schedule_invariant"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_validated_batch_schedule_invariant.lean.in",
+      "depends_on": [
+        "l4-validated-batch-output-iff"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "cases h₁ : validatedBatch o i active step xs random with\n| some out =>\n  have hs := (bank_validated_batch_output_iff _ _ _ _ _ _ _).mp h₁\n  exact ((bank_validated_batch_output_iff _ _ _ _ _ _ _).mpr ⟨h',hs.2⟩).symm\n| none =>\n  cases h₂ : validatedBatch o' i' active step xs random with\n  | none => rfl\n  | some out =>\n    have hs := (bank_validated_batch_output_iff _ _ _ _ _ _ _).mp h₂\n    have he := (bank_validated_batch_output_iff o i active step xs out random).mpr ⟨h,hs.2⟩\n    rw [h₁] at he\n    contradiction"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-validated-batch-inactive-frame",
+      "module": "InferBatch.BankValidatedBatchInactiveFrame",
+      "group": "execution",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "validated batch inactive frame",
+      "theorems": [
+        "AxiomInfer.Execution.bank_validated_batch_inactive_frame"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_validated_batch_inactive_frame.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hs := (validated_batch_refines o inv active step xs out random h).2 i\nsimpa [certifiedLane,ha,eq_comm] using hs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-validated-batch-empty",
+      "module": "InferBatch.BankValidatedBatchEmpty",
+      "group": "execution",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "validated batch empty",
+      "theorems": [
+        "AxiomInfer.Execution.bank_validated_batch_empty"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_validated_batch_empty.lean.in",
+      "depends_on": [
+        "l4-validated-batch-output-iff"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "apply (bank_validated_batch_output_iff _ _ _ _ _ _ _).mpr\nexact ⟨fun i => Fin.elim0 i, fun i => Fin.elim0 i⟩"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-tape-lookup-complete",
+      "module": "InferBatch.BankTapeLookupComplete",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "tape lookup complete",
+      "theorems": [
+        "AxiomInfer.Execution.bank_tape_lookup_complete"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_tape_lookup_complete.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "constructor\n· exact lookup_tape_sound t key input v\n· rintro ⟨hk,hi,hv⟩\n  simp [lookupTape,hk,hi,hv]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-tape-cache-miss-complete",
+      "module": "InferBatch.BankTapeCacheMissComplete",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "tape cache miss complete",
+      "theorems": [
+        "AxiomInfer.Execution.bank_tape_cache_miss_complete"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_tape_cache_miss_complete.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "cases slot with\n| none => simp [cacheRead]\n| some t => simp [cacheRead,lookupTape,not_and_or]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-tape-changed-modelrevision",
+      "module": "InferBatch.BankTapeChangedModelrevision",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "tape changed modelrevision",
+      "theorems": [
+        "AxiomInfer.Execution.bank_tape_changed_modelrevision"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_tape_changed_modelrevision.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hk : t.key ≠ key := fun he => h (congrArg TapeKey.modelRevision he)\nsimp [lookupTape,hk]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-tape-changed-inputrevision",
+      "module": "InferBatch.BankTapeChangedInputrevision",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "tape changed inputrevision",
+      "theorems": [
+        "AxiomInfer.Execution.bank_tape_changed_inputrevision"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_tape_changed_inputrevision.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hk : t.key ≠ key := fun he => h (congrArg TapeKey.inputRevision he)\nsimp [lookupTape,hk]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-tape-changed-evaluation",
+      "module": "InferBatch.BankTapeChangedEvaluation",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "tape changed evaluation",
+      "theorems": [
+        "AxiomInfer.Execution.bank_tape_changed_evaluation"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_tape_changed_evaluation.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hk : t.key ≠ key := fun he => h (congrArg TapeKey.evaluation he)\nsimp [lookupTape,hk]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-tape-changed-run",
+      "module": "InferBatch.BankTapeChangedRun",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "tape changed run",
+      "theorems": [
+        "AxiomInfer.Execution.bank_tape_changed_run"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_tape_changed_run.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hk : t.key ≠ key := fun he => h (congrArg TapeKey.run he)\nsimp [lookupTape,hk]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-tape-changed-chain",
+      "module": "InferBatch.BankTapeChangedChain",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "tape changed chain",
+      "theorems": [
+        "AxiomInfer.Execution.bank_tape_changed_chain"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_tape_changed_chain.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hk : t.key ≠ key := fun he => h (congrArg TapeKey.chain he)\nsimp [lookupTape,hk]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-tape-changed-device",
+      "module": "InferBatch.BankTapeChangedDevice",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "tape changed device",
+      "theorems": [
+        "AxiomInfer.Execution.bank_tape_changed_device"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_tape_changed_device.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hk : t.key ≠ key := fun he => h (congrArg TapeKey.device he)\nsimp [lookupTape,hk]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-tape-changed-order",
+      "module": "InferBatch.BankTapeChangedOrder",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "tape changed order",
+      "theorems": [
+        "AxiomInfer.Execution.bank_tape_changed_order"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_tape_changed_order.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hk : t.key ≠ key := fun he => h (congrArg TapeKey.order he)\nsimp [lookupTape,hk]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-tape-changed-precision",
+      "module": "InferBatch.BankTapeChangedPrecision",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "tape changed precision",
+      "theorems": [
+        "AxiomInfer.Execution.bank_tape_changed_precision"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_tape_changed_precision.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hk : t.key ≠ key := fun he => h (congrArg TapeKey.precision he)\nsimp [lookupTape,hk]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-oracle-gradient-unique",
+      "module": "InferBatch.BankOracleGradientUnique",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "oracle gradient unique",
+      "theorems": [
+        "AxiomInfer.bank_oracle_gradient_unique"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_oracle_gradient_unique.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "classical\nfunext i\nlet v : Vec d := fun j => if j = i then 1 else 0\nhave he := (hg.2 v).symm.trans (hh.2 v)\nsimpa [v, mul_ite, Finset.sum_ite_eq'] using he"
+          }
+        },
+        {
+          "id": "alternative",
+          "proofs": {
+            "PROOF": "classical\nfunext i\nlet v : Vec d := fun j => if j = i then 1 else 0\nhave he := (hg.2 v).symm.trans (hh.2 v)\nsimp [v, mul_ite] at he\nexact he"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-hvp-unique",
+      "module": "InferBatch.BankHvpUnique",
+      "group": "ad",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "hvp unique",
+      "theorems": [
+        "AxiomInfer.bank_hvp_unique"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_hvp_unique.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact ha.2.symm.trans hb.2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-finite-mass-upper",
+      "module": "InferBatch.BankFiniteMassUpper",
+      "group": "probability",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "finite mass upper",
+      "theorems": [
+        "AxiomInfer.Finite.bank_finite_mass_upper"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_finite_mass_upper.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "classical\ncalc\n  K.mass x y ≤ ∑ j, K.mass x j := Finset.single_le_sum (fun j _ => K.nonneg x j) (Finset.mem_univ y)\n  _ = 1 := K.row_sum x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-finite-invariant-scale",
+      "module": "InferBatch.BankFiniteInvariantScale",
+      "group": "probability",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "finite invariant scale",
+      "theorems": [
+        "AxiomInfer.Finite.bank_finite_invariant_scale"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_finite_invariant_scale.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "intro y\nsimp only [mul_assoc, ← Finset.mul_sum, h y]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-finite-compose-assoc",
+      "module": "InferBatch.BankFiniteComposeAssoc",
+      "group": "probability",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "finite compose assoc",
+      "theorems": [
+        "AxiomInfer.Finite.bank_finite_compose_assoc"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_finite_compose_assoc.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "change (∑ z, (∑ j, K.mass x j * L.mass j z) * M.mass z y) = (∑ j, K.mass x j * (∑ z, L.mass j z * M.mass z y))\nsimp only [Finset.sum_mul, Finset.mul_sum, mul_assoc]\nexact Finset.sum_comm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-finite-mh-symmetric-mixture",
+      "module": "InferBatch.BankFiniteMhSymmetricMixture",
+      "group": "probability",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "finite mh symmetric mixture",
+      "theorems": [
+        "AxiomInfer.Finite.bank_finite_mh_symmetric_mixture"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_finite_mh_symmetric_mixture.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "intro x y\nchange w x * (a*K.mass x y + (1-a)*L.mass x y) = w y * (a*K.mass y x + (1-a)*L.mass y x)\ncalc\n  _ = a*(w x*K.mass x y) + (1-a)*(w x*L.mass x y) := by ring\n  _ = a*(w y*K.mass y x) + (1-a)*(w y*L.mass y x) := by rw [hk x y,hl x y]\n  _ = _ := by ring"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-integer-accept-reject-iff",
+      "module": "InferBatch.BankIntegerAcceptRejectIff",
+      "group": "probability",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "integer accept reject iff",
+      "theorems": [
+        "AxiomInfer.Finite.bank_integer_accept_reject_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_integer_accept_reject_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "unfold integerAccept\nsplit <;> simp_all [not_lt]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-integer-accept-invalid-rank",
+      "module": "InferBatch.BankIntegerAcceptInvalidRank",
+      "group": "probability",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "integer accept invalid rank",
+      "theorems": [
+        "AxiomInfer.Finite.bank_integer_accept_invalid_rank"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_integer_accept_invalid_rank.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "unfold integerAccept\nsplit <;> simp_all [not_lt]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-hmc-integrate-append",
+      "module": "InferBatch.BankHmcIntegrateAppend",
+      "group": "hmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "hmc integrate append",
+      "theorems": [
+        "AxiomInfer.HMC.bank_hmc_integrate_append"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_hmc_integrate_append.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction b with\n| zero => simp [integrate]\n| succ b ih => simp only [Nat.add_succ, integrate, ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-hmc-cached-chunking",
+      "module": "InferBatch.BankHmcCachedChunking",
+      "group": "hmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "hmc cached chunking",
+      "theorems": [
+        "AxiomInfer.HMC.bank_hmc_cached_chunking"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_hmc_cached_chunking.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction b with\n| zero => simp [cachedIntegrate]\n| succ b ih => simp only [Nat.add_succ, cachedIntegrate, ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-hmc-cached-proposal-reverse",
+      "module": "InferBatch.BankHmcCachedProposalReverse",
+      "group": "hmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "hmc cached proposal reverse",
+      "theorems": [
+        "AxiomInfer.HMC.bank_hmc_cached_proposal_reverse"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_hmc_cached_proposal_reverse.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [cached_integrate_eq _ _ _ _ (initialize_valid _ _), cached_integrate_eq _ _ _ _ (initialize_valid _ _)]\nexact proposal_involutive g v odd n z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-hmc-logaccept-monotone",
+      "module": "InferBatch.BankHmcLogacceptMonotone",
+      "group": "hmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "hmc logaccept monotone",
+      "theorems": [
+        "AxiomInfer.HMC.bank_hmc_logaccept_monotone"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_hmc_logaccept_monotone.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "unfold logAcceptance\nexact min_le_min le_rfl (sub_le_sub_left h old)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-hmc-logaccept-zero-iff",
+      "module": "InferBatch.BankHmcLogacceptZeroIff",
+      "group": "hmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "hmc logaccept zero iff",
+      "theorems": [
+        "AxiomInfer.HMC.bank_hmc_logaccept_zero_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_hmc_logaccept_zero_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "unfold logAcceptance\nconstructor\n· intro h\n  have h' := min_le_right 0 (old-new)\n  rw [h] at h'\n  linarith\n· intro h\n  exact min_eq_left (sub_nonneg.mpr h)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-hmc-zero-step-energy",
+      "module": "InferBatch.BankHmcZeroStepEnergy",
+      "group": "hmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "hmc zero step energy",
+      "theorems": [
+        "AxiomInfer.HMC.bank_hmc_zero_step_energy"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_hmc_zero_step_energy.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp only [trajectoryProposal, integrate, energy_flip model velocity odd, logAcceptance_equal]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-nuts-tree-capacity-add",
+      "module": "InferBatch.BankNutsTreeCapacityAdd",
+      "group": "nuts",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "nuts tree capacity add",
+      "theorems": [
+        "AxiomInfer.NUTS.bank_nuts_tree_capacity_add"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_nuts_tree_capacity_add.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [treeCapacity,pow_add]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-nuts-depth-cap-monotone",
+      "module": "InferBatch.BankNutsDepthCapMonotone",
+      "group": "nuts",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "nuts depth cap monotone",
+      "theorems": [
+        "AxiomInfer.NUTS.bank_nuts_depth_cap_monotone"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_nuts_depth_cap_monotone.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le h\nrw [treeCapacity, pow_add]\nexact Nat.le_mul_of_pos_right _ (by positivity)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-nuts-merge-associative-mass",
+      "module": "InferBatch.BankNutsMergeAssociativeMass",
+      "group": "nuts",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "nuts merge associative mass",
+      "theorems": [
+        "AxiomInfer.NUTS.bank_nuts_merge_associative_mass"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_nuts_merge_associative_mass.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [merge_left_probability ha hb, merge_left_probability (by linarith : 0 < a+b) hc]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-nuts-orbit-prefix",
+      "module": "InferBatch.BankNutsOrbitPrefix",
+      "group": "nuts",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "nuts orbit prefix",
+      "theorems": [
+        "AxiomInfer.NUTS.bank_nuts_orbit_prefix"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_nuts_orbit_prefix.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [orbit_add]\n simp [orbit_length]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-nuts-tree-count-capacity",
+      "module": "InferBatch.BankNutsTreeCountCapacity",
+      "group": "nuts",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "nuts tree count capacity",
+      "theorems": [
+        "AxiomInfer.NUTS.bank_nuts_tree_count_capacity"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_nuts_tree_count_capacity.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [treeCapacity,build_tree_flatten,orbit_length]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-softabs-recip-positive",
+      "module": "InferBatch.BankSoftabsRecipPositive",
+      "group": "rmhmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "softabs recip positive",
+      "theorems": [
+        "AxiomInfer.RMHMC.bank_softabs_recip_positive"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_softabs_recip_positive.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact inv_pos.mpr (softAbs_positive ha _)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-softabs-diagonal-zero-iff",
+      "module": "InferBatch.BankSoftabsDiagonalZeroIff",
+      "group": "rmhmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "softabs diagonal zero iff",
+      "theorems": [
+        "AxiomInfer.RMHMC.bank_softabs_diagonal_zero_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_softabs_diagonal_zero_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "constructor\n· intro h\n  funext i\n  by_contra hn\n  have hp := softAbs_diagonal_positive ha l x i hn\n  rw [h] at hp\n  exact (lt_irrefl 0) hp\n· intro h\n  simp [h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-softabs-diagonal-inverse-law",
+      "module": "InferBatch.BankSoftabsDiagonalInverseLaw",
+      "group": "rmhmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "softabs diagonal inverse law",
+      "theorems": [
+        "AxiomInfer.RMHMC.bank_softabs_diagonal_inverse_law"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_softabs_diagonal_inverse_law.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "funext i\nfield_simp [ne_of_gt (softAbs_positive ha (l i))]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-softabs-zero-metric-energy",
+      "module": "InferBatch.BankSoftabsZeroMetricEnergy",
+      "group": "rmhmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "softabs zero metric energy",
+      "theorems": [
+        "AxiomInfer.RMHMC.bank_softabs_zero_metric_energy"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_softabs_zero_metric_energy.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp only [softAbs_zero,Finset.mul_sum]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-armijo-search-none-iff",
+      "module": "InferBatch.BankArmijoSearchNoneIff",
+      "group": "optimization",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "armijo search none iff",
+      "theorems": [
+        "AxiomInfer.Optimization.bank_armijo_search_none_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_armijo_search_none_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction ss with\n| nil => simp [searchArmijo]\n| cons a as ih => cases h : certifiedArmijo old (eval a) slope c a <;> simp [searchArmijo,h,ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-armijo-search-append",
+      "module": "InferBatch.BankArmijoSearchAppend",
+      "group": "optimization",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "armijo search append",
+      "theorems": [
+        "AxiomInfer.Optimization.bank_armijo_search_append"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_armijo_search_append.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction as with\n| nil => rfl\n| cons a as ih => cases h : certifiedArmijo old (eval a) slope c a <;> simp [searchArmijo,h,ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-trust-search-none-iff",
+      "module": "InferBatch.BankTrustSearchNoneIff",
+      "group": "optimization",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "trust search none iff",
+      "theorems": [
+        "AxiomInfer.Optimization.bank_trust_search_none_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_trust_search_none_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction ss with\n| nil => simp [trustSearch]\n| cons a as ih => cases h : trustCertificate radius eta (squaredNormQ a) (model a) (eval x) (eval (move x a 1)) <;> simp [trustSearch,h,ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-diagonal-run-chunking",
+      "module": "InferBatch.BankDiagonalRunChunking",
+      "group": "optimization",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "diagonal run chunking",
+      "theorems": [
+        "AxiomInfer.Optimization.bank_diagonal_run_chunking"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_diagonal_run_chunking.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction m with\n| zero => simp [diagonalRun]\n| succ m ih => simp only [Nat.add_succ, diagonalRun, ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-diagonal-objective-zero-iff",
+      "module": "InferBatch.BankDiagonalObjectiveZeroIff",
+      "group": "optimization",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "diagonal objective zero iff",
+      "theorems": [
+        "AxiomInfer.Optimization.bank_diagonal_objective_zero_iff"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_diagonal_objective_zero_iff.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "constructor\n· intro h\n  funext i\n  by_contra hi\n  have hp : 0 < a i * (x i - center i)^2 := mul_pos (ha i) (sq_pos_of_ne_zero (sub_ne_zero.mpr hi))\n  have hs : a i * (x i-center i)^2 ≤ ∑ j, a j*(x j-center j)^2 := Finset.single_le_sum (fun j _ => mul_nonneg (ha j).le (sq_nonneg _)) (Finset.mem_univ i)\n  unfold diagonalObjective at h\n  linarith\n· intro h\n  simp [diagonalObjective,h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-trust-certificate-impossible-radius",
+      "module": "InferBatch.BankTrustCertificateImpossibleRadius",
+      "group": "optimization",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "trust certificate impossible radius",
+      "theorems": [
+        "AxiomInfer.Optimization.bank_trust_certificate_impossible_radius"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_trust_certificate_impossible_radius.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [trustCertificate,not_le.mpr h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-stochastic-run-trace-complete",
+      "module": "InferBatch.BankStochasticRunTraceComplete",
+      "group": "vi",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "stochastic run trace complete",
+      "theorems": [
+        "AxiomInfer.Variational.bank_stochastic_run_trace_complete"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_stochastic_run_trace_complete.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "intro h\ninduction h with\n| nil s => rfl\n| cons s next out noise rest hs ht ih => simp [stochasticRun,hs,ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-stochastic-run-chunking",
+      "module": "InferBatch.BankStochasticRunChunking",
+      "group": "vi",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "stochastic run chunking",
+      "theorems": [
+        "AxiomInfer.Variational.bank_stochastic_run_chunking"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_stochastic_run_chunking.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction as generalizing s with\n| nil => rfl\n| cons a as ih => cases h : step s a <;> simp [stochasticRun,h,ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-stochastic-run-failed-prefix",
+      "module": "InferBatch.BankStochasticRunFailedPrefix",
+      "group": "vi",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "stochastic run failed prefix",
+      "theorems": [
+        "AxiomInfer.Variational.bank_stochastic_run_failed_prefix"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_stochastic_run_failed_prefix.lean.in",
+      "depends_on": [
+        "l4-stochastic-run-chunking"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [bank_stochastic_run_chunking,h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-stochastic-run-step-refinement",
+      "module": "InferBatch.BankStochasticRunStepRefinement",
+      "group": "vi",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "stochastic run step refinement",
+      "theorems": [
+        "AxiomInfer.Variational.bank_stochastic_run_step_refinement"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_stochastic_run_step_refinement.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction ns generalizing s x with\n| nil => simp [stochasticRun] at ho; subst o; exact h\n| cons n ns ih =>\n  cases he : step s n with\n  | none => simp [stochasticRun,he] at ho\n  | some t => exact ih t (ref x n) (hs s x n t h he) (by simpa [stochasticRun,he] using ho)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-vi-zero-batch-mean",
+      "module": "InferBatch.BankViZeroBatchMean",
+      "group": "vi",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "vi zero batch mean",
+      "theorems": [
+        "AxiomInfer.Variational.bank_vi_zero_batch_mean"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_vi_zero_batch_mean.lean.in",
+      "depends_on": [
+        "positive-division-unresolved-iff"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "by_cases h : n = 0\n· simp [boxMean,h]\n· have hn : (0 : ℚ) < n := by exact_mod_cast Nat.pos_of_ne_zero h\n  simp [boxMean,h,AxiomInfer.Numerics.positive_division_unresolved_iff,AxiomInfer.Numerics.RatInterval.point,not_le.mpr hn]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-smc-normalize-upper",
+      "module": "InferBatch.BankSmcNormalizeUpper",
+      "group": "smc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "smc normalize upper",
+      "theorems": [
+        "AxiomInfer.SMC.bank_smc_normalize_upper"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_smc_normalize_upper.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "classical\napply (div_le_iff₀ ht).mpr\nsimpa [total] using (Finset.single_le_sum (fun j _ => hw j) (Finset.mem_univ i) : w i ≤ ∑ j,w j)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-smc-normalize-scale",
+      "module": "InferBatch.BankSmcNormalizeScale",
+      "group": "smc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "smc normalize scale",
+      "theorems": [
+        "AxiomInfer.SMC.bank_smc_normalize_scale"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_smc_normalize_scale.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "unfold normalize\nhave h : total (fun j => c*w j) = c*total w := by simp [total,Finset.mul_sum]\nrw [h]\nfield_simp [hc,ht]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-smc-resample-batch-append",
+      "module": "InferBatch.BankSmcResampleBatchAppend",
+      "group": "smc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "smc resample batch append",
+      "theorems": [
+        "AxiomInfer.SMC.bank_smc_resample_batch_append"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_smc_resample_batch_append.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [resampleBatch]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-smc-resample-zero-weights",
+      "module": "InferBatch.BankSmcResampleZeroWeights",
+      "group": "smc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "smc resample zero weights",
+      "theorems": [
+        "AxiomInfer.SMC.bank_smc_resample_zero_weights"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_smc_resample_zero_weights.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [resampleWord,h,AxiomInfer.Execution.boundedRank]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-smc-resample-failed-word",
+      "module": "InferBatch.BankSmcResampleFailedWord",
+      "group": "smc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "smc resample failed word",
+      "theorems": [
+        "AxiomInfer.SMC.bank_smc_resample_failed_word"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_smc_resample_failed_word.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [resampleWord,h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-smc-resample-no-zero-ancestor",
+      "module": "InferBatch.BankSmcResampleNoZeroAncestor",
+      "group": "smc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "smc resample no zero ancestor",
+      "theorems": [
+        "AxiomInfer.SMC.bank_smc_resample_no_zero_ancestor"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_smc_resample_no_zero_ancestor.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "intro hm\nhave hp := (resample_batch_sound capacity ws words i hm).2\nrw [h] at hp\nexact (Nat.lt_irrefl 0) hp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-smc-real-resample-chunking",
+      "module": "InferBatch.BankSmcRealResampleChunking",
+      "group": "smc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "smc real resample chunking",
+      "theorems": [
+        "AxiomInfer.SMC.bank_smc_real_resample_chunking"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_smc_real_resample_chunking.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [boxRealResample]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-smc-ancestor-refinement-transitive",
+      "module": "InferBatch.BankSmcAncestorRefinementTransitive",
+      "group": "smc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "smc ancestor refinement transitive",
+      "theorems": [
+        "AxiomInfer.SMC.bank_smc_ancestor_refinement_transitive"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_smc_ancestor_refinement_transitive.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "intro j hj\nexact h' j (h j hj)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-native-step-to-run",
+      "module": "InferBatch.BankNativeStepToRun",
+      "group": "native-bridge",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "Lift an independently proven all-input step refinement including failure to a complete finite tape. No native premise is discharged here.",
+      "theorems": [
+        "AxiomInfer.Execution.bank_native_step_to_run"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_native_step_to_run.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction rs generalizing s with\n| nil => rfl\n| cons r rs ih =>\n  have he := h s r\n  cases hn : native s r with\n  | none => simp [hn] at he; simp [bridgeRun,hn,← he]\n  | some t => simp [hn] at he; simp [bridgeRun,hn,← he,ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-native-run-composition",
+      "module": "InferBatch.BankNativeRunComposition",
+      "group": "native-bridge",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "native run composition",
+      "theorems": [
+        "AxiomInfer.Execution.bank_native_run_composition"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_native_run_composition.lean.in",
+      "depends_on": [
+        "l4-native-step-to-run"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction rs generalizing s with\n| nil => rfl\n| cons r rs ih => cases h : step s r <;> simp [bridgeRun,h,ih]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-native-refinement-transitive",
+      "module": "InferBatch.BankNativeRefinementTransitive",
+      "group": "native-bridge",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "native refinement transitive",
+      "theorems": [
+        "AxiomInfer.Execution.bank_native_refinement_transitive"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_native_refinement_transitive.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [← hbc, ← hab]\ncases a s r <;> rfl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-native-backend-equivalence",
+      "module": "InferBatch.BankNativeBackendEquivalence",
+      "group": "native-bridge",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "native backend equivalence",
+      "theorems": [
+        "AxiomInfer.Execution.bank_native_backend_equivalence"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_native_backend_equivalence.lean.in",
+      "depends_on": [
+        "l4-native-step-to-run"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [bank_native_step_to_run f a ref ha, bank_native_step_to_run g b ref hb, h]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-native-failure-preserved",
+      "module": "InferBatch.BankNativeFailurePreserved",
+      "group": "native-bridge",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "native failure preserved",
+      "theorems": [
+        "AxiomInfer.Execution.bank_native_failure_preserved"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_native_failure_preserved.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [← h]\ncases native s r <;> simp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-warmup-frozen-sampling-append",
+      "module": "InferBatch.BankWarmupFrozenSamplingAppend",
+      "group": "hmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "warmup frozen sampling append",
+      "theorems": [
+        "AxiomInfer.Execution.bank_warmup_frozen_sampling_append"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_warmup_frozen_sampling_append.lean.in",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "simp [frozenSampleRun,List.foldl_append]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4-warmup-frozen-sampling-independence",
+      "module": "InferBatch.BankWarmupFrozenSamplingIndependence",
+      "group": "hmc",
+      "origin": "l4-bank-01-reference-foundations",
+      "target_level": "L4-prerequisite",
+      "purpose": "Warmup replay contract only; actual dual averaging and mass adaptation remain separate open problems.",
+      "theorems": [
+        "AxiomInfer.Execution.bank_warmup_frozen_sampling_independence"
+      ],
+      "template": "research/proof-batches/l4-bank-01/bank_warmup_frozen_sampling_independence.lean.in",
+      "depends_on": [
+        "l4-warmup-frozen-sampling-append"
+      ],
+      "timeout_seconds": 300,
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction ds generalizing s with\n| nil => rfl\n| cons r rs ih => simpa [frozenSampleState, frozenSampleRun, List.foldl] using ih (step p s r)"
+          }
+        }
+      ]
+    }
+  ]
+}

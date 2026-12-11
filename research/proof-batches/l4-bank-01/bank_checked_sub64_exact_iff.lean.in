@@ -1,0 +1,16 @@
+import AxiomInfer.Numerics.NativeContract
+import InferBatch.BankNarrow64ExactIff
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Lean.Elab.Tactic.Omega
+set_option autoImplicit false
+open scoped BigOperators
+namespace AxiomInfer.Numerics
+
+
+
+theorem bank_checked_sub64_exact_iff (a b c : Int64) : checkedSub64 a b = some c ↔ c.toInt = a.toInt - b.toInt := by
+  {{PROOF}}
+
+end AxiomInfer.Numerics

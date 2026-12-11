@@ -88,7 +88,7 @@ def verify_contents(path, directory):
     return len(expected)
 
 
-def verify_published(repo, run_id, attempt, artifact_id, upload_digest, directory):
+def verify_published(repo, run_id, attempt, artifact_id, upload_digest, directory, artifact_prefix=None):
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo):
         raise ValueError('Invalid repository')
     if min(run_id, attempt, artifact_id) <= 0:
@@ -96,7 +96,19 @@ def verify_published(repo, run_id, attempt, artifact_id, upload_digest, director
     digest = upload_digest.removeprefix('sha256:').lower()
     if not re.fullmatch(r'[0-9a-f]{64}', digest):
         raise ValueError('Missing or invalid upload digest')
-    name = f'axiominfer-proof-batch-{run_id}-{attempt}-combined'
+    if artifact_prefix is None:
+        name = f'axiominfer-proof-batch-{run_id}-{attempt}-combined'
+    else:
+        # Import via module path also when invoked directly as a script.
+        try:
+            from .proof_artifact_names import require_checkout_prefix
+        except ImportError:
+            from proof_artifact_names import require_checkout_prefix
+        name = require_checkout_prefix(artifact_prefix, run_id, attempt) + '-combined'
+        plan = json.loads((directory / 'plan.json').read_text(encoding='utf-8'))
+        commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=Path(__file__).resolve().parents[1], text=True).strip()
+        if plan.get('commit') != commit:
+            raise ValueError('Published plan commit differs from checkout')
     metadata = retry_read(lambda: gh_metadata(repo, artifact_id), 'Published artifact metadata')
     if (metadata['id'] != artifact_id or metadata['name'] != name or metadata['expired']
             or (metadata.get('workflow_run') or {}).get('id') != run_id):
@@ -123,9 +135,10 @@ def main():
     parser.add_argument('--artifact-id', type=int, required=True)
     parser.add_argument('--upload-digest', required=True)
     parser.add_argument('--directory', type=Path, required=True)
+    parser.add_argument('--artifact-prefix')
     args = parser.parse_args()
     print(json.dumps(verify_published(args.repo, args.run_id, args.attempt, args.artifact_id,
-                                     args.upload_digest, args.directory)), flush=True)
+                                     args.upload_digest, args.directory, args.artifact_prefix)), flush=True)
 
 
 if __name__ == '__main__':
