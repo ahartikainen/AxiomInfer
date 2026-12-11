@@ -55,7 +55,7 @@ theorem provider_metric_det_positive {d : Nat} {model : Model d} (s : SoftAbsPro
 
 theorem provider_metric_symmetric {d : Nat} {model : Model d} (s : SoftAbsProvider model) (q : Vec d) :
     (s.metric q).transpose = s.metric q := by
-  simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
+  simpa only [SoftAbsProvider.metric, Matrix.conjTranspose_eq_transpose_of_trivial] using
     (softabs_metric_symmetric (s.alpha : ℝ) _ (s.hessianSymmetric q)).eq
 
 theorem provider_metric_path_derivative {d : Nat} {model : Model d} (s : SoftAbsProvider model)

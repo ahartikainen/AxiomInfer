@@ -21,7 +21,7 @@
     {
       "module": "AxIRMProvider.Metric",
       "path": "AxIRMProvider/Metric.lean",
-      "sha256": "fad7d17965db4dfa0e83909386ec271e8eab5a0a301efc214a8ca4e25c446912",
+      "sha256": "085497cb2dbb311617cb85c673ac6f8c0a6c8d0e8d0b47ef453aa2ebeb9dd790",
       "theorems": [
         "AxiomInfer.Provider.provider_metric_spd",
         "AxiomInfer.Provider.provider_metric_det_positive",
@@ -37,7 +37,7 @@
     {
       "module": "AxIRMProvider.Interval",
       "path": "AxIRMProvider/Interval.lean",
-      "sha256": "8086f3d38cfd28f0090c1d773fbb125f9cce940f0a87da9ea95f906533df383c",
+      "sha256": "0d6c4dec010b5c11451082706f5c5c775c67797cc13aba17c3c85f04d1f46126",
       "theorems": [
         "AxiomInfer.Provider.rm_phase_box_sound",
         "AxiomInfer.Provider.rm_box_force_sound",

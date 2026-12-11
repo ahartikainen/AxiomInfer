@@ -154,3 +154,6 @@ rational interval HMC reference. See [Round 62](docs/round62.md) and run the
 Round 63 adds a staged [model-bound SoftAbs/RMHMC provider extension](docs/round63.md).
 Run **AxI RMHMC provider audit** to verify its dependency closure, theorems
 and executable smoke checks; it does not certify native L4.
+
+Round 64 repairs the RMHMC provider audit's metric-symmetry and interval-energy
+proofs; all 20 provider theorems and ten smoke checks pass locally. See [Round 64](docs/round64.md) and rerun **AxI RMHMC provider audit**.

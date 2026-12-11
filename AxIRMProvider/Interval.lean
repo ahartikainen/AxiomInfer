@@ -86,8 +86,9 @@ theorem rm_phase_box_sound {d : Nat} {model : Model d} (s : SoftAbsProvider mode
       have hres := rat_add_sound _ _ _ _ (rat_add_sound _ _ _ _ (rat_neg_sound _ _ hb.1)
         (rat_mul_sound _ _ _ _ hlog hhalf)) (rat_mul_sound _ _ _ _ hkin hhalf)
       convert hres using 1
-      · rfl
-      · unfold energy SoftAbsProvider.velocity
+      · simp only [one_div]
+      · change -model.logDensity q + s.metricOps.logDet q / 2 +
+          (∑ i, p i * s.velocity q p i) / 2 = _
         ring
 
 def rmBoxForce {d : Nat} (bits terms parts fuel : Nat) (alpha : ℚ)
