@@ -1,0 +1,47 @@
+name: AxI RMHMC automatic root audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provider:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate retained RMHMC audit and automatic root sources
+        run: |
+          python -m tools.retain_rm_provider_audit
+          python -m tools.audit_rm_root_provider check
+          python -m unittest discover -s tests -p test_rm_root_provider.py -v
+      - name: Install pinned Lean and Mathlib
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Audit provider dependencies and automatic root planning
+        run: python -m tools.audit_rm_root_provider audit --out verification/local/rm-root-provider
+      - name: Upload provider evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AxI-rm-root-provider-audit-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            verification/rm-root-provider-contracts.json
+            verification/rm-provider-audit-receipt.json
+            verification/local/rm-root-provider/
+            !verification/local/rm-root-provider/**/olean/**
+          if-no-files-found: error
+          retention-days: 30

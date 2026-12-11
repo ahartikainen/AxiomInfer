@@ -1,0 +1,59 @@
+{
+  "core_imports": [
+    "AxiomInfer.MCMC.RMHMC.CoupledImplicitJacobian"
+  ],
+  "modules": [
+    {
+      "module": "AxIRootProvider.Plan",
+      "path": "AxIRootProvider/Plan.lean",
+      "sha256": "2c84f0201da7019f6ba1f67cc337aa46b80d06a745c486c6606e6b19a49f43fc",
+      "theorems": [
+        "AxiomInfer.Provider.make_automatic_plan_sound",
+        "AxiomInfer.Provider.try_automatic_root_sound",
+        "AxiomInfer.Provider.search_automatic_root_sound"
+      ]
+    },
+    {
+      "module": "AxIRootProvider.Model",
+      "path": "AxIRootProvider/Model.lean",
+      "sha256": "5233cd8f1304d6afeb693b327bd3751c6c0161d6d592e40eeb0108adae993272",
+      "theorems": [
+        "AxiomInfer.Provider.rm_root_geometry_sound",
+        "AxiomInfer.Provider.provider_kick_map_differentiable",
+        "AxiomInfer.Provider.provider_drift_map_differentiable",
+        "AxiomInfer.Provider.provider_kick_fderiv_entry",
+        "AxiomInfer.Provider.provider_drift_fderiv_entry",
+        "AxiomInfer.Provider.rm_kick_jacobian_valid",
+        "AxiomInfer.Provider.rm_drift_jacobian_valid",
+        "AxiomInfer.Provider.rm_config_force_sound",
+        "AxiomInfer.Provider.rm_config_velocity_sound"
+      ]
+    },
+    {
+      "module": "AxIRootProvider.Step",
+      "path": "AxIRootProvider/Step.lean",
+      "sha256": "44ed2aa410af55771fb6b71caba2f7cff4229ab744b5d69cb07cb5061b9561db",
+      "theorems": [
+        "AxiomInfer.Provider.rm_automatic_kick_sound",
+        "AxiomInfer.Provider.rm_automatic_drift_sound",
+        "AxiomInfer.Provider.rm_automatic_step_sound"
+      ]
+    },
+    {
+      "module": "AxIRootProvider",
+      "path": "AxIRootProvider.lean",
+      "sha256": "2881c37441f4b427f2cd85dd81df345641344961cceebc88398e2232d2143bb8",
+      "theorems": []
+    }
+  ],
+  "native_l4": [],
+  "rm_provider_archive_sha256": "8a814019d1b2dfcf7671e1e8faa8baa8c4128cb57b5227e2db30d588f71409d5",
+  "rm_provider_registry_sha256": "2c9a44d3dd8fdae7daf3599b5c021821c93fdacb791c7ad1a51b03cdf0b67c13",
+  "schema_version": 1,
+  "smoke": {
+    "path": "tests/RMRootProviderSmoke.lean",
+    "sha256": "2be99086186d73a87c4df8d3f8893099fadaabbd0beab633541042679811e275"
+  },
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "authored_requires_rm_root_provider_audit"
+}

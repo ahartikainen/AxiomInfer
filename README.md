@@ -157,3 +157,8 @@ and executable smoke checks; it does not certify native L4.
 
 Round 64 repairs the RMHMC provider audit's metric-symmetry and interval-energy
 proofs; all 20 provider theorems and ten smoke checks pass locally. See [Round 64](docs/round64.md) and rerun **AxI RMHMC provider audit**.
+
+Round 65 retains the successful Round 64 remote audit and stages
+[automatic model-bound RMHMC root planning](docs/round65.md). Run
+**AxI RMHMC automatic root audit** for the complete extension audit. Native
+L4 remains open.
