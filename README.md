@@ -141,3 +141,7 @@ Round 47 certifies a coupled polynomial generalized leapfrog local step and cano
 Round 48 identifies the symmetric-factor momentum density and model-specific guarded invariant kernel. See [docs/round48.md](docs/round48.md).
 
 Round 49 verifies partial-energy guarded acceptance and conditional strict-decision progress; missing energy stays unresolved. See [docs/round49.md](docs/round49.md).
+
+Round 60 retains all 277 accepted exploratory bank proofs. Round 61 stages those
+winners in the opt-in `AxIProofs` library for a joint kernel and axiom audit, without
+claiming native L4. See [integration and audit instructions](docs/round61.md).

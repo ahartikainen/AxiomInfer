@@ -1,0 +1,29 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+/-! Complementary tail reconstruction does not amplify absolute error; supporting proof, not native L4 certification. -/
+namespace AxiomADBatch.L4Bank2
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem inverse_complement_error (p q e : ℝ) (h : |p-q| ≤ e) : |(1-p)-(1-q)| ≤ e := by
+  convert h using 1
+  rw [show (1-p)-(1-q) = -(p-q) by ring,abs_neg]
+
+end AxiomADBatch.L4Bank2

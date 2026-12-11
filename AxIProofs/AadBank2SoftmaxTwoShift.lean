@@ -1,0 +1,29 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+/-! Softmax weights are invariant to a shared maximum shift; supporting proof, not native L4 certification. -/
+namespace AxiomADBatch.L4Bank2
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option linter.unnecessarySeqFocus false
+open scoped BigOperators
+
+
+theorem softmax_two_shift (x y m : ℝ) : Real.exp x/(Real.exp x+Real.exp y)=Real.exp (x-m)/(Real.exp (x-m)+Real.exp (y-m)) := by
+  rw [Real.exp_sub,Real.exp_sub]
+  field_simp [ne_of_gt (Real.exp_pos m),ne_of_gt (by positivity : 0 < Real.exp x+Real.exp y)]
+
+end AxiomADBatch.L4Bank2
