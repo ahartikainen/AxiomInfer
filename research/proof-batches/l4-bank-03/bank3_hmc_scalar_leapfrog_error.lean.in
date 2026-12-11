@@ -1,0 +1,29 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import AxiomInfer.MCMC.HMC.Leapfrog
+import InferBatch.Bank3HmcScalarKickError
+import InferBatch.Bank3HmcScalarDriftError
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+open scoped BigOperators
+namespace AxiomInfer.Bank3
+
+
+
+theorem bank3_hmc_scalar_leapfrog_error (g gHat v vHat : ℝ → ℝ) (z zHat : AxiomInfer.HMC.Phase ℝ) (Lg Lv eg ev eq ep : ℝ)
+    (hg : 0 ≤ Lg) (hv : 0 ≤ Lv) (hq : |zHat.1-z.1| ≤ eq) (hp : |zHat.2-z.2| ≤ ep)
+    (hG : ∀ x y, |g x-g y| ≤ Lg*|x-y|) (hV : ∀ x y, |v x-v y| ≤ Lv*|x-y|)
+    (ha : ∀ x, |gHat x-g x| ≤ eg) (hb : ∀ x, |vHat x-v x| ≤ ev) :
+    let p1 := ep+eg+Lg*eq
+    let q1 := eq+ev+Lv*p1
+    |(AxiomInfer.HMC.leapfrog gHat vHat zHat).1-(AxiomInfer.HMC.leapfrog g v z).1| ≤ q1 ∧
+    |(AxiomInfer.HMC.leapfrog gHat vHat zHat).2-(AxiomInfer.HMC.leapfrog g v z).2| ≤ p1+eg+Lg*q1 := by
+  {{PROOF}}
+
+end AxiomInfer.Bank3

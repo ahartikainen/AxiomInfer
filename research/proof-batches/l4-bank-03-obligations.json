@@ -1,0 +1,228 @@
+{
+  "mapping": {
+    "bank3-ad-gradient-unique": [
+      "AD01"
+    ],
+    "bank3-ad-hvp-linear": [
+      "AD01",
+      "R02"
+    ],
+    "bank3-ad-tape-full-key": [
+      "AD01",
+      "AD02",
+      "E02"
+    ],
+    "bank3-execution-batch-mask-retained": [
+      "E02",
+      "E03"
+    ],
+    "bank3-execution-batch-permutation-agreement": [
+      "E02",
+      "E03",
+      "AD02"
+    ],
+    "bank3-execution-empty-batch": [
+      "E02",
+      "E03",
+      "L201"
+    ],
+    "bank3-execution-malformed-schedule": [
+      "E02",
+      "E03",
+      "L401"
+    ],
+    "bank3-finite-minorization-distance": [
+      "P02"
+    ],
+    "bank3-finite-observable-error": [
+      "P02",
+      "B01",
+      "F02"
+    ],
+    "bank3-finite-perturbed-step": [
+      "P02",
+      "H03",
+      "N02",
+      "F02"
+    ],
+    "bank3-finite-row-perturbation": [
+      "P01",
+      "P02",
+      "F02"
+    ],
+    "bank3-finite-stationary-perturbation": [
+      "P02",
+      "H03",
+      "N02",
+      "F02"
+    ],
+    "bank3-geometric-error-floor": [
+      "F02",
+      "P02",
+      "H03",
+      "R04",
+      "S02"
+    ],
+    "bank3-hmc-frozen-kernel-invariance": [
+      "H04",
+      "N02",
+      "E04"
+    ],
+    "bank3-hmc-scalar-drift-error": [
+      "H03",
+      "F02"
+    ],
+    "bank3-hmc-scalar-kick-error": [
+      "H03",
+      "F02",
+      "AD01"
+    ],
+    "bank3-hmc-scalar-leapfrog-error": [
+      "H03",
+      "F02",
+      "AD01"
+    ],
+    "bank3-native-checked-slice-range": [
+      "AD02",
+      "E02",
+      "E03",
+      "L401"
+    ],
+    "bank3-native-nonoverlap-slices": [
+      "AD02",
+      "E02",
+      "E03",
+      "L401"
+    ],
+    "bank3-native-word-roundtrip": [
+      "F01",
+      "L401"
+    ],
+    "bank3-numerics-compare-accept-tighten": [
+      "F01",
+      "F02"
+    ],
+    "bank3-numerics-compare-reject-tighten": [
+      "F01",
+      "F02"
+    ],
+    "bank3-numerics-mixed-round-error": [
+      "F01",
+      "F02"
+    ],
+    "bank3-numerics-same-draw-consistency": [
+      "F02",
+      "R04",
+      "H02",
+      "N01"
+    ],
+    "bank3-nuts-merge-left-associated": [
+      "N01",
+      "N02"
+    ],
+    "bank3-nuts-merge-rank-association": [
+      "N01",
+      "N02",
+      "L201"
+    ],
+    "bank3-nuts-tree-depth-budget": [
+      "N01",
+      "L401"
+    ],
+    "bank3-optimization-best-residual-bound": [
+      "O01",
+      "O03"
+    ],
+    "bank3-optimization-certified-curvature": [
+      "O02",
+      "F02",
+      "AD01"
+    ],
+    "bank3-optimization-inexact-descent": [
+      "O01",
+      "O03",
+      "AD01",
+      "F02"
+    ],
+    "bank3-optimization-robust-armijo": [
+      "O01",
+      "O02",
+      "F02"
+    ],
+    "bank3-rmhmc-approximate-residual": [
+      "R02",
+      "R03",
+      "R04",
+      "AD01",
+      "F02"
+    ],
+    "bank3-rmhmc-contraction-residual": [
+      "R03",
+      "R04",
+      "F02"
+    ],
+    "bank3-rmhmc-fixedpoint-unique": [
+      "R03"
+    ],
+    "bank3-rmhmc-force-directional-error": [
+      "R02",
+      "AD01",
+      "F01"
+    ],
+    "bank3-rng-capped-rejection-probability": [
+      "E01",
+      "H02",
+      "S01"
+    ],
+    "bank3-rng-pack-pair-total": [
+      "E01",
+      "L401"
+    ],
+    "bank3-rng-rejection-remainder": [
+      "E01",
+      "S01"
+    ],
+    "bank3-smc-batch-schedule": [
+      "S03",
+      "E02"
+    ],
+    "bank3-smc-evidence-product-error": [
+      "S02",
+      "F02"
+    ],
+    "bank3-smc-multistage-evidence-error": [
+      "S02",
+      "F02"
+    ],
+    "bank3-smc-normalized-l1": [
+      "S01",
+      "S02",
+      "F02"
+    ],
+    "bank3-smc-normalized-observable": [
+      "S01",
+      "S02",
+      "F02"
+    ],
+    "bank3-validation-uniform-kernel-invariance": [
+      "B01",
+      "P01",
+      "P02"
+    ],
+    "bank3-vi-batch-mean-error": [
+      "V02",
+      "F02",
+      "AD01"
+    ],
+    "bank3-vi-control-variate-unbiased": [
+      "V01",
+      "V02"
+    ],
+    "bank3-vi-control-variate-variance": [
+      "V02",
+      "B01"
+    ]
+  },
+  "policy": "Candidate success supports prerequisite research only; native source and whole-algorithm obligations are not discharged.",
+  "schema_version": 1
+}

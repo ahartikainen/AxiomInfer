@@ -8,6 +8,10 @@
         "aad-bank2-sigmoid-complement",
         "bank2-finite-push-mass"
       ],
+      "bank03_candidates": [
+        "bank3-finite-row-perturbation",
+        "bank3-validation-uniform-kernel-invariance"
+      ],
       "baseline_status": "partial",
       "id": "P01",
       "next_work": "Integrate remaining continuous density, proposal support and failure-policy proofs; bind exact normalized proposal to the numerical/native kernel.",
@@ -23,6 +27,15 @@
         "bank2-finite-push-l1",
         "bank2-finite-push-mass"
       ],
+      "bank03_candidates": [
+        "bank3-finite-row-perturbation",
+        "bank3-finite-minorization-distance",
+        "bank3-finite-perturbed-step",
+        "bank3-finite-stationary-perturbation",
+        "bank3-geometric-error-floor",
+        "bank3-finite-observable-error",
+        "bank3-validation-uniform-kernel-invariance"
+      ],
       "baseline_status": "open",
       "id": "P02",
       "next_work": "Finite minorization chain is in Bank 02. Prove conditions on actual kernels, residual minorization construction, irreducibility/aperiodicity and general-state drift/mixing as appropriate.",
@@ -35,6 +48,7 @@
       "bank02_candidates": [
         "bank2-hmc-zero-shears"
       ],
+      "bank03_candidates": [],
       "baseline_status": "proved_exact",
       "id": "H01",
       "next_work": "Retain exact theorem coverage; bind actual native shear, flip and trajectory ordering including zero steps and exceptional paths.",
@@ -50,6 +64,10 @@
         "bank2-hmc-kinetic-nonnegative",
         "bank2-hmc-kinetic-zero-iff",
         "bank2-hmc-logaccept-lipschitz"
+      ],
+      "bank03_candidates": [
+        "bank3-rng-capped-rejection-probability",
+        "bank3-numerics-same-draw-consistency"
       ],
       "baseline_status": "partial",
       "id": "H02",
@@ -71,6 +89,14 @@
         "bank2-numerical-energy-error",
         "bank2-provider-gradient-directional-error"
       ],
+      "bank03_candidates": [
+        "bank3-finite-perturbed-step",
+        "bank3-finite-stationary-perturbation",
+        "bank3-geometric-error-floor",
+        "bank3-hmc-scalar-kick-error",
+        "bank3-hmc-scalar-drift-error",
+        "bank3-hmc-scalar-leapfrog-error"
+      ],
       "baseline_status": "partial",
       "id": "H03",
       "next_work": "Compose AAD gradient, dot and rounding bounds with actual leapfrog recurrence and cache trace; prove bounded native call count.",
@@ -87,6 +113,9 @@
         "bank2-adaptation-dual-average-step-positive",
         "bank2-adaptation-variance-positive"
       ],
+      "bank03_candidates": [
+        "bank3-hmc-frozen-kernel-invariance"
+      ],
       "baseline_status": "open",
       "id": "H04",
       "next_work": "Implement frozen warmup reference with actual dual averaging, mass adaptation and valid restart semantics; positivity lemmas alone do not prove adaptation.",
@@ -100,6 +129,12 @@
         "bank2-nuts-bounded-stack-nodes",
         "bank2-nuts-weight-zero-branch"
       ],
+      "bank03_candidates": [
+        "bank3-nuts-merge-left-associated",
+        "bank3-nuts-merge-rank-association",
+        "bank3-nuts-tree-depth-budget",
+        "bank3-numerics-same-draw-consistency"
+      ],
       "baseline_status": "partial",
       "id": "N01",
       "next_work": "Complete exact dynamic tree representation, stop/divergence tests, direction and depth/cap policy; extract native tree builder.",
@@ -112,6 +147,13 @@
       "bank02_candidates": [
         "bank2-nuts-three-way-weight",
         "bank2-nuts-weight-zero-branch"
+      ],
+      "bank03_candidates": [
+        "bank3-finite-perturbed-step",
+        "bank3-finite-stationary-perturbation",
+        "bank3-hmc-frozen-kernel-invariance",
+        "bank3-nuts-merge-left-associated",
+        "bank3-nuts-merge-rank-association"
       ],
       "baseline_status": "partial",
       "id": "N02",
@@ -130,6 +172,7 @@
         "aad-bank2-triangular-pivot-error",
         "bank2-rmhmc-metric-ridge-spd"
       ],
+      "bank03_candidates": [],
       "baseline_status": "partial",
       "id": "R01",
       "next_work": "Integrate dense SoftAbs calculus; cover repeated eigenvalues/crossings and stable zero, then prove actual chosen spectral solver contract.",
@@ -151,6 +194,11 @@
         "bank2-rmhmc-force-cast-error",
         "bank2-rmhmc-metric-ridge-spd"
       ],
+      "bank03_candidates": [
+        "bank3-rmhmc-approximate-residual",
+        "bank3-rmhmc-force-directional-error",
+        "bank3-ad-hvp-linear"
+      ],
       "baseline_status": "partial",
       "id": "R02",
       "next_work": "Bind AAD Hessian/HVP and third derivatives to inference model and metric. Prove actual solve/logdet, dense momentum and force consistency.",
@@ -162,6 +210,11 @@
       "aad_capability_candidates": [],
       "bank02_candidates": [
         "bank2-rmhmc-implicit-residual-error"
+      ],
+      "bank03_candidates": [
+        "bank3-rmhmc-contraction-residual",
+        "bank3-rmhmc-approximate-residual",
+        "bank3-rmhmc-fixedpoint-unique"
       ],
       "baseline_status": "partial",
       "id": "R03",
@@ -183,6 +236,12 @@
         "bank2-rmhmc-force-cast-error",
         "bank2-rmhmc-implicit-residual-error"
       ],
+      "bank03_candidates": [
+        "bank3-geometric-error-floor",
+        "bank3-rmhmc-contraction-residual",
+        "bank3-rmhmc-approximate-residual",
+        "bank3-numerics-same-draw-consistency"
+      ],
       "baseline_status": "partial",
       "id": "R04",
       "next_work": "Prove residual and spectral numerical budgets, same-source escalation, true exclusion versus unresolved and source-to-position law.",
@@ -199,6 +258,11 @@
         "bank2-optimization-finite-progress-bound",
         "bank2-provider-gradient-directional-error"
       ],
+      "bank03_candidates": [
+        "bank3-optimization-robust-armijo",
+        "bank3-optimization-inexact-descent",
+        "bank3-optimization-best-residual-bound"
+      ],
       "baseline_status": "partial",
       "id": "O01",
       "next_work": "Integrate certified line search and gradient descent with model smoothness, lower bound and finite progress; bind real objective/gradient.",
@@ -213,6 +277,10 @@
       "bank02_candidates": [
         "bank2-armijo-with-gradient-error",
         "bank2-optimization-finite-progress-bound"
+      ],
+      "bank03_candidates": [
+        "bank3-optimization-robust-armijo",
+        "bank3-optimization-certified-curvature"
       ],
       "baseline_status": "partial",
       "id": "O02",
@@ -232,6 +300,10 @@
         "bank2-provider-hvp-transport",
         "bank2-trust-region-negative-curvature-bound"
       ],
+      "bank03_candidates": [
+        "bank3-optimization-inexact-descent",
+        "bank3-optimization-best-residual-bound"
+      ],
       "baseline_status": "partial",
       "id": "O03",
       "next_work": "Complete trust-region Newton-CG negative curvature, radius updates, HVP and accepted reduction proofs; bind native CG and stop.",
@@ -249,6 +321,9 @@
         "bank2-vi-affine-scale-error",
         "bank2-vi-affine-shift-equivariance",
         "bank2-vi-logdiag-positive"
+      ],
+      "bank03_candidates": [
+        "bank3-vi-control-variate-unbiased"
       ],
       "baseline_status": "partial",
       "id": "V01",
@@ -269,6 +344,11 @@
         "bank2-vi-gradient-update-error",
         "bank2-vi-logdiag-positive"
       ],
+      "bank03_candidates": [
+        "bank3-vi-control-variate-unbiased",
+        "bank3-vi-batch-mean-error",
+        "bank3-vi-control-variate-variance"
+      ],
       "baseline_status": "partial",
       "id": "V02",
       "next_work": "Complete raw-source full ADVI, numerical update and convergence under explicit stochastic assumptions; native gradient/noise/parameter trace.",
@@ -286,6 +366,12 @@
         "bank2-smc-positive-weight-nonextinct",
         "bank2-smc-resampling-probability-error",
         "bank2-smc-zero-weight-no-mass"
+      ],
+      "bank03_candidates": [
+        "bank3-smc-normalized-l1",
+        "bank3-smc-normalized-observable",
+        "bank3-rng-rejection-remainder",
+        "bank3-rng-capped-rejection-probability"
       ],
       "baseline_status": "partial",
       "id": "S01",
@@ -307,6 +393,13 @@
         "bank2-smc-resampling-probability-error",
         "bank2-smc-zero-weight-no-mass"
       ],
+      "bank03_candidates": [
+        "bank3-geometric-error-floor",
+        "bank3-smc-normalized-l1",
+        "bank3-smc-normalized-observable",
+        "bank3-smc-evidence-product-error",
+        "bank3-smc-multistage-evidence-error"
+      ],
       "baseline_status": "partial",
       "id": "S02",
       "next_work": "Complete adaptive/pilot annealing and bootstrap evidence/convergence, weight/ESS arithmetic and same-ancestor/mutation resolution.",
@@ -319,6 +412,9 @@
       "bank02_candidates": [
         "bank2-smc-particle-batch-failed-lane",
         "bank2-smc-particle-batch-unique"
+      ],
+      "bank03_candidates": [
+        "bank3-smc-batch-schedule"
       ],
       "baseline_status": "partial",
       "id": "S03",
@@ -352,6 +448,18 @@
         "bank2-validation-empty-model-gradient",
         "bank2-validation-zero-vector-direction"
       ],
+      "bank03_candidates": [
+        "bank3-hmc-scalar-kick-error",
+        "bank3-hmc-scalar-leapfrog-error",
+        "bank3-rmhmc-approximate-residual",
+        "bank3-rmhmc-force-directional-error",
+        "bank3-optimization-certified-curvature",
+        "bank3-optimization-inexact-descent",
+        "bank3-vi-batch-mean-error",
+        "bank3-ad-hvp-linear",
+        "bank3-ad-gradient-unique",
+        "bank3-ad-tape-full-key"
+      ],
       "baseline_status": "open",
       "id": "AD01",
       "next_work": "Acquire exact AAD revision and audit selected operation-level source/IR contracts; prove actual graph and model mapping, values, derivative order, parameter/data shape and coordinatewise numerical budgets.",
@@ -372,6 +480,12 @@
         "bank2-native-checked-index-injective",
         "bank2-native-checked-index-roundtrip"
       ],
+      "bank03_candidates": [
+        "bank3-ad-tape-full-key",
+        "bank3-execution-batch-permutation-agreement",
+        "bank3-native-checked-slice-range",
+        "bank3-native-nonoverlap-slices"
+      ],
       "baseline_status": "partial",
       "id": "AD02",
       "next_work": "Bind actual AAD/native tape and FFI. Prove ownership, reset, immutable sharing and lifetime/frame conditions, full input identity and derivative/shape contracts.",
@@ -387,6 +501,11 @@
         "bank2-address-word-pair-injective",
         "bank2-bounded-rank-exact-divisibility",
         "bank2-schedule-checkpoint-append"
+      ],
+      "bank03_candidates": [
+        "bank3-rng-rejection-remainder",
+        "bank3-rng-capped-rejection-probability",
+        "bank3-rng-pack-pair-total"
       ],
       "baseline_status": "partial",
       "id": "E01",
@@ -412,6 +531,16 @@
         "bank2-smc-particle-batch-failed-lane",
         "bank2-smc-particle-batch-unique"
       ],
+      "bank03_candidates": [
+        "bank3-smc-batch-schedule",
+        "bank3-ad-tape-full-key",
+        "bank3-execution-batch-permutation-agreement",
+        "bank3-execution-batch-mask-retained",
+        "bank3-execution-empty-batch",
+        "bank3-execution-malformed-schedule",
+        "bank3-native-checked-slice-range",
+        "bank3-native-nonoverlap-slices"
+      ],
       "baseline_status": "partial",
       "id": "E02",
       "next_work": "Implement serial native reference first; prove lane ownership, failure atomicity and serial/parallel scheduling refinement against actual extracted code.",
@@ -431,6 +560,14 @@
         "bank2-schedule-owner-injective",
         "bank2-schedule-owner-surjective"
       ],
+      "bank03_candidates": [
+        "bank3-execution-batch-permutation-agreement",
+        "bank3-execution-batch-mask-retained",
+        "bank3-execution-empty-batch",
+        "bank3-execution-malformed-schedule",
+        "bank3-native-checked-slice-range",
+        "bank3-native-nonoverlap-slices"
+      ],
       "baseline_status": "partial",
       "id": "E03",
       "next_work": "Implement and verify GPU/hybrid transfer/aliasing/bounds/masking/failure and reduction policies independently. Keep unsupported until proven.",
@@ -444,6 +581,9 @@
         "bank2-planner-head-priority",
         "bank2-planner-none-iff",
         "bank2-planner-only-admitted"
+      ],
+      "bank03_candidates": [
+        "bank3-hmc-frozen-kernel-invariance"
       ],
       "baseline_status": "open",
       "id": "E04",
@@ -505,6 +645,13 @@
         "bank2-smc-resampling-probability-error",
         "bank2-vi-affine-scale-error"
       ],
+      "bank03_candidates": [
+        "bank3-rmhmc-force-directional-error",
+        "bank3-numerics-compare-accept-tighten",
+        "bank3-numerics-compare-reject-tighten",
+        "bank3-numerics-mixed-round-error",
+        "bank3-native-word-roundtrip"
+      ],
       "baseline_status": "partial",
       "id": "F01",
       "next_work": "Reuse only audited AAD arithmetic and special-function/reduction/AD provider operations with matching numerical formats and domain; finish uncovered FloatSpec and inference operations.",
@@ -529,6 +676,30 @@
         "bank2-smc-resampling-probability-error",
         "bank2-vi-gradient-update-error"
       ],
+      "bank03_candidates": [
+        "bank3-finite-row-perturbation",
+        "bank3-finite-perturbed-step",
+        "bank3-finite-stationary-perturbation",
+        "bank3-geometric-error-floor",
+        "bank3-finite-observable-error",
+        "bank3-smc-normalized-l1",
+        "bank3-smc-normalized-observable",
+        "bank3-smc-evidence-product-error",
+        "bank3-smc-multistage-evidence-error",
+        "bank3-hmc-scalar-kick-error",
+        "bank3-hmc-scalar-drift-error",
+        "bank3-hmc-scalar-leapfrog-error",
+        "bank3-rmhmc-contraction-residual",
+        "bank3-rmhmc-approximate-residual",
+        "bank3-optimization-robust-armijo",
+        "bank3-optimization-certified-curvature",
+        "bank3-optimization-inexact-descent",
+        "bank3-vi-batch-mean-error",
+        "bank3-numerics-compare-accept-tighten",
+        "bank3-numerics-compare-reject-tighten",
+        "bank3-numerics-same-draw-consistency",
+        "bank3-numerics-mixed-round-error"
+      ],
       "baseline_status": "partial",
       "id": "F02",
       "next_work": "Prove concrete algorithm tolerance/precision policies and same-random-source resolution for actual native arithmetic and failure branches.",
@@ -541,6 +712,10 @@
       "bank02_candidates": [
         "bank2-native-fallible-composition",
         "bank2-native-fallible-failure"
+      ],
+      "bank03_candidates": [
+        "bank3-nuts-merge-rank-association",
+        "bank3-execution-empty-batch"
       ],
       "baseline_status": "partial",
       "id": "L201",
@@ -567,6 +742,14 @@
         "bank2-native-fallible-composition",
         "bank2-native-fallible-failure"
       ],
+      "bank03_candidates": [
+        "bank3-nuts-tree-depth-budget",
+        "bank3-rng-pack-pair-total",
+        "bank3-execution-malformed-schedule",
+        "bank3-native-word-roundtrip",
+        "bank3-native-checked-slice-range",
+        "bank3-native-nonoverlap-slices"
+      ],
       "baseline_status": "open",
       "id": "L401",
       "next_work": "No Rust source exists in this checkout. Implement a small CPU-serial native core first, then checked extraction and all-input native-to-reference refinement; enumerate every actual function and used dependency.",
@@ -581,6 +764,11 @@
         "bank2-validation-uniform-mean",
         "bank2-validation-zero-vector-direction"
       ],
+      "bank03_candidates": [
+        "bank3-finite-observable-error",
+        "bank3-vi-control-variate-variance",
+        "bank3-validation-uniform-kernel-invariance"
+      ],
       "baseline_status": "open",
       "id": "B01",
       "next_work": "Freeze analytic and PosteriorDB fixtures and baseline versions; SBC, invariance, negative mutation and edge/zero-size tests. This is validation, not a proof replacement.",
@@ -591,6 +779,7 @@
     {
       "aad_capability_candidates": [],
       "bank02_candidates": [],
+      "bank03_candidates": [],
       "baseline_status": "open",
       "id": "B02",
       "next_work": "Blocked until native implementations, source/IR, numerical correctness and accuracy gates pass. Run reproducible same-model/same-seed benchmarks and compare supported backends against frozen reference/baseline. No synthetic theorem can discharge performance measurement.",

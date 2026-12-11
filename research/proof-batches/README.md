@@ -384,3 +384,52 @@ checks (HMC zero shears, adapter wrong output shape, and SMC resampling error).
 The ESS scale and coupled position box candidates and the blocked search
 soundness theorem still need official verification. The local checks do not
 promote any native L4 claim or change the verification context.
+
+## Round 58: compact manual launch and compositional L4 Bank 03
+
+The manual **AxI proof batch** form exposes only `manifest` (default
+`current`), so the mobile dialog no longer contains six advanced fields.
+The ordinary dispatch uses 16 shards, 180 minutes per shard, incremental
+selection, and verified cleanup of both plan and shard artifacts. Advanced
+options remain available through `workflow_call`; a caller must grant
+`contents: read` and `actions: write` for published artifact verification
+and cleanup. An explicit reusable-call `cleanup_shards: false` is respected;
+an absent manual cleanup input defaults to true. For example, a separate
+caller workflow can use:
+
+```yaml
+jobs:
+  proofs:
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/proof-batch.yml
+    with:
+      manifest: current
+      shards: '8'
+      budget_minutes: '120'
+      cleanup_shards: false
+```
+
+Bank 03 adds 47 targets across all 13 registered proof groups. In particular,
+it builds on the accepted finite-kernel signed-measure contraction and the
+AxA finite sum and multiplication error lemmas to obtain finite stationary
+perturbation, observable and normalized-weight error bounds. Other targets
+cover explicit scalar leapfrog error propagation, capped tree and RNG
+semantics, implicit contraction residual certificates, inexact optimization,
+variational estimator error, certified AD interface uniqueness, cache key
+identity, schedule-independent batches and checked native-interface domains.
+The targets are scoped prerequisites, not global L4 certificates. For example,
+the stationary error bound requires an invariant finite reference kernel with
+an explicit minorization, a normalized input distribution, a uniform rowwise
+L1 error and a stationary law for the perturbed kernel. No universal mixing
+or continuous rounded-state stationarity is claimed. Scalar leapfrog bounds
+do not replace vector/matrix or implementation-specific floating-point
+correspondence. The native backend and AxA provider binding are still open.
+
+The new bank is additive: the current descriptor retains the 224 existing
+accepted Actions records, adds 47 unresolved targets and retains the six
+outstanding Round 57 targets. Previously accepted dependencies needed to
+compile new statements are replayed. Local Lean checks are not automatically
+promoted to the Actions ledger. The normal Lean library, official L3/L4
+registry, and proof runner/context are unchanged.

@@ -3,27 +3,33 @@ on:
   workflow_dispatch:
     inputs:
       manifest:
-        description: current (recommended), retry descriptor or repository-relative bank JSON
+        description: Proof bank (current recommended)
+        default: current
+        type: string
+  workflow_call:
+    inputs:
+      manifest:
+        description: Current retry or repository-relative manifest
         default: current
         type: string
       progress:
-        description: Optional ledger override for an explicit full bank (leave empty for current)
+        description: Explicit ledger override
         default: ''
         type: string
       only:
-        description: Optional comma-separated problem IDs (includes prerequisites)
+        description: Comma-separated problem IDs
         default: ''
         type: string
       shards:
-        description: Maximum number of dependency-independent workers (1-32)
+        description: Shard limit (1-32)
         default: '16'
         type: string
       budget_minutes:
-        description: Candidate and targeted build budget per shard (1-270)
+        description: Proof budget in minutes (1-270)
         default: '180'
         type: string
       cleanup_shards:
-        description: Delete redundant shard and plan artifacts only after verifying the published combined ZIP
+        description: Clean up verified intermediate artifacts
         default: true
         type: boolean
       force:
@@ -50,12 +56,12 @@ jobs:
       - name: Validate bank and construct exact source plan
         id: plan
         env:
-          MANIFEST: ${{ inputs.manifest }}
-          PROGRESS: ${{ inputs.progress }}
-          ONLY: ${{ inputs.only }}
-          SHARDS: ${{ inputs.shards }}
-          FORCE: ${{ inputs.force }}
-          BUDGET: ${{ inputs.budget_minutes }}
+          MANIFEST: ${{ inputs.manifest || 'current' }}
+          PROGRESS: ${{ inputs.progress || '' }}
+          ONLY: ${{ inputs.only || '' }}
+          SHARDS: ${{ inputs.shards || '16' }}
+          FORCE: ${{ inputs.force || false }}
+          BUDGET: ${{ inputs.budget_minutes || '180' }}
         run: |
           python - <<'PY'
           import os
@@ -67,6 +73,8 @@ jobs:
           python -m tools.proof_bank check
           python -m unittest discover -s tests -p test_proof_bank.py -v
           python -m unittest discover -s tests -p test_proof_batch_resume.py -v
+          python -m unittest discover -s tests -p test_l4_bank02.py -v
+          python -m unittest discover -s tests -p test_l4_bank03.py -v
           mkdir -p "$RUNNER_TEMP/plan"
           python -m tools.l4_coverage --out "$RUNNER_TEMP/plan/l4-coverage-summary.json"
           prefix=$(python -m tools.proof_artifact_names --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT")
@@ -100,7 +108,7 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       SHARD: ${{ matrix.shard }}
-      BUDGET: ${{ inputs.budget_minutes }}
+      BUDGET: ${{ inputs.budget_minutes || '180' }}
       LEAN_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
@@ -239,7 +247,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_ID: ${{ steps.upload_combined.outputs.artifact-id }}
           UPLOAD_DIGEST: ${{ steps.upload_combined.outputs.artifact-digest }}
-          CLEANUP: ${{ inputs.cleanup_shards }}
+          CLEANUP: ${{ toJSON(inputs.cleanup_shards) != 'false' }}
           ARTIFACT_PREFIX: ${{ needs.plan.outputs.artifact_prefix }}
         run: |
           flags=()

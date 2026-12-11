@@ -5133,6 +5133,1072 @@
         "AxiomInfer.SMC.bank2_smc_resampling_probability_error"
       ],
       "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "calc\n  _ = ∑ y, |∑ x, p x*(K.mass x y-L.mass x y)| := by\n    apply Finset.sum_congr rfl\n    intro y _\n    congr 1\n    rw [← Finset.sum_sub_distrib]\n    apply Finset.sum_congr rfl\n    intro x _\n    ring\n  _ ≤ ∑ y, ∑ x, |p x*(K.mass x y-L.mass x y)| := Finset.sum_le_sum (fun y _ => Finset.abs_sum_le_sum_abs ..)\n  _ = ∑ x, p x*(∑ y, |K.mass x y-L.mass x y|) := by\n    rw [Finset.sum_comm]\n    apply Finset.sum_congr rfl\n    intro x _\n    rw [Finset.mul_sum]\n    apply Finset.sum_congr rfl\n    intro y _\n    rw [abs_mul, abs_of_nonneg (hp x)]\n  _ ≤ ∑ x, p x*ε := Finset.sum_le_sum (fun x _ => mul_le_mul_of_nonneg_left (he x) (hp x))\n  _ = ε := by rw [← Finset.sum_mul, hm, one_mul]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "probability",
+      "id": "bank3-finite-row-perturbation",
+      "module": "InferBatch.Bank3FiniteRowPerturbation",
+      "origin": "round58-bank03",
+      "purpose": "One-step L1 error for the actual finite reference kernel; uniform row error and probability input.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_finite_row_perturbation.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_finite_row_perturbation"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hz : (∑ x, (p x-q x)) = 0 := by rw [Finset.sum_sub_distrib, hm, sub_self]\ncalc\n  _ = ∑ y, |∑ x, (p x-q x)*K.mass x y| := by\n    apply Finset.sum_congr rfl\n    intro y _\n    congr 1\n    rw [← Finset.sum_sub_distrib]\n    apply Finset.sum_congr rfl\n    intro x _\n    ring\n  _ ≤ _ := AxiomInfer.Finite.bank2_finite_minorization_contract K R a nu (fun x => p x-q x) ha hz hk"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank2-finite-minorization-contract"
+      ],
+      "group": "probability",
+      "id": "bank3-finite-minorization-distance",
+      "module": "InferBatch.Bank3FiniteMinorizationDistance",
+      "origin": "round58-bank03",
+      "purpose": "Dobrushin-type contraction of two distributions using the verified zero-mass signed-vector contraction.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_finite_minorization_distance.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_finite_minorization_distance"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have h1 := bank3_finite_row_perturbation L K p ε hp hm he\nhave h2 := bank3_finite_minorization_distance K R a nu p q ha (hm.trans hq.symm) hk\ncalc\n  _ ≤ ∑ y, (|(∑ x, p x*L.mass x y)-(∑ x, p x*K.mass x y)| + |(∑ x, p x*K.mass x y)-(∑ x, q x*K.mass x y)|) := by\n    apply Finset.sum_le_sum\n    intro y _\n    rw [show (∑ x, p x*L.mass x y)-(∑ x, q x*K.mass x y) = ((∑ x, p x*L.mass x y)-(∑ x, p x*K.mass x y))+((∑ x, p x*K.mass x y)-(∑ x, q x*K.mass x y)) by ring]\n    exact abs_add_le ..\n  _ ≤ _ := by rw [Finset.sum_add_distrib]; exact add_le_add h1 h2"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank3-finite-row-perturbation",
+        "bank3-finite-minorization-distance"
+      ],
+      "group": "probability",
+      "id": "bank3-finite-perturbed-step",
+      "module": "InferBatch.Bank3FinitePerturbedStep",
+      "origin": "round58-bank03",
+      "purpose": "Combine row perturbation with mixing of the ideal finite chain. The bound is L1, not TV.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_finite_perturbed_step.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_finite_perturbed_step"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have h := bank3_finite_perturbed_step K L R a ε nu p q ha1 hp hm hq hk he\nhave hL' := fun y => hL y\nhave hK' := fun y => hK y\nchange (∀ y, (∑ x, p x*L.mass x y) = p y) at hL'\nchange (∀ y, (∑ x, q x*K.mass x y) = q y) at hK'\nsimp_rw [hL', hK'] at h\napply (le_div_iff₀ ha).2\nnlinarith"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank3-finite-perturbed-step"
+      ],
+      "group": "probability",
+      "id": "bank3-finite-stationary-perturbation",
+      "module": "InferBatch.Bank3FiniteStationaryPerturbation",
+      "origin": "round58-bank03",
+      "purpose": "Stationary L1 perturbation bound ε/a for a genuinely minorized finite chain; assumes existence of both stationary laws.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_finite_stationary_perturbation.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_finite_stationary_perturbation"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hb : 0 < 1-ρ := by linarith\nhave hf : ρ*(δ/(1-ρ))+δ = δ/(1-ρ) := by field_simp [ne_of_gt hb]; ring\ninduction n with\n| zero => simp only [pow_zero, one_mul]; linarith [div_nonneg hd hb.le]\n| succ n ih =>\n  calc\n    e (n+1) ≤ ρ*e n+δ := h n\n    _ ≤ ρ*(ρ^n*e 0+δ/(1-ρ))+δ := add_le_add_left (mul_le_mul_of_nonneg_left ih hr) _\n    _ = _ := by rw [pow_succ, mul_add, add_assoc, hf]; ring"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "bank3-geometric-error-floor",
+      "module": "InferBatch.Bank3GeometricErrorFloor",
+      "origin": "round58-bank03",
+      "purpose": "Uniform contraction error accumulation: no cancellation or independent rounding assumptions.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_geometric_error_floor.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_geometric_error_floor"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [← Finset.sum_sub_distrib]\ncalc\n  _ ≤ ∑ x, |p x*f x-q x*f x| := Finset.abs_sum_le_sum_abs ..\n  _ ≤ ∑ x, C*|p x-q x| := by\n    apply Finset.sum_le_sum\n    intro x _\n    rw [← sub_mul, abs_mul, mul_comm C]\n    exact mul_le_mul_of_nonneg_left (hf x) (abs_nonneg _)\n  _ = _ := by rw [Finset.mul_sum]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "validation",
+      "id": "bank3-finite-observable-error",
+      "module": "InferBatch.Bank3FiniteObservableError",
+      "origin": "round58-bank03",
+      "purpose": "Convert a finite distribution L1 error into an observable expectation bias bound.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_finite_observable_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_finite_observable_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have ht : |AxiomInfer.SMC.total v-AxiomInfer.SMC.total w| ≤ ∑ i, e i :=\n  AxiomADBatch.L4Wave1.error_finite_sum v w e he\nhave hs := fun i => AxiomInfer.SMC.bank2_smc_resampling_probability_error (w i) (v i) (AxiomInfer.SMC.total w) (AxiomInfer.SMC.total v) (e i) (∑ j, e j) hW hV (he i) ht\ncalc\n  _ ≤ ∑ i, (AxiomInfer.SMC.total w*e i+w i*(∑ j, e j))/(AxiomInfer.SMC.total v*AxiomInfer.SMC.total w) := by\n    apply Finset.sum_le_sum\n    intro i _\n    simpa only [AxiomInfer.SMC.normalize, abs_of_nonneg (hw i)] using hs i\n  _ = _ := by\n    rw [← Finset.sum_div, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul]\n    change (AxiomInfer.SMC.total w*(∑ i, e i)+AxiomInfer.SMC.total w*(∑ i, e i))/(AxiomInfer.SMC.total v*AxiomInfer.SMC.total w) = _\n    field_simp [ne_of_gt hW,ne_of_gt hV]; ring"
+          }
+        }
+      ],
+      "depends_on": [
+        "aad-error-finite-sum",
+        "bank2-smc-resampling-probability-error"
+      ],
+      "group": "smc",
+      "id": "bank3-smc-normalized-l1",
+      "module": "InferBatch.Bank3SmcNormalizedL1",
+      "origin": "round58-bank03",
+      "purpose": "L1 bound for the actual normalized SMC weights, summed over all categories.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_smc_normalized_l1.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_smc_normalized_l1"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact (bank3_finite_observable_error (AxiomInfer.SMC.normalize v) (AxiomInfer.SMC.normalize w) f C hf).trans\n  (mul_le_mul_of_nonneg_left (bank3_smc_normalized_l1 w v e hw hW hV he) hC)"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank3-finite-observable-error",
+        "bank3-smc-normalized-l1"
+      ],
+      "group": "smc",
+      "id": "bank3-smc-normalized-observable",
+      "module": "InferBatch.Bank3SmcNormalizedObservable",
+      "origin": "round58-bank03",
+      "purpose": "Propagate normalized-weight rounding to the expectation of a bounded test function.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_smc_normalized_observable.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_smc_normalized_observable"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact AxiomADBatch.L4Wave1.error_mul zHat gHat z g ez eg hz hg"
+          }
+        }
+      ],
+      "depends_on": [
+        "aad-error-mul"
+      ],
+      "group": "smc",
+      "id": "bank3-smc-evidence-product-error",
+      "module": "InferBatch.Bank3SmcEvidenceProductError",
+      "origin": "round58-bank03",
+      "purpose": "Transport absolute error through the next unnormalized SMC evidence update, reusing AxA multiplication.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_smc_evidence_product_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_smc_evidence_product_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction n with\n| zero => exact h0\n| succ n ih =>\n  rw [hZ n,hHat n]\n  exact (bank3_smc_evidence_product_error _ _ _ _ _ _ ih (hG n)).trans (hE n)"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank3-smc-evidence-product-error"
+      ],
+      "group": "smc",
+      "id": "bank3-smc-multistage-evidence-error",
+      "module": "InferBatch.Bank3SmcMultistageEvidenceError",
+      "origin": "round58-bank03",
+      "purpose": "Accumulation of evidence-factor error through a stage-by-stage product; no independence assumption.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_smc_multistage_evidence_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_smc_multistage_evidence_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "funext i\nhave ha := AxiomInfer.SMC.particle_batch_refines A Q pop out ancestors mutations h i\nhave hb := AxiomInfer.Execution.certified_batch_refines order inverse ho (fun _ => true)\n  (fun j _ (r : Nat × Nat) => AxiomInfer.SMC.offspringStep A Q pop j r.1 r.2)\n  pop gathered (fun j => (ancestors j,mutations j)) hg i\nsimp [AxiomInfer.Execution.certifiedLane] at hb\nexact Option.some.inj (ha.symm.trans hb)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "smc",
+      "id": "bank3-smc-batch-schedule",
+      "module": "InferBatch.Bank3SmcBatchSchedule",
+      "origin": "round58-bank03",
+      "purpose": "Actual reference particle batches refine each original logical slot independently of a successful gather.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_smc_batch_schedule.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_smc_batch_schedule"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "change |pHat+gHat qHat-(p+g q)| ≤ _\nrw [show pHat+gHat qHat-(p+g q) = (pHat-p)+(gHat qHat-g qHat)+(g qHat-g q) by ring]\ncalc\n  _ ≤ |(pHat-p)+(gHat qHat-g qHat)|+|g qHat-g q| := abs_add_le ..\n  _ ≤ (|pHat-p|+|gHat qHat-g qHat|)+|g qHat-g q| := add_le_add_left (abs_add_le ..) _\n  _ ≤ _ := add_le_add (add_le_add hp hG) (hLip.trans (mul_le_mul_of_nonneg_left hq hl))"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "hmc",
+      "id": "bank3-hmc-scalar-kick-error",
+      "module": "InferBatch.Bank3HmcScalarKickError",
+      "origin": "round58-bank03",
+      "purpose": "A half-kick error bound combining force approximation, input position error, and initial momentum error.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_hmc_scalar_kick_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_hmc_scalar_kick_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact bank3_hmc_scalar_kick_error v vHat p pHat q qHat L η ep eq hl hp hq hLip hV"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank3-hmc-scalar-kick-error"
+      ],
+      "group": "hmc",
+      "id": "bank3-hmc-scalar-drift-error",
+      "module": "InferBatch.Bank3HmcScalarDriftError",
+      "origin": "round58-bank03",
+      "purpose": "Drift error bound with approximate inverse-mass velocity; distinguishes position and momentum errors.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_hmc_scalar_drift_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_hmc_scalar_drift_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "dsimp only\nlet a := AxiomInfer.HMC.kick g z\nlet aHat := AxiomInfer.HMC.kick gHat zHat\nlet b := AxiomInfer.HMC.drift v a\nlet bHat := AxiomInfer.HMC.drift vHat aHat\nhave h1 : |aHat.2-a.2| ≤ ep+eg+Lg*eq := bank3_hmc_scalar_kick_error g gHat z.1 zHat.1 z.2 zHat.2 Lg eg eq ep hg hq hp (hG _ _) (ha _)\nhave h2 : |bHat.1-b.1| ≤ eq+ev+Lv*(ep+eg+Lg*eq) :=\n  bank3_hmc_scalar_drift_error v vHat a.1 aHat.1 a.2 aHat.2 Lv ev eq _ hv hq h1 (hV _ _) (hb _)\nhave h3 : |(AxiomInfer.HMC.kick gHat bHat).2-(AxiomInfer.HMC.kick g b).2| ≤ (ep+eg+Lg*eq)+eg+Lg*(eq+ev+Lv*(ep+eg+Lg*eq)) :=\n  bank3_hmc_scalar_kick_error g gHat b.1 bHat.1 b.2 bHat.2 Lg eg _ _ hg h2 h1 (hG _ _) (ha _)\nexact ⟨h2,h3⟩"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank3-hmc-scalar-kick-error",
+        "bank3-hmc-scalar-drift-error"
+      ],
+      "group": "hmc",
+      "id": "bank3-hmc-scalar-leapfrog-error",
+      "module": "InferBatch.Bank3HmcScalarLeapfrogError",
+      "origin": "round58-bank03",
+      "purpose": "Compose the three actual reference shears; local oracle errors propagate to the whole leapfrog step.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_hmc_scalar_leapfrog_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_hmc_scalar_leapfrog_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hf : AxiomInfer.Finite.bank2PushIter K w n = w := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    funext y\n    change (∑ x, AxiomInfer.Finite.bank2PushIter K w n x * K.mass x y) = w y\n    rw [ih]\n    exact h y\nexact ⟨by rw [hf],hf⟩"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank2-finite-minorization-iterate"
+      ],
+      "group": "hmc",
+      "id": "bank3-hmc-frozen-kernel-invariance",
+      "module": "InferBatch.Bank3HmcFrozenKernelInvariance",
+      "origin": "round58-bank03",
+      "purpose": "Once adaptation is frozen, repeated use of the same invariant finite kernel remains invariant; not a claim about adaptive samples.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_hmc_frozen_kernel_invariance.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_hmc_frozen_kernel_invariance"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hab : 0 < a+b := by linarith\nhave ht : 0 < a+b+c := by linarith\nfield_simp [ne_of_gt ha, ne_of_gt hab, ne_of_gt ht]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "nuts",
+      "id": "bank3-nuts-merge-left-associated",
+      "module": "InferBatch.Bank3NutsMergeLeftAssociated",
+      "origin": "round58-bank03",
+      "purpose": "Nested multinomial selection has the same leaf law as flat weights for a left-associated three-subtree merge.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_nuts_merge_left_associated.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_nuts_merge_left_associated"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [AxiomInfer.NUTS.merge_rank_eq_flat,AxiomInfer.NUTS.merge_rank_eq_flat,List.append_assoc]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "nuts",
+      "id": "bank3-nuts-merge-rank-association",
+      "module": "InferBatch.Bank3NutsMergeRankAssociation",
+      "origin": "round58-bank03",
+      "purpose": "Actual nested rank merge agrees with the flattened categorical rank, independent of parentheses.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_nuts_merge_rank_association.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_nuts_merge_rank_association"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "induction depth with\n| zero => simp [AxiomInfer.NUTS.treeCapacity]\n| succ n ih =>\n  rw [Finset.sum_range_succ, AxiomInfer.NUTS.treeCapacity, pow_succ]\n  omega"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "nuts",
+      "id": "bank3-nuts-tree-depth-budget",
+      "module": "InferBatch.Bank3NutsTreeDepthBudget",
+      "origin": "round58-bank03",
+      "purpose": "Prove the sum of all layer capacities, needed for preflight of an explicit tree stack.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_nuts_tree_depth_budget.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_nuts_tree_depth_budget"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have h := abs_add_le (x-f x) (f x-root)\nrw [show x-f x+(f x-root) = x-root by ring] at h\nhave hLip' : |f x-root| ≤ ρ*|x-root| := by simpa only [hroot] using hLip\nhave ht := h.trans (add_le_add hres hLip')\napply (le_div_iff₀ (by linarith : 0 < 1-ρ)).2\nnlinarith"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rmhmc",
+      "id": "bank3-rmhmc-contraction-residual",
+      "module": "InferBatch.Bank3RmhmcContractionResidual",
+      "origin": "round58-bank03",
+      "purpose": "A posteriori distance to the unique contraction fixed point from the observed implicit residual.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_rmhmc_contraction_residual.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_rmhmc_contraction_residual"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "apply bank3_rmhmc_contraction_residual f x root ρ (ε+η) hr1 hroot hLip\nrw [show x-f x = (x-fHat x)+(fHat x-f x) by ring]\nexact (abs_add_le ..).trans (add_le_add hres herr)"
+          }
+        }
+      ],
+      "depends_on": [
+        "bank3-rmhmc-contraction-residual"
+      ],
+      "group": "rmhmc",
+      "id": "bank3-rmhmc-approximate-residual",
+      "module": "InferBatch.Bank3RmhmcApproximateResidual",
+      "origin": "round58-bank03",
+      "purpose": "Transport provider error through the contraction certificate for a numerically evaluated implicit residual.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_rmhmc_approximate_residual.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_rmhmc_approximate_residual"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [hx,hy] at h\nby_contra hn\nhave hp : 0 < |x-y| := abs_pos.mpr (sub_ne_zero.mpr hn)\nhave hh := mul_pos (sub_pos.mpr hr) hp\nnlinarith"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rmhmc",
+      "id": "bank3-rmhmc-fixedpoint-unique",
+      "module": "InferBatch.Bank3RmhmcFixedpointUnique",
+      "origin": "round58-bank03",
+      "purpose": "Uniqueness for any two candidate roots under a strict contraction of the selected branch.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_rmhmc_fixedpoint_unique.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_rmhmc_fixedpoint_unique"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "apply AxiomADBatch.L4Wave1.error_finite_sum\nintro j\nrw [← sub_mul, abs_mul]\nexact mul_le_mul_of_nonneg_right (h i j) (abs_nonneg _)"
+          }
+        }
+      ],
+      "depends_on": [
+        "aad-error-finite-sum"
+      ],
+      "group": "rmhmc",
+      "id": "bank3-rmhmc-force-directional-error",
+      "module": "InferBatch.Bank3RmhmcForceDirectionalError",
+      "origin": "round58-bank03",
+      "purpose": "Use the AxA finite sum error certificate for a matrix-vector component in a metric derivative or implicit Jacobian.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_rmhmc_force_directional_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_rmhmc_force_directional_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hh : f1 ≤ f0+c*step*slope := by\n  have ha := (abs_le.mp he0).2\n  have hb := (abs_le.mp he1).1\n  linarith\nexact AxiomInfer.Optimization.armijo_strict_descent hs hc hd hh"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "optimization",
+      "id": "bank3-optimization-robust-armijo",
+      "module": "InferBatch.Bank3OptimizationRobustArmijo",
+      "origin": "round58-bank03",
+      "purpose": "A finite value-error margin sufficient for exact Armijo descent.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_optimization_robust_armijo.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_optimization_robust_armijo"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have herr : |(∑ i, s i*yHat i)-(∑ i, s i*y i)| ≤ ∑ i, e i*|s i| := by\n  apply AxiomADBatch.L4Wave1.error_finite_sum\n  intro i\n  rw [← mul_sub, abs_mul, mul_comm (e i)]\n  exact mul_le_mul_of_nonneg_left (he i) (abs_nonneg _)\nlinarith [(abs_le.mp herr).2]"
+          }
+        }
+      ],
+      "depends_on": [
+        "aad-error-finite-sum"
+      ],
+      "group": "optimization",
+      "id": "bank3-optimization-certified-curvature",
+      "module": "InferBatch.Bank3OptimizationCertifiedCurvature",
+      "origin": "round58-bank03",
+      "purpose": "Certify positive exact BFGS curvature from computed dot product and coordinate-wise gradient-difference error.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_optimization_certified_curvature.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_optimization_certified_curvature"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have h1 : 0 < step*(normSq/2-δ) := mul_pos hs (by linarith)\nhave h2 : (L*step)*(step*normSq) ≤ 1*(step*normSq) := mul_le_mul_of_nonneg_right hl (mul_nonneg hs.le hn.le)\nnlinarith"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "optimization",
+      "id": "bank3-optimization-inexact-descent",
+      "module": "InferBatch.Bank3OptimizationInexactDescent",
+      "origin": "round58-bank03",
+      "purpose": "Inexact-gradient sufficient descent from a directional-error certificate and smoothness upper model.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_optimization_inexact_descent.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_optimization_inexact_descent"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "by_contra! hno\nhave hsum : (∑ _i : Fin n, δ) ≤ ∑ i, a i := Finset.sum_le_sum (fun i _ => hno i)\nsimp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at hsum\nlinarith"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "optimization",
+      "id": "bank3-optimization-best-residual-bound",
+      "module": "InferBatch.Bank3OptimizationBestResidualBound",
+      "origin": "round58-bank03",
+      "purpose": "A bounded total progress budget forces at least one sufficiently small residual before the iteration cap.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_optimization_best_residual_bound.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_optimization_best_residual_bound"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "calc\n  _ = ∑ i, (w i*g i-β*(w i*h i-m*w i)) := by\n    apply Finset.sum_congr rfl\n    intro i _\n    ring\n  _ = _ := by rw [Finset.sum_sub_distrib, ← Finset.mul_sum,Finset.sum_sub_distrib,← Finset.mul_sum,hm,hw]; ring"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "vi",
+      "id": "bank3-vi-control-variate-unbiased",
+      "module": "InferBatch.Bank3ViControlVariateUnbiased",
+      "origin": "round58-bank03",
+      "purpose": "Finite-support control variate preserves the exact mean when its expectation is known.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_vi_control_variate_unbiased.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_vi_control_variate_unbiased"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hpos : 0 < (n : ℝ) := by exact_mod_cast hn\nrw [← sub_div,abs_div,abs_of_pos hpos]\nexact div_le_div_of_nonneg_right (AxiomADBatch.L4Wave1.error_finite_sum a x e h) hpos.le"
+          }
+        }
+      ],
+      "depends_on": [
+        "aad-error-finite-sum"
+      ],
+      "group": "vi",
+      "id": "bank3-vi-batch-mean-error",
+      "module": "InferBatch.Bank3ViBatchMeanError",
+      "origin": "round58-bank03",
+      "purpose": "Convert coordinatewise AxA summation error to a nonempty Monte Carlo batch mean error.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_vi_batch_mean_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_vi_batch_mean_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "constructor\n· field_simp [ne_of_gt hh]; ring\n· linarith [div_nonneg (sq_nonneg cov) hh.le]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "vi",
+      "id": "bank3-vi-control-variate-variance",
+      "module": "InferBatch.Bank3ViControlVariateVariance",
+      "origin": "round58-bank03",
+      "purpose": "Algebraic optimal linear control-variate variance reduction under a positive control variance.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_vi_control_variate_variance.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_vi_control_variate_variance"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "refine ⟨h1.1, ?_⟩\nrw [map_add,map_smul,map_smul,h1.2,h2.2]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "bank3-ad-hvp-linear",
+      "module": "InferBatch.Bank3AdHvpLinear",
+      "origin": "round58-bank03",
+      "purpose": "Actual model interface: certified Hessian-vector products at one point are linear in the vector.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_ad_hvp_linear.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_ad_hvp_linear"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "classical\nfunext i\nlet v : AxiomInfer.Vec d := fun j => if j=i then 1 else 0\nhave he := (hg.2 v).symm.trans (hh.2 v)\nsimpa [v,Finset.sum_ite_eq'] using he"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "bank3-ad-gradient-unique",
+      "module": "InferBatch.Bank3AdGradientUnique",
+      "origin": "round58-bank03",
+      "purpose": "Coordinate ordering of the model gradient is unique; two certified oracles cannot silently permute it.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_ad_gradient_unique.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_ad_gradient_unique"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "obtain ⟨hk,hi,_⟩ := AxiomInfer.Execution.lookup_tape_sound t k input v h\nexact ⟨congrArg AxiomInfer.Execution.TapeKey.modelRevision hk,congrArg AxiomInfer.Execution.TapeKey.order hk,congrArg AxiomInfer.Execution.TapeKey.device hk,congrArg AxiomInfer.Execution.TapeKey.precision hk,hi⟩"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "ad",
+      "id": "bank3-ad-tape-full-key",
+      "module": "InferBatch.Bank3AdTapeFullKey",
+      "origin": "round58-bank03",
+      "purpose": "A successful reference cache read is bound to the exact model revision, derivative order, device, and precision.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_ad_tape_full_key.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_ad_tape_full_key"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have h := Nat.div_add_mod' capacity bound\nhave hm := Nat.mod_lt capacity hb\nomega"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rng",
+      "id": "bank3-rng-rejection-remainder",
+      "module": "InferBatch.Bank3RngRejectionRemainder",
+      "origin": "round58-bank03",
+      "purpose": "Number of rejected words in the capacity is the exact remainder, less than the requested bound.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_rng_rejection_remainder.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_rng_rejection_remainder"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "exact ⟨pow_nonneg h0 _,by rw [pow_succ]; simpa only [mul_one] using mul_le_mul_of_nonneg_left h1 (pow_nonneg h0 n)⟩"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rng",
+      "id": "bank3-rng-capped-rejection-probability",
+      "module": "InferBatch.Bank3RngCappedRejectionProbability",
+      "origin": "round58-bank03",
+      "purpose": "Under independent draws with fixed reject probability, exact exhaustion decreases geometrically and cannot be replaced by an MCMC rejection.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_rng_capped_rejection_probability.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_rng_capped_rejection_probability"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "unfold AxiomInfer.Execution.packPair\nsplit <;> simp_all"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "rng",
+      "id": "bank3-rng-pack-pair-total",
+      "module": "InferBatch.Bank3RngPackPairTotal",
+      "origin": "round58-bank03",
+      "purpose": "The actual pair codec succeeds exactly on its representable domain; no silent wraparound.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_rng_pack_pair_total.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_rng_pack_pair_total"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "funext i\nhave a := AxiomInfer.Execution.certified_batch_refines o1 i1 h1 active step xs out1 random ha i\nhave b := AxiomInfer.Execution.certified_batch_refines o2 i2 h2 active step xs out2 random hb i\nexact Option.some.inj (a.symm.trans b)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "execution",
+      "id": "bank3-execution-batch-permutation-agreement",
+      "module": "InferBatch.Bank3ExecutionBatchPermutationAgreement",
+      "origin": "round58-bank03",
+      "purpose": "All successful certified batches with different valid schedules return the same logical lane outputs.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_execution_batch_permutation_agreement.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_execution_batch_permutation_agreement"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hh := AxiomInfer.Execution.certified_batch_refines order inverse ho active step xs out random h i\nsimpa [AxiomInfer.Execution.certifiedLane,hi] using hh.symm"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "execution",
+      "id": "bank3-execution-batch-mask-retained",
+      "module": "InferBatch.Bank3ExecutionBatchMaskRetained",
+      "origin": "round58-bank03",
+      "purpose": "Successful padded batch cannot change an inactive lane, even when active lanes are fallible.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_execution_batch_mask_retained.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_execution_batch_mask_retained"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "obtain ⟨out,h⟩ := AxiomInfer.Execution.certified_batch_total order inverse (fun i => Fin.elim0 i) active step xs random (fun i => Fin.elim0 i)\nhave he : out = xs := funext (fun i => Fin.elim0 i)\nexact he ▸ h"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "execution",
+      "id": "bank3-execution-empty-batch",
+      "module": "InferBatch.Bank3ExecutionEmptyBatch",
+      "origin": "round58-bank03",
+      "purpose": "A zero-lane batch succeeds without a random draw or evaluator call.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_execution_empty_batch.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_execution_empty_batch"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hh : ¬ ∀ i, order (inverse i) = i := by\n  rintro hall\n  obtain ⟨i,hi⟩ := h\n  exact hi (hall i)\nsimp [AxiomInfer.Execution.validatedBatch,hh]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "execution",
+      "id": "bank3-execution-malformed-schedule",
+      "module": "InferBatch.Bank3ExecutionMalformedSchedule",
+      "origin": "round58-bank03",
+      "purpose": "Malformed inverse maps must fail preflight even if lane outputs coincide.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_execution_malformed_schedule.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_execution_malformed_schedule"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hh : a.hi ≤ b.lo := by\n  unfold AxiomInfer.Numerics.compare at h\n  split at h\n  next hx => exact hx\n  next => split at h <;> contradiction\nunfold AxiomInfer.Numerics.compare\nsimp [ha.trans (hh.trans hb)]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "bank3-numerics-compare-accept-tighten",
+      "module": "InferBatch.Bank3NumericsCompareAcceptTighten",
+      "origin": "round58-bank03",
+      "purpose": "A certified accept cannot become ambiguous or reject when both enclosures are tightened.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_numerics_compare_accept_tighten.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_numerics_compare_accept_tighten"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hh : b.hi < a.lo := by\n  unfold AxiomInfer.Numerics.compare at h\n  split at h\n  next => contradiction\n  next => split at h <;> simp_all\nhave ht : b'.hi < a'.lo := lt_of_le_of_lt hb (lt_of_lt_of_le hh ha)\nhave hno : ¬ a'.hi ≤ b'.lo := by\n  intro hc\n  exact (not_lt_of_ge (a'.ordered.trans (hc.trans b'.ordered))) ht\nunfold AxiomInfer.Numerics.compare\nsimp [hno,ht]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "bank3-numerics-compare-reject-tighten",
+      "module": "InferBatch.Bank3NumericsCompareRejectTighten",
+      "origin": "round58-bank03",
+      "purpose": "A certified reject remains a reject under refinement; no change of the original draw.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_numerics_compare_reject_tighten.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_numerics_compare_reject_tighten"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "intro hr\nexact (not_lt_of_ge (AxiomInfer.Numerics.accept_sound hx hy ha)) (AxiomInfer.Numerics.reject_sound hx' hy' hr)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "bank3-numerics-same-draw-consistency",
+      "module": "InferBatch.Bank3NumericsSameDrawConsistency",
+      "origin": "round58-bank03",
+      "purpose": "Two enclosure attempts of the same ideal operands cannot return contradictory decisive outcomes.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_numerics_same_draw_consistency.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_numerics_same_draw_consistency"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "rw [show b.value-x = (b.value-a.value)+(a.value-x) by ring]\nexact (abs_add_le ..).trans (add_le_add (AxiomInfer.Numerics.round_local_error q f a.value b hb) (AxiomInfer.Numerics.round_local_error p e x a ha))"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "numerics",
+      "id": "bank3-numerics-mixed-round-error",
+      "module": "InferBatch.Bank3NumericsMixedRoundError",
+      "origin": "round58-bank03",
+      "purpose": "Conservative two-stage rounding bound in the actual rational local-lattice reference; not hardware IEEE equivalence.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_numerics_mixed_round_error.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_numerics_mixed_round_error"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "have hf : AxiomInfer.Numerics.fits64 w.toInt := ⟨Int64.le_toInt w,Int64.toInt_lt w⟩\nunfold AxiomInfer.Numerics.narrow64\nsimp only [hf, ite_true]\ncongr 1\nexact Int64.toInt_inj.mp (Int64.toInt_ofInt_of_le hf.1 hf.2)"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "native-bridge",
+      "id": "bank3-native-word-roundtrip",
+      "module": "InferBatch.Bank3NativeWordRoundtrip",
+      "origin": "round58-bank03",
+      "purpose": "Every valid Int64 value roundtrips through the reference checked narrowing conversion; prerequisite for native ABI.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_native_word_roundtrip.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_native_word_roundtrip"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "omega"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "native-bridge",
+      "id": "bank3-native-checked-slice-range",
+      "module": "InferBatch.Bank3NativeCheckedSliceRange",
+      "origin": "round58-bank03",
+      "purpose": "A checked contiguous slice lies inside its allocation for every valid offset; Nat reference, not a Rust unsafe-memory proof.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_native_checked_slice_range.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_native_checked_slice_range"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "omega"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "native-bridge",
+      "id": "bank3-native-nonoverlap-slices",
+      "module": "InferBatch.Bank3NativeNonoverlapSlices",
+      "origin": "round58-bank03",
+      "purpose": "Disjoint contiguous slices have no overlapping writes in the reference address model.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_native_nonoverlap_slices.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_native_nonoverlap_slices"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "candidates": [
+        {
+          "id": "explicit",
+          "proofs": {
+            "PROOF": "intro y\nrw [← Finset.mul_sum,hc y,mul_one]"
+          }
+        }
+      ],
+      "depends_on": [],
+      "group": "validation",
+      "id": "bank3-validation-uniform-kernel-invariance",
+      "module": "InferBatch.Bank3ValidationUniformKernelInvariance",
+      "origin": "round58-bank03",
+      "purpose": "Exact finite-state analytic fixture: a doubly stochastic transition preserves uniform weights.",
+      "target_level": "L4-prerequisite",
+      "template": "research/proof-batches/l4-bank-03/bank3_validation_uniform_kernel_invariance.lean.in",
+      "theorems": [
+        "AxiomInfer.Bank3.bank3_validation_uniform_kernel_invariance"
+      ],
+      "timeout_seconds": 300
     }
   ],
   "schema_version": 1
