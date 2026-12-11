@@ -30,6 +30,19 @@ be silently marked proved. Timeouts, unresolved targets and dependency blocks
 are expected exploration outcomes. GitHub cancellation or infrastructure
 failure can prevent artifact upload altogether.
 
+## Published artifact self-check (Round 51)
+
+The collector verifies the actual downloaded combined ZIP after upload, even
+when proof exploration is incomplete. GitHub may report an upload finalized
+before the metadata and download endpoints are available. The read-only
+verification uses the AxiomAD bounded backoff: 1, 2, 4, 8, 16, 30 and 30
+seconds (eight attempts and up to 91 seconds of retry delay per endpoint).
+Metadata requests time out after 20 seconds; ZIP requests after 90 seconds.
+Each retry starts a fresh download. The verifier checks the artifact ID,
+run ID, attempt-specific name, size, SHA-256, and the complete local evidence
+file list and file hashes. Identity and integrity errors fail immediately;
+no shard or combined artifact is deleted, including on exhausted retries.
+
 ## Continue with the next proof round
 
 1. Review `combined-summary.json` and failed attempt logs. Preserve all
@@ -80,3 +93,16 @@ fixed templates and transitive prerequisites. The collector checks source
 and log hashes, accepted axiom reports, toolchain revisions and completion
 markers. It does not sandbox arbitrary Lean tactics or establish theorem
 meaning from a kernel type hash. Only run reviewed, trusted candidate code.
+
+## Round 51 retry of run 48665381488, attempt 1
+
+The returned combined evidence contains 33 proved, four unresolved and five
+blocked targets. The original collector was replayed against the reconstructed
+Round 50 source and exactly reproduced the returned ledger. All 33 accepted
+records are retained in `progress.json`. The four unsuccessful candidates
+have been revised, including the missing Classical scope in one statement.
+With default settings the plan selects the nine unresolved/blocked targets
+and eight necessary previously proved prerequisites; it skips the other 25.
+These revised candidates require a fresh Lean Actions run before they can be
+recorded as proved. The self-check is separate from Lean's proof context, so
+its implementation does not invalidate retained proof evidence.

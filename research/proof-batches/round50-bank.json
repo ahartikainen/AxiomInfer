@@ -64,9 +64,9 @@
       "timeout_seconds": 1800,
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry1",
           "proofs": {
-            "PROOF": "exact guarded_proposal_box_sound c.bits n eps _ _ b _ _ _ _\n  (coupled_config_force_oracle c e ha) (coupled_config_velocity_oracle c e ha)\n  plan hk hd O hO (coupled_force_even e _) (coupled_velocity_odd e _) a z hz out ho"
+            "PROOF": "have hs := guarded_proposal_box_sound c.bits n eps _ _ b _ _ _ _\n  (coupled_config_force_oracle c e ha) (coupled_config_velocity_oracle c e ha)\n  plan hk hd O hO (coupled_force_even e _) (coupled_velocity_odd e _) a z hz out ho\ncases out <;> exact hs"
           }
         }
       ]
@@ -176,9 +176,9 @@
       "timeout_seconds": 1800,
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry1",
           "proofs": {
-            "PROOF": "classical\nletI := open_uniform_probability\nletI : IsProbabilityMeasure (retryStreamLaw d k) := by unfold retryStreamLaw; infer_instance\nletI := coupled_momentum_kernel_markov e alpha ha\nlet μ := (retryStreamLaw d k).prod openUniform\nlet A : Set (RetryStream d k × ℝ) := Prod.fst ⁻¹' allGaussianSuccess d k\nlet H : Phase (Vec d) → ℝ := fun z => coupledDenseEnergy e alpha z.1 z.2\nlet f := coupledCappedPosition (k := k) e alpha eps b n q\nlet g := guardedUniformPosition b n H q\nlet T : RetryStream d k × ℝ → Vec d × ℝ := Prod.map (coupledPairMomentum e alpha q) id\nhave hA : MeasurableSet A := (all_gaussian_success_measurable d k).preimage measurable_fst\nhave hf := coupled_capped_position_measurable (k := k) e alpha eps ha b n q\nhave hg := guarded_uniform_position_measurable b n H (coupled_energy_measurable e alpha ha) q\nhave hm := coupled_pair_momentum_measurable (k := k) e alpha q\nhave hT : Measurable T := (hm.comp measurable_fst).prodMk measurable_snd\nhave he1 : f =ᵐ[μ.restrict A] g ∘ T := by\n  filter_upwards [ae_restrict_mem (μ := μ) hA] with r hr\n  exact if_pos hr\nhave he2 : f =ᵐ[μ.restrict Aᶜ] fun _ => q := by\n  filter_upwards [ae_restrict_mem (μ := μ) hA.compl] with r hr\n  exact if_neg hr\nhave hs : μ.restrict A = (successVectorSource d k).prod openUniform := by\n  unfold μ A\n  have he : Prod.fst ⁻¹' allGaussianSuccess d k = allGaussianSuccess d k ×ˢ (univ : Set ℝ) := by ext z; simp\n  rw [he,← Measure.restrict_prod_eq_prod_univ]\n  rfl\nhave hAmass : μ A = retrySuccess k ^ d := by\n  unfold μ A\n  have he : Prod.fst ⁻¹' allGaussianSuccess d k = allGaussianSuccess d k ×ˢ (univ : Set ℝ) := by ext z; simp\n  rw [he,Measure.prod_prod,measure_univ,mul_one,all_gaussian_success_mass]\nchange μ.map f = _\nhave hsplit : μ.map f = (μ.restrict A).map f + (μ.restrict Aᶜ).map f := by\n  rw [← Measure.map_add _ _ hf,Measure.restrict_add_restrict_compl hA]\nrw [hsplit,Measure.map_congr he1,Measure.map_congr he2,← Measure.map_map hg hT,hs]\nhave hmap : ((successVectorSource d k).prod openUniform).map T =\n    ((retrySuccess k ^ d) • coupledMomentumKernel e alpha q).prod openUniform := by\n  unfold T\n  rw [← Measure.map_prod_map _ _ hm measurable_id]\n  have hp : (successVectorSource d k).map (coupledPairMomentum e alpha q) =\n      (retrySuccess k ^ d) • coupledMomentumKernel e alpha q := by\n    rw [coupled_momentum_kernel_apply e alpha ha q]\n    exact coupled_momentum_success_law e alpha q k\n  rw [hp,Measure.map_id]\nrw [hmap,Measure.prod_smul_left,Measure.map_smul _ hg.aemeasurable,\n  guarded_uniform_position_law b n H (coupled_energy_measurable e alpha ha) _ hc (coupledMomentumKernel e alpha),\n  Measure.map_const,Measure.restrict_apply_univ,measure_compl hA (measure_ne_top μ _),measure_univ,hAmass]\nrfl"
+            "PROOF": "classical\nlet := open_uniform_probability\nlet : IsProbabilityMeasure (retryStreamLaw d k) := by unfold retryStreamLaw; infer_instance\nlet := coupled_momentum_kernel_markov e alpha ha\nlet μ := (retryStreamLaw d k).prod openUniform\nlet A : Set (RetryStream d k × ℝ) := Prod.fst ⁻¹' allGaussianSuccess d k\nlet H : Phase (Vec d) → ℝ := fun z => coupledDenseEnergy e alpha z.1 z.2\nlet f := coupledCappedPosition (k := k) e alpha eps b n q\nlet g := guardedUniformPosition b n H q\nlet T : RetryStream d k × ℝ → Vec d × ℝ := Prod.map (coupledPairMomentum e alpha q) id\nhave hA : MeasurableSet A := (all_gaussian_success_measurable d k).preimage measurable_fst\nhave hf := coupled_capped_position_measurable (k := k) e alpha eps ha b n q\nhave hg := guarded_uniform_position_measurable b n H (coupled_energy_measurable e alpha ha) q\nhave hm := coupled_pair_momentum_measurable (k := k) e alpha q\nhave hT : Measurable T := (hm.comp measurable_fst).prodMk measurable_snd\nhave he1 : f =ᵐ[μ.restrict A] g ∘ T := by\n  filter_upwards [ae_restrict_mem (μ := μ) hA] with r hr\n  exact ite_eq_left hr\nhave he2 : f =ᵐ[μ.restrict Aᶜ] fun _ => q := by\n  filter_upwards [ae_restrict_mem (μ := μ) hA.compl] with r hr\n  exact ite_eq_right hr\nhave hs : μ.restrict A = (successVectorSource d k).prod openUniform := by\n  unfold μ A\n  have he : Prod.fst ⁻¹' allGaussianSuccess d k = allGaussianSuccess d k ×ˢ (univ : Set ℝ) := by ext z; simp\n  rw [he,← Measure.restrict_prod_eq_prod_univ]\n  rfl\nhave hAmass : μ A = retrySuccess k ^ d := by\n  unfold μ A\n  have he : Prod.fst ⁻¹' allGaussianSuccess d k = allGaussianSuccess d k ×ˢ (univ : Set ℝ) := by ext z; simp\n  rw [he,Measure.prod_prod,measure_univ,mul_one,all_gaussian_success_mass]\nchange μ.map f = _\nhave hsplit : μ.map f = (μ.restrict A).map f + (μ.restrict Aᶜ).map f := by\n  rw [← Measure.map_add _ _ hf,Measure.restrict_add_restrict_compl hA]\nrw [hsplit,Measure.map_congr he1,Measure.map_congr he2,← Measure.map_map hg hT,hs]\nhave hmap : ((successVectorSource d k).prod openUniform).map T =\n    ((retrySuccess k ^ d) • coupledMomentumKernel e alpha q).prod openUniform := by\n  unfold T\n  rw [← Measure.map_prod_map _ _ hm measurable_id]\n  have hp : (successVectorSource d k).map (coupledPairMomentum e alpha q) =\n      (retrySuccess k ^ d) • coupledMomentumKernel e alpha q := by\n    rw [coupled_momentum_kernel_apply e alpha ha q]\n    exact coupled_momentum_success_law e alpha q k\n  rw [hp,Measure.map_id]\nrw [hmap,Measure.prod_smul_left,Measure.map_smul _ hg.aemeasurable,\n  guarded_uniform_position_law b n H (coupled_energy_measurable e alpha ha) _ hc (coupledMomentumKernel e alpha),\n  Measure.map_const,Measure.restrict_apply_univ,measure_compl hA (measure_ne_top μ _),measure_univ,hAmass]\nrfl"
           }
         }
       ]
@@ -220,9 +220,9 @@
       "timeout_seconds": 1800,
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry1",
           "proofs": {
-            "PROOF": "classical\nlet m : DiagonalMass d := ⟨fun _ => 1, fun _ => zero_lt_one⟩\nhave hm := raw_momentum_pair_eq m rs hr\nhave hv : (fun i => (m.variance i : ℝ)) = fun _ : Fin d => 1 := by funext i; simp [m]\nrw [hv] at hm\nunfold coupledGeneratedMomentum\nrw [hm]\nby_cases h : rawPairs rs ∈ allGaussianSuccess d k\n· simp [h,coupledPairMomentum,pairMomentum,scaleGaussian,m]\n· simp [h]"
+            "PROOF": "classical\nlet m : DiagonalMass d := ⟨fun _ => 1, fun _ => zero_lt_one⟩\nhave hm := raw_momentum_pair_eq m rs hr\nhave hv : (fun i => (m.variance i : ℝ)) = fun _ : Fin d => 1 := by funext i; simp [m]\nrw [hv] at hm\nunfold coupledGeneratedMomentum\nrw [hm]\nby_cases h : rawPairs rs ∈ allGaussianSuccess d k\n· have hp : pairMomentum m (rawPairs rs) = fun i => firstGaussianValue k (rawPairs rs i) := by\n    funext i\n    simp [pairMomentum,scaleGaussian,m]\n  simp [h,hp,coupledPairMomentum]\n· simp [h]"
           }
         }
       ]
@@ -314,9 +314,9 @@
       "timeout_seconds": 1800,
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry1",
           "proofs": {
-            "PROOF": "induction ps with\n| nil => simp [coupledCappedSearch]\n| cons p ps ih => cases he : (attempt p).run alpha e eps n <;> simp [coupledCappedSearch,List.findSome?,he,ih] at *"
+            "PROOF": "induction ps with\n| nil => simp [coupledCappedSearch]\n| cons p ps ih => cases he : (attempt p).run alpha e eps n\n  · simp [coupledCappedSearch,List.findSome?,he,ih]\n  · simp [coupledCappedSearch,List.findSome?,he]"
           }
         }
       ]

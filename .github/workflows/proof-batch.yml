@@ -57,6 +57,7 @@ jobs:
           assert 1 <= int(os.environ['BUDGET']) <= 270
           PY
           python -m unittest discover -s tests -p test_proof_batch.py -v
+          python -m unittest discover -s tests -p test_verify_proof_artifact.py -v
           mkdir -p "$RUNNER_TEMP/plan"
           args=(--manifest "$MANIFEST" --progress "$PROGRESS" --only "$ONLY" --shards "$SHARDS")
           if [ "$FORCE" = true ]; then args+=(--force); fi
@@ -159,7 +160,10 @@ jobs:
     needs: [plan, prove]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -189,10 +193,23 @@ jobs:
           python tools/proof_batch.py collect --plan "$RUNNER_TEMP/plan/plan.json" \
             --artifacts "$RUNNER_TEMP/combined/shards" --out "$RUNNER_TEMP/combined"
       - name: Upload combined ZIP even for incomplete batches
+        id: upload_combined
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: axiominfer-proof-batch-${{ github.run_id }}-${{ github.run_attempt }}-combined
           path: ${{ runner.temp }}/combined/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 30
+      - name: Verify published bundle with bounded download retries
+        if: always() && steps.upload_combined.outcome == 'success'
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload_combined.outputs.artifact-id }}
+          UPLOAD_DIGEST: ${{ steps.upload_combined.outputs.artifact-digest }}
+        run: |
+          python tools/verify_proof_artifact.py --repo "$GITHUB_REPOSITORY" \
+            --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --artifact-id "$ARTIFACT_ID" --upload-digest "$UPLOAD_DIGEST" \
+            --directory "$RUNNER_TEMP/combined"
