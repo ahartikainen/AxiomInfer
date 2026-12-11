@@ -1,0 +1,32 @@
+{
+  "archive": "verification/evidence/round61-integrated-audit.zip",
+  "archive_sha256": "601d55c053143a751fe1febf32dc6bd63d0ed06d7fffdbd3d615fb2dd8402751",
+  "axiom_log_sha256": "7d642db87deca34756718a22a1e4d16e74be7e0c0627c405d2253b924aa0a1c3",
+  "core_targets": 47,
+  "evidence_origin": "user_supplied_github_actions_artifact",
+  "module_count": 277,
+  "native_l4": [],
+  "registry_sha256": "9bd54f1f170bae74040a146ff69d82ea61017fe55e65d05b95ca18fa29927cac",
+  "remote_commit": "1b21daf6c2218e8397fabf7dcd2053bf764556dd",
+  "run_attempt": 1,
+  "run_id": 48717250181,
+  "schema_version": 1,
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "joint_kernel_checked",
+  "theorem_count": 277,
+  "toolchain": {
+    "lean_revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "packages": {
+      "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+      "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    }
+  },
+  "umbrella_sha256": "2f8f56a08e309bd460790eb634d47a7a63b57a8887a6deeda31ecb351dd0e706"
+}

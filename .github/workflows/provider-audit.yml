@@ -1,0 +1,48 @@
+name: AxI provider audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provider:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate historical joint audit and current provider sources
+        run: |
+          python -m tools.retain_integrated_audit
+          python -m tools.audit_provider check
+          python -m unittest discover -s tests -p test_retain_integrated_audit.py -v
+          python -m unittest discover -s tests -p test_audit_provider.py -v
+      - name: Install pinned Lean and Mathlib
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Audit provider dependencies, contracts and executable HMC
+        run: python -m tools.audit_provider audit --out verification/local/provider
+      - name: Upload provider evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AxI-provider-audit-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            verification/provider-contracts.json
+            verification/integrated-audit-receipt.json
+            verification/local/provider/
+            !verification/local/provider/**/olean/**
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,59 @@
+{
+  "core_imports": [
+    "AxiomInfer.Core.Model",
+    "AxiomInfer.MCMC.HMC.IntervalTrajectory",
+    "AxiomInfer.MCMC.HMC.Specification"
+  ],
+  "integrated_registry_sha256": "9bd54f1f170bae74040a146ff69d82ea61017fe55e65d05b95ca18fa29927cac",
+  "joint_archive_sha256": "601d55c053143a751fe1febf32dc6bd63d0ed06d7fffdbd3d615fb2dd8402751",
+  "modules": [
+    {
+      "module": "AxIProvider.Contracts",
+      "path": "AxIProvider/Contracts.lean",
+      "sha256": "674b1a981ede13794b1d30893c125fb19a5b8681e639c452a66e2e2ec66dac47",
+      "theorems": [
+        "AxiomInfer.Provider.bound_primal",
+        "AxiomInfer.Provider.bound_gradient",
+        "AxiomInfer.Provider.bound_hvp",
+        "AxiomInfer.Provider.bound_gradient_directional_error",
+        "AxiomInfer.Provider.bound_hvp_directional_error",
+        "AxiomInfer.Provider.bound_proposal_involutive"
+      ]
+    },
+    {
+      "module": "AxIProvider.IntervalHMC",
+      "path": "AxIProvider/IntervalHMC.lean",
+      "sha256": "24784463a1fee747fbc70b78cd3d4d032aaeb9b41701b25b1f3515ffd2582853",
+      "theorems": [
+        "AxiomInfer.Provider.partial_kick_sound",
+        "AxiomInfer.Provider.partial_drift_sound",
+        "AxiomInfer.Provider.partial_leapfrog_sound",
+        "AxiomInfer.Provider.partial_integrate_sound",
+        "AxiomInfer.Provider.partial_integrate_failure_sticky",
+        "AxiomInfer.Provider.partial_leapfrog_first_failure",
+        "AxiomInfer.Provider.provider_integrate_sound"
+      ]
+    },
+    {
+      "module": "AxIProvider",
+      "path": "AxIProvider.lean",
+      "sha256": "3da5fa121541f65cf1f01df58959856391ce12156f4cdd82a11599471c067846",
+      "theorems": []
+    }
+  ],
+  "native_l4": [],
+  "proof_ids": [
+    "aad-error-finite-sum",
+    "bank2-provider-gradient-transport",
+    "bank2-provider-hvp-transport",
+    "bank2-provider-gradient-directional-error",
+    "bank2-provider-hvp-directional-error"
+  ],
+  "schema_version": 1,
+  "smoke": {
+    "path": "tests/ProviderSmoke.lean",
+    "sha256": "ebd2001e4b20b8aa93e6b7cb8abebc2c50e07748230875983ee28c29e50d0cc6"
+  },
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "authored_requires_provider_audit"
+}

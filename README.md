@@ -145,3 +145,8 @@ Round 49 verifies partial-energy guarded acceptance and conditional strict-decis
 Round 60 retains all 277 accepted exploratory bank proofs. Round 61 stages those
 winners in the opt-in `AxIProofs` library for a joint kernel and axiom audit, without
 claiming native L4. See [integration and audit instructions](docs/round61.md).
+
+Round 62 retains the successful 277-module joint audit and connects its gradient
+and HVP transport lemmas to a model-bound provider interface and fallible
+rational interval HMC reference. See [Round 62](docs/round62.md) and run the
+**AxI provider audit** workflow. Native AxA binding and L4 remain open.
