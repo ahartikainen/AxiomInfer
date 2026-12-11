@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 from tools import proof_batch as pb
+from tools import collect_proof_batch as collector
 
 
 class ProofBatchTests(unittest.TestCase):
@@ -173,6 +174,86 @@ class ProofBatchTests(unittest.TestCase):
         result = pb.collect(plan, self.root/'artifacts', self.root/'combined', self.root)
         self.assertEqual(result['status'], 'incomplete')
         self.assertEqual(result['retained_proved'], 1)
+
+
+    def collect_cli(self, plan, expected_exit):
+        path = self.root/'plan.json'
+        pb.write(path, plan)
+        out = self.root/'combined'
+        actual = collector.main(['--plan', str(path), '--artifacts', str(self.root/'artifacts'),
+                                 '--out', str(out)], root=self.root)
+        self.assertEqual(actual, expected_exit)
+        return pb.read(out/'collection.json'), out
+
+    def test_actions_collection_succeeds_when_proofs_fail(self):
+        plan = self.plan()
+        self.fake_shard(plan, plan['shards'][0], failures=('b',))
+        self.fake_shard(plan, plan['shards'][1])
+        receipt, out = self.collect_cli(plan, 0)
+        self.assertEqual(receipt['collection_status'], 'complete')
+        self.assertEqual(receipt['proof_batch_status'], 'incomplete')
+        self.assertTrue(receipt['all_shards_collected'])
+        self.assertEqual(receipt['counts'], {'proved': 2, 'unresolved': 1})
+        self.assertEqual(receipt['next_unresolved'], ['b'])
+        self.assertFalse((out/'completed.json').exists())
+        self.assertEqual(set(pb.read(out/'next-progress.json')['proved']), {'a', 'c'})
+
+    def test_actions_collection_reports_partial_shards(self):
+        plan = self.plan()
+        self.fake_shard(plan, plan['shards'][0])
+        receipt, _ = self.collect_cli(plan, 0)
+        self.assertEqual(receipt['collection_status'], 'partial')
+        self.assertEqual(receipt['missing_shards'], [1])
+        self.assertEqual(receipt['proof_batch_status'], 'incomplete')
+        self.assertEqual(receipt['next_unresolved'], ['c'])
+
+    def test_actions_collection_keeps_setup_failure_diagnostics(self):
+        plan = self.plan()
+        self.put('artifacts/shard-0/setup-lean.log', 'setup failed')
+        self.fake_shard(plan, plan['shards'][1])
+        receipt, _ = self.collect_cli(plan, 0)
+        self.assertEqual(receipt['collection_status'], 'partial')
+        self.assertEqual(receipt['unusable_shards'], [0])
+        self.assertTrue(receipt['all_shards_collected'])
+        self.assertEqual(receipt['retained_proved'], 1)
+
+    def test_actions_collection_fails_if_all_shards_absent(self):
+        plan = self.plan()
+        receipt, _ = self.collect_cli(plan, 1)
+        self.assertEqual(receipt['collection_status'], 'no_evidence')
+        self.assertEqual(receipt['missing_shards'], [0, 1])
+        self.assertEqual(receipt['retained_proved'], 0)
+
+    def test_actions_collection_rejects_tampered_proof(self):
+        plan = self.plan()
+        out = self.fake_shard(plan, plan['shards'][0])
+        self.fake_shard(plan, plan['shards'][1])
+        (out/'problems/a/first/lean.log').write_text('tampered', encoding='utf-8')
+        receipt, _ = self.collect_cli(plan, 1)
+        self.assertEqual(receipt['collection_status'], 'invalid_evidence')
+        self.assertEqual(receipt['invalid_shards'], [0])
+        self.assertEqual(receipt['retained_proved'], 1)
+
+    def test_actions_collection_rejects_mismatched_shard(self):
+        plan = self.plan()
+        out = self.fake_shard(plan, plan['shards'][0])
+        summary = pb.read(out/'summary.json')
+        summary['commit'] = 'wrong'
+        pb.write(out/'summary.json', summary)
+        self.fake_shard(plan, plan['shards'][1])
+        receipt, _ = self.collect_cli(plan, 1)
+        self.assertEqual(receipt['collection_status'], 'invalid_evidence')
+        self.assertEqual(receipt['invalid_shards'], [0])
+
+    def test_actions_collection_no_work_succeeds(self):
+        plan = self.plan()
+        self.save_progress({p: self.record(plan, p) for p in ('a', 'b', 'c')})
+        receipt, out = self.collect_cli(self.plan(), 0)
+        self.assertEqual(receipt['collection_status'], 'complete')
+        self.assertEqual(receipt['proof_batch_status'], 'complete')
+        self.assertEqual(receipt['expected_shards'], [])
+        self.assertEqual(receipt['retained_proved'], 3)
+        self.assertTrue((out/'completed.json').exists())
 
 
 if __name__ == '__main__':

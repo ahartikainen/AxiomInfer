@@ -190,8 +190,23 @@ jobs:
             n=${folder##*-shard-}
             mv "$folder" "$RUNNER_TEMP/combined/shards/shard-$n"
           done
-          python tools/proof_batch.py collect --plan "$RUNNER_TEMP/plan/plan.json" \
+          # Collection success is distinct from proof completion. The
+          # independent entry point retains the same proof verification context.
+          python -m tools.collect_proof_batch --plan "$RUNNER_TEMP/plan/plan.json" \
             --artifacts "$RUNNER_TEMP/combined/shards" --out "$RUNNER_TEMP/combined"
+      - name: Summarize collection and proof outcomes separately
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/combined/collection.json" ]; then
+            {
+              echo '## Combined proof evidence'
+              echo '```json'
+              cat "$RUNNER_TEMP/combined/collection.json"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No collection receipt was produced.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Upload combined ZIP even for incomplete batches
         id: upload_combined
         if: always()

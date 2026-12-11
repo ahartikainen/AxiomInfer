@@ -106,3 +106,25 @@ and eight necessary previously proved prerequisites; it skips the other 25.
 These revised candidates require a fresh Lean Actions run before they can be
 recorded as proved. The self-check is separate from Lean's proof context, so
 its implementation does not invalidate retained proof evidence.
+
+
+## Round 52: collection success is independent of proof success
+
+As in AxiomAD, a successfully collected batch may contain unresolved, blocked,
+budget-exhausted or failed-build proof targets. The Actions collector now uses
+`python -m tools.collect_proof_batch` and records both `collection_status` and
+`proof_batch_status` in `collection.json` and the Actions job summary. All
+available reports and retry records are retained. The collector succeeds when
+all shard evidence is collected, even if the proofs are incomplete. If some
+shards are missing or contain only setup diagnostics, it publishes a `partial`
+collection (never marks those proofs as proved). No available shard evidence
+for a nonempty plan, or invalid audited evidence, remains a collection error.
+Invalid plan/context, collection I/O errors, and actual artifact self-check
+failures are not suppressed. The combined upload is still attempted on errors.
+A zero-work plan is a valid successful collection.
+
+The original strict local command `python tools/proof_batch.py collect` still
+returns nonzero when proofs are incomplete, and solver jobs may remain red.
+The Actions collection entry point does not change `tools/proof_batch.py`, so
+its conservative proof-context hash and Round 51 progress ledger are unchanged.
+The independent post-upload self-check and bounded retry schedule are unchanged.
