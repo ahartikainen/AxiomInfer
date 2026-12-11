@@ -167,3 +167,8 @@ Round 66 retains the successful automatic RMHMC root audit (15 theorems)
 and restores the full AxiomInfer name in Actions titles and new artifacts.
 Historical Lean import paths and evidence remain unchanged. See
 [Round 66](docs/round66.md). No native L4 scope is promoted.
+
+Round 67 stages automatic forward/reverse RMHMC branch matching and finite
+matched trajectory refinement. See [Round 67](docs/round67.md) and run
+**AxiomInfer RMHMC round trip audit**. Exact per-step inverse witnesses do not
+yet certify a globally reversible transition policy or native L4.

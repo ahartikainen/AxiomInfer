@@ -1,0 +1,53 @@
+{
+  "modules": [
+    {
+      "module": "AxiomInferRoundTripProvider.Certificate",
+      "path": "AxiomInferRoundTripProvider/Certificate.lean",
+      "sha256": "412b4d97c22d6eeb805009c72e245beee32ad82957551551a1bb7c13ac067bb6",
+      "theorems": [
+        "AxiomInfer.Provider.search_automatic_root_certificate",
+        "AxiomInfer.Provider.checked_root_plan_unique",
+        "AxiomInfer.Provider.automatic_reverse_pair_sound"
+      ]
+    },
+    {
+      "module": "AxiomInferRoundTripProvider.Trace",
+      "path": "AxiomInferRoundTripProvider/Trace.lean",
+      "sha256": "d721d6326437a23278e62efd009520001b5927ad5ecda98f30d471f6c4dbec3f",
+      "theorems": [
+        "AxiomInfer.Provider.local_signed_run_snoc",
+        "AxiomInfer.Provider.matched_local_run_forward",
+        "AxiomInfer.Provider.matched_local_run_backward"
+      ]
+    },
+    {
+      "module": "AxiomInferRoundTripProvider.Model",
+      "path": "AxiomInferRoundTripProvider/Model.lean",
+      "sha256": "11e2e77f6f3b47dd030df37780481cee435340e4a25a3c4c37418da186cbddfb",
+      "theorems": [
+        "AxiomInfer.Provider.rm_automatic_kick_certificate",
+        "AxiomInfer.Provider.rm_automatic_drift_certificate",
+        "AxiomInfer.Provider.rm_automatic_step_certified",
+        "AxiomInfer.Provider.rm_automatic_round_trip_sound",
+        "AxiomInfer.Provider.rm_automatic_matched_run_sound",
+        "AxiomInfer.Provider.rm_automatic_matched_run_inverse"
+      ]
+    },
+    {
+      "module": "AxiomInferRoundTripProvider",
+      "path": "AxiomInferRoundTripProvider.lean",
+      "sha256": "a1903171ee9a2a7da3b37432b5d9ac69286fe88b463129dc0af7922d710fa04d",
+      "theorems": []
+    }
+  ],
+  "native_l4": [],
+  "root_provider_archive_sha256": "214b0b248abb61280a41893ca1112d43ba8f2a7e095653d6e2a107fea4923952",
+  "root_provider_registry_sha256": "b61286d75338002d9b26bdb33d459ffe0226aee7e09a744c55a0f18a01da92d9",
+  "schema_version": 1,
+  "smoke": {
+    "path": "tests/RMRoundTripSmoke.lean",
+    "sha256": "c61678e3ba4ca37e21c4473e1a20aa29c0a40578854a7a2350b95dcff203794f"
+  },
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "authored_requires_rm_round_trip_audit"
+}
