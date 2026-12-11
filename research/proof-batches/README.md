@@ -6,7 +6,7 @@ Round 50 has 42 individually tracked targets: 13 recovered integration drafts
 and 29 new theorem targets. None are imported by `AxiomInfer.lean` or counted
 as an official L3/L4 promotion.
 
-## Run the first batch
+## Run the first batch (historical Round 50 instructions)
 
 Push the patch to the branch you use for proof development. From GitHub's
 Actions tab, run **AxiomInfer proof batch**, using the defaults:
@@ -43,7 +43,7 @@ run ID, attempt-specific name, size, SHA-256, and the complete local evidence
 file list and file hashes. Identity and integrity errors fail immediately;
 no shard or combined artifact is deleted, including on exhausted retries.
 
-## Continue with the next proof round
+## Continue with the next proof round (historical manual ledger workflow)
 
 1. Review `combined-summary.json` and failed attempt logs. Preserve all
    verified successes in `next-progress.json`.
@@ -206,3 +206,59 @@ When running a subset, prefer the cumulative manifest with `--only` (or the
 Actions `only` input). It retains progress for all previously known targets.
 Do not replace the cumulative ledger with the output from an isolated
 manifest that omits other bank IDs.
+
+## Round 54: `current` and versioned retry snapshots
+
+Like AxiomAD, **leave the Actions manifest input at `current` and the
+progress input empty**. `current.txt` now selects a generated retry descriptor
+(`l4-bank-next-01.json` initially). That descriptor pins a versioned cumulative
+ledger (`l4-bank-progress-01.json`) by SHA-256, the full bank and template/candidate
+fingerprints, the Lean verification context, and the exact unresolved,
+prerequisite-replay and skipped sets. The initial version migrates the existing
+33 records from `progress.json` without running any additional Lean proofs.
+`progress.json` remains a historical compatibility input, not the Actions
+progress default. The existing strict proof runner is unchanged; the descriptor
+resolves to the full bank and pinned ledger rather than physically copying a
+subset of theorem definitions. The generated plan schedules only unresolved
+or explicitly forced targets and their required predecessors, with dependency
+closure and all other known successes retained.
+
+To update after receiving a combined ZIP, make sure the Git commit of the run
+is in the local repository, edit any failed candidates or add component banks,
+then run:
+
+```sh
+python -m tools.proof_bank build
+python -m tools.proof_batch_resume prepare --evidence /path/to/combined.zip
+```
+
+`prepare` imports each evidence archive by replaying its collector and checking
+its original plan, sources, accepted audit logs and generated ledger against an
+exact detached Git worktree. It merges only source/context-matching records;
+a missing, blocked or failed recheck does not erase previously valid evidence.
+The original archives should be kept. Imported evidence remains exploratory;
+this is not a new kernel audit, a signature verification, or promotion to L4.
+Archives require the historical Git commit and compatible runner schema;
+missing commits or invalid evidence fail closed. Multiple `--evidence` inputs
+are supported. To change only the bank or repair candidates without new run
+results, simply omit `--evidence`. Historical progress, retry and attempt-history
+JSON files are preserved as separate numbered snapshots. `prepare` updates
+`current.txt` by default; `--no-set-current` allows preparation without activation.
+
+Commit the full bank, all new snapshots and the pointer together. An edited
+bank, changed verification context or corrupt ledger cannot silently use a
+stale retry descriptor. `python -m tools.proof_batch_resume prepare` regenerates
+the retry after intentional bank/context changes. This leaves `only` and `force`
+available for debugging. An explicit full-bank manifest may still be run with
+an explicit progress override; an active retry already pins its own state.
+The original `tools/proof_batch.py` CLI retains its historical defaults for
+reproducing old plans. To plan the current batch locally use:
+
+```sh
+python -m tools.proof_batch_resume plan --out /tmp/plan.json
+```
+
+The initial Round 54 plan matches Round 53: 130 bank entries, 33 previously
+proved, 97 unresolved/new targets, ten rechecked prerequisites, 23 skipped,
+107 selected, and 16 shards. No additional theorem claims or proof-context
+changes are made by this orchestration update.

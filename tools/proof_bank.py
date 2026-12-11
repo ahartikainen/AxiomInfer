@@ -42,8 +42,8 @@ def check(root=ROOT):
     expected = assemble(root)
     if pb.read(root / MASTER) != expected:
         raise ValueError('merged bank is stale; run python -m tools.proof_bank build')
-    if (root / CURRENT).read_text().strip() != MASTER.as_posix():
-        raise ValueError('current bank pointer mismatch')
+    # The current retry descriptor is validated separately by proof_batch_resume.
+    # Building a new bank must be possible before preparing its next retry.
     bank, problems, order = pb.load_bank(MASTER.as_posix(), root)
     return bank, problems, order
 

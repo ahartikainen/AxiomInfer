@@ -3,12 +3,12 @@ on:
   workflow_dispatch:
     inputs:
       manifest:
-        description: Repository-relative proof-bank JSON
-        default: research/proof-batches/bank.json
+        description: current (recommended), retry descriptor or repository-relative bank JSON
+        default: current
         type: string
       progress:
-        description: Repository-relative previous proof ledger
-        default: research/proof-batches/progress.json
+        description: Optional ledger override for an explicit full bank (leave empty for current)
+        default: ''
         type: string
       only:
         description: Optional comma-separated problem IDs (includes prerequisites)
@@ -61,13 +61,14 @@ jobs:
           python -m unittest discover -s tests -p test_verify_proof_artifact.py -v
           python -m tools.proof_bank check
           python -m unittest discover -s tests -p test_proof_bank.py -v
+          python -m unittest discover -s tests -p test_proof_batch_resume.py -v
           mkdir -p "$RUNNER_TEMP/plan"
           python -m tools.l4_coverage --out "$RUNNER_TEMP/plan/l4-coverage-summary.json"
           prefix=$(python -m tools.proof_artifact_names --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT")
           echo "artifact_prefix=$prefix" >> "$GITHUB_OUTPUT"
           args=(--manifest "$MANIFEST" --progress "$PROGRESS" --only "$ONLY" --shards "$SHARDS")
           if [ "$FORCE" = true ]; then args+=(--force); fi
-          python tools/proof_batch.py plan "${args[@]}" --out "$RUNNER_TEMP/plan/plan.json"
+          python -m tools.proof_batch_resume plan "${args[@]}" --out "$RUNNER_TEMP/plan/plan.json"
           python - <<'PY'
           import json, os, pathlib
           plan = json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'plan/plan.json').read_text())
