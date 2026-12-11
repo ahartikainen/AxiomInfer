@@ -87,9 +87,9 @@
       "timeout_seconds": 1800,
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "cases hp : coupledGuardedProposalBox c e eps n plan O a with\n| none => simp [coupledGuardedTransitionBox,partialGuardedFinish,hp] at ho\n| some probe =>\n  have hs := coupled_guarded_proposal_sound c e eps n ha b plan hk hd O hO a z hz probe hp\n  cases probe with\n  | none =>\n    have he : a = out := by simpa [coupledGuardedTransitionBox,partialGuardedFinish,hp] using ho\n    subst out\n    unfold guardedReference\n    rw [guarded_proposal_not_mem _ _ hs]\n    simpa using hz\n  | some candidate =>\n    obtain ⟨hg,hc⟩ := hs\n    unfold guardedReference\n    rw [guarded_proposal_mem _ _ hg]\n    exact partial_guarded_finish_sound (coupledConfigEnergy c e)\n      (fun v => coupledDenseEnergy e (c.alpha : ℝ) v.1 v.2)\n      (coupled_config_energy_sound c e ha) a candidate out z (stableProposal b n z) u r hz hc hu\n      (by simpa [coupledGuardedTransitionBox,hp] using ho)"
+            "PROOF": "cases hp : coupledGuardedProposalBox c e eps n plan O a with\n| none => simp [coupledGuardedTransitionBox,partialGuardedFinish,hp] at ho\n| some probe =>\n  have hs := coupled_guarded_proposal_sound c e eps n ha b plan hk hd O hO a z hz probe hp\n  cases probe with\n  | none =>\n    have he : a = out := by simpa [coupledGuardedTransitionBox,partialGuardedFinish,hp] using ho\n    subst out\n    unfold guardedReference\n    rw [guarded_proposal_not_mem _ _ hs]\n    simpa using hz\n  | some candidate =>\n    obtain ⟨hg,hc⟩ := hs\n    unfold guardedReference\n    rw [guarded_proposal_mem _ _ hg]\n    exact partial_guarded_finish_sound (coupledConfigEnergy c e)\n      (fun v => coupledDenseEnergy e (c.alpha : ℝ) v.1 v.2)\n      (fun aa zz oo hzz hoo => coupled_config_energy_sound c e ha aa zz hzz oo hoo) a candidate out z (stableProposal b n z) u r hz hc hu\n      (by simpa [coupledGuardedTransitionBox,hp] using ho)"
           }
         }
       ]
@@ -314,9 +314,9 @@
       "timeout_seconds": 1800,
       "candidates": [
         {
-          "id": "retry1",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "induction ps with\n| nil => simp [coupledCappedSearch]\n| cons p ps ih => cases he : (attempt p).run alpha e eps n\n  · simp [coupledCappedSearch,List.findSome?,he,ih]\n  · simp [coupledCappedSearch,List.findSome?,he]"
+            "PROOF": "induction ps with\n| nil => simp [coupledCappedSearch]\n| cons p ps ih =>\n  cases he : (attempt p).run alpha e eps n with\n  | none => simp [coupledCappedSearch, List.findSome?, he]\n  | some value => simp [coupledCappedSearch, List.findSome?, he]"
           }
         }
       ]

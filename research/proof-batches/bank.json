@@ -73,9 +73,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "cases hp : coupledGuardedProposalBox c e eps n plan O a with\n| none => simp [coupledGuardedTransitionBox,partialGuardedFinish,hp] at ho\n| some probe =>\n  have hs := coupled_guarded_proposal_sound c e eps n ha b plan hk hd O hO a z hz probe hp\n  cases probe with\n  | none =>\n    have he : a = out := by simpa [coupledGuardedTransitionBox,partialGuardedFinish,hp] using ho\n    subst out\n    unfold guardedReference\n    rw [guarded_proposal_not_mem _ _ hs]\n    simpa using hz\n  | some candidate =>\n    obtain ⟨hg,hc⟩ := hs\n    unfold guardedReference\n    rw [guarded_proposal_mem _ _ hg]\n    exact partial_guarded_finish_sound (coupledConfigEnergy c e)\n      (fun v => coupledDenseEnergy e (c.alpha : ℝ) v.1 v.2)\n      (coupled_config_energy_sound c e ha) a candidate out z (stableProposal b n z) u r hz hc hu\n      (by simpa [coupledGuardedTransitionBox,hp] using ho)"
+            "PROOF": "cases hp : coupledGuardedProposalBox c e eps n plan O a with\n| none => simp [coupledGuardedTransitionBox,partialGuardedFinish,hp] at ho\n| some probe =>\n  have hs := coupled_guarded_proposal_sound c e eps n ha b plan hk hd O hO a z hz probe hp\n  cases probe with\n  | none =>\n    have he : a = out := by simpa [coupledGuardedTransitionBox,partialGuardedFinish,hp] using ho\n    subst out\n    unfold guardedReference\n    rw [guarded_proposal_not_mem _ _ hs]\n    simpa using hz\n  | some candidate =>\n    obtain ⟨hg,hc⟩ := hs\n    unfold guardedReference\n    rw [guarded_proposal_mem _ _ hg]\n    exact partial_guarded_finish_sound (coupledConfigEnergy c e)\n      (fun v => coupledDenseEnergy e (c.alpha : ℝ) v.1 v.2)\n      (fun aa zz oo hzz hoo => coupled_config_energy_sound c e ha aa zz hzz oo hoo) a candidate out z (stableProposal b n z) u r hz hc hu\n      (by simpa [coupledGuardedTransitionBox,hp] using ho)"
           }
         }
       ],
@@ -299,9 +299,9 @@
     {
       "candidates": [
         {
-          "id": "retry1",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "induction ps with\n| nil => simp [coupledCappedSearch]\n| cons p ps ih => cases he : (attempt p).run alpha e eps n\n  · simp [coupledCappedSearch,List.findSome?,he,ih]\n  · simp [coupledCappedSearch,List.findSome?,he]"
+            "PROOF": "induction ps with\n| nil => simp [coupledCappedSearch]\n| cons p ps ih =>\n  cases he : (attempt p).run alpha e eps n with\n  | none => simp [coupledCappedSearch, List.findSome?, he]\n  | some value => simp [coupledCappedSearch, List.findSome?, he]"
           }
         }
       ],
@@ -922,9 +922,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "constructor\n· exact narrow64_some x y\n· intro h\n  have hf : fits64 x := by rw [← h]; exact ⟨Int64.le_toInt y, Int64.toInt_lt y⟩\n  rw [narrow64, if_pos hf]\n  congr 1\n  apply Int64.toInt_inj.mp\n  rw [Int64.toInt_ofInt_of_le hf.1 hf.2, h]"
+            "PROOF": "constructor\n· exact narrow64_some x y\n· intro h\n  have hf : fits64 x := by rw [← h]; exact ⟨Int64.le_toInt y, Int64.toInt_lt y⟩\n  unfold narrow64\n  simp only [hf, ite_true]\n  congr 1\n  apply Int64.toInt_inj.mp\n  rw [Int64.toInt_ofInt_of_le hf.1 hf.2, h]"
           }
         }
       ],
@@ -968,15 +968,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "cases hl : checkedSub64 a.lo b.hi <;> cases hh : checkedSub64 a.hi b.lo <;>\n  simp [subtract64, hl, hh, ← checked_sub64_none]"
-          }
-        },
-        {
-          "id": "alternative",
-          "proofs": {
-            "PROOF": "unfold subtract64; split <;> simp_all [← checked_sub64_none]"
+            "PROOF": "rw [← checked_sub64_none, ← checked_sub64_none]\nunfold subtract64\nsplit\nnext lo hi hl hh => simp [hl, hh]\nnext h =>\n  constructor\n  · intro _\n    cases hl : checkedSub64 a.lo b.hi with\n    | none => exact Or.inl rfl\n    | some lo =>\n      cases hh : checkedSub64 a.hi b.lo with\n      | none => exact Or.inr rfl\n      | some hi => exact False.elim (h lo hi hl hh)\n  · intro _\n    rfl"
           }
         }
       ],
@@ -1405,9 +1399,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "have hp : 0 < capacity := by omega\napply (bank_bounded_rank_exact_iff _ _ _ _).mpr\nsimp [hp.ne', hp, hw, Nat.mod_eq_of_lt hw]"
+            "PROOF": "have hp : 0 < capacity := by omega\napply (bank_bounded_rank_exact_iff _ _ _ _).mpr\nsimp [hp, hw, Nat.mod_eq_of_lt hw]"
           }
         }
       ],
@@ -1429,9 +1423,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "unfold packPair\nsplit <;> simp_all [not_and_or, not_lt]"
+            "PROOF": "unfold packPair\nby_cases hl : low < radix\n· simp [hl]\n· simp [hl]\n  omega"
           }
         }
       ],
@@ -1451,9 +1445,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "constructor\n· exact pack_pair_value radix high low w\n· rintro ⟨hl, hw⟩\n  have hf : high*radix+low < 2^64 := by rw [← hw]; exact w.toFin.isLt\n  unfold packPair\n  rw [if_pos ⟨hl,hf⟩]\n  congr 1\n  apply UInt64.toNat_inj.mp\n  rw [UInt64.toNat_ofNat', Nat.mod_eq_of_lt hf, hw]"
+            "PROOF": "constructor\n· exact pack_pair_value radix high low w\n· rintro ⟨hl, hw⟩\n  have hf : high*radix+low < 2^64 := by rw [← hw]; exact w.toFin.isLt\n  unfold packPair\n  have hc : low < radix ∧ high*radix+low < 2^64 := ⟨hl,hf⟩\n  rw [ite_eq_left hc]\n  congr 1\n  apply UInt64.toNat_inj.mp\n  rw [UInt64.toNat_ofNat', Nat.mod_eq_of_lt hf, hw]"
           }
         }
       ],
@@ -1615,9 +1609,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "cases slot with\n| none => simp [cacheRead]\n| some t => simp [cacheRead,lookupTape,not_and_or]"
+            "PROOF": "cases slot with\n| none => simp [cacheRead]\n| some t =>\n  by_cases hk : t.key = key <;> simp [cacheRead, lookupTape, hk]"
           }
         }
       ],
@@ -1951,9 +1945,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "unfold integerAccept\nsplit <;> simp_all [not_lt]"
+            "PROOF": "unfold integerAccept\nby_cases h : r < acceptCapacity a\n· simp [h]; omega\n· simp [h]"
           }
         }
       ],
@@ -1995,9 +1989,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "induction b with\n| zero => simp [integrate]\n| succ b ih => simp only [Nat.add_succ, integrate, ih]"
+            "PROOF": "induction b with\n| zero => rfl\n| succ b ih =>\n  change leapfrog g v (integrate g v (a+b) z) = leapfrog g v (integrate g v b (integrate g v a z))\n  rw [ih]"
           }
         }
       ],
@@ -2017,9 +2011,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "induction b with\n| zero => simp [cachedIntegrate]\n| succ b ih => simp only [Nat.add_succ, cachedIntegrate, ih]"
+            "PROOF": "induction b with\n| zero => rfl\n| succ b ih =>\n  change cachedStep g v (cachedIntegrate g v (a+b) z) = cachedStep g v (cachedIntegrate g v b (cachedIntegrate g v a z))\n  rw [ih]"
           }
         }
       ],
@@ -2149,9 +2143,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le h\nrw [treeCapacity, pow_add]\nexact Nat.le_mul_of_pos_right _ (by positivity)"
+            "PROOF": "obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le h\nunfold treeCapacity\nrw [pow_add]\nexact Nat.le_mul_of_pos_right _ (by positivity)"
           }
         }
       ],
@@ -2193,9 +2187,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "rw [orbit_add]\n simp [orbit_length]"
+            "PROOF": "rw [orbit_add]\nexact List.take_left' (orbit_length step n s)"
           }
         }
       ],
@@ -2391,9 +2385,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round56",
           "proofs": {
-            "PROOF": "induction m with\n| zero => simp [diagonalRun]\n| succ m ih => simp only [Nat.add_succ, diagonalRun, ih]"
+            "PROOF": "induction m with\n| zero => rfl\n| succ m ih =>\n  change diagonalStep rate a center (diagonalRun rate a center (n+m) x) = diagonalStep rate a center (diagonalRun rate a center m (diagonalRun rate a center n x))\n  rw [ih]"
           }
         }
       ],

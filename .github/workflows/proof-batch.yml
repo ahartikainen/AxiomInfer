@@ -22,6 +22,10 @@ on:
         description: Candidate and targeted build budget per shard (1-270)
         default: '180'
         type: string
+      cleanup_shards:
+        description: Delete individual shard artifacts only after verifying the published combined ZIP
+        default: true
+        type: boolean
       force:
         description: Recheck previously proved targets
         type: boolean
@@ -59,6 +63,7 @@ jobs:
           PY
           python -m unittest discover -s tests -p test_proof_batch.py -v
           python -m unittest discover -s tests -p test_verify_proof_artifact.py -v
+          python -m unittest discover -s tests -p test_finalize_proof_artifact.py -v
           python -m tools.proof_bank check
           python -m unittest discover -s tests -p test_proof_bank.py -v
           python -m unittest discover -s tests -p test_proof_batch_resume.py -v
@@ -167,10 +172,10 @@ jobs:
     needs: [plan, prove]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     permissions:
       contents: read
-      actions: read
+      actions: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -227,16 +232,26 @@ jobs:
           path: ${{ runner.temp }}/combined/
           if-no-files-found: error
           retention-days: 30
-      - name: Verify published bundle with bounded download retries
+      - name: Verify published bundle and clean up exact shard artifacts
         if: always() && steps.upload_combined.outcome == 'success'
-        timeout-minutes: 20
+        timeout-minutes: 45
         env:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_ID: ${{ steps.upload_combined.outputs.artifact-id }}
           UPLOAD_DIGEST: ${{ steps.upload_combined.outputs.artifact-digest }}
+          CLEANUP: ${{ inputs.cleanup_shards }}
           ARTIFACT_PREFIX: ${{ needs.plan.outputs.artifact_prefix }}
         run: |
-          python tools/verify_proof_artifact.py --repo "$GITHUB_REPOSITORY" \
+          flags=()
+          if [[ "$CLEANUP" == true ]]; then flags+=(--delete-shards); fi
+          python -m tools.finalize_proof_artifact --repo "$GITHUB_REPOSITORY" \
             --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
             --artifact-id "$ARTIFACT_ID" --upload-digest "$UPLOAD_DIGEST" \
-            --artifact-prefix "$ARTIFACT_PREFIX" --directory "$RUNNER_TEMP/combined"
+            --artifact-prefix "$ARTIFACT_PREFIX" --directory "$RUNNER_TEMP/combined" \
+            --ledger "$RUNNER_TEMP/shard-cleanup.json" "${flags[@]}"
+      - name: Record cleanup receipt
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/shard-cleanup.json" ]]; then
+            { echo "### Shard cleanup receipt"; echo '```json'; cat "$RUNNER_TEMP/shard-cleanup.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi

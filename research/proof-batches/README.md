@@ -316,3 +316,35 @@ next snapshot with `python -m tools.proof_batch_resume prepare --evidence ...`
 before dispatching, to avoid repeating now-solved tasks. The previous
 snapshots and candidate fingerprints are preserved. No library source,
 Lean runner, toolchain or verification context change is required.
+
+## Round 56: Bank 01 evidence, retry and safe shard cleanup
+
+Round 54 Actions run 48698769511 attempt 1 provided complete evidence for
+all 16 planned shards. Its replay returned 87 proved attempts (including 10
+replayed prerequisites), 14 unresolved and six blocked. Combined with 23
+previously skipped successes, the cumulative accepted ledger has 110 entries.
+The local reconstruction matched the archived plan and replayed all collection
+outputs exactly except the remote commit identity; the remote Git object was
+not available. This provenance limitation is explicitly recorded in attempt
+history 03. As usual the records are exploratory, not native L4 certificates.
+All 14 failed candidates have been revised without changing their statements;
+12 passed targeted local Lean compilation and axiom checks, while the two
+coupled RMHMC candidates still require official runner verification.
+
+Snapshot 03 advances `current` to Bank 02 plus the pending Bank 01 retries:
+230 total targets, 110 retained, 120 unresolved or new targets, ten rechecked
+prerequisites, 100 skipped, and 130 scheduled across 16 shards. Locally
+checked candidates are deliberately not inserted into the Actions ledger.
+
+The `cleanup_shards` input defaults to true. Only the collector has
+`actions: write`. It verifies the published combined artifact using the
+existing bounded API retries, then lists exact current-attempt shard IDs,
+checks each identity and downloads each shard by ID to compare every file
+against the combined archive's verified local contents. Every expected shard
+must pass preflight before any deletion. Mathematical failures are included
+in complete evidence and do not prevent cleanup. Partial or invalid evidence,
+verification failure, or disabled cleanup preserve the shards. The plan and
+combined replacement are never deleted; other attempts and unrelated IDs are
+excluded. A receipt is emitted to the job summary, with per-ID progress and
+any uncertain deletion recorded. Cleanup is a post-publication step: the
+verified combined ZIP remains available if a deletion API request fails.

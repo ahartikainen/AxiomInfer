@@ -54,7 +54,9 @@ def file_sha256(path):
         return stream_sha256(stream)
 
 
-def verify_contents(path, directory):
+def verify_contents(path, directory, *, required_files=None):
+    if required_files is None:
+        required_files = {'combined-summary.json', 'plan.json', 'next-progress.json', 'next-selection.json'}
     expected = {}
     for file in directory.rglob('*'):
         if file.is_symlink():
@@ -64,9 +66,8 @@ def verify_contents(path, directory):
             if any(part.startswith('.') for part in relative.parts):
                 raise ValueError(f'Hidden evidence would be excluded by upload: {relative}')
             expected[relative.as_posix()] = file
-    if not expected or not {'combined-summary.json', 'plan.json', 'next-progress.json',
-                            'next-selection.json'}.issubset(expected):
-        raise ValueError('Local combined evidence is incomplete')
+    if not expected or not set(required_files).issubset(expected):
+        raise ValueError('Local evidence is incomplete')
     with zipfile.ZipFile(path) as archive:
         actual = {}
         for member in archive.infolist():
