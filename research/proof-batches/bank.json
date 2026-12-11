@@ -249,9 +249,9 @@
     {
       "candidates": [
         {
-          "id": "explicit",
+          "id": "retry-round57",
           "proofs": {
-            "PROOF": "classical\ncases hg : coupledMomentumRefreshBox c.bits c.terms c.parts c.fuel c.alpha e q c.rotations bs with\n| none => simp [coupledCappedPositionBox,hg] at ho\n| some res =>\n  have he := coupled_momentum_refresh_box_sound c.bits c.terms c.parts c.fuel c.alpha ha e q x hq c.rotations bs _ hdraws res hg\n  rw [coupled_generated_momentum_pair e (c.alpha : ℝ) x rs hr] at he\n  by_cases h : rawPairs rs ∈ allGaussianSuccess d k\n  · rw [if_pos h] at he\n    cases he with\n    | some hp =>\n      rename_i mom\n      cases ht : coupledGuardedTransitionBox c e eps n plan O (q,mom) u with\n      | none => simp [coupledCappedPositionBox,hg,ht] at ho\n      | some a =>\n        have hEq : a.1 = out := by simpa [coupledCappedPositionBox,hg,ht] using ho\n        have hs := coupled_guarded_transition_sound c e eps n ha b plan hk hd O hO\n          (q,mom) a (x,coupledPairMomentum e (c.alpha : ℝ) x (rawPairs rs)) u (Real.log ur) ⟨hq,hp⟩ hu ht\n        rw [← hEq,coupledCappedPosition,if_pos h]\n        exact hs.1\n  · rw [if_neg h] at he\n    cases he\n    have hEq : q = out := by simpa [coupledCappedPositionBox,hg] using ho\n    rw [← hEq,coupledCappedPosition,if_neg h]\n    exact hq"
+            "PROOF": "classical\ncases hg : coupledMomentumRefreshBox c.bits c.terms c.parts c.fuel c.alpha e q c.rotations bs with\n| none => simp [coupledCappedPositionBox,hg] at ho\n| some res =>\n  have he := coupled_momentum_refresh_box_sound c.bits c.terms c.parts c.fuel c.alpha ha e q x hq c.rotations bs _ hdraws res hg\n  rw [coupled_generated_momentum_pair e (c.alpha : ℝ) x rs hr] at he\n  by_cases h : rawPairs rs ∈ allGaussianSuccess d k\n  · rw [ite_eq_left h] at he\n    cases he with\n    | some hp =>\n      rename_i mom\n      cases ht : coupledGuardedTransitionBox c e eps n plan O (q,mom) u with\n      | none => simp [coupledCappedPositionBox,hg,ht] at ho\n      | some a =>\n        have hEq : a.1 = out := by simpa [coupledCappedPositionBox,hg,ht] using ho\n        have hs := coupled_guarded_transition_sound c e eps n ha b plan hk hd O hO\n          (q,mom) a (x,coupledPairMomentum e (c.alpha : ℝ) x (rawPairs rs)) u (Real.log ur) ⟨hq,hp⟩ hu ht\n        rw [← hEq,coupledCappedPosition,ite_eq_left h]\n        exact hs.1\n  · rw [ite_eq_right h] at he\n    cases he\n    have hEq : q = out := by simpa [coupledCappedPositionBox,hg] using ho\n    rw [← hEq,coupledCappedPosition,ite_eq_right h]\n    exact hq"
           }
         }
       ],
@@ -4379,9 +4379,9 @@
     {
       "candidates": [
         {
-          "id": "designed",
+          "id": "retry-round57",
           "proofs": {
-            "PROOF": "unfold essBelow\nhave hsum : (∑ i, c*w i) = c*(∑ i,w i) := (Finset.mul_sum _ _ _).symm\nhave hsq : (∑ i, (c*w i)*(c*w i)) = c^2*(∑ i,w i*w i) := by\n  rw [Finset.mul_sum]\n  apply Finset.sum_congr rfl\n  intro i _\n  ring\nrw [hsum,hsq]\nhave hl : (c*(∑ i,w i))*(c*(∑ i,w i)) = c^2*((∑ i,w i)*(∑ i,w i)) := by ring\nhave hr : (t:ℝ)*(c^2*(∑ i,w i*w i)) = c^2*((t:ℝ)*(∑ i,w i*w i)) := by ring\nrw [hl,hr]\nexact mul_lt_mul_left (by positivity : 0 < c^2)"
+            "PROOF": "unfold essBelow\nhave hsum : (∑ i, c*w i) = c*(∑ i,w i) := (Finset.mul_sum _ _ _).symm\nhave hsq : (∑ i, (c*w i)*(c*w i)) = c^2*(∑ i,w i*w i) := by\n  rw [Finset.mul_sum]\n  apply Finset.sum_congr rfl\n  intro i _\n  ring\nrw [hsum,hsq]\nhave hl : (c*(∑ i,w i))*(c*(∑ i,w i)) = c^2*((∑ i,w i)*(∑ i,w i)) := by ring\nhave hr : (t:ℝ)*(c^2*(∑ i,w i*w i)) = c^2*((t:ℝ)*(∑ i,w i*w i)) := by ring\nrw [hl,hr]\nexact mul_lt_mul_iff_right₀ (by positivity : 0 < c^2)"
           }
         }
       ],
@@ -4799,7 +4799,7 @@
     {
       "candidates": [
         {
-          "id": "designed",
+          "id": "retry-round57",
           "proofs": {
             "PROOF": "induction n with\n| zero => rfl\n| succ n ih => rw [integrate, ih]; simp [leapfrog,kick,drift]"
           }
@@ -5047,9 +5047,9 @@
     {
       "candidates": [
         {
-          "id": "designed",
+          "id": "retry-round57",
           "proofs": {
-            "PROOF": "unfold bank2ReadGradient\nby_cases hd : input.size = d\n· simp only [if_pos hd]\n  unfold lookupTape\n  split <;> simp [h]\n· simp [hd]"
+            "PROOF": "unfold bank2ReadGradient\nby_cases hd : input.size = d\n· simp only [ite_eq_left hd]\n  unfold lookupTape\n  split <;> simp [h]\n· simp [hd]"
           }
         }
       ],
@@ -5115,9 +5115,9 @@
     {
       "candidates": [
         {
-          "id": "designed",
+          "id": "retry-round57",
           "proofs": {
-            "PROOF": "have hden : 0 < zHat*z := mul_pos hh hz\nhave heq : aHat/zHat-a/z = ((aHat-a)*z-a*(zHat-z))/(zHat*z) := by field_simp [hz.ne',hh.ne'] <;> ring\nrw [heq,abs_div,abs_of_pos hden]\napply div_le_div_of_nonneg_right _ hden.le\ncalc\n  |(aHat-a)*z-a*(zHat-z)| ≤ |(aHat-a)*z| + |a*(zHat-z)| := abs_sub _ _\n  _ ≤ z*ea+|a| * ez := by\n    rw [abs_mul,abs_mul,abs_of_pos hz]\n    exact add_le_add (by simpa [mul_comm] using mul_le_mul_of_nonneg_right ha hz.le) (mul_le_mul_of_nonneg_left he (abs_nonneg _))"
+            "PROOF": "have hden : 0 < zHat*z := mul_pos hh hz\nhave heq : aHat/zHat-a/z = ((aHat-a)*z-a*(zHat-z))/(zHat*z) := by field_simp [hz.ne',hh.ne']; ring\nrw [heq,abs_div,abs_of_pos hden]\napply div_le_div_of_nonneg_right _ hden.le\ncalc\n  |(aHat-a)*z-a*(zHat-z)| ≤ |(aHat-a)*z| + |a*(zHat-z)| := abs_sub _ _\n  _ ≤ z*ea+|a| * ez := by\n    rw [abs_mul,abs_mul,abs_of_pos hz]\n    exact add_le_add (by simpa [mul_comm] using mul_le_mul_of_nonneg_right ha hz.le) (mul_le_mul_of_nonneg_left he (abs_nonneg _))"
           }
         }
       ],

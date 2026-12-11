@@ -1,4 +1,4 @@
-name: AxiomInfer proof batch
+name: AxI proof batch
 on:
   workflow_dispatch:
     inputs:
@@ -23,7 +23,7 @@ on:
         default: '180'
         type: string
       cleanup_shards:
-        description: Delete individual shard artifacts only after verifying the published combined ZIP
+        description: Delete redundant shard and plan artifacts only after verifying the published combined ZIP
         default: true
         type: boolean
       force:
@@ -232,7 +232,7 @@ jobs:
           path: ${{ runner.temp }}/combined/
           if-no-files-found: error
           retention-days: 30
-      - name: Verify published bundle and clean up exact shard artifacts
+      - name: Verify published bundle and clean up exact intermediate artifacts
         if: always() && steps.upload_combined.outcome == 'success'
         timeout-minutes: 45
         env:
@@ -253,5 +253,5 @@ jobs:
         if: always()
         run: |
           if [[ -f "$RUNNER_TEMP/shard-cleanup.json" ]]; then
-            { echo "### Shard cleanup receipt"; echo '```json'; cat "$RUNNER_TEMP/shard-cleanup.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            { echo "### Intermediate artifact cleanup receipt"; echo '```json'; cat "$RUNNER_TEMP/shard-cleanup.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           fi

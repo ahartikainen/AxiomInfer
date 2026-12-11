@@ -1483,9 +1483,9 @@
     {
       "candidates": [
         {
-          "id": "designed",
+          "id": "retry-round57",
           "proofs": {
-            "PROOF": "unfold essBelow\nhave hsum : (∑ i, c*w i) = c*(∑ i,w i) := (Finset.mul_sum _ _ _).symm\nhave hsq : (∑ i, (c*w i)*(c*w i)) = c^2*(∑ i,w i*w i) := by\n  rw [Finset.mul_sum]\n  apply Finset.sum_congr rfl\n  intro i _\n  ring\nrw [hsum,hsq]\nhave hl : (c*(∑ i,w i))*(c*(∑ i,w i)) = c^2*((∑ i,w i)*(∑ i,w i)) := by ring\nhave hr : (t:ℝ)*(c^2*(∑ i,w i*w i)) = c^2*((t:ℝ)*(∑ i,w i*w i)) := by ring\nrw [hl,hr]\nexact mul_lt_mul_left (by positivity : 0 < c^2)"
+            "PROOF": "unfold essBelow\nhave hsum : (∑ i, c*w i) = c*(∑ i,w i) := (Finset.mul_sum _ _ _).symm\nhave hsq : (∑ i, (c*w i)*(c*w i)) = c^2*(∑ i,w i*w i) := by\n  rw [Finset.mul_sum]\n  apply Finset.sum_congr rfl\n  intro i _\n  ring\nrw [hsum,hsq]\nhave hl : (c*(∑ i,w i))*(c*(∑ i,w i)) = c^2*((∑ i,w i)*(∑ i,w i)) := by ring\nhave hr : (t:ℝ)*(c^2*(∑ i,w i*w i)) = c^2*((t:ℝ)*(∑ i,w i*w i)) := by ring\nrw [hl,hr]\nexact mul_lt_mul_iff_right₀ (by positivity : 0 < c^2)"
           }
         }
       ],
@@ -1903,7 +1903,7 @@
     {
       "candidates": [
         {
-          "id": "designed",
+          "id": "retry-round57",
           "proofs": {
             "PROOF": "induction n with\n| zero => rfl\n| succ n ih => rw [integrate, ih]; simp [leapfrog,kick,drift]"
           }
@@ -2151,9 +2151,9 @@
     {
       "candidates": [
         {
-          "id": "designed",
+          "id": "retry-round57",
           "proofs": {
-            "PROOF": "unfold bank2ReadGradient\nby_cases hd : input.size = d\n· simp only [if_pos hd]\n  unfold lookupTape\n  split <;> simp [h]\n· simp [hd]"
+            "PROOF": "unfold bank2ReadGradient\nby_cases hd : input.size = d\n· simp only [ite_eq_left hd]\n  unfold lookupTape\n  split <;> simp [h]\n· simp [hd]"
           }
         }
       ],
@@ -2219,9 +2219,9 @@
     {
       "candidates": [
         {
-          "id": "designed",
+          "id": "retry-round57",
           "proofs": {
-            "PROOF": "have hden : 0 < zHat*z := mul_pos hh hz\nhave heq : aHat/zHat-a/z = ((aHat-a)*z-a*(zHat-z))/(zHat*z) := by field_simp [hz.ne',hh.ne'] <;> ring\nrw [heq,abs_div,abs_of_pos hden]\napply div_le_div_of_nonneg_right _ hden.le\ncalc\n  |(aHat-a)*z-a*(zHat-z)| ≤ |(aHat-a)*z| + |a*(zHat-z)| := abs_sub _ _\n  _ ≤ z*ea+|a| * ez := by\n    rw [abs_mul,abs_mul,abs_of_pos hz]\n    exact add_le_add (by simpa [mul_comm] using mul_le_mul_of_nonneg_right ha hz.le) (mul_le_mul_of_nonneg_left he (abs_nonneg _))"
+            "PROOF": "have hden : 0 < zHat*z := mul_pos hh hz\nhave heq : aHat/zHat-a/z = ((aHat-a)*z-a*(zHat-z))/(zHat*z) := by field_simp [hz.ne',hh.ne']; ring\nrw [heq,abs_div,abs_of_pos hden]\napply div_le_div_of_nonneg_right _ hden.le\ncalc\n  |(aHat-a)*z-a*(zHat-z)| ≤ |(aHat-a)*z| + |a*(zHat-z)| := abs_sub _ _\n  _ ≤ z*ea+|a| * ez := by\n    rw [abs_mul,abs_mul,abs_of_pos hz]\n    exact add_le_add (by simpa [mul_comm] using mul_le_mul_of_nonneg_right ha hz.le) (mul_le_mul_of_nonneg_left he (abs_nonneg _))"
           }
         }
       ],

@@ -1,4 +1,4 @@
-"""Fail-closed cleanup of exact current-attempt shard artifacts."""
+"""Fail-closed cleanup of exact current-attempt intermediate artifacts."""
 import json
 from pathlib import Path
 import subprocess
@@ -18,7 +18,7 @@ class CleanupTests(unittest.TestCase):
         self.combined = self.root/'combined'
         self.combined.mkdir()
         self.ledger = self.root/'cleanup.json'
-        self.prefix = 'axiominfer-proof-batch-commit--0123456789ab--123-2'
+        self.prefix = 'AxI-proof-batch-commit--0123456789ab--123-2'
         self.plan = {'commit': '0123456789ab' + '0'*28, 'plan_id': 'example',
                      'shards': [{'id': 0}, {'id': 1}]}
         self.collection = {'commit': self.plan['commit'], 'plan_id': 'example',
@@ -44,10 +44,11 @@ class CleanupTests(unittest.TestCase):
                               'workflow_run': {'id': 123, 'head_sha': self.plan['commit']},
                               'size_in_bytes': archive.stat().st_size,
                               'digest': 'sha256:'+f.va.file_sha256(archive)})
-        # Other attempts, unrelated artifacts, the plan, and the replacement
-        # are not candidates even if returned by the same run endpoint.
-        self.rows += [{'id': 41, 'name': self.prefix+'-plan'},
-                      {'id': 42, 'name': self.prefix+'-combined'},
+        # The plan is exactly a two-file projection of the combined ZIP.
+        (self.combined/'l4-coverage-summary.json').write_text('{}\n')
+        self.save_plan_archive()
+        # Other attempts, unrelated artifacts and the replacement are excluded.
+        self.rows += [{'id': 42, 'name': self.prefix+'-combined'},
                       {'id': 43, 'name': self.prefix.replace('--123-2', '--123-1')+'-s0'},
                       {'id': 44, 'name': self.prefix+'-s999'}]
         self.verify = self.start(f.va, 'verify_published', return_value={'status': 'verified'})
@@ -56,6 +57,18 @@ class CleanupTests(unittest.TestCase):
         self.meta = self.start(f.va, 'gh_metadata', side_effect=lambda r, aid: next(x for x in self.rows if x['id'] == aid))
         self.download = self.start(f.va, 'gh_download', side_effect=lambda r, aid, p: p.write_bytes(self.archives[aid].read_bytes()))
         self.delete = self.start(f, 'delete_artifact')
+
+    def save_plan_archive(self):
+        archive = self.root/'plan.zip'
+        with ZipFile(archive, 'w') as z:
+            for name in ('plan.json', 'l4-coverage-summary.json'):
+                z.write(self.combined/name, name)
+        self.archives[41] = archive
+        self.rows = [row for row in self.rows if row['id'] != 41]
+        self.rows.append({'id': 41, 'name': self.prefix+'-plan', 'expired': False,
+                          'workflow_run': {'id': 123, 'head_sha': self.plan['commit']},
+                          'size_in_bytes': archive.stat().st_size,
+                          'digest': 'sha256:'+f.va.file_sha256(archive)})
 
     def start(self, obj, name, **kwargs):
         p = patch.object(obj, name, **kwargs)
@@ -72,8 +85,10 @@ class CleanupTests(unittest.TestCase):
     def test_complete_failed_proofs_pruned_exact_ids(self):
         result = self.finalize()
         self.assertEqual(result['status'], 'deleted')
-        self.assertEqual(result['deleted'], [100, 101])
-        self.assertEqual([x.args for x in self.delete.call_args_list], [('owner/repo', 100), ('owner/repo', 101)])
+        self.assertEqual(result['deleted'], [100, 101, 41])
+        self.assertEqual(result['verified_plan']['artifact_id'], 41)
+        self.assertEqual(result['verified_plan']['files'], 2)
+        self.assertEqual([x.args for x in self.delete.call_args_list], [('owner/repo', 100), ('owner/repo', 101), ('owner/repo', 41)])
         self.assertEqual(result, json.loads(self.ledger.read_text()))
         self.verify.assert_called_once()
 
@@ -136,12 +151,35 @@ class CleanupTests(unittest.TestCase):
         self.assertEqual(receipt['deleted'], [100])
         self.assertEqual(receipt['deleting'], 101)
 
-    def test_empty_plan_keeps_artifacts(self):
+    def test_empty_plan_prunes_only_plan(self):
         self.plan['shards'] = []
         (self.combined/'plan.json').write_text(json.dumps(self.plan))
         self.collection.update(expected_shards=[], collected_shards=[])
         self.save_collection()
-        self.assertEqual(self.finalize()['reason'], 'no_shards_scheduled')
+        self.save_plan_archive()
+        self.assertEqual(self.finalize()['deleted'], [41])
+        self.delete.assert_called_once_with('owner/repo', 41)
+
+    def test_plan_mismatch_prevents_all_deletion(self):
+        (self.combined/'l4-coverage-summary.json').write_text('{"changed":true}')
+        with self.assertRaisesRegex(ValueError, 'size mismatch|hash mismatch'):
+            self.finalize()
+        self.delete.assert_not_called()
+
+    def test_missing_plan_prevents_all_deletion(self):
+        self.rows = [r for r in self.rows if r['id'] != 41]
+        with self.assertRaisesRegex(ValueError, 'missing expected intermediate'):
+            self.finalize()
+        self.delete.assert_not_called()
+
+    def test_extra_plan_member_prevents_all_deletion(self):
+        archive = self.archives[41]
+        with ZipFile(archive, 'a') as z:
+            z.writestr('extra.json', '{}')
+        row = next(r for r in self.rows if r['id'] == 41)
+        row.update(size_in_bytes=archive.stat().st_size, digest='sha256:'+f.va.file_sha256(archive))
+        with self.assertRaisesRegex(ValueError, 'file list differs'):
+            self.finalize()
         self.delete.assert_not_called()
 
 

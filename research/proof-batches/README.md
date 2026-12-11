@@ -348,3 +348,39 @@ combined replacement are never deleted; other attempts and unrelated IDs are
 excluded. A receipt is emitted to the job summary, with per-ID progress and
 any uncertain deletion recorded. Cleanup is a post-publication step: the
 verified combined ZIP remains available if a deletion API request fails.
+
+## Round 57: AxI short names, remove verified plan, and retry Bank 02
+
+Use AxI (AxiomInfer) and AxA (AxiomAD) as project abbreviations. The Actions
+workflow is named `AxI proof batch` and current artifact names start with
+`AxI-proof-batch-`; Lean module names, the repository, and historical archived
+artifact names are not renamed. The historical verifier fallback still accepts
+old run-ID-based names when called without a checkout prefix.
+
+The default `cleanup_shards=true` also removes the redundant current-attempt
+plan artifact after verifying that its two files, `plan.json` and
+`l4-coverage-summary.json`, match the published combined ZIP exactly. All
+expected shards and the plan must pass identity, digest and full file-content
+preflight before the first deletion. The plan is deleted last. A complete
+zero-work run deletes only the plan. Partial or invalid evidence, disabled
+cleanup, failed verification, missing intermediates, or a mismatch preserve
+all intermediates at preflight. A subsequent API deletion failure is recorded
+with any already-completed deletions. The combined artifact is never deleted.
+
+Round 56 Actions run 48702510588 attempt 1 collected all 16 shards: 124 proved
+attempts (including ten replayed prerequisites), five unresolved and one
+blocked. Together with 100 skipped successes, the cumulative ledger has 224
+of 230 targets. The uploaded standalone plan's two files match the combined
+archive byte-for-byte. The archived results were replayed against the local
+Round 56 reconstruction: every plan field except commit identity matched, and
+all four collection outputs matched exactly. The remote Git object is not
+available locally, as recorded in history 04.
+
+Snapshot 04 retains 224 records; it selects six outstanding targets and ten
+required prerequisites across five independent shards, skipping the other
+214 targets. Five candidates were revised without changing their theorem
+statements. Three of the revised candidates passed local Lean kernel and axiom
+checks (HMC zero shears, adapter wrong output shape, and SMC resampling error).
+The ESS scale and coupled position box candidates and the blocked search
+soundness theorem still need official verification. The local checks do not
+promote any native L4 claim or change the verification context.

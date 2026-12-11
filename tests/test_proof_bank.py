@@ -89,10 +89,10 @@ class BankRegistryTests(unittest.TestCase):
 class ArtifactNameTests(unittest.TestCase):
     def test_compatible_safe_name(self):
         self.assertEqual(names.artifact_prefix('Fix: L4 / proof bank', 'a'*40, 100, 1),
-                         'axiominfer-proof-batch-fix-l4-proof-bank--aaaaaaaaaaaa--100-1')
-        self.assertEqual(names.artifact_label('Ää: @#!', 'b'*40), 'axiominfer-proof-batch-aa--bbbbbbbbbbbb')
-        self.assertEqual(names.artifact_label('🚀', 'b'*40), 'axiominfer-proof-batch-commit--bbbbbbbbbbbb')
-        self.assertEqual(names.artifact_label('A'*100, 'b'*40), 'axiominfer-proof-batch-'+'a'*64+'--bbbbbbbbbbbb')
+                         'AxI-proof-batch-fix-l4-proof-bank--aaaaaaaaaaaa--100-1')
+        self.assertEqual(names.artifact_label('Ää: @#!', 'b'*40), 'AxI-proof-batch-aa--bbbbbbbbbbbb')
+        self.assertEqual(names.artifact_label('🚀', 'b'*40), 'AxI-proof-batch-commit--bbbbbbbbbbbb')
+        self.assertEqual(names.artifact_label('A'*100, 'b'*40), 'AxI-proof-batch-'+'a'*64+'--bbbbbbbbbbbb')
         with self.assertRaises(ValueError):
             names.artifact_prefix('bad', 'b'*12, 100, 1)
 
@@ -103,7 +103,7 @@ class ArtifactNameTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'checked-out'):
                 names.require_checkout_prefix(prefix, run, attempt)
         with self.assertRaisesRegex(ValueError, 'checked-out'):
-            names.require_checkout_prefix(prefix.replace('axiominfer', 'axiomad'), 100, 1)
+            names.require_checkout_prefix(prefix.replace('AxI', 'AxA'), 100, 1)
 
     def test_named_published_bundle_and_plan_commit(self):
         prefix = names.checkout_prefix(123, 1)

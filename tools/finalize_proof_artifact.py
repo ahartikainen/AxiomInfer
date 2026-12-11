@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Verify the combined published replacement, then prune its exact shard artifacts.
+"""Verify the combined published replacement, then prune its exact intermediate artifacts.
 
 Only the collector needs actions:write. No proof success criterion is used for
 pruning; complete, intact evidence (including failed proof attempts) is required.
-Never prune another attempt, the plan, or the combined replacement. Preflight
+Never prune another attempt or the combined replacement. Preflight
 ALL candidate IDs and their contents before the first destructive API call.
 """
 from __future__ import annotations
@@ -12,6 +12,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import tempfile
 
 from tools import verify_proof_artifact as va
@@ -47,11 +48,14 @@ def check_identity(row, artifact_id, name, run_id, commit):
     if (row.get('id') != artifact_id or row.get('name') != name or
             row.get('expired') is not False or workflow.get('id') != run_id or
             (workflow.get('head_sha') is not None and workflow['head_sha'] != commit)):
-        raise ValueError('Shard artifact identity mismatch: ' + name)
+        raise ValueError('Intermediate artifact identity mismatch: ' + name)
 
 
 def preflight(repo, run_id, combined_id, prefix, directory, plan, expected):
     wanted = {f'{prefix}-s{i}': i for i in expected}
+    # The plan artifact is an exact two-file projection of the combined
+    # tree. Reject any extra or mismatching member before deleting anything.
+    wanted[f'{prefix}-plan'] = None
     rows = va.retry_read(lambda: list_artifacts(repo, run_id), 'Run artifact listing')
     by_name = {}
     for row in rows:
@@ -59,34 +63,45 @@ def preflight(repo, run_id, combined_id, prefix, directory, plan, expected):
         if name not in wanted:
             continue
         if name in by_name:
-            raise ValueError('Ambiguous shard artifact name: ' + name)
+            raise ValueError('Ambiguous intermediate artifact name: ' + name)
         by_name[name] = row
     if set(by_name) != set(wanted):
-        raise ValueError('Run artifact listing is missing expected shard IDs')
+        raise ValueError('Run artifact listing is missing expected intermediate artifact IDs')
     candidates = []
     seen = {combined_id}
     with tempfile.TemporaryDirectory(prefix='infer-prune-') as tmp:
-        archive = Path(tmp)/'shard.zip'
-        for name, idx in sorted(wanted.items(), key=lambda item: item[1]):
+        archive = Path(tmp)/'artifact.zip'
+        plan_projection = Path(tmp)/'plan'
+        plan_projection.mkdir()
+        for member in ('plan.json', 'l4-coverage-summary.json'):
+            source = directory/member
+            if not source.is_file() or source.is_symlink():
+                raise ValueError('Missing or invalid combined plan member: ' + member)
+            shutil.copyfile(source, plan_projection/member)
+        # Put the plan last so a failed shard deletion leaves it available.
+        for name, idx in sorted(wanted.items(), key=lambda item: (item[1] is None, item[1] or 0)):
+            label = 'Plan' if idx is None else f'Shard {idx}'
             listed = by_name[name]
             aid = listed.get('id')
             if type(aid) is not int or aid <= 0 or aid in seen:
-                raise ValueError('Invalid or duplicate shard artifact ID')
+                raise ValueError('Invalid or duplicate intermediate artifact ID')
             seen.add(aid)
             check_identity(listed, aid, name, run_id, plan['commit'])
-            remote = va.retry_read(lambda: va.gh_metadata(repo, aid), f'Shard {idx} metadata')
+            remote = va.retry_read(lambda: va.gh_metadata(repo, aid), f'{label} metadata')
             check_identity(remote, aid, name, run_id, plan['commit'])
             if any(listed.get(key) != remote.get(key) for key in ('size_in_bytes', 'digest')):
-                raise ValueError('Shard artifact metadata changed: ' + name)
-            va.retry_read(lambda: va.gh_download(repo, aid, archive), f'Shard {idx} ZIP download')
+                raise ValueError('Intermediate artifact metadata changed: ' + name)
+            va.retry_read(lambda: va.gh_download(repo, aid, archive), f'{label} ZIP download')
             digest = va.file_sha256(archive)
             if (archive.stat().st_size != remote['size_in_bytes'] or
                     (remote.get('digest') and remote['digest'].lower() != 'sha256:' + digest)):
-                raise ValueError('Shard ZIP size or SHA-256 mismatch: ' + name)
+                raise ValueError('Intermediate ZIP size or SHA-256 mismatch: ' + name)
             # The combined ZIP was checked byte-for-byte against the local tree.
             # Verify the exact remote shard ID matches that tree before deletion.
-            count = va.verify_contents(archive, directory/'shards'/f'shard-{idx}', required_files=())
+            projection = plan_projection if idx is None else directory/'shards'/f'shard-{idx}'
+            count = va.verify_contents(archive, projection, required_files=())
             candidates.append({'artifact_id': aid, 'name': name, 'shard': idx,
+                               'kind': 'plan' if idx is None else 'shard',
                                'sha256': digest, 'files': count})
     return candidates
 
@@ -95,7 +110,7 @@ def finalize(repo, run_id, attempt, artifact_id, upload_digest, directory, prefi
              *, cleanup_shards, ledger):
     receipt = {'schema_version': 1, 'repository': repo, 'run_id': run_id,
                'run_attempt': attempt, 'combined_artifact_id': artifact_id,
-               'status': 'verification_pending', 'verified_shards': [], 'deleted': []}
+               'status': 'verification_pending', 'verified_shards': [], 'verified_plan': None, 'deleted': []}
     write_receipt(ledger, receipt)
     try:
         receipt['combined'] = va.verify_published(repo, run_id, attempt, artifact_id,
@@ -117,15 +132,15 @@ def finalize(repo, run_id, attempt, artifact_id, upload_digest, directory, prefi
                 any(collection[k] for k in ('missing_shards', 'unusable_shards', 'invalid_shards'))):
             receipt.update(status='kept', reason='incomplete_or_invalid_collection')
             return receipt
-        if not expected:
-            receipt.update(status='kept', reason='no_shards_scheduled')
-            return receipt
-        # All shards must be independently preflighted before deleting any.
+        # All intermediates must pass preflight before deleting any, including
+        # the plan of a complete zero-work run.
         prefix = names.require_checkout_prefix(prefix, run_id, attempt)
-        receipt['verified_shards'] = preflight(repo, run_id, artifact_id, prefix, directory, plan, expected)
+        candidates = preflight(repo, run_id, artifact_id, prefix, directory, plan, expected)
+        receipt['verified_shards'] = [row for row in candidates if row['kind'] == 'shard']
+        receipt['verified_plan'] = next(row for row in candidates if row['kind'] == 'plan')
         receipt['status'] = 'preflight_complete'
         write_receipt(ledger, receipt)
-        for row in receipt['verified_shards']:
+        for row in candidates:
             receipt['deleting'] = row['artifact_id']
             write_receipt(ledger, receipt)
             delete_artifact(repo, row['artifact_id'])
