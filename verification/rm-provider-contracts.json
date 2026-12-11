@@ -1,0 +1,65 @@
+{
+  "base_provider_archive_sha256": "542541e4781eca004ae1bafb3e7bb1a3884f2658356d07b93a0f9a4180222f57",
+  "base_provider_registry_sha256": "9a0199ccfef97e6146572bbf2fb4ff2a4f5189790565754c27e670035bdf155d",
+  "core_imports": [
+    "AxiomInfer.MCMC.RMHMC.HamiltonianCalculus",
+    "AxiomInfer.MCMC.RMHMC.CertifiedLocalStep"
+  ],
+  "modules": [
+    {
+      "module": "AxIRMProvider.Hessian",
+      "path": "AxIRMProvider/Hessian.lean",
+      "sha256": "fbd6f53a1344554f5bbe86cf80b766ad2816aab2adf5c9149b797647121664b2",
+      "theorems": [
+        "AxiomInfer.Provider.negative_hessian_entry",
+        "AxiomInfer.Provider.negative_hessian_mulvec",
+        "AxiomInfer.Provider.coordinate_path_zero",
+        "AxiomInfer.Provider.coordinate_path_derivative",
+        "AxiomInfer.Provider.provider_logdensity_path_derivative"
+      ]
+    },
+    {
+      "module": "AxIRMProvider.Metric",
+      "path": "AxIRMProvider/Metric.lean",
+      "sha256": "fad7d17965db4dfa0e83909386ec271e8eab5a0a301efc214a8ca4e25c446912",
+      "theorems": [
+        "AxiomInfer.Provider.provider_metric_spd",
+        "AxiomInfer.Provider.provider_metric_det_positive",
+        "AxiomInfer.Provider.provider_metric_symmetric",
+        "AxiomInfer.Provider.provider_metric_path_derivative",
+        "AxiomInfer.Provider.provider_energy_position_derivative",
+        "AxiomInfer.Provider.provider_energy_momentum_derivative",
+        "AxiomInfer.Provider.provider_force_even",
+        "AxiomInfer.Provider.provider_velocity_odd",
+        "AxiomInfer.Provider.provider_energy_flip"
+      ]
+    },
+    {
+      "module": "AxIRMProvider.Interval",
+      "path": "AxIRMProvider/Interval.lean",
+      "sha256": "8086f3d38cfd28f0090c1d773fbb125f9cce940f0a87da9ea95f906533df383c",
+      "theorems": [
+        "AxiomInfer.Provider.rm_phase_box_sound",
+        "AxiomInfer.Provider.rm_box_force_sound",
+        "AxiomInfer.Provider.rm_box_velocity_sound",
+        "AxiomInfer.Provider.provider_local_step_sound",
+        "AxiomInfer.Provider.rm_phase_invalid_alpha",
+        "AxiomInfer.Provider.rm_phase_provider_failure"
+      ]
+    },
+    {
+      "module": "AxIRMProvider",
+      "path": "AxIRMProvider.lean",
+      "sha256": "4ac05e9d32d9b1dc8297d70b01ac294d7a7a974d65c14dec5e22a1248942fad6",
+      "theorems": []
+    }
+  ],
+  "native_l4": [],
+  "schema_version": 1,
+  "smoke": {
+    "path": "tests/RMProviderSmoke.lean",
+    "sha256": "2268b3de2df4ec97a103ab022a0e45bfc978a5dc89ee23847f4f58f4ed94d96e"
+  },
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "authored_requires_rm_provider_audit"
+}

@@ -150,3 +150,7 @@ Round 62 retains the successful 277-module joint audit and connects its gradient
 and HVP transport lemmas to a model-bound provider interface and fallible
 rational interval HMC reference. See [Round 62](docs/round62.md) and run the
 **AxI provider audit** workflow. Native AxA binding and L4 remain open.
+
+Round 63 adds a staged [model-bound SoftAbs/RMHMC provider extension](docs/round63.md).
+Run **AxI RMHMC provider audit** to verify its dependency closure, theorems
+and executable smoke checks; it does not certify native L4.
