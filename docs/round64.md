@@ -29,6 +29,6 @@ not a fresh remote Actions receipt.
 
 The joint RMHMC audit and executable smoke checks remain the verification
 gates for the staged provider. The supplied failed audit is not promoted
-to a successful receipt. Run **AxI RMHMC provider audit** on the updated
+to a successful receipt. Run **AxiomInfer RMHMC provider audit** on the updated
 checkout. The previous HMC receipt and 277 accepted exploratory proofs
 remain unchanged. No native L4 gate is closed by this repair.

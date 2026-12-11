@@ -1,4 +1,4 @@
-name: AxI proof batch
+name: AxiomInfer proof batch
 on:
   workflow_dispatch:
     inputs:

@@ -1,0 +1,31 @@
+{
+  "archive": "verification/evidence/round65-rm-root-provider-audit.zip",
+  "archive_sha256": "214b0b248abb61280a41893ca1112d43ba8f2a7e095653d6e2a107fea4923952",
+  "base_provider_theorem_count": 13,
+  "evidence_origin": "user_supplied_github_actions_artifact",
+  "module_count": 4,
+  "native_l4": [],
+  "registry_sha256": "b61286d75338002d9b26bdb33d459ffe0226aee7e09a744c55a0f18a01da92d9",
+  "remote_commit": "461d0b85fe3f70283a88bcd2d9cce33dc4ae7892",
+  "rm_provider_theorem_count": 20,
+  "run_attempt": 1,
+  "run_id": 48838517641,
+  "schema_version": 1,
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "rm_root_provider_reference_kernel_checked",
+  "theorem_count": 15,
+  "toolchain": {
+    "lean_revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "packages": {
+      "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+      "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    }
+  }
+}

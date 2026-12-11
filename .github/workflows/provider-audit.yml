@@ -1,4 +1,4 @@
-name: AxI provider audit
+name: AxiomInfer provider audit
 on:
   workflow_dispatch:
 permissions:
@@ -38,7 +38,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: AxI-provider-audit-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: AxiomInfer-provider-audit-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             verification/provider-contracts.json
             verification/integrated-audit-receipt.json

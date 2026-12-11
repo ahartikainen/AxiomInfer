@@ -149,16 +149,21 @@ claiming native L4. See [integration and audit instructions](docs/round61.md).
 Round 62 retains the successful 277-module joint audit and connects its gradient
 and HVP transport lemmas to a model-bound provider interface and fallible
 rational interval HMC reference. See [Round 62](docs/round62.md) and run the
-**AxI provider audit** workflow. Native AxA binding and L4 remain open.
+**AxiomInfer provider audit** workflow. Native AxiomAD binding and L4 remain open.
 
 Round 63 adds a staged [model-bound SoftAbs/RMHMC provider extension](docs/round63.md).
-Run **AxI RMHMC provider audit** to verify its dependency closure, theorems
+Run **AxiomInfer RMHMC provider audit** to verify its dependency closure, theorems
 and executable smoke checks; it does not certify native L4.
 
 Round 64 repairs the RMHMC provider audit's metric-symmetry and interval-energy
-proofs; all 20 provider theorems and ten smoke checks pass locally. See [Round 64](docs/round64.md) and rerun **AxI RMHMC provider audit**.
+proofs; all 20 provider theorems and ten smoke checks pass locally. See [Round 64](docs/round64.md) and rerun **AxiomInfer RMHMC provider audit**.
 
 Round 65 retains the successful Round 64 remote audit and stages
 [automatic model-bound RMHMC root planning](docs/round65.md). Run
-**AxI RMHMC automatic root audit** for the complete extension audit. Native
+**AxiomInfer RMHMC automatic root audit** for the complete extension audit. Native
 L4 remains open.
+
+Round 66 retains the successful automatic RMHMC root audit (15 theorems)
+and restores the full AxiomInfer name in Actions titles and new artifacts.
+Historical Lean import paths and evidence remain unchanged. See
+[Round 66](docs/round66.md). No native L4 scope is promoted.

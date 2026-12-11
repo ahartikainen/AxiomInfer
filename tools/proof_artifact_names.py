@@ -9,7 +9,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = 'AxI-proof-batch-'
+PREFIX = 'AxiomInfer-proof-batch-'
 
 
 def artifact_label(subject, commit):

@@ -26,11 +26,11 @@ intended to enclose a local exact generalized leapfrog step; local roots are
 unique in their respective certified regions only.
 
 The extension is staged separately so the verified 277-problem bank and the
-prior provider registries remain unchanged. The new zero-input **AxI RMHMC
+prior provider registries remain unchanged. The new zero-input **AxiomInfer RMHMC
 automatic root audit** workflow rebuilds the previous provider closure,
 then checks all new modules and their axioms and executable smoke tests.
 It uploads one report ZIP including the nested dependency audit. No native
 L4 scope is promoted. The radius search does not by itself establish global
 root uniqueness, reversibility of a branch-selection policy, or detailed
 balance. Whole-trajectory branch matching, guarded transition refinement,
-a native AxA provider and native Rust source/execution refinement remain open.
+a native AxiomAD provider and native Rust source/execution refinement remain open.

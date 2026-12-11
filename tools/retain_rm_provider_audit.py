@@ -24,7 +24,7 @@ RUN_ID = 48820470993
 PREFIX = 'local/rm-provider/'
 
 
-def validate_archive(archive, root=pb.ROOT):
+def validate_archive(archive, root=pb.ROOT, *, expected_commit=COMMIT):
     registry = rp.check(root)
     base = ap.check(root)
     integrated = ip.check(root)
@@ -55,7 +55,7 @@ def validate_archive(archive, root=pb.ROOT):
 
         def header(report, status, regpath):
             require(report.get('schema_version') == 1 and report.get('status') == status
-                    and report.get('native_l4') == [] and report.get('commit') == COMMIT
+                    and report.get('native_l4') == [] and report.get('commit') == expected_commit
                     and report.get('source_context') == registry['source_context'], 'incomplete or incompatible RM audit')
             require(report.get('registry_sha256') == pb.digest(root/regpath), 'audit registry digest differs')
 
@@ -104,7 +104,7 @@ def validate_archive(archive, root=pb.ROOT):
                              [n for row in rows for n in row['theorems']])
         require(actual == {k:v for row in rows for k,v in row['axioms'].items()}, 'provider dependency axioms differ')
     return {'schema_version': 1, 'status': 'rm_provider_reference_kernel_checked', 'native_l4': [],
-            'evidence_origin': 'user_supplied_github_actions_artifact', 'remote_commit': COMMIT,
+            'evidence_origin': 'user_supplied_github_actions_artifact', 'remote_commit': expected_commit,
             'run_id': RUN_ID, 'run_attempt': 1, 'archive': ARCHIVE.as_posix(), 'archive_sha256': pb.digest(Path(archive)),
             'registry_sha256': pb.digest(root/rp.REGISTRY), 'source_context': registry['source_context'],
             'module_count': len(registry['modules']), 'theorem_count': sum(len(r['theorems']) for r in registry['modules']),

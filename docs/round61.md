@@ -6,7 +6,7 @@ certificate. Round 61 stages the accepted declarations as ordinary, importable
 Lean modules under `AxIProofs/` with an `AxIProofs.lean` umbrella. There are 277
 proof modules. All theorem names, definitions, and proof bodies remain unchanged;
 only imports of earlier `InferBatch.*` modules are relocated to `AxIProofs.*`.
-The AxA-derived proofs retain their original declaration namespaces.
+The AxiomAD-derived proofs retain their original declaration namespaces.
 
 `verification/integrated-proofs.json` maps every new module and theorem to the
 original winner, problem fingerprint, source digest, relocated source digest,
@@ -16,14 +16,14 @@ No proof is promoted merely because a file was copied.
 
 ## Run the integrated audit
 
-In Actions, select **AxI integrated proof audit**, choose the branch, and press
+In Actions, select **AxiomInfer integrated proof audit**, choose the branch, and press
 **Run workflow**. No workflow inputs are required. The job checks the exact source
-mapping, verifies pinned dependencies, builds the required AxI core imports,
+mapping, verifies pinned dependencies, builds the required AxiomInfer core imports,
 compiles all relocated modules in dependency order, compiles the umbrella, and
 runs `#print axioms` on all 277 declarations from one joint import. It requires
 exact equality with the previously accepted axiom sets as well as the ordinary
 axiom allowlist. It uploads one evidence artifact, including intermediate logs
-even on failure. The default **AxI proof batch** remains complete, with zero
+even on failure. The default **AxiomInfer proof batch** remains complete, with zero
 pending targets; there is no need to run that workflow again for this audit.
 
 Local equivalent from the repository root:
@@ -56,7 +56,7 @@ changed dependencies, rather than silently accepting old hashes.
 2. Link composition bounds to the executable numerical HMC, NUTS, SMC, VI and
    optimization drivers; check that each theorem hypothesis follows from the
    preceding implementation and each unresolved result is propagated safely.
-3. Bind AxA value/gradient/HVP/metric providers to actual versioned contracts,
+3. Bind AxiomAD value/gradient/HVP/metric providers to actual versioned contracts,
    including range, shape, rounding, overflow and failure behavior.
 4. Introduce native Rust/IR implementations and establish correspondence to the
    actual Lean reference; verify RNG, ownership, scheduling and dependency gates.

@@ -18,7 +18,7 @@ class CleanupTests(unittest.TestCase):
         self.combined = self.root/'combined'
         self.combined.mkdir()
         self.ledger = self.root/'cleanup.json'
-        self.prefix = 'AxI-proof-batch-commit--0123456789ab--123-2'
+        self.prefix = 'AxiomInfer-proof-batch-commit--0123456789ab--123-2'
         self.plan = {'commit': '0123456789ab' + '0'*28, 'plan_id': 'example',
                      'shards': [{'id': 0}, {'id': 1}]}
         self.collection = {'commit': self.plan['commit'], 'plan_id': 'example',

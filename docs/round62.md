@@ -35,7 +35,7 @@ bound gradient and inherits the conditional involution theorem.
 - These are soundness results, not totality/termination, precision sufficiency,
   native arithmetic or full Markov transition invariance claims.
 
-The adapter explicitly does not instantiate AxA's native API yet. A provider
+The adapter explicitly does not instantiate AxiomAD's native API yet. A provider
 must prove its own exact and whole-box contracts for the actual model, parameter
 order, graph, data and backend. Pointwise gradient accuracy alone does not imply
 a whole-box contract. RMHMC metric/third-derivative enclosures, model-specific
@@ -46,7 +46,7 @@ existing maturity classification is promoted by this patch.
 
 The historical proof context is intentionally unchanged. The opt-in provider
 library is separate from the default Lake target until an explicit context
-migration can revalidate the affected evidence. The new **AxI provider audit**
+migration can revalidate the affected evidence. The new **AxiomInfer provider audit**
 workflow has no manual inputs; it checks the retained archive, source registry,
 only the necessary dependency-closed subset of integrated proofs, the new
 provider modules, their theorem axiom reports and executable Lean smoke guards.
@@ -59,4 +59,4 @@ lake exe cache get
 python -m tools.audit_provider audit --out verification/local/provider
 ```
 
-Send the single `AxI-provider-audit-...zip` result after Actions finishes.
+Send the single `AxiomInfer-provider-audit-...zip` result after Actions finishes.

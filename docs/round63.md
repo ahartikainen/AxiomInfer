@@ -29,7 +29,7 @@ selection, and failure is not treated as a valid Metropolis rejection.
 
 ## Verification
 
-`AxI RMHMC provider audit` is a no-input workflow. It checks the retained
+`AxiomInfer RMHMC provider audit` is a no-input workflow. It checks the retained
 HMC evidence, rechecks the necessary HMC provider dependency closure,
 builds the required RMHMC core modules, compiles the new extension, audits
 all its theorem axioms, and evaluates the rational smoke tests. The
@@ -42,7 +42,7 @@ to the local memory/time budget; the other 15 theorem candidates and the
 new rational smoke tests require Actions verification. The extension as a
 whole is staged pending its joint kernel audit. It does not
 promote any native L4 gate. Explicit remaining obligations include real
-AxA backend binding, whole-box AD and third-derivative evaluation,
+AxiomAD backend binding, whole-box AD and third-derivative evaluation,
 certified Jacobian blocks for automatic root plans, uniform branch
 selection and reversibility/volume, energy/acceptance resolution,
 model-specific end-to-end trajectories, and Rust source/IR refinement.

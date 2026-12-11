@@ -433,3 +433,13 @@ outstanding Round 57 targets. Previously accepted dependencies needed to
 compile new statements are replayed. Local Lean checks are not automatically
 promoted to the Actions ledger. The normal Lean library, official L3/L4
 registry, and proof runner/context are unchanged.
+
+## Round 66: restore full project names
+
+New Actions runs use `AxiomInfer proof batch` and the
+`AxiomInfer-proof-batch-<subject>--<sha>--<run>-<attempt>` artifact prefix.
+Provider and integration workflows likewise use AxiomInfer in their titles
+and artifact names. Historical archive filenames and Lean imports are
+unchanged. The legacy run-ID-only verifier remains available for historical
+artifacts. Verification context, completed proof ledger, and cleanup
+semantics are unchanged.
