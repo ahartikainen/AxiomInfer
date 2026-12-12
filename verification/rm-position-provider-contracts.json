@@ -29,7 +29,7 @@
     {
       "module": "AxiomInferPositionProvider.Density",
       "path": "AxiomInferPositionProvider/Density.lean",
-      "sha256": "0807c7a8d7d344a8850c45ec3c4c012ba1398fc0328a2a7c3f23efc40cad385e",
+      "sha256": "7c2733714a9144899dbfcf904d4a6c59c622086f887ee18b87740b2c8b3deee5",
       "theorems": [
         "AxiomInfer.Provider.provider_momentum_linear_measurable",
         "AxiomInfer.Provider.provider_gaussian_probability",
@@ -49,7 +49,7 @@
     {
       "module": "AxiomInferPositionProvider.Position",
       "path": "AxiomInferPositionProvider/Position.lean",
-      "sha256": "2fdc11bb582304f90e37dcd551a3c796544edd58bcdc5bc17c4544b71be80a03",
+      "sha256": "eae71da9de50e06b0e625c94fe2113e22dafb90a9c7edb035fdc7e0a7aafae0a",
       "theorems": [
         "AxiomInfer.Provider.provider_position_kernel_invariant",
         "AxiomInfer.Provider.provider_capped_kernel_invariant",

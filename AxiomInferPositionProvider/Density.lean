@@ -161,7 +161,7 @@ theorem provider_joint_law {d : Nat} {model : Model d} (s : SoftAbsProvider mode
     (targetLaw model c) ⊗ₘ (providerMomentumKernel s) =
       ((volume : Measure (Vec d)).prod volume).withDensity
         (boltzmannWeight (RMHMC.energy model s.metricOps) (c*gaussianPhaseConstant d)) := by
-  haveI : IsSFiniteKernel ((Kernel.const (Vec d) (volume : Measure (Vec d))).withDensity (providerConditionalDensity s)) :=
+  have : IsSFiniteKernel ((Kernel.const (Vec d) (volume : Measure (Vec d))).withDensity (providerConditionalDensity s)) :=
     Kernel.IsSFiniteKernel.withDensity _ (fun q p => boltzmann_finite _ _ _)
   have hD : Differentiable ℝ model.logDensity := fun q => (s.bound.oracle.correct q).1
   have hU : Measurable (fun q => -model.logDensity q) := hD.continuous.measurable.neg

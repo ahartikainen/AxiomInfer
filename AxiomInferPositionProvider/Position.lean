@@ -23,7 +23,7 @@ theorem provider_position_kernel_invariant {d : Nat} {model : Model d} (s : Soft
     (b : StableBranch s.force s.velocity eps) (n : Nat) (c : ℝ) (hc : 0 ≤ c)
     [IsProbabilityMeasure (targetLaw model c)] :
     (providerPositionKernel s hm b n c).Invariant (targetLaw model c) := by
-  letI := provider_momentum_kernel_markov s hm
+  let := provider_momentum_kernel_markov s hm
   unfold providerPositionKernel
   apply conditional_position_invariant
   rw [provider_joint_law s hm c hc]
@@ -92,9 +92,9 @@ theorem provider_capped_position_law {d k : Nat} {model : Model d} (s : SoftAbsP
     ((retryStreamLaw d k).prod openUniform).map (providerCappedPosition s b n q) =
       providerCappedKernel s hm b n k c q := by
   classical
-  letI := open_uniform_probability
-  letI : IsProbabilityMeasure (retryStreamLaw d k) := by unfold retryStreamLaw; infer_instance
-  letI := provider_momentum_kernel_markov s hm
+  let := open_uniform_probability
+  let : IsProbabilityMeasure (retryStreamLaw d k) := by unfold retryStreamLaw; infer_instance
+  let := provider_momentum_kernel_markov s hm
   let H := RMHMC.energy model s.metricOps
   have hH := provider_energy_measurable s hm
   have hmass : 0 < c*gaussianPhaseConstant d := by
