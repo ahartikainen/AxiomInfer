@@ -172,3 +172,8 @@ Round 67 stages automatic forward/reverse RMHMC branch matching and finite
 matched trajectory refinement. See [Round 67](docs/round67.md) and run
 **AxiomInfer RMHMC round trip audit**. Exact per-step inverse witnesses do not
 yet certify a globally reversible transition policy or native L4.
+
+Round 68 retains the successful round-trip audit and stages the
+[fixed-policy RMHMC transition adapter](docs/round68.md). Run
+**AxiomInfer RMHMC policy audit**. Its exact guarded phase law is conditional
+on a certified fixed branch; numerical noncompletion and native L4 remain open.

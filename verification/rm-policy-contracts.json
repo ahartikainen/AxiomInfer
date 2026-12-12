@@ -1,0 +1,56 @@
+{
+  "core_imports": [
+    "AxiomInfer.MCMC.RMHMC.GuardedRun",
+    "AxiomInfer.MCMC.RMHMC.PartialGuardFinish"
+  ],
+  "modules": [
+    {
+      "module": "AxiomInferPolicyProvider.Execution",
+      "path": "AxiomInferPolicyProvider/Execution.lean",
+      "sha256": "c5c7f12227874872a0bbcc66fe4c561109116614ea9965808f8bd3b1ee9c1f27",
+      "theorems": [
+        "AxiomInfer.Provider.policy_box_transition_unresolved"
+      ]
+    },
+    {
+      "module": "AxiomInferPolicyProvider.Policy",
+      "path": "AxiomInferPolicyProvider/Policy.lean",
+      "sha256": "f7810805c65ad467fa63858481714654e1e5a85fe6dd2b9bb22b70bb78c0c2d8",
+      "theorems": [
+        "AxiomInfer.Provider.local_step_matches_policy",
+        "AxiomInfer.Provider.policy_box_step_sound",
+        "AxiomInfer.Provider.policy_box_run_sound",
+        "AxiomInfer.Provider.policy_box_probe_sound",
+        "AxiomInfer.Provider.policy_box_transition_sound"
+      ]
+    },
+    {
+      "module": "AxiomInferPolicyProvider.Model",
+      "path": "AxiomInferPolicyProvider/Model.lean",
+      "sha256": "ca25ca1f433e1138e67ab7810dcf2b08410836a432c05b8aff8eaef0e4f96095",
+      "theorems": [
+        "AxiomInfer.Provider.rm_policy_step_oracle_sound",
+        "AxiomInfer.Provider.rm_policy_energy_sound",
+        "AxiomInfer.Provider.rm_policy_transition_sound",
+        "AxiomInfer.Provider.rm_policy_phase_invariant",
+        "AxiomInfer.Provider.rm_policy_uniform_law"
+      ]
+    },
+    {
+      "module": "AxiomInferPolicyProvider",
+      "path": "AxiomInferPolicyProvider.lean",
+      "sha256": "d919a02ac8a3b259a76f418a1412d581839ff8f0f3a56c566381b7266db40bc5",
+      "theorems": []
+    }
+  ],
+  "native_l4": [],
+  "round_trip_archive_sha256": "c8885e65e98c2105113fd7cc17a77519420afc52839c115a33eec5b287b85737",
+  "round_trip_registry_sha256": "dd13c1210b29772db1cb66cb0dac54f9d27770b213ff8f242fb3f7dee4afb241",
+  "schema_version": 1,
+  "smoke": {
+    "path": "tests/RMPolicySmoke.lean",
+    "sha256": "d23ede74f589ddc5c82a38560034faf2c97aa4418b8181c67a0486617c753907"
+  },
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "authored_requires_rm_policy_audit"
+}
