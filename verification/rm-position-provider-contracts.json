@@ -19,7 +19,7 @@
     {
       "module": "AxiomInferPositionProvider.Momentum",
       "path": "AxiomInferPositionProvider/Momentum.lean",
-      "sha256": "77e5b6565652363654f3f17909c00fcf108f547db910419f640766a730915792",
+      "sha256": "865516865802d1777a1f7621bc19f0e36cde5e120520f38ac9c72c23c82b0490",
       "theorems": [
         "AxiomInfer.Provider.provider_momentum_factor_product",
         "AxiomInfer.Provider.provider_momentum_factor_box_sound",

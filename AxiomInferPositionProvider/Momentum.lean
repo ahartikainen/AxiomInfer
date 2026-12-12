@@ -61,7 +61,7 @@ theorem provider_momentum_factor_box_sound {d : Nat} {model : Model d} (s : Soft
   | none => simp [hb] at ho
   | some b =>
     have hs := E.sound qb q b hq hb
-    simp only [hb,Option.bind_some] at ho
+    simp only [hb] at ho
     exact dense_root_box_sound c.bits c.terms c.parts c.fuel s.alpha s.positive _ _ hs.2.2.1
       (s.hessianSymmetric q) _ out ho
 
