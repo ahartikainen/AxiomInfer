@@ -21,7 +21,7 @@
     {
       "module": "AxiomInferCompletionProvider.Model",
       "path": "AxiomInferCompletionProvider/Model.lean",
-      "sha256": "18b4a70140e9c6ef41f1a3147b0b3799ff73d71ad9426311ea6becc08ab5eaca",
+      "sha256": "39ca6528f0f96964c54c062afd5ea6c2792f5d2d7025bd29c3bc406e1706316d",
       "theorems": [
         "AxiomInfer.Provider.rm_completion_probe_sound",
         "AxiomInfer.Provider.rm_completion_transition_sound",

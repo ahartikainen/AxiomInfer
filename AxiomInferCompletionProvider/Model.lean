@@ -38,18 +38,30 @@ theorem rm_completion_probe_sound {d : Nat} {model : Model d} (s : SoftAbsProvid
     rw [ha]
     exact classify_phase_domain_sound _
   unfold rmCompletionProbe at ho
-  refine completion_probe_sound _ _ (fun res => match res with
-    | none => z ∉ roundTripDomain (stableProposal b n) (stableRunDomain b n)
-    | some candidate => z ∈ roundTripDomain (stableProposal b n) (stableRunDomain b n) ∧
-        phaseContains candidate (stableProposal b n z)) ?_ ?_ out ho
-  · intro res hr
-    exact policy_box_probe_sound b _ (rm_policy_step_oracle_sound s c hc hm policy.eps kr dr iterations)
-      policy.kick.domain policy.drift.domain (by rw [hk]) (by rw [hd]) _ hO
-      (provider_force_even s) (provider_velocity_odd s) n a z hz res hr
-  · intro he
-    exact guard_exclusion_sound c.bits n policy.eps s.force s.velocity b c.force c.velocity
-      (rmKickJacobian c policy.eps) (rmDriftJacobian c policy.eps) (rm_config_force_sound s c hc)
-      (rm_config_velocity_sound s c hc) (completionFixedPlan policy iterations) hk hd _ hO a z hz he
+  -- Keep the nondependent predicate produced by completion_probe_sound
+  -- separate from the theorem goal, whose matcher also generalizes ho.
+  have hs := completion_probe_sound
+    (policyBoxProbe (rmPolicyStepOracle c policy.eps kr dr iterations)
+      policy.kick.domain policy.drift.domain (classifyPhaseDomain policy.admission) n a)
+    (fun _ => guardExclusion c.bits n policy.eps c.force c.velocity (rmKickJacobian c policy.eps)
+      (rmDriftJacobian c policy.eps) (completionFixedPlan policy iterations) (classifyPhaseDomain policy.admission) a)
+    (fun res => match res with
+      | none => z ∉ roundTripDomain (stableProposal b n) (stableRunDomain b n)
+      | some candidate => z ∈ roundTripDomain (stableProposal b n) (stableRunDomain b n) ∧
+          phaseContains candidate (stableProposal b n z))
+    (by
+      intro res hr
+      have hp := policy_box_probe_sound b _ (rm_policy_step_oracle_sound s c hc hm policy.eps kr dr iterations)
+        policy.kick.domain policy.drift.domain (by rw [hk]) (by rw [hd]) _ hO
+        (provider_force_even s) (provider_velocity_odd s) n a z hz res hr
+      cases res <;> exact hp)
+    (by
+      intro he
+      exact guard_exclusion_sound c.bits n policy.eps s.force s.velocity b c.force c.velocity
+        (rmKickJacobian c policy.eps) (rmDriftJacobian c policy.eps) (rm_config_force_sound s c hc)
+        (rm_config_velocity_sound s c hc) (completionFixedPlan policy iterations) hk hd _ hO a z hz he)
+    out ho
+  cases out <;> exact hs
 
 def rmCompletionTransition {d : Nat} (c : RMRootConfig d) (policy : RMUniformPolicy d)
     (kr dr : List ℚ) (iterations n : Nat) (a : Phase (BoxVec d)) (u : RatInterval) : Option (Phase (BoxVec d)) :=
