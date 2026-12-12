@@ -1,0 +1,88 @@
+{
+  "core_imports": [
+    "AxiomInfer.MCMC.RMHMC.CoupledDensity",
+    "AxiomInfer.MCMC.RMHMC.GuardedRefresh"
+  ],
+  "modules": [
+    {
+      "module": "AxiomInferPositionProvider.Search",
+      "path": "AxiomInferPositionProvider/Search.lean",
+      "sha256": "bc232144aa15d78b200b17856b22f77c40ff6914be9a1184a062d428e39b0964",
+      "theorems": [
+        "AxiomInfer.Provider.position_precision_search_selected",
+        "AxiomInfer.Provider.position_precision_search_none",
+        "AxiomInfer.Provider.position_precision_search_finite",
+        "AxiomInfer.Provider.position_precision_search_sound",
+        "AxiomInfer.Provider.position_precision_search_ae"
+      ]
+    },
+    {
+      "module": "AxiomInferPositionProvider.Momentum",
+      "path": "AxiomInferPositionProvider/Momentum.lean",
+      "sha256": "77e5b6565652363654f3f17909c00fcf108f547db910419f640766a730915792",
+      "theorems": [
+        "AxiomInfer.Provider.provider_momentum_factor_product",
+        "AxiomInfer.Provider.provider_momentum_factor_box_sound",
+        "AxiomInfer.Provider.provider_momentum_refresh_sound"
+      ]
+    },
+    {
+      "module": "AxiomInferPositionProvider.Density",
+      "path": "AxiomInferPositionProvider/Density.lean",
+      "sha256": "0807c7a8d7d344a8850c45ec3c4c012ba1398fc0328a2a7c3f23efc40cad385e",
+      "theorems": [
+        "AxiomInfer.Provider.provider_momentum_linear_measurable",
+        "AxiomInfer.Provider.provider_gaussian_probability",
+        "AxiomInfer.Provider.provider_gaussian_spectral_factor",
+        "AxiomInfer.Provider.provider_gaussian_density",
+        "AxiomInfer.Provider.provider_density_velocity_measurable",
+        "AxiomInfer.Provider.provider_logdet_measurable",
+        "AxiomInfer.Provider.provider_kinetic_measurable",
+        "AxiomInfer.Provider.provider_conditional_density_measurable",
+        "AxiomInfer.Provider.provider_momentum_kernel_apply",
+        "AxiomInfer.Provider.provider_momentum_kernel_markov",
+        "AxiomInfer.Provider.provider_energy_measurable",
+        "AxiomInfer.Provider.provider_joint_density_factor",
+        "AxiomInfer.Provider.provider_joint_law"
+      ]
+    },
+    {
+      "module": "AxiomInferPositionProvider.Position",
+      "path": "AxiomInferPositionProvider/Position.lean",
+      "sha256": "2fdc11bb582304f90e37dcd551a3c796544edd58bcdc5bc17c4544b71be80a03",
+      "theorems": [
+        "AxiomInfer.Provider.provider_position_kernel_invariant",
+        "AxiomInfer.Provider.provider_capped_kernel_invariant",
+        "AxiomInfer.Provider.provider_pair_momentum_measurable",
+        "AxiomInfer.Provider.provider_momentum_success_law",
+        "AxiomInfer.Provider.provider_capped_position_measurable",
+        "AxiomInfer.Provider.provider_capped_position_law",
+        "AxiomInfer.Provider.provider_raw_momentum_eq",
+        "AxiomInfer.Provider.provider_position_box_sound",
+        "AxiomInfer.Provider.provider_position_search_sound"
+      ]
+    },
+    {
+      "module": "AxiomInferPositionProvider",
+      "path": "AxiomInferPositionProvider.lean",
+      "sha256": "97f2961dee965d5b6ad28e1f226b55566545d4cfa5d78ca9eaff81d91f1d48c0",
+      "theorems": []
+    }
+  ],
+  "native_l4": [],
+  "schema_version": 1,
+  "smokes": [
+    {
+      "path": "tests/RMPositionSearchSmoke.lean",
+      "sha256": "a72785a90e46fc87f28ecf6e55356cb362b81faa32ab3be2d9dc301da4ea3ed9"
+    },
+    {
+      "path": "tests/RMPositionSmoke.lean",
+      "sha256": "8e25726f4cad9d5336e6bf7a61f13ca69e9edaa55abb355fa6cf399ec8eb52a0"
+    }
+  ],
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "stable_archive_sha256": "78c172245ed8eeca4a8bed349b327ee0cd528766e21801d1bcc17bb628f89d74",
+  "stable_registry_sha256": "7d4288615fd10ac0b328c9cc4cf9ca1f9e9980d2d729a55e4d7280295797f892",
+  "status": "authored_requires_rm_position_provider_audit"
+}
