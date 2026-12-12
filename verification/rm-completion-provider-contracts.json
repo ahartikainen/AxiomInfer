@@ -1,0 +1,56 @@
+{
+  "core_imports": [
+    "AxiomInfer.MCMC.RMHMC.GuardExclusion"
+  ],
+  "modules": [
+    {
+      "module": "AxiomInferCompletionProvider.Progress",
+      "path": "AxiomInferCompletionProvider/Progress.lean",
+      "sha256": "33970fa5878638f0e1f80fb0a199ffcc7cd5ce01821f3e0970937448711214ae",
+      "theorems": [
+        "AxiomInfer.Provider.completion_probe_sound",
+        "AxiomInfer.Provider.completion_probe_excluded",
+        "AxiomInfer.Provider.completion_probe_unresolved",
+        "AxiomInfer.Provider.position_precision_search_append_stable",
+        "AxiomInfer.Provider.completion_partial_finish_ae",
+        "AxiomInfer.Provider.completion_position_finish_exhausted",
+        "AxiomInfer.Provider.completion_position_finish_unresolved",
+        "AxiomInfer.Provider.completion_position_finite_ae"
+      ]
+    },
+    {
+      "module": "AxiomInferCompletionProvider.Model",
+      "path": "AxiomInferCompletionProvider/Model.lean",
+      "sha256": "18b4a70140e9c6ef41f1a3147b0b3799ff73d71ad9426311ea6becc08ab5eaca",
+      "theorems": [
+        "AxiomInfer.Provider.rm_completion_probe_sound",
+        "AxiomInfer.Provider.rm_completion_transition_sound",
+        "AxiomInfer.Provider.provider_completion_box_sound",
+        "AxiomInfer.Provider.provider_completion_search_sound",
+        "AxiomInfer.Provider.provider_completion_search_ae"
+      ]
+    },
+    {
+      "module": "AxiomInferCompletionProvider",
+      "path": "AxiomInferCompletionProvider.lean",
+      "sha256": "5b9f5f5027bd0e8642395fb34742e70d9b1dd1d81f1711e468ac0e0a47595d9b",
+      "theorems": []
+    }
+  ],
+  "native_l4": [],
+  "position_archive_sha256": "31f07a876773577cdd668c140bb97bc5ddc02cd98c328b9808e70f97ebd83762",
+  "position_registry_sha256": "c8769a4d7fb53b5abe1b7e44dba3173c73f6c35291e9820eab339756814aa3df",
+  "schema_version": 1,
+  "smokes": [
+    {
+      "path": "tests/RMCompletionProgressSmoke.lean",
+      "sha256": "3ecb6e39a23535ee8b181d259578e0cf6a44a6d8232f8d99f93eeb8b4ca1ab5a"
+    },
+    {
+      "path": "tests/RMCompletionSmoke.lean",
+      "sha256": "b8d65af0664009f9e46c0c58f620493db10d44dd3e8bb1e8f9316cb325ebd03f"
+    }
+  ],
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "authored_requires_rm_completion_provider_audit"
+}

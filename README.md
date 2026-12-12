@@ -183,3 +183,9 @@ Round 69 retains the successful fixed-policy audit and stages automatic
 certificates and smooth-Hamiltonian derivative blocks. Run
 **AxiomInfer RMHMC stable policy audit**. Model regularity, numerical
 termination and native L4 remain separate obligations.
+
+Round 73's model-bound Gaussian refresh and position-law audit is retained
+in Round 74. The [RMHMC completion extension](docs/round74.md) uses the
+fixed-branch exclusion oracle as a fallback and provides conditional
+same-tape numerical completion. Run **AxiomInfer RMHMC completion audit**.
+No native L4 claim or unconditional convergence claim is made.
