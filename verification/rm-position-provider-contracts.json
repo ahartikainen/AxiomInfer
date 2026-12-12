@@ -49,7 +49,7 @@
     {
       "module": "AxiomInferPositionProvider.Position",
       "path": "AxiomInferPositionProvider/Position.lean",
-      "sha256": "eae71da9de50e06b0e625c94fe2113e22dafb90a9c7edb035fdc7e0a7aafae0a",
+      "sha256": "463f941c4437c7ffbc7361172f001bb0a341afcd014472c9dc91d1a7280df238",
       "theorems": [
         "AxiomInfer.Provider.provider_position_kernel_invariant",
         "AxiomInfer.Provider.provider_capped_kernel_invariant",

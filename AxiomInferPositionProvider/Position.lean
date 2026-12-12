@@ -8,7 +8,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 namespace AxiomInfer.Provider
 open AxiomInfer.HMC AxiomInfer.RMHMC AxiomInfer.Numerics AxiomInfer.Probability MeasureTheory ProbabilityTheory Set
-open scoped ENNReal NNReal BigOperators
+open scoped ENNReal NNReal BigOperators Classical
 
 /-- The guarded phase transition followed by the position projection;
 its conditional refresh is tied to exactly the same model and metric. -/
@@ -113,10 +113,10 @@ theorem provider_capped_position_law {d k : Nat} {model : Model d} (s : SoftAbsP
   have hT : Measurable T := (hp.comp measurable_fst).prodMk measurable_snd
   have he1 : f =ᵐ[μ.restrict A] g ∘ T := by
     filter_upwards [ae_restrict_mem (μ := μ) hA] with r hr
-    exact if_pos hr
+    exact ite_eq_left hr
   have he2 : f =ᵐ[μ.restrict Aᶜ] fun _ => q := by
     filter_upwards [ae_restrict_mem (μ := μ) hA.compl] with r hr
-    exact if_neg hr
+    exact ite_eq_right hr
   have hs : μ.restrict A = (successVectorSource d k).prod openUniform := by
     unfold μ A
     have he : Prod.fst ⁻¹' allGaussianSuccess d k = allGaussianSuccess d k ×ˢ (univ : Set ℝ) := by ext z; simp
@@ -151,9 +151,13 @@ theorem provider_raw_momentum_eq {d k : Nat} {model : Model d} (s : SoftAbsProvi
   unfold providerGeneratedMomentum
   rw [he]
   by_cases h : rawPairs rs ∈ allGaussianSuccess d k
-  · rw [if_pos h,if_pos h]
-    simp only [Option.map_some,providerPairMomentum,pairMomentum,scaleGaussian,m,NNReal.coe_one,Real.sqrt_one,one_mul]
-  · rw [if_neg h,if_neg h]
+  · rw [ite_eq_left h,ite_eq_left h]
+    have hunit : pairMomentum m (rawPairs rs) = (fun i => firstGaussianValue k (rawPairs rs i)) := by
+      funext i
+      change Real.sqrt (1 : ℝ) * firstGaussianValue k (rawPairs rs i) = _
+      rw [Real.sqrt_one, one_mul]
+    rw [hunit]; rfl
+  · rw [ite_eq_right h,ite_eq_right h]
     rfl
 
 /-- One complete interval position update. It consumes the same fixed
@@ -185,7 +189,7 @@ theorem provider_position_box_sound {d k : Nat} {model : Model d} (s : SoftAbsPr
     have he := provider_momentum_refresh_sound s c hc qb q hq bs _ ht res hg
     rw [provider_raw_momentum_eq s q rs hr] at he
     by_cases h : rawPairs rs ∈ allGaussianSuccess d k
-    · rw [if_pos h] at he
+    · rw [ite_eq_left h] at he
       cases he with
       | some hp =>
         rename_i mom
@@ -198,12 +202,12 @@ theorem provider_position_box_sound {d k : Nat} {model : Model d} (s : SoftAbsPr
             exact classify_phase_domain_sound _
           have hs := rm_policy_transition_sound s c hc hm policy.eps b kr dr iterations n policy.kick.domain policy.drift.domain
             (by rw [hk]) (by rw [hd]) _ hO (qb,mom) a (q,providerPairMomentum s q (rawPairs rs)) ⟨hq,hp⟩ u (Real.log r) hu hstep
-          rw [← heq,providerCappedPosition,if_pos h]
+          rw [← heq,providerCappedPosition,ite_eq_left h]
           exact hs.1
-    · rw [if_neg h] at he
+    · rw [ite_eq_right h] at he
       cases he
       have heq : qb = out := by simpa [providerPositionBox,hg] using ho
-      rw [← heq,providerCappedPosition,if_neg h]
+      rw [← heq,providerCappedPosition,ite_eq_right h]
       exact hq
 
 /-- Retry arithmetic only. The policy, exact state, Gaussian draws and log
