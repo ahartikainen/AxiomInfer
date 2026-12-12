@@ -1,0 +1,65 @@
+{
+  "completion_archive_sha256": "aeecb729d76ec85088301835876bf5e6b8a59ccf5c0d23be02f1c1eae66f4967",
+  "completion_registry_sha256": "a8fadacfb9a5e57432ec70fbe3123d081087d6475a897f5baf99d3af0eea69f8",
+  "core_imports": [
+    "AxiomInfer.MCMC.RMHMC.AcceptanceResolution"
+  ],
+  "modules": [
+    {
+      "module": "AxiomInferConvergenceProvider.Joint",
+      "path": "AxiomInferConvergenceProvider/Joint.lean",
+      "sha256": "1cf0d1dc1ecb1f9296caad6d150048f3701582dc77dca7bd2ea7883b2693d70a",
+      "theorems": [
+        "AxiomInfer.Provider.precision_failure_iff",
+        "AxiomInfer.Provider.precision_failure_antitone",
+        "AxiomInfer.Provider.precision_failure_measurable",
+        "AxiomInfer.Provider.precision_failure_intersection",
+        "AxiomInfer.Provider.joint_precision_finite_ae",
+        "AxiomInfer.Provider.precision_failure_mass_tendsto_zero"
+      ]
+    },
+    {
+      "module": "AxiomInferConvergenceProvider.Log",
+      "path": "AxiomInferConvergenceProvider/Log.lean",
+      "sha256": "e8d09faf2efd46fdb165d4d8eca4dd12a11423735b38f8b3a4bbc47aeeae4068",
+      "theorems": [
+        "AxiomInfer.Provider.log_series_argument_lt_one",
+        "AxiomInfer.Provider.log_series_error_nonneg",
+        "AxiomInfer.Provider.log_series_positive_sound",
+        "AxiomInfer.Provider.log_series_error_tendsto_zero",
+        "AxiomInfer.Provider.log_series_positive_tightening",
+        "AxiomInfer.Provider.log_series_interval_sound",
+        "AxiomInfer.Provider.log_series_interval_eventually_available",
+        "AxiomInfer.Provider.log_series_error_sequence_tendsto_zero",
+        "AxiomInfer.Provider.log_series_endpoint_sequence_tendsto",
+        "AxiomInfer.Provider.log_series_interval_tightening"
+      ]
+    },
+    {
+      "module": "AxiomInferConvergenceProvider.Model",
+      "path": "AxiomInferConvergenceProvider/Model.lean",
+      "sha256": "6bc02e8097120abda7e38103c431a22b6a71b461214ae10282c4ece95dec279d",
+      "theorems": [
+        "AxiomInfer.Provider.provider_tape_progress_ae",
+        "AxiomInfer.Provider.provider_joint_completion_ae",
+        "AxiomInfer.Provider.provider_joint_failure_mass_tendsto_zero"
+      ]
+    },
+    {
+      "module": "AxiomInferConvergenceProvider",
+      "path": "AxiomInferConvergenceProvider.lean",
+      "sha256": "05efab06e18000b6bf9b3d919b764a25aacc9ee1348733d11be4e7cc03e167ab",
+      "theorems": []
+    }
+  ],
+  "native_l4": [],
+  "schema_version": 1,
+  "smokes": [
+    {
+      "path": "tests/RMConvergenceSmoke.lean",
+      "sha256": "b7c3d3ed2b5170dac8041b84539e4a40aa40470192bca93e1c54e7e4213ec667"
+    }
+  ],
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "authored_requires_rm_convergence_provider_audit"
+}
