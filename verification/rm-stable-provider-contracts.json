@@ -1,0 +1,72 @@
+{
+  "core_imports": [
+    "AxiomInfer.MCMC.RMHMC.BranchConstruction",
+    "AxiomInfer.MCMC.RMHMC.AutomaticTrajectory"
+  ],
+  "modules": [
+    {
+      "module": "AxiomInferStableProvider.Plans",
+      "path": "AxiomInferStableProvider/Plans.lean",
+      "sha256": "64c2e5840fa8de329062a17a2a9d0cbe6d315c0b14ad3a29a8bcec4c510bc463",
+      "theorems": [
+        "AxiomInfer.Provider.make_strict_automatic_plan_checked",
+        "AxiomInfer.Provider.automatic_plan_domain",
+        "AxiomInfer.Provider.search_automatic_uniform_plans_sound"
+      ]
+    },
+    {
+      "module": "AxiomInferStableProvider.Certificate",
+      "path": "AxiomInferStableProvider/Certificate.lean",
+      "sha256": "300feeb80ed4f70c78ea79261b1e00419afc812a1fb01bc5903a1cce0434dec3",
+      "theorems": [
+        "AxiomInfer.Provider.strict_automatic_plan_valid",
+        "AxiomInfer.Provider.automatic_uniform_plans_sound"
+      ]
+    },
+    {
+      "module": "AxiomInferStableProvider.Smooth",
+      "path": "AxiomInferStableProvider/Smooth.lean",
+      "sha256": "561834fc74f5e2eec2bd7c9c1ddd659df6b7ec1ebf8cdefe7f03f592ec825d15",
+      "theorems": [
+        "AxiomInfer.Provider.position_covector_pairing",
+        "AxiomInfer.Provider.momentum_covector_pairing",
+        "AxiomInfer.Provider.phase_derivative_split",
+        "AxiomInfer.Provider.smooth_hamiltonian_blocks_exist"
+      ]
+    },
+    {
+      "module": "AxiomInferStableProvider.Model",
+      "path": "AxiomInferStableProvider/Model.lean",
+      "sha256": "06183f2c0578ce838e21526634d6e25d961225ec451b19960b9fdd4f73b3d7d1",
+      "theorems": [
+        "AxiomInfer.Provider.initialize_rm_policy_sound",
+        "AxiomInfer.Provider.initialized_rm_policy_refines",
+        "AxiomInfer.Provider.provider_position_covector",
+        "AxiomInfer.Provider.provider_momentum_covector",
+        "AxiomInfer.Provider.initialize_smooth_rm_policy_sound"
+      ]
+    },
+    {
+      "module": "AxiomInferStableProvider",
+      "path": "AxiomInferStableProvider.lean",
+      "sha256": "c4c192a9e33499ebb37ddf47b04778fc640228820a4358a849760761e6851e3a",
+      "theorems": []
+    }
+  ],
+  "native_l4": [],
+  "policy_archive_sha256": "477f0baec2ace83e68941f5c64e9f59ea4a4a3f7373348d5191cdf303b217566",
+  "policy_registry_sha256": "c7799c1a19445c5f8c8d9cfcc60cfc43cca1200471451a3f9c834be2d948aaf0",
+  "schema_version": 1,
+  "smokes": [
+    {
+      "path": "tests/RMStablePlansSmoke.lean",
+      "sha256": "a6720b2c010b8daac7aedeb99ffc7d77624c9b8c0aa2d1d7424e8064ebb182ba"
+    },
+    {
+      "path": "tests/RMStableSmoke.lean",
+      "sha256": "1aa2c82bae60e175f6106fec28eb8d74f281111d97a4e13998462ae1322b812a"
+    }
+  ],
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "authored_requires_rm_stable_provider_audit"
+}

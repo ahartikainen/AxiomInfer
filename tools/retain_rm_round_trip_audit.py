@@ -21,7 +21,7 @@ RUN_ID = 48938728590
 PREFIX = 'local/rm-round-trip/'
 
 
-def validate_archive(archive, root=pb.ROOT):
+def validate_archive(archive, root=pb.ROOT, expected_commit=COMMIT):
     registry = audit.check(root)
     prior = previous.check(root)
     required = {'rm-round-trip-contracts.json', 'rm-root-provider-audit-receipt.json'}
@@ -46,7 +46,7 @@ def validate_archive(archive, root=pb.ROOT):
         report = read('rm-round-trip-audit.json')
         require(report.get('schema_version') == 1 and report.get('status') ==
                 'rm_round_trip_reference_kernel_checked' and report.get('native_l4') == []
-                and report.get('commit') == COMMIT and report.get('source_context') == registry['source_context'],
+                and report.get('commit') == expected_commit and report.get('source_context') == registry['source_context'],
                 'incomplete or incompatible round trip audit')
         require(report.get('registry_sha256') == pb.digest(root/audit.REGISTRY), 'round trip registry digest differs')
         require(read('toolchain.json') == prior['toolchain'], 'round trip toolchain differs')
@@ -79,10 +79,10 @@ def validate_archive(archive, root=pb.ROOT):
                 for name in members:
                     if name.startswith(nested):
                         dst.writestr(previous.PREFIX+name.removeprefix(nested), z.read(name))
-            nested_receipt = previous.validate_archive(projected, root, expected_commit=COMMIT)
+            nested_receipt = previous.validate_archive(projected, root, expected_commit=expected_commit)
     return {'schema_version': 1, 'status': 'rm_round_trip_reference_kernel_checked',
             'native_l4': [], 'evidence_origin': 'user_supplied_github_actions_artifact',
-            'remote_commit': COMMIT, 'run_id': RUN_ID, 'run_attempt': 1,
+            'remote_commit': expected_commit, 'run_id': RUN_ID, 'run_attempt': 1,
             'archive': ARCHIVE.as_posix(), 'archive_sha256': pb.digest(Path(archive)),
             'registry_sha256': pb.digest(root/audit.REGISTRY), 'source_context': registry['source_context'],
             'module_count': len(registry['modules']), 'theorem_count': len(names),

@@ -177,3 +177,9 @@ Round 68 retains the successful round-trip audit and stages the
 [fixed-policy RMHMC transition adapter](docs/round68.md). Run
 **AxiomInfer RMHMC policy audit**. Its exact guarded phase law is conditional
 on a certified fixed branch; numerical noncompletion and native L4 remain open.
+
+Round 69 retains the successful fixed-policy audit and stages automatic
+[stable-policy initialization](docs/round69.md) using uniform strict root
+certificates and smooth-Hamiltonian derivative blocks. Run
+**AxiomInfer RMHMC stable policy audit**. Model regularity, numerical
+termination and native L4 remain separate obligations.
