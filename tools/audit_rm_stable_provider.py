@@ -13,6 +13,7 @@ import re
 
 from . import integrate_proofs as ip
 from . import proof_batch as pb
+from .evidence_validation import cached_check, validation_scope
 from . import audit_rm_policy as policy_audit
 from . import retain_rm_policy_audit as retained
 
@@ -24,6 +25,7 @@ CORE = ('AxiomInfer.MCMC.RMHMC.BranchConstruction', 'AxiomInfer.MCMC.RMHMC.Autom
 SMOKES = (Path('tests/RMStablePlansSmoke.lean'), Path('tests/RMStableSmoke.lean'))
 
 
+@validation_scope
 def expected(root=ROOT):
     prior = retained.check(root)
     # The retained chain verifies these registries. Read them for collision
@@ -59,6 +61,7 @@ def expected(root=ROOT):
             'smokes': [{'path': p.as_posix(), 'sha256': pb.digest(root/p)} for p in SMOKES]}
 
 
+@cached_check
 def check(root=ROOT):
     registry = expected(root)
     if registry != pb.read(root/REGISTRY):

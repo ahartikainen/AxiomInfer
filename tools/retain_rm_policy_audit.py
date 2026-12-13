@@ -11,6 +11,7 @@ import zipfile
 from . import audit_rm_policy as audit
 from . import audit_rm_round_trip as trip_audit
 from . import proof_batch as pb
+from .evidence_validation import cached_check, validation_scope
 from . import retain_rm_round_trip_audit as previous
 from .retain_integrated_audit import require, successful
 
@@ -21,6 +22,7 @@ RUN_ID = 48944520872
 PREFIX = 'local/rm-policy/'
 
 
+@validation_scope
 def validate_archive(archive, root=pb.ROOT, expected_commit=COMMIT):
     registry = audit.check(root)
     prior = previous.check(root)
@@ -91,6 +93,7 @@ def validate_archive(archive, root=pb.ROOT, expected_commit=COMMIT):
             'round_trip_theorem_count': nested_receipt['theorem_count'], 'toolchain': prior['toolchain']}
 
 
+@cached_check
 def check(root=pb.ROOT):
     receipt = validate_archive(root/ARCHIVE, root)
     require(receipt == pb.read(root/RECEIPT), 'RM policy receipt differs')

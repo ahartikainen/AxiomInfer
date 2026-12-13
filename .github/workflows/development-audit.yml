@@ -1,4 +1,4 @@
-name: AxiomInfer RMHMC convergence audit
+name: AxiomInfer development audit
 on:
   workflow_dispatch:
 permissions:
@@ -6,7 +6,7 @@ permissions:
 jobs:
   provider:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       LEAN_NUM_THREADS: '2'
     steps:
@@ -17,8 +17,13 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test convergence registry and evidence validation
-        run: python -m unittest discover -s tests -p test_rm_convergence_provider.py -v
+        timeout-minutes: 15
+        run: |
+          python -m unittest discover -s tests -p test_evidence_validation.py -v
+          python -m unittest discover -s tests -p test_rm_convergence_provider.py -v
+          python -u -m tools.audit_rm_convergence_provider check
       - name: Install pinned Lean and Mathlib
+        timeout-minutes: 30
         run: |
           curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
@@ -29,8 +34,10 @@ jobs:
           git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Audit joint-source completion and certified logarithm convergence
-        run: python -m tools.audit_rm_convergence_provider audit --out verification/local/rm-convergence-provider
+        timeout-minutes: 120
+        run: python -u -m tools.audit_rm_convergence_provider audit --out verification/local/rm-convergence-provider
       - name: Upload provider evidence
+        timeout-minutes: 10
         if: always()
         uses: actions/upload-artifact@v4
         with:

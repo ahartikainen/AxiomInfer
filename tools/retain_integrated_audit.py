@@ -14,6 +14,7 @@ import zipfile
 
 from . import integrate_proofs as ip
 from . import proof_batch as pb
+from .evidence_validation import cached_check, validation_scope
 
 ARCHIVE = Path('verification/evidence/round61-integrated-audit.zip')
 RECEIPT = Path('verification/integrated-audit-receipt.json')
@@ -33,6 +34,7 @@ def successful(result):
             and result['returncode'] == 0 and result.get('timeout') is False)
 
 
+@validation_scope
 def validate_archive(archive, root=pb.ROOT):
     registry = ip.check(root)
     rows = {r['id']: r for r in registry['modules']}
@@ -97,6 +99,7 @@ def validate_archive(archive, root=pb.ROOT):
                 'toolchain': expected_toolchain, 'native_l4': []}
 
 
+@cached_check
 def check(root=pb.ROOT):
     receipt = validate_archive(root / ARCHIVE, root)
     require(receipt == pb.read(root / RECEIPT), 'integration receipt differs')

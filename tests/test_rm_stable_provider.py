@@ -83,7 +83,7 @@ class RMStableProviderTests(unittest.TestCase):
     def test_workflow_and_smokes_bound(self):
         self.assertEqual(self.registry['smokes'], [
             {'path': p.as_posix(), 'sha256': pb.digest(pb.ROOT/p)} for p in audit.SMOKES])
-        workflow = (pb.ROOT/'.github/workflows/rm-stable-provider-audit.yml').read_text()
+        workflow = (pb.ROOT/'research/workflow-archive/rm-stable-provider-audit.yml').read_text()
         self.assertIn('name: AxiomInfer RMHMC stable policy audit', workflow)
         self.assertIn('workflow_dispatch:', workflow)
         self.assertNotIn('inputs:', workflow)

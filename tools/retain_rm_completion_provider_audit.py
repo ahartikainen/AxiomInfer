@@ -11,6 +11,7 @@ import zipfile
 from . import audit_rm_completion_provider as audit
 from . import audit_rm_position_provider as position_audit
 from . import proof_batch as pb
+from .evidence_validation import cached_check, validation_scope
 from . import retain_rm_position_provider_audit as previous
 from .retain_integrated_audit import require, successful
 
@@ -21,6 +22,7 @@ RUN_ID = 49016869544
 PREFIX = 'local/rm-completion-provider/'
 
 
+@validation_scope
 def validate_archive(archive, root=pb.ROOT, expected_commit=COMMIT):
     registry = audit.check(root)
     prior = previous.check(root)
@@ -94,6 +96,7 @@ def validate_archive(archive, root=pb.ROOT, expected_commit=COMMIT):
             'position_theorem_count': nested_receipt['theorem_count'], 'toolchain': prior['toolchain']}
 
 
+@cached_check
 def check(root=pb.ROOT):
     receipt = validate_archive(root/ARCHIVE, root)
     require(receipt == pb.read(root/RECEIPT), 'RM completion provider receipt differs')

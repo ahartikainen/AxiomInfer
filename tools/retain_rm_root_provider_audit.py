@@ -15,6 +15,7 @@ import zipfile
 from . import audit_rm_root_provider as audit
 from . import audit_rm_provider as rp
 from . import proof_batch as pb
+from .evidence_validation import cached_check, validation_scope
 from . import retain_rm_provider_audit as previous
 from .retain_integrated_audit import require, successful
 
@@ -25,6 +26,7 @@ RUN_ID = 48838517641
 PREFIX = 'local/rm-root-provider/'
 
 
+@validation_scope
 def validate_archive(archive, root=pb.ROOT, expected_commit=COMMIT):
     registry = audit.check(root)
     prior = previous.check(root)
@@ -98,6 +100,7 @@ def validate_archive(archive, root=pb.ROOT, expected_commit=COMMIT):
             'toolchain': prior['toolchain']}
 
 
+@cached_check
 def check(root=pb.ROOT):
     receipt = validate_archive(root/ARCHIVE, root)
     require(receipt == pb.read(root/RECEIPT), 'root provider receipt differs')

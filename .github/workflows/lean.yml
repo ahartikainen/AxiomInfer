@@ -1,4 +1,4 @@
-name: Lean proof build and audit
+name: AxiomInfer CI
 on:
   push:
   pull_request:

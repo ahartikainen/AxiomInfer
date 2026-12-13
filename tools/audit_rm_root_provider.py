@@ -15,6 +15,7 @@ from . import audit_rm_provider as rp
 from . import audit_provider as ap
 from . import integrate_proofs as ip
 from . import proof_batch as pb
+from .evidence_validation import cached_check, validation_scope
 from . import retain_rm_provider_audit as retained
 
 ROOT = pb.ROOT
@@ -24,6 +25,7 @@ CORE = ('AxiomInfer.MCMC.RMHMC.CoupledImplicitJacobian',)
 SMOKE = Path('tests/RMRootProviderSmoke.lean')
 
 
+@validation_scope
 def expected(root=ROOT):
     prior = retained.check(root)
     base = rp.check(root)
@@ -59,6 +61,7 @@ def expected(root=ROOT):
             'smoke': {'path': SMOKE.as_posix(), 'sha256': pb.digest(root/SMOKE)}}
 
 
+@cached_check
 def check(root=ROOT):
     registry = expected(root)
     if registry != pb.read(root/REGISTRY):

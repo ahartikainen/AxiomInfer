@@ -148,20 +148,19 @@ claiming native L4. See [integration and audit instructions](docs/round61.md).
 
 Round 62 retains the successful 277-module joint audit and connects its gradient
 and HVP transport lemmas to a model-bound provider interface and fallible
-rational interval HMC reference. See [Round 62](docs/round62.md) and run the
-**AxiomInfer provider audit** workflow. Native AxiomAD binding and L4 remain open.
+rational interval HMC reference. See [Round 62](docs/round62.md). Native
+AxiomAD binding and L4 remain open.
 
 Round 63 adds a staged [model-bound SoftAbs/RMHMC provider extension](docs/round63.md).
-Run **AxiomInfer RMHMC provider audit** to verify its dependency closure, theorems
-and executable smoke checks; it does not certify native L4.
+Its dependency closure, theorems and executable smoke checks do not certify
+native L4.
 
 Round 64 repairs the RMHMC provider audit's metric-symmetry and interval-energy
-proofs; all 20 provider theorems and ten smoke checks pass locally. See [Round 64](docs/round64.md) and rerun **AxiomInfer RMHMC provider audit**.
+proofs; all 20 provider theorems and ten smoke checks pass locally. See [Round 64](docs/round64.md).
 
 Round 65 retains the successful Round 64 remote audit and stages
-[automatic model-bound RMHMC root planning](docs/round65.md). Run
-**AxiomInfer RMHMC automatic root audit** for the complete extension audit. Native
-L4 remains open.
+[automatic model-bound RMHMC root planning](docs/round65.md). Native L4 remains
+open.
 
 Round 66 retains the successful automatic RMHMC root audit (15 theorems)
 and restores the full AxiomInfer name in Actions titles and new artifacts.
@@ -169,23 +168,39 @@ Historical Lean import paths and evidence remain unchanged. See
 [Round 66](docs/round66.md). No native L4 scope is promoted.
 
 Round 67 stages automatic forward/reverse RMHMC branch matching and finite
-matched trajectory refinement. See [Round 67](docs/round67.md) and run
-**AxiomInfer RMHMC round trip audit**. Exact per-step inverse witnesses do not
+matched trajectory refinement. See [Round 67](docs/round67.md). Exact per-step
+inverse witnesses do not
 yet certify a globally reversible transition policy or native L4.
 
 Round 68 retains the successful round-trip audit and stages the
-[fixed-policy RMHMC transition adapter](docs/round68.md). Run
-**AxiomInfer RMHMC policy audit**. Its exact guarded phase law is conditional
+[fixed-policy RMHMC transition adapter](docs/round68.md). Its exact guarded
+phase law is conditional
 on a certified fixed branch; numerical noncompletion and native L4 remain open.
 
 Round 69 retains the successful fixed-policy audit and stages automatic
 [stable-policy initialization](docs/round69.md) using uniform strict root
-certificates and smooth-Hamiltonian derivative blocks. Run
-**AxiomInfer RMHMC stable policy audit**. Model regularity, numerical
+certificates and smooth-Hamiltonian derivative blocks. Model regularity, numerical
 termination and native L4 remain separate obligations.
 
 Round 73's model-bound Gaussian refresh and position-law audit is retained
 in Round 74. The [RMHMC completion extension](docs/round74.md) uses the
 fixed-branch exclusion oracle as a fallback and provides conditional
-same-tape numerical completion. Run **AxiomInfer RMHMC completion audit**.
+same-tape numerical completion.
 No native L4 claim or unconditional convergence claim is made.
+
+Round 76 stages [certified logarithm convergence and joint-source completion](docs/rm-convergence.md).
+Round 77 removes repeated read-only historical validation within a single
+traversal, without reusing checks across compilation or accepting incomplete
+reports. See [Round 77](docs/round77.md).
+
+### Current GitHub Actions entry points
+
+* **AxiomInfer CI**: core Lean and Python regression checks.
+* **AxiomInfer proof batch**: exploratory bank selected by `manifest=current`.
+* **AxiomInfer verification**: integrated proof library audit.
+* **AxiomInfer development audit**: current reference-provider extension and
+  its full dependency audit (RMHMC convergence in Round 77). No inputs needed.
+
+Prior provider workflow names in the historical round notes are archival. Their
+definitions are in `research/workflow-archive/`; the active development audit
+rebuilds the prior dependency chain.

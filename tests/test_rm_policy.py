@@ -82,7 +82,7 @@ class RMPolicyTests(unittest.TestCase):
 
     def test_workflow_and_smoke_bound(self):
         self.assertEqual(self.registry['smoke']['sha256'], pb.digest(pb.ROOT/audit.SMOKE))
-        workflow = (pb.ROOT/'.github/workflows/rm-policy-audit.yml').read_text()
+        workflow = (pb.ROOT/'research/workflow-archive/rm-policy-audit.yml').read_text()
         self.assertIn('name: AxiomInfer RMHMC policy audit', workflow)
         self.assertIn('workflow_dispatch:', workflow)
         self.assertNotIn('inputs:', workflow)

@@ -58,7 +58,7 @@ class RMRoundTripTests(unittest.TestCase):
 
     def test_smoke_bound_to_registry(self):
         self.assertEqual(self.registry['smoke']['sha256'], pb.digest(pb.ROOT/audit.SMOKE))
-        workflow = (pb.ROOT/'.github/workflows/rm-round-trip-audit.yml').read_text()
+        workflow = (pb.ROOT/'research/workflow-archive/rm-round-trip-audit.yml').read_text()
         self.assertIn('name: AxiomInfer RMHMC round trip audit', workflow)
         self.assertIn('workflow_dispatch:', workflow)
         self.assertNotIn('inputs:', workflow)

@@ -61,7 +61,7 @@ class RMPositionProviderTests(unittest.TestCase):
     def test_workflow_and_smokes(self):
         self.assertEqual(self.registry['smokes'], [
             {'path': p.as_posix(), 'sha256': pb.digest(pb.ROOT/p)} for p in audit.SMOKES])
-        workflow = (pb.ROOT/'.github/workflows/rm-position-provider-audit.yml').read_text()
+        workflow = (pb.ROOT/'research/workflow-archive/rm-position-provider-audit.yml').read_text()
         self.assertIn('name: AxiomInfer RMHMC position law audit', workflow)
         self.assertIn('workflow_dispatch:', workflow)
         self.assertNotIn('inputs:', workflow)

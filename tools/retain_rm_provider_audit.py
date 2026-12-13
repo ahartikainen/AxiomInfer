@@ -15,6 +15,7 @@ from . import audit_rm_provider as rp
 from . import audit_provider as ap
 from . import integrate_proofs as ip
 from . import proof_batch as pb
+from .evidence_validation import cached_check, validation_scope
 from .retain_integrated_audit import require, successful
 
 ARCHIVE = Path('verification/evidence/round64-rm-provider-audit.zip')
@@ -24,6 +25,7 @@ RUN_ID = 48820470993
 PREFIX = 'local/rm-provider/'
 
 
+@validation_scope
 def validate_archive(archive, root=pb.ROOT, *, expected_commit=COMMIT):
     registry = rp.check(root)
     base = ap.check(root)
@@ -111,6 +113,7 @@ def validate_archive(archive, root=pb.ROOT, *, expected_commit=COMMIT):
             'base_provider_theorem_count': sum(len(r['theorems']) for r in base['modules']), 'toolchain': toolchain}
 
 
+@cached_check
 def check(root=pb.ROOT):
     receipt = validate_archive(root/ARCHIVE, root)
     require(receipt == pb.read(root/RECEIPT), 'RM provider receipt differs')

@@ -1,4 +1,4 @@
-name: AxiomInfer integrated proof audit
+name: AxiomInfer verification
 on:
   workflow_dispatch:
 permissions:

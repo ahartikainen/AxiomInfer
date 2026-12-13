@@ -15,6 +15,7 @@ import time
 
 from . import proof_bank as bank
 from . import proof_batch as pb
+from .evidence_validation import cached_check, validation_scope
 from . import proof_batch_resume as resume
 
 ROOT = pb.ROOT
@@ -34,6 +35,7 @@ def module_path(module):
     return Path(module.replace('.', '/') + '.lean')
 
 
+@validation_scope
 def expected(root=ROOT, ledger=LEDGER):
     """Use only context-matched, dependency-closed, audited winners."""
     ledger_path = resume.repo_file(root, str(ledger))
@@ -109,6 +111,7 @@ def stage(root=ROOT, ledger=LEDGER):
     return registry
 
 
+@cached_check
 def check(root=ROOT):
     registry = pb.read(root/REGISTRY)
     reference, files = expected(root, Path(registry['source_ledger']))

@@ -10,9 +10,11 @@ import argparse
 import os
 from pathlib import Path
 import re
+import time
 
 from . import integrate_proofs as ip
 from . import proof_batch as pb
+from .evidence_validation import cached_check, validation_scope
 from . import audit_rm_completion_provider as completion_audit
 from . import retain_rm_completion_provider_audit as retained
 
@@ -23,6 +25,7 @@ CORE = ('AxiomInfer.MCMC.RMHMC.AcceptanceResolution',)
 SMOKES = (Path('tests/RMConvergenceSmoke.lean'),)
 
 
+@validation_scope
 def expected(root=ROOT):
     prior = retained.check(root)
     # The retained chain verifies these registries. Read them for collision
@@ -58,6 +61,7 @@ def expected(root=ROOT):
             'smokes': [{'path': p.as_posix(), 'sha256': pb.digest(root/p)} for p in SMOKES]}
 
 
+@cached_check
 def check(root=ROOT):
     registry = expected(root)
     if registry != pb.read(root/REGISTRY):
@@ -66,12 +70,17 @@ def check(root=ROOT):
 
 
 def audit(out, root=ROOT):
+    start = time.monotonic()
+    print("Validating retained evidence and source registry (initial pass)", flush=True)
     registry = check(root)
+    initial_seconds = round(time.monotonic() - start, 3)
+    print(f"Initial evidence validation: {initial_seconds}s", flush=True)
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=False)
     report = {'schema_version': 1, 'status': 'incomplete', 'native_l4': [],
               'commit': pb.git(root, 'rev-parse', 'HEAD'), 'registry_sha256': pb.digest(root/REGISTRY),
-              'source_context': registry['source_context'], 'modules': {}, 'audit': None, 'smokes': {}}
+              'source_context': registry['source_context'], 'modules': {}, 'audit': None, 'smokes': {},
+              'phase': 'dependency_audit', 'initial_registry_check_seconds': initial_seconds}
     path = out/'rm-convergence-provider-audit.json'
     pb.write(path, report)
     env = dict(os.environ)
@@ -85,6 +94,8 @@ def audit(out, root=ROOT):
         if base['status'] != 'rm_completion_provider_reference_kernel_checked':
             raise RuntimeError('RM completion provider dependency audit failed')
         report['completion_report_sha256'] = pb.digest(base_out/'rm-completion-provider-audit.json')
+        report['phase'] = 'core_build'
+        pb.write(path, report)
         report['core_build'] = pb.execute(['lake', 'build', *('+'+m+':olean' for m in CORE)],
                                          out/'core-build.log', 7200, root, env)
         pb.write(path, report)
@@ -102,6 +113,8 @@ def audit(out, root=ROOT):
         env['LEAN_PATH'] = os.pathsep.join([str(build), *(str(p/'olean') for p in chain),
                                           *filter(None, [env.get('LEAN_PATH', '')])])
         cmd = ['lake', 'env', 'lean', '--root='+str(root.resolve()), '-DwarningAsError=true', '-j', '2']
+        report['phase'] = 'module_build'
+        pb.write(path, report)
         for row in registry['modules']:
             dest = build/ip.module_path(row['module']).with_suffix('.olean')
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -116,11 +129,15 @@ def audit(out, root=ROOT):
         audit_source.write_text('import AxiomInferConvergenceProvider\n\n'+'\n'.join('#print axioms '+n for n in names)+'\n', encoding='utf-8')
         log = out/'axioms.log'
         acmd = ['lake', 'env', 'lean', '--root='+str(out), '-DwarningAsError=true', '-j', '2']
+        report['phase'] = 'axiom_audit'
+        pb.write(path, report)
         result = pb.execute([*acmd, str(audit_source)], log, 600, root, env)
         report['audit'] = dict(result, log_sha256=pb.digest(log))
         if result['returncode'] != 0:
             raise RuntimeError('RM convergence provider axiom audit failed')
         report['audit']['axioms'] = pb.parse_audit(log.read_text(encoding='utf-8'), names)
+        report['phase'] = 'smoke_checks'
+        pb.write(path, report)
         for smoke in registry['smokes']:
             smoke_log = out/'logs'/(Path(smoke['path']).stem+'.log')
             result = pb.execute([*cmd, str(root/smoke['path'])], smoke_log, 1200, root, env)
@@ -128,8 +145,15 @@ def audit(out, root=ROOT):
             pb.write(path, report)
             if result['returncode'] != 0:
                 raise RuntimeError('RM convergence provider smoke failed: '+smoke['path'])
+        report['phase'] = 'final_registry_check'
+        pb.write(path, report)
+        print("Revalidating retained evidence and source registry (fresh final pass)", flush=True)
+        start = time.monotonic()
         if check(root) != registry:
             raise ValueError('RM convergence provider sources changed during audit')
+        report['final_registry_check_seconds'] = round(time.monotonic() - start, 3)
+        print(f"Final evidence validation: {report['final_registry_check_seconds']}s", flush=True)
+        report['phase'] = 'complete'
         report['status'] = 'rm_convergence_provider_reference_kernel_checked'
     except (ValueError, RuntimeError, OSError) as exc:
         report['error'] = str(exc)

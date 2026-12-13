@@ -34,7 +34,7 @@ model-energy and implicit-root oracles, and proving progress away from
 exceptional branch boundaries. Native AxiomAD binding and source-to-native
 refinement are still open. No L4 scope is promoted.
 
-Run `AxiomInfer RMHMC convergence audit` (no manual parameters). The workflow
+From Round 77, run `AxiomInfer development audit` (no manual parameters). The workflow
 rebuilds the prior completion dependency chain, checks the bound registry,
 compiles the new modules with warnings as errors, checks the declared axioms,
 and uploads one audit ZIP including nested diagnostics.

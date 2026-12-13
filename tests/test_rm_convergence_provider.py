@@ -58,8 +58,8 @@ class RMConvergenceProviderTests(unittest.TestCase):
     def test_workflow_and_smokes(self):
         self.assertEqual(self.registry['smokes'], [
             {'path': p.as_posix(), 'sha256': pb.digest(pb.ROOT/p)} for p in audit.SMOKES])
-        workflow = (pb.ROOT/'.github/workflows/rm-convergence-provider-audit.yml').read_text()
-        self.assertIn('name: AxiomInfer RMHMC convergence audit', workflow)
+        workflow = (pb.ROOT/'.github/workflows/development-audit.yml').read_text()
+        self.assertIn('name: AxiomInfer development audit', workflow)
         self.assertIn('workflow_dispatch:', workflow)
         self.assertNotIn('inputs:', workflow)
         self.assertIn('if: always()', workflow)

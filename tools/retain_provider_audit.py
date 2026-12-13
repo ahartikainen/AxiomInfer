@@ -13,6 +13,7 @@ import zipfile
 from . import audit_provider as ap
 from . import integrate_proofs as ip
 from . import proof_batch as pb
+from .evidence_validation import cached_check, validation_scope
 from .retain_integrated_audit import require, successful
 
 ARCHIVE = Path('verification/evidence/round62-provider-audit.zip')
@@ -22,6 +23,7 @@ RUN_ID = 48721593868
 PREFIX = 'local/provider/'
 
 
+@validation_scope
 def validate_archive(archive, root=pb.ROOT):
     registry = ap.check(root)
     proof_registry = ip.check(root)
@@ -90,6 +92,7 @@ def validate_archive(archive, root=pb.ROOT):
             'module_count': len(modules), 'theorem_count': len(names), 'dependency_count': len(rows), 'toolchain': toolchain}
 
 
+@cached_check
 def check(root=pb.ROOT):
     receipt = validate_archive(root/ARCHIVE, root)
     require(receipt == pb.read(root/RECEIPT), 'provider receipt differs')
