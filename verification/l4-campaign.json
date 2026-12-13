@@ -1,0 +1,1336 @@
+{
+  "dependency_plan": [
+    {
+      "module": "AxiomInfer.Numerics.Precision",
+      "sha256": "c5d79cdd15cb2f05026ad2b9e15643e6fc337a253db3e732b10bb4d95a9e0ecd"
+    },
+    {
+      "module": "AxiomInfer.Numerics.Dyadic",
+      "sha256": "ccfed9e6fa662713bb2749cf8d1252aa25984fb72d1b409031ec863c6e97bad9"
+    },
+    {
+      "module": "AxiomInfer.Numerics.RationalInterval",
+      "sha256": "6e0e88a5efa80210630f95a20eec4b68e932083d443004f73b736653dc20526c"
+    },
+    {
+      "module": "AxiomInfer.MCMC.RMHMC.AcceptanceResolution",
+      "sha256": "fe6210639df821c591155b20281cf7b5f44016571c7eedeba09d5e207f5dbc86"
+    },
+    {
+      "module": "AxiomInferConvergenceProvider.Log",
+      "sha256": "e8d09faf2efd46fdb165d4d8eca4dd12a11423735b38f8b3a4bbc47aeeae4068"
+    },
+    {
+      "module": "AxiomInfer.Numerics.ExpInterval",
+      "sha256": "348379438b71b563017f156015ce723c48485073cca1df576596a6fd3e9f6d34"
+    },
+    {
+      "module": "AxiomInfer.Numerics.LocalBinaryRound",
+      "sha256": "659bf2e700fedf34878426401ee281bba0b868a9c466d2d1a5756e12b6995806"
+    },
+    {
+      "module": "AxiomInfer.Numerics.ElementaryInterval",
+      "sha256": "6003ec3de655507d1d4bf2c8fc5c9d2ff373bb36c5783e19ba218c4276abf336"
+    },
+    {
+      "module": "AxiomInfer.Numerics.ExpBox",
+      "sha256": "f91f6dafe8d62aec8c2faeb973e1c36596b8c5ee92666803524aedb2695dde40"
+    },
+    {
+      "module": "AxiomInfer.Probability.FiniteKernel",
+      "sha256": "02b8ce41b744e81c5a56ebaadbb37e8f60ef412f54f0300d2b9cf86d01443714"
+    },
+    {
+      "module": "AxiomInfer.MCMC.Metropolis",
+      "sha256": "457db34d0b717a45cfb49845c813b2c644ee9a00f567ca6c3e58ad9ee18994f4"
+    },
+    {
+      "module": "AxiomInfer.Numerics.VectorInterval",
+      "sha256": "f2613c172459867de181f8a5a76ea3f15fa9dccae91308d07ab50341d7ee8388"
+    },
+    {
+      "module": "AxiomInfer.Probability.RealCategorical",
+      "sha256": "fe1cbd9be3656ca2f0c4895ee655c3d0d629d82497e15b7a9fa48f4fea2fb4ce"
+    },
+    {
+      "module": "AxiomInfer.MCMC.RealMetropolis",
+      "sha256": "68baa1fd3a8e1403db8b79fdc2743df06b21a14546fce5e0cabe6d8fa7e494a2"
+    },
+    {
+      "module": "AxiomInfer.Probability.GaussianRejection",
+      "sha256": "e76aca1795d482ea86f41895bb7e322af2a29bbcd7a8d862b3d0b0a29e157094"
+    },
+    {
+      "module": "AxiomInferGaussianProvider.Trial",
+      "sha256": "2030d2a0e4a44485c3247de19db258e4a12e4a597209b8e37bd3809b528c575d"
+    },
+    {
+      "module": "AxiomInferL4Campaign.Interval",
+      "sha256": "67dd360b3266760101018b11b27d5879e7f0489c1a4e6cd3d9cf306296860454"
+    },
+    {
+      "module": "AxiomInferL4Campaign.Elementary",
+      "sha256": "9bb112893a47dcdb7847f9d653e9ef380bd8931ec13435081c5944dc0e98a4cf"
+    },
+    {
+      "module": "AxiomInferGaussianProvider.Tape",
+      "sha256": "a1da0d650030a8332c8225d1f1d02cc11bac3df0815fd6126b40d0ff90ede264"
+    },
+    {
+      "module": "AxiomInfer.Probability.GaussianVector",
+      "sha256": "31d5a55a1b5108f701353d77f0a47d7738098c3c7bc67501e4180c8c3e076b85"
+    },
+    {
+      "module": "AxiomInfer.Core.Model",
+      "sha256": "0100dd8ec4c15a1a7ba77490e3cf61c2e3b7958fed410e046d16fa6e72a8c571"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.Leapfrog",
+      "sha256": "a8da1d5ee707e0afb25edb66be64ecf83c820ab0be4a9230dd7d32668608278e"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.Specification",
+      "sha256": "f877e24a4a1a23139274ed0b7fe8bd67393e4322d935698ffc1bdf4931e6c06e"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.Volume",
+      "sha256": "a02d30d2d072f70bfe7df0680a2a8a99bce7a037251a28c13d6bdf45ad6d9158"
+    },
+    {
+      "module": "AxiomInfer.Probability.Continuous",
+      "sha256": "1b2920e98387fc7cd3d65b5197e7125462b013f1bc67f0ddecd7552832fe334d"
+    },
+    {
+      "module": "AxiomInfer.Probability.InvolutiveMH",
+      "sha256": "5084de3746c5c851bfe30fb501d86c9f3a46b5ff30ffcf0832fe1e7628381b62"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.Kernel",
+      "sha256": "d1b7dc14cc96311a9a6b05e76a8b84aa088b4d93b04da68ca891b1bd501ed6ed"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.Gaussian",
+      "sha256": "6759ecbf052e71b632cc0b8d8ae83e4be3a0761b1079e433c5068d008d0cf5df"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.IntervalTrajectory",
+      "sha256": "7e5f754e8a5c444b9299eab949e8274567c5316b0b2b5e949ffcbf22f246f64b"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.Cached",
+      "sha256": "865e2155dfe64fc87ba37e21818d5bc38e61e3c123794f1e017a57dac761fe00"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.IntervalTransition",
+      "sha256": "509b1ae13bb1cdedad0322597a8cef7ed02b0d6b8cb9bc25a7c3e2eed1542ce6"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.QuadraticTransition",
+      "sha256": "72172c9260be5b1c5a0dba06a40b955240a22e04a68d190e44fa2bb01108e50f"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.RepeatedTransition",
+      "sha256": "ce750afd2b9a21842db81cc072ef2439d061b2c8c5f95a88112fa77ec94361e3"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.GeneralRepeated",
+      "sha256": "6634d99d4c9661b2d00640c4b3a4e3069abe01bb63e621b0cd6cdb99cbd6ce62"
+    },
+    {
+      "module": "AxiomInfer.MCMC.HMC.GeneratedMomentum",
+      "sha256": "df385148046678322b4a7c184c402dbc3ac0eb7e1d18c959b0466ded5b7e815b"
+    },
+    {
+      "module": "AxiomInferGaussianProvider.Vector",
+      "sha256": "262dcbc530cdeeddb354df8faba82cb0a98ec4e86d1d79e773749d2f71e3337f"
+    },
+    {
+      "module": "AxiomInferL4Campaign.RawSource",
+      "sha256": "90413d568379c59858d17f92433aad1f63d41ad11e4d66b146f490a166f65d12"
+    },
+    {
+      "module": "AxiomInferL4Campaign.RawTape",
+      "sha256": "609555801af0cba03009144f386accaddab4d309227c23c789d61fcc7d9fb209"
+    },
+    {
+      "module": "AxiomInfer.MCMC.RMHMC.ImplicitResidual",
+      "sha256": "0df7fa115262c21140dee40d0e30836cb6d111f71a948130a6820dc9eaa5d68d"
+    },
+    {
+      "module": "AxiomInfer.MCMC.RMHMC.VectorResidual",
+      "sha256": "ce7fd7ff88b4f73124232a67975e697f08d5e44ac8b832af194b9ab9763dddba"
+    },
+    {
+      "module": "AxiomInferL4Campaign.Residual",
+      "sha256": "2985b8565fac6394c7f62b65a5f653b13cdd6b561e325fb914d5dd25af28338f"
+    },
+    {
+      "module": "AxiomInfer.SMC.ResamplingResolution",
+      "sha256": "61ae0a3c82da299493d9411b3a96e16b0eb2423c5b736526a8f6dc655ee01345"
+    },
+    {
+      "module": "AxiomInfer.Execution.Random",
+      "sha256": "903419b60cf029d5c800c2bf5b97a2e86c1c02e1c97c35854d3e27ddb5d35cdc"
+    },
+    {
+      "module": "AxiomInfer.Probability.Categorical",
+      "sha256": "c18c81e7f055a9c88c9173f9604d429039771d9ef8dad7c8cf4457276184b2db"
+    },
+    {
+      "module": "AxiomInfer.Execution.BoundedRandom",
+      "sha256": "3fb9254378eda75d25d14f8b44b19040c70d753742cc00a1be3fa6f0cfb614c2"
+    },
+    {
+      "module": "AxiomInfer.SMC.Weights",
+      "sha256": "115a3c886f2b7e18dde475c4ea8fb3a0666581d2224250ae01145dfffe516461"
+    },
+    {
+      "module": "AxiomInfer.SMC.NumericalResampling",
+      "sha256": "2c9c2fe1d6c3a09fb20039a9cd7f5a7919ae20e8bdef0eb0fa47ab32d8741f73"
+    },
+    {
+      "module": "AxiomInferL4Campaign.Resampling",
+      "sha256": "8c23d660b6575de4d5ca6399fc549b64dd56036e4b7cd0963bdb05ef387c84c5"
+    },
+    {
+      "module": "AxiomInferL4Campaign.HMC",
+      "sha256": "2f642f176e647fc3fe6c477fc51b050e0ab770a6c0e59583d3f10174cfd04a93"
+    }
+  ],
+  "modules": [
+    {
+      "module": "AxiomInferL4Campaign.Interval",
+      "path": "AxiomInferL4Campaign/Interval.lean",
+      "sha256": "67dd360b3266760101018b11b27d5879e7f0489c1a4e6cd3d9cf306296860454",
+      "theorems": [
+        "AxiomInfer.Campaign.regrid_endpoint_bounds",
+        "AxiomInfer.Campaign.grid_quantum_tends_zero",
+        "AxiomInfer.Campaign.regrid_tightening",
+        "AxiomInfer.Campaign.add_tightening",
+        "AxiomInfer.Campaign.vector_sum_tightening",
+        "AxiomInfer.Campaign.vector_dot_tightening",
+        "AxiomInfer.Campaign.matrix_vector_tightening",
+        "AxiomInfer.Campaign.positive_recip_tightening",
+        "AxiomInfer.Campaign.positive_div_tightening"
+      ]
+    },
+    {
+      "module": "AxiomInferL4Campaign.Elementary",
+      "path": "AxiomInferL4Campaign/Elementary.lean",
+      "sha256": "9bb112893a47dcdb7847f9d653e9ef380bd8931ec13435081c5944dc0e98a4cf",
+      "theorems": [
+        "AxiomInfer.Campaign.sqrt_bracket_tightening",
+        "AxiomInfer.Campaign.sqrt_interval_tightening",
+        "AxiomInfer.Campaign.sqrt_positive_interval_tightening",
+        "AxiomInfer.Campaign.exp_remainder_tends_zero",
+        "AxiomInfer.Campaign.exp_small_tightening",
+        "AxiomInfer.Campaign.pow_nat_tightening",
+        "AxiomInfer.Campaign.exp_enclose_tightening",
+        "AxiomInfer.Campaign.exp_box_tightening"
+      ]
+    },
+    {
+      "module": "AxiomInferL4Campaign.RawSource",
+      "path": "AxiomInferL4Campaign/RawSource.lean",
+      "sha256": "90413d568379c59858d17f92433aad1f63d41ad11e4d66b146f490a166f65d12",
+      "theorems": [
+        "AxiomInfer.Campaign.uniform_cell_rank_measurable",
+        "AxiomInfer.Campaign.uniform_cell_rank_range",
+        "AxiomInfer.Campaign.uniform_box_sound",
+        "AxiomInfer.Campaign.uniform_cell_width",
+        "AxiomInfer.Campaign.uniform_box_tightening",
+        "AxiomInfer.Campaign.open_uniform_support_ae",
+        "AxiomInfer.Campaign.open_uniform_ne_ae",
+        "AxiomInfer.Campaign.raw_gaussian_nontie_ae",
+        "AxiomInfer.Campaign.raw_draw_box_sound",
+        "AxiomInfer.Campaign.raw_draw_tightening_ae",
+        "AxiomInfer.Campaign.raw_finite_tape_tightening_ae"
+      ]
+    },
+    {
+      "module": "AxiomInferL4Campaign.RawTape",
+      "path": "AxiomInferL4Campaign/RawTape.lean",
+      "sha256": "609555801af0cba03009144f386accaddab4d309227c23c789d61fcc7d9fb209",
+      "theorems": [
+        "AxiomInfer.Campaign.uniform_cell_rank_iff",
+        "AxiomInfer.Campaign.uniform_cell_mass",
+        "AxiomInfer.Campaign.grid_value_double",
+        "AxiomInfer.Campaign.uniform_rank_parent",
+        "AxiomInfer.Campaign.uniform_rank_child",
+        "AxiomInfer.Campaign.finite_ofFn_forall₂",
+        "AxiomInfer.Campaign.raw_finite_vector_progress_ae"
+      ]
+    },
+    {
+      "module": "AxiomInferL4Campaign.Residual",
+      "path": "AxiomInferL4Campaign/Residual.lean",
+      "sha256": "2985b8565fac6394c7f62b65a5f653b13cdd6b561e325fb914d5dd25af28338f",
+      "theorems": [
+        "AxiomInfer.Campaign.residual_radius_tends_zero",
+        "AxiomInfer.Campaign.vector_residual_tends_zero",
+        "AxiomInfer.Campaign.vector_root_box_tightening"
+      ]
+    },
+    {
+      "module": "AxiomInferL4Campaign.Resampling",
+      "path": "AxiomInferL4Campaign/Resampling.lean",
+      "sha256": "8c23d660b6575de4d5ca6399fc549b64dd56036e4b7cd0963bdb05ef387c84c5",
+      "theorems": [
+        "AxiomInfer.Campaign.categorical_fixed_uniform_ae",
+        "AxiomInfer.Campaign.smc_normalized_tightening"
+      ]
+    },
+    {
+      "module": "AxiomInferL4Campaign.HMC",
+      "path": "AxiomInferL4Campaign/HMC.lean",
+      "sha256": "2f642f176e647fc3fe6c477fc51b050e0ab770a6c0e59583d3f10174cfd04a93",
+      "theorems": [
+        "AxiomInfer.Campaign.box_add_tightening",
+        "AxiomInfer.Campaign.box_scale_tightening",
+        "AxiomInfer.Campaign.box_kick_tightening",
+        "AxiomInfer.Campaign.box_drift_tightening",
+        "AxiomInfer.Campaign.box_leapfrog_tightening",
+        "AxiomInfer.Campaign.box_integrate_tightening",
+        "AxiomInfer.Campaign.box_flip_tightening",
+        "AxiomInfer.Campaign.diagonal_linear_trajectory_tightening",
+        "AxiomInfer.Campaign.cached_box_integrate_tightening",
+        "AxiomInfer.Campaign.grid_mh_eventually",
+        "AxiomInfer.Campaign.box_transition_eventually"
+      ]
+    }
+  ],
+  "native_l4": [],
+  "obligation_count": 32,
+  "obligations": [
+    {
+      "baseline_status": "partial",
+      "id": "P01",
+      "next_work": "Integrate remaining continuous density, proposal support and failure-policy proofs; bind exact normalized proposal to the numerical/native kernel.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "open",
+      "id": "P02",
+      "next_work": "Finite minorization chain is in Bank 02. Prove conditions on actual kernels, residual minorization construction, irreducibility/aperiodicity and general-state drift/mixing as appropriate.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "proved_exact",
+      "id": "H01",
+      "next_work": "Retain exact theorem coverage; bind actual native shear, flip and trajectory ordering including zero steps and exceptional paths.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "H02",
+      "next_work": "Complete native Gaussian source contract, state-independent exhaustion and momentum/acceptance transition; certify kinetic/mass enclosures.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "H03",
+      "next_work": "Compose AAD gradient, dot and rounding bounds with actual leapfrog recurrence and cache trace; prove bounded native call count.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "open",
+      "id": "H04",
+      "next_work": "Implement frozen warmup reference with actual dual averaging, mass adaptation and valid restart semantics; positivity lemmas alone do not prove adaptation.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "N01",
+      "next_work": "Complete exact dynamic tree representation, stop/divergence tests, direction and depth/cap policy; extract native tree builder.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "N02",
+      "next_work": "Prove actual selection law including all truncation and reroot cases and same-draw numerical decisions; use stable weight arithmetic.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "R01",
+      "next_work": "Integrate dense SoftAbs calculus; cover repeated eigenvalues/crossings and stable zero, then prove actual chosen spectral solver contract.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "R02",
+      "next_work": "Bind AAD Hessian/HVP and third derivatives to inference model and metric. Prove actual solve/logdet, dense momentum and force consistency.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "R03",
+      "next_work": "Finish coupled model-derived local implicit branches, guarded reverse, volume preservation and actual capped position kernel. Review running Bank 01 outcomes before integration.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "R04",
+      "next_work": "Prove residual and spectral numerical budgets, same-source escalation, true exclusion versus unresolved and source-to-position law.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "O01",
+      "next_work": "Integrate certified line search and gradient descent with model smoothness, lower bound and finite progress; bind real objective/gradient.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "O02",
+      "next_work": "Complete safeguarded L-BFGS memory and curvature handling, line search and convergence; prove actual native history updates.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "O03",
+      "next_work": "Complete trust-region Newton-CG negative curvature, radius updates, HVP and accepted reduction proofs; bind native CG and stop.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "V01",
+      "next_work": "Finish model-specific Gaussian reparameterization, entropy/Jacobian, ELBO and interchange of expectation/derivative under explicit hypotheses.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "V02",
+      "next_work": "Complete raw-source full ADVI, numerical update and convergence under explicit stochastic assumptions; native gradient/noise/parameter trace.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "S01",
+      "next_work": "Bind actual source words and ancestor ranks to normalized weights and mutation; handle zero total and invalid ranks explicitly.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "S02",
+      "next_work": "Complete adaptive/pilot annealing and bootstrap evidence/convergence, weight/ESS arithmetic and same-ancestor/mutation resolution.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "S03",
+      "next_work": "Verify immutable population snapshots, barriers, ancestry and adaptive schedule law in the real parallel implementation.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "open",
+      "id": "AD01",
+      "next_work": "Acquire exact AAD revision and audit selected operation-level source/IR contracts; prove actual graph and model mapping, values, derivative order, parameter/data shape and coordinatewise numerical budgets.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "AD02",
+      "next_work": "Bind actual AAD/native tape and FFI. Prove ownership, reset, immutable sharing and lifetime/frame conditions, full input identity and derivative/shape contracts.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "E01",
+      "next_work": "Design actual counter-based native PRNG, prove checked counter packing and replay, specify ideal-versus-pseudorandom semantics without asserting independence from injectivity.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "E02",
+      "next_work": "Implement serial native reference first; prove lane ownership, failure atomicity and serial/parallel scheduling refinement against actual extracted code.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "E03",
+      "next_work": "Implement and verify GPU/hybrid transfer/aliasing/bounds/masking/failure and reduction policies independently. Keep unsupported until proven.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "open",
+      "id": "E04",
+      "next_work": "Implement explicit fail-closed capability planner, validate certificates against selected model/backend, prove adaptive kernel choice cannot invalidate the target law.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "F01",
+      "next_work": "Reuse only audited AAD arithmetic and special-function/reduction/AD provider operations with matching numerical formats and domain; finish uncovered FloatSpec and inference operations.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "F02",
+      "next_work": "Prove concrete algorithm tolerance/precision policies and same-random-source resolution for actual native arithmetic and failure branches.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "partial",
+      "id": "L201",
+      "next_work": "Integrate reviewed exploratory proofs into the normal Lean library and complete actual executable semantics and reference boundaries.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "open",
+      "id": "L401",
+      "next_work": "No Rust source exists in this checkout. Implement a small CPU-serial native core first, then checked extraction and all-input native-to-reference refinement; enumerate every actual function and used dependency.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "open",
+      "id": "B01",
+      "next_work": "Freeze analytic and PosteriorDB fixtures and baseline versions; SBC, invariance, negative mutation and edge/zero-size tests. This is validation, not a proof replacement.",
+      "status": "open-for-l4"
+    },
+    {
+      "baseline_status": "open",
+      "id": "B02",
+      "next_work": "Blocked until native implementations, source/IR, numerical correctness and accuracy gates pass. Run reproducible same-model/same-seed benchmarks and compare supported backends against frozen reference/baseline. No synthetic theorem can discharge performance measurement.",
+      "status": "open-for-l4"
+    }
+  ],
+  "open_gates": 378,
+  "planning_inputs": {
+    "verification/axiomad-reuse.json": "f14db4eb0c2f707f0220b45439693179cabff26dad1268caf7d0d173cdf253b1",
+    "verification/l4-coverage.json": "0795f735a4a4cb33528fa708114a20e52bf1a734dc8e5fbe5915ded81b49bc64",
+    "verification/l4-workplan.json": "9706f8921cd05b1fcadde371a86245b900136e1fec8ae9a769893f2c754dd102",
+    "verification/levels.json": "2456eafba3883d9600e191683811b359640317be6a523cf929155b6c3a491453",
+    "verification/obligations.json": "853545bf1474a08fa50de8fee0a64bf72957e5a91702fd16c0cb18cfd60d4e2c"
+  },
+  "provider_status": "unbound-planning-only",
+  "schema_version": 1,
+  "scope_count": 63,
+  "scopes": [
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "probability",
+      "id": "finite_mh"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "probability",
+      "id": "continuous_mh"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "hmc",
+      "id": "hmc_exact"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "hmc",
+      "id": "hmc_cache"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "hmc",
+      "id": "hmc_error"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rng",
+      "id": "categorical_rank"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "numerics",
+      "id": "grid_mh"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "numerics",
+      "id": "word64_mh"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "execution",
+      "id": "independent_schedule"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "ad",
+      "id": "ad_tape"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "nuts",
+      "id": "nuts"
+    },
+    {
+      "baseline_level": "L0",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "softabs_rmhmc"
+    },
+    {
+      "baseline_level": "L0",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "optimization",
+      "id": "optimization"
+    },
+    {
+      "baseline_level": "L0",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "vi",
+      "id": "vi"
+    },
+    {
+      "baseline_level": "L0",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "smc",
+      "id": "smc"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "probability",
+      "id": "integer_mh"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "numerics",
+      "id": "rational_interval"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "numerics",
+      "id": "exp_interval"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "numerics",
+      "id": "local_binary_round"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rng",
+      "id": "random_pair_codec"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "hmc",
+      "id": "hmc_interval_transition"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "nuts",
+      "id": "nuts_local_numeric"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "softabs_scalar_numeric"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "scalar_residual"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "optimization",
+      "id": "armijo_numeric"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "optimization",
+      "id": "lbfgs_numeric"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "vi",
+      "id": "vi_numeric"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "smc",
+      "id": "smc_numeric"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "smc",
+      "id": "smc_fk_step"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "execution",
+      "id": "permuted_reduction"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "numerics",
+      "id": "elementary_enclosures"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "numerics",
+      "id": "global_finite_round"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "hmc",
+      "id": "quadratic_hmc_point"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "nuts",
+      "id": "nuts_ordered_tree"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "rmhmc_generalized_inverse"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "rmhmc_vector_residual"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "optimization",
+      "id": "lbfgs_iteration"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "smc",
+      "id": "finite_particle_step"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "vi",
+      "id": "vi_pathwise"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "vi",
+      "id": "vi_gradient_enclosure"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "probability",
+      "id": "rational_mh"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "hmc",
+      "id": "quadratic_hmc_run"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "nuts",
+      "id": "finite_reroot_checker"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "optimization",
+      "id": "diagonal_qp_convergence"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "nuts",
+      "id": "nuts_certified_stopping"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "rmhmc_box_run"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "softabs_diagonal_geometry"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rng",
+      "id": "real_categorical"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "smc",
+      "id": "smc_real_resampling"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rng",
+      "id": "gaussian_rejection"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "dense_softabs_metric"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "optimization",
+      "id": "trust_region_certificate"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "smc",
+      "id": "smc_fixed_schedule_continuous"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "rmhmc_guarded_precision_transition"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "optimization",
+      "id": "safeguarded_stationarity_run"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "vi",
+      "id": "vi_raw_source_precision_update"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "smc",
+      "id": "smc_adaptive_continuous"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "smc",
+      "id": "smc_bootstrap_filter"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "smc",
+      "id": "smc_independent_pilot_annealing"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "rmhmc_separable_polynomial_local_step"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "rmhmc_coupled_polynomial_derivatives"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "rmhmc_coupled_dense_hamiltonian_boxes"
+    },
+    {
+      "baseline_level": "L3",
+      "gate_status": {
+        "build-attestation": "open",
+        "native-refinement": "open",
+        "native-source-ir": "open",
+        "numerical-completeness": "open",
+        "reference-completeness": "open",
+        "transitive-dependencies": "open"
+      },
+      "group": "rmhmc",
+      "id": "rmhmc_coupled_local_step_refresh"
+    }
+  ],
+  "smoke": {
+    "path": "tests/L4CampaignSmoke.lean",
+    "sha256": "d49cddc7dd4e75787a7adbf1b19282486949b642b2374f8682cea29107c78d9b"
+  },
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "staged_reference_campaign_not_native_l4"
+}
