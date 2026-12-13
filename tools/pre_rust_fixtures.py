@@ -31,6 +31,19 @@ IMPORTS = {
             'AxiomInfer.SMC.NumericalResampling', 'Mathlib.Tactic.NormNum'),
     'Execution': ('AxiomInfer.Execution.CertifiedBatch',),
     'AD': ('AxiomInfer.Execution.CertifiedBatch',),
+    'ContinuousMH': ('AxiomInfer.MCMC.ContinuousMetropolis', 'Mathlib.Tactic.NormNum'),
+    'RationalMH': ('AxiomInfer.MCMC.RationalMetropolis', 'Mathlib.Tactic.FinCases', 'Mathlib.Tactic.NormNum'),
+    'Reduction': ('AxiomInfer.Execution.FiniteBatch', 'Mathlib.Tactic.NormNum'),
+    'Reroot': ('AxiomInfer.MCMC.NUTS.Reroot', 'AxiomInfer.MCMC.NUTS.CertifiedStopping'),
+    'Coupled': ('AxiomInfer.MCMC.RMHMC.CoupledPolynomial', 'AxiomInfer.MCMC.RMHMC.VectorResidual', 'Mathlib.Tactic.NormNum'),
+    'LBFGS': ('AxiomInfer.Optimization.DiagonalConvergence', 'AxiomInfer.Optimization.NewtonCG', 'Mathlib.Tactic.NormNum'),
+    'HMCRun': ('AxiomInfer.MCMC.HMC.RepeatedTransition', 'Mathlib.Tactic.NormNum'),
+    'VIRun': ('AxiomInfer.Variational.StochasticRun', 'Mathlib.Tactic.NormNum'),
+    'SMCRun': ('AxiomInfer.SMC.RealParticleRun', 'AxiomInfer.SMC.ParticleStep', 'Mathlib.Tactic.NormNum'),
+    'RawTape': ('AxiomInferL4Campaign.RawSource', 'Mathlib.Tactic.NormNum'),
+    'Adaptive': ('AxiomInfer.SMC.AnnealingTape', 'Mathlib.Tactic.NormNum'),
+    'Stationarity': ('AxiomInfer.Optimization.StationarityRun', 'Mathlib.Tactic.NormNum'),
+    'Spectral': ('AxiomInfer.MCMC.RMHMC.CertifiedDenseMetric', 'AxiomInfer.MCMC.RMHMC.MatrixCertificate', 'Mathlib.Tactic.NormNum'),
 }
 
 
@@ -344,6 +357,10 @@ def cases():
         add('AD','lookupTape',{'key':'baseline','input':xs},None,
             f'(lookupTape tape key #{ls(xs,q)}).isNone')
     add('AD','cacheRead',{'cache':'invalidated','key':'baseline'},None,'(cacheRead (invalidateTape tape) key tape.input).isNone')
+    from .pre_rust_extended import append_cases
+    append_cases(add)
+    from .pre_rust_extended import append_completion_cases
+    append_completion_cases(add)
     return groups
 
 
@@ -359,6 +376,19 @@ OPEN = {
     'SMC':'AxiomInfer.Numerics AxiomInfer.SMC',
     'Execution':'AxiomInfer.Execution',
     'AD':'AxiomInfer.Execution',
+    'ContinuousMH':'AxiomInfer.Numerics AxiomInfer.Continuous',
+    'RationalMH':'AxiomInfer.Finite',
+    'Reduction':'AxiomInfer.Numerics AxiomInfer.Execution',
+    'Reroot':'AxiomInfer.NUTS',
+    'Coupled':'AxiomInfer.Numerics AxiomInfer.RMHMC',
+    'LBFGS':'AxiomInfer.Numerics AxiomInfer.Optimization',
+    'HMCRun':'AxiomInfer.Numerics AxiomInfer.HMC',
+    'VIRun':'AxiomInfer.Numerics AxiomInfer.Variational',
+    'SMCRun':'AxiomInfer.Numerics AxiomInfer.SMC AxiomInfer.Finite',
+    'RawTape':'AxiomInfer.Numerics AxiomInfer.Campaign AxiomInfer.Provider AxiomInfer.Probability',
+    'Adaptive':'AxiomInfer.Numerics AxiomInfer.SMC',
+    'Stationarity':'AxiomInfer.Numerics AxiomInfer.Optimization',
+    'Spectral':'AxiomInfer.Numerics AxiomInfer.RMHMC AxiomInfer.HMC',
 }
 HELPERS = {
     'Probability': '''def asymmetric : IntegerProposal 2 where
@@ -387,6 +417,7 @@ def tape : NumericalTape Nat := ⟨key,#[1/3,-2],42⟩
 
 
 def artifacts():
+    from .pre_rust_extended import HELPERS as EXTENDED_HELPERS
     groups = cases()
     result = {}
     result[FIXTURES] = json.dumps({'schema_version':1,'rational_encoding':'exact numerator/denominator string',
@@ -400,7 +431,7 @@ def artifacts():
             code += 'def ends (b : RatInterval) : ℚ × ℚ := (b.lo,b.hi)\n'
         if group in ('HMC','RMHMC','SMC'):
             code += 'def encloses (b : RatInterval) (x : ℚ) : Bool := decide (b.lo ≤ x ∧ x ≤ b.hi)\n'
-        code += HELPERS.get(group,'')+'\n'
+        code += HELPERS.get(group,EXTENDED_HELPERS.get(group,''))+'\n'
         for row,expr in rows:
             code += f'-- {row["id"]}: {row["api"]}\n#guard {expr}\n'
         code += f'\nend AxiomInfer.PreRust{group}\n'

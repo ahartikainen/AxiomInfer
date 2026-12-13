@@ -25,10 +25,10 @@ INPUTS = (*campaign.PLANS, Path('verification/l4-campaign.json'),
           Path('verification/proofs.json'), Path('benchmarks/models.json'),
           Path('benchmarks/plan.md'), Path('docs/verification.md'),
           Path('docs/api.md'), Path('docs/execution.md'),
-          Path('docs/pre-rust.md'), Path('tools/pre_rust_fixtures.py'),
+          Path('docs/pre-rust.md'), Path('tools/pre_rust_fixtures.py'), Path('tools/pre_rust_extended.py'),
           Path('tools/pre_rust_plan.py'), Path('tools/audit_pre_rust.py'),
           Path('tests/test_pre_rust.py'), Path('tests/test_pre_rust_models.py'),
-          Path('verification/pre-rust/models.json'))
+          Path('verification/pre-rust/models.json'), Path('verification/pre-rust/deferred-cases.json'))
 
 
 def indexed(rows):
@@ -112,6 +112,14 @@ def expected(root=ROOT):
     actual={p.relative_to(root) for p in (root/fixtures.DIRECTORY).glob('*.lean')}
     if actual != {Path(r['path']) for r in group_rows.values()}:
         raise ValueError('unexpected conformance test module')
+    deferred=pb.read(root/'verification/pre-rust/deferred-cases.json')
+    deferred_rows=indexed(deferred['cases'])
+    reference_suites={k for k,v in plan.REMAINING_SUITES.items() if v[0]=='reference'}
+    if set(r['suite'] for r in deferred_rows.values())!=reference_suites:
+        raise ValueError('deferred reference acceptance suite mismatch')
+    if any(r['status']!='blocked_reference_acceptance' or not r['input'] or not r['expected']
+           for r in deferred_rows.values()):
+        raise ValueError('invalid deferred acceptance case or promotion')
     # Model fixture and benchmark inputs are independently checked in Python.
     # They are not a claim that a general sampler runner already exists.
     return {'schema_version':1,'policy':'Test inventory only; a passed fixture is not a proof or a release decision.',
@@ -119,6 +127,7 @@ def expected(root=ROOT):
         'input_hashes':{str(p):pb.digest(root/p) for p in INPUTS},
         'fixtures_sha256':pb.digest(root/fixtures.FIXTURES),'groups':group_rows,
         'scope_count':len(scopes),'obligation_count':len(obligation_rows),'case_count':len(all_cases),
+        'deferred_case_count':len(deferred_rows),'deferred_case_ids':sorted(deferred_rows),
         'open_pre_rust_gates':sum(s[k]=='open' for s in scopes for k in ('reference_gate','numerical_gate')),
         'scopes':scopes,'obligations':obligation_rows,
         'remaining_suites':{k:{'stage':v[0],'acceptance_tests':v[1],'status':'planned_not_run'} for k,v in plan.REMAINING_SUITES.items()},

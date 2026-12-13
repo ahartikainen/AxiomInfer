@@ -1,0 +1,498 @@
+{
+  "cases": [
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Return scalar value and correctly shaped empty derivatives; no phantom coordinate.",
+      "id": "model-oracles-zero-dimensional",
+      "input": {
+        "dimension": 0,
+        "gradient": [],
+        "hessian": [],
+        "hvp": [],
+        "value": 0
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "model-oracles"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Compare fused and separate value/gradient/HVP/Hessian results to independent analytic oracles; reject incompatible model or coordinate order; no stale tape reuse.",
+      "id": "model-oracles-identity-and-layout",
+      "input": {
+        "dimension": 2,
+        "directions": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "models": [
+          "gaussian_correlated_2d",
+          "gaussian_stiff_2d"
+        ],
+        "positions": [
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "model-oracles"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Reject invalid input explicitly or return a declared outside-support result; do not generate valid-looking derivative or acceptance certificate.",
+      "id": "model-oracles-unsupported-domain",
+      "input": {
+        "invalid_shape": true,
+        "invalid_support": true,
+        "nonfinite_input": true
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "model-oracles"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Contain analytic metric and inverse, certify positive definiteness; derivatives must be basis independent at repeated values and converge to the continuous divided difference.",
+      "id": "dense-rmhmc-convergence-rotated-crossing",
+      "input": {
+        "alpha": 1,
+        "basis": [
+          [
+            "3/5",
+            "-4/5"
+          ],
+          [
+            "4/5",
+            "3/5"
+          ]
+        ],
+        "eigenvalues": [
+          [
+            "-1/1024",
+            "1/1024"
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "precision_bits": [
+          16,
+          32,
+          64,
+          128
+        ]
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "dense-rmhmc-convergence"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Successful root, force and energy enclosures refine one fixed policy; along a convergent precision sequence certify strict decisions or identify the exact unresolved boundary.",
+      "id": "dense-rmhmc-convergence-certified-root",
+      "input": {
+        "forward_reverse": true,
+        "model": "coupled_quartic_2d",
+        "precision_bits": [
+          16,
+          32,
+          64,
+          128
+        ],
+        "same_tape": true
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "dense-rmhmc-convergence"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Separate proved mathematical exclusion/holding from unknown arithmetic; zero budget is not a rejection certificate.",
+      "id": "dense-rmhmc-convergence-outside-branch",
+      "input": {
+        "reverse_domain_exit": true,
+        "root_budget": 0,
+        "unknown_oracle": true
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "dense-rmhmc-convergence"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Production starts immediately with configured step size/mass; no warmup update and no warmup samples.",
+      "id": "adaptation-empty-warmup",
+      "input": {
+        "initial_step_size": "1/4",
+        "production_draws": 3,
+        "warmup": 0
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "adaptation"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "The finalized adaptation state is finite, valid and frozen before first production transition; production samples do not reenter adaptation.",
+      "id": "adaptation-short-warmup",
+      "input": {
+        "acceptance_statistic": [
+          "1/2"
+        ],
+        "production_draws": 2,
+        "warmup": 1
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "adaptation"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Handle singular covariance via specified regularization or explicit failure; never certify a singular mass as positive definite.",
+      "id": "adaptation-singular-covariance",
+      "input": {
+        "dimension": 2,
+        "warmup_positions": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "adaptation"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Compare one-shot versus chunked warmup updates with identical indexed draws; freeze only at declared boundary; reject illegal extra adaptation.",
+      "id": "adaptation-window-boundaries",
+      "input": {
+        "fixed_tape": true,
+        "production_draws": 3,
+        "warmup": 12,
+        "window_boundaries": [
+          3,
+          7,
+          12
+        ]
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "adaptation"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Compare actual built trajectory, stop depth, candidate weights, divergence status and chosen state with an independently enumerated exact tree law.",
+      "id": "complete-nuts-dynamic-tree-tape",
+      "input": {
+        "depths": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "dimension": 1,
+        "directions": [
+          -1,
+          1
+        ],
+        "fixed_tape": true,
+        "target": "standard_normal"
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "complete-nuts"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Respect the specified divergence and U-turn truncation rules, exclude invalid states, preserve selection law under rerooting; unresolved arithmetic remains distinct from exclusion.",
+      "id": "complete-nuts-divergent-subtree",
+      "input": {
+        "branch": "divergent",
+        "max_depth": 3,
+        "same_tape": true,
+        "zero_weight_subtree": true
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "complete-nuts"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Certified descent and gradient stationarity using actual line search, L-BFGS and trust-region CG; compare with analytic minimizer subject to declared tolerance.",
+      "id": "complete-optimization-stiff-spd",
+      "input": {
+        "model": "gaussian_stiff_2d",
+        "objective": "negative_log_density",
+        "start": [
+          2,
+          -1
+        ],
+        "step_budget": 128
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "complete-optimization"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Distinguish negative curvature, rank deficiency, stationarity and exhausted budget. A local stationary point is not a claim of global optimality.",
+      "id": "complete-optimization-saddle-and-rank-deficient",
+      "input": {
+        "initial_points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "models": [
+          "saddle",
+          "rank_deficient_quadratic"
+        ],
+        "trust_radius": "1/2"
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "complete-optimization"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "No unverified move, state mutation or success flag; preserve state on unresolved arithmetic or perform explicitly certified rescue.",
+      "id": "complete-optimization-failed-trust-or-line-search",
+      "input": {
+        "invalid_curvature_history": true,
+        "search_budget": 0
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "complete-optimization"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Compare full mean-field optimal location and factor variances and full-rank covariance with analytic optimum; check entropy and independently calculated objective/gradient.",
+      "id": "complete-vi-analytic-full-fit",
+      "input": {
+        "families": [
+          "mean_field",
+          "full_rank"
+        ],
+        "fixed_noise_tape": true,
+        "model": "gaussian_correlated_2d"
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "complete-vi"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Compare pathwise gradient to independent model oracle; test zero batch, numerical failure, bounded schedules, and the precise convergence assumptions.",
+      "id": "complete-vi-nonlinear-pathwise",
+      "input": {
+        "batch_sizes": [
+          0,
+          1,
+          8
+        ],
+        "model": "coupled_quartic_2d",
+        "same_tape_on_retry": true
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "complete-vi"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Enumerate actual joint ancestor/mutation/filter tape outcomes; compare filtering marginal, evidence and variance with independent exact finite dynamic programming.",
+      "id": "complete-smc-finite-hmm-law",
+      "input": {
+        "exact_enumeration": true,
+        "model": "two_state_hmm",
+        "observation_likelihoods": [
+          [
+            "1/2",
+            "1/4"
+          ],
+          [
+            "1/3",
+            "3/4"
+          ],
+          [
+            "1/2",
+            "2/3"
+          ]
+        ],
+        "particle_counts": [
+          1,
+          2,
+          3
+        ]
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "complete-smc"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Select schedule only from pilot; hold schedule fixed across production and precision retries. No dependence on future production draws.",
+      "id": "complete-smc-pilot-production-independence",
+      "input": {
+        "ess_threshold": "3/2",
+        "pilot_tape_id": 1,
+        "production_tape_id": 2,
+        "temperature_grid": 8
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "complete-smc"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Check complete weighted inference against analytic posterior/evidence with the frozen error protocol; distinguish true extinction from unresolved arithmetic.",
+      "id": "complete-smc-continuous-evidence",
+      "input": {
+        "failures": 3,
+        "model": "bernoulli_beta_7_of_10",
+        "prior": [
+          2,
+          3
+        ],
+        "successes": 7
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "complete-smc"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Every valid logical address maps to the same ideal draw under reorder, masks and retry; distinct addresses remain distinct. Independent-law assumptions must be explicit, not inferred from repeatability.",
+      "id": "ideal-source-logical-address-replay",
+      "input": {
+        "chains": [
+          0,
+          1
+        ],
+        "draws": [
+          0,
+          1
+        ],
+        "orders": [
+          "serial",
+          "reversed"
+        ],
+        "precision_bits": [
+          16,
+          32,
+          64
+        ],
+        "purposes": [
+          "momentum",
+          "proposal",
+          "accept"
+        ],
+        "transitions": [
+          0,
+          1
+        ]
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "ideal-source"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Validate actual source support convention and null boundary/tie claims, finite capped Gaussian success and exhaustion law; no conversion of unknown arithmetic into rejection.",
+      "id": "ideal-source-continuous-boundary",
+      "input": {
+        "exact_ties": true,
+        "gaussian_tape_cap": 4,
+        "uniform_endpoints": [
+          0,
+          1
+        ]
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "ideal-source"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Run actual reference algorithm on analytic and SBC cases; use frozen seeds, intervals, discrepancy thresholds and posterior quantities; do not revise criteria after observing results.",
+      "id": "model-validation-frozen-protocol",
+      "input": {
+        "fixture_source": "verification/pre-rust/models.json",
+        "protocol": "predeclared"
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "model-validation"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Serialized restore gives the same state, counters, frozen configuration, draws and diagnostics as uninterrupted execution at every supported boundary.",
+      "id": "checkpoint-split-and-resume",
+      "input": {
+        "model": "gaussian_correlated_2d",
+        "production_draws": 4,
+        "same_tape": true,
+        "split_transitions": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "warmup": 4
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "checkpoint"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Reject incompatible or corrupt state before any model evaluation, random consumption or state mutation.",
+      "id": "checkpoint-incompatible-restore",
+      "input": {
+        "corrupt_payload": true,
+        "mutations": [
+          "model_id",
+          "model_revision",
+          "data_revision",
+          "parameter_order",
+          "algorithm_config",
+          "backend",
+          "precision",
+          "format_version",
+          "random_address",
+          "warmup_status"
+        ]
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "checkpoint"
+    },
+    {
+      "execution": "requires_complete_reference_runner_and_reviewed_contract",
+      "expected": "Preserve mathematical state and source semantics after failed certification; restoration/retry must not silently skip or consume a different draw.",
+      "id": "checkpoint-unresolved-atomicity",
+      "input": {
+        "failure": "uncertified_arithmetic",
+        "retry_same_logical_draw": true,
+        "save_before_failed_step": true
+      },
+      "status": "blocked_reference_acceptance",
+      "suite": "checkpoint"
+    }
+  ],
+  "policy": "Future acceptance vectors, not executed guards or closure evidence. Never count them as passed or as native certification.",
+  "schema_version": 1
+}

@@ -65,3 +65,48 @@ exists. Freeze the reference contracts first. The same fixtures should then be
 reused for native differential tests, with actual implementation refinement
 proofs and independent distribution checks. No native L4 claim follows from
 passing this suite.
+
+## Extended acceptance coverage (Round 81)
+
+The original eleven conformance modules and 455 stable case IDs remain
+unchanged. The additional modules exercise previously uncovered scopes and
+actual bounded multi-stage runners. In particular, there are independent
+analytic mixed-polynomial derivatives, exact rational MH rank tables, permuted
+outward-rounded sums, exhaustive small reroot certificates, inverse-BFGS
+matrix oracles, fixed-tape quadratic HMC prefix/suffix replay, stochastic
+Gaussian VI steps, exact two-stage finite-particle evidence, adaptive and
+bootstrap/annealing execution, dyadic/Gaussian tape refinement, guarded
+stationarity outcomes and small dense spectral certificates.
+
+All registered scopes now link to executable fixture IDs. A related fixture
+is **not** an assertion that the scope's full algorithm, every input domain,
+or its probability law has been tested. The audit counts a group only when
+its generated Lean source actually compiles and its guards pass. A timeout,
+failed build, or unrun group must not count as passing.
+
+| Remaining reference acceptance suite | Exercised portions | Still required before full Rust |
+| --- | --- | --- |
+| Model oracles | Mixed polynomial derivatives, independent analytic models | General model identity, shape, constraints, and certified arbitrary-model provider |
+| Dense RMHMC convergence | Small spectral/residual certificates and root enclosures | Concrete narrowing and full provider round-trip convergence, including noncontractive/excluded regions |
+| Adaptation | Fixed kernel parameters only | Implement dual averaging, mass adaptation and frozen warmup/production state; verify boundary, short and singular warmup |
+| Complete NUTS | Finite stopped dyadic trees and reroot law checks | Actual dynamically grown Hamiltonian trajectory, divergence and complete weighted transition with same draw source |
+| Optimization | Bounded L-BFGS, analytic diagonal iterations, guarded rescue and stationarity | General line-search/curvature/trust-region convergence and nonconvex stationarity; no universal optimum claim |
+| Complete VI | Fixed-noise bounded mean-field/full-rank updates | Whole stochastic schedule, assumptions, general models and convergence |
+| Complete SMC | Finite particle runs, adaptive choice, bootstrap, frozen pilot schedules | Complete joint-source laws, independently validated continuous models and variance/evidence guarantees |
+| Ideal source | Nested dyadic cells and finite Gaussian tapes | Independence/address contract and all remaining continuous-source refinement obligations |
+| Model validation | Analytic expected values and finite exact enumeration | Execute complete reference samplers/optimizers against frozen analytic and SBC protocols |
+| Checkpoint | In-memory fixed-tape HMC prefix/suffix replay | Versioned serialization, configuration/model identity, logical source state, failure-atomic restoration and warmup boundary |
+
+Before implementing general native inference, missing APIs must be implemented
+in Lean or covered by an explicitly frozen reference contract, and the proof
+obligations and end-to-end checks must be reviewed. Do not mark the suite ready
+by changing a JSON status. In particular, the checkpoint and adaptation APIs
+are not currently supplied by these fixtures. No mocked output substitutes for
+an unavailable algorithm. No new Actions workflow is introduced by this round.
+
+`verification/pre-rust/deferred-cases.json` records concrete acceptance inputs
+and required outcomes for the still-unimplemented or incomplete reference
+suites. These are separately counted, explicitly blocked, and not executable
+guards. The registry rejects an attempt to relabel one as passed. They must
+be converted to actual tests against reviewed implementations before the
+readiness gate may be reconsidered.
