@@ -1,0 +1,1882 @@
+{
+  "cases": [
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 4) (4 : \u211a) 0 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(1 : \u211a)\u27e9,0,[0],[1]\u27e9",
+      "id": "round86-001",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 4) (4 : \u211a) 0 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 1 == none",
+      "id": "round86-002",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8(-1 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 0 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-003",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8(-1 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 1 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-004",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8(-1 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 2 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-005",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8(-1 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 3 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-006",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8(-1 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 4 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-007",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8(-1 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 5 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-008",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8(-1 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 6 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9,2,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-009",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8(-1 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 7 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9,3,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-010",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8(-1 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 8 == none",
+      "id": "round86-011",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9 (weight 1) 1 0 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-012",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9 (weight 1) 1 1 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-013",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9 (weight 1) 1 2 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-014",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9 (weight 1) 1 3 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-015",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9 (weight 1) 1 4 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-016",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9 (weight 1) 1 5 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-017",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9 (weight 1) 1 6 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9,2,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-018",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9 (weight 1) 1 7 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9,3,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-019",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9 (weight 1) 1 8 == none",
+      "id": "round86-020",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9 (weight 1) 2 0 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-021",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9 (weight 1) 2 1 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-022",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9 (weight 1) 2 2 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-023",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9 (weight 1) 2 3 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-024",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9 (weight 1) 2 4 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-025",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9 (weight 1) 2 5 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-026",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9 (weight 1) 2 6 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9,2,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-027",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9 (weight 1) 2 7 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9,3,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-028",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9 (weight 1) 2 8 == none",
+      "id": "round86-029",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9 (weight 1) 3 0 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-030",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9 (weight 1) 3 1 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-031",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9 (weight 1) 3 2 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-032",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9 (weight 1) 3 3 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-033",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9 (weight 1) 3 4 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-034",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9 (weight 1) 3 5 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-3 : \u211a) / 8),((43 : \u211a) / 32)\u27e9,1,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-035",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9 (weight 1) 3 6 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((11 : \u211a) / 32),((173 : \u211a) / 128)\u27e9,2,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-036",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9 (weight 1) 3 7 == some \u27e8\u27e8(-1 : \u211a),(1 : \u211a)\u27e9,\u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9,3,[0,0,0,0],[3,3,1,1]\u27e9",
+      "id": "round86-037",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((125 : \u211a) / 128),((523 : \u211a) / 512)\u27e9 (weight 1) 3 8 == none",
+      "id": "round86-038",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8(1 : \u211a),(0 : \u211a)\u27e9 (weight 2) 0 0 == none",
+      "id": "round86-039",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9 (weight 2) 1 0 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9,1,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-040",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9 (weight 2) 1 1 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9,1,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-041",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9 (weight 2) 1 2 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9,2,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-042",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9 (weight 2) 1 3 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9,2,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-043",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9 (weight 2) 1 4 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9,3,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-044",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9 (weight 2) 1 5 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9,3,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-045",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9 (weight 2) 1 6 == none",
+      "id": "round86-046",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9 (weight 2) 2 0 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9,1,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-047",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9 (weight 2) 2 1 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9,1,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-048",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9 (weight 2) 2 2 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9,2,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-049",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9 (weight 2) 2 3 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9,2,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-050",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9 (weight 2) 2 4 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9,3,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-051",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9 (weight 2) 2 5 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9,3,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-052",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9 (weight 2) 2 6 == none",
+      "id": "round86-053",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9 (weight 2) 3 0 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9,1,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-054",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9 (weight 2) 3 1 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 8),((-15 : \u211a) / 32)\u27e9,1,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-055",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9 (weight 2) 3 2 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9,2,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-056",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9 (weight 2) 3 3 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((17 : \u211a) / 32),((-105 : \u211a) / 128)\u27e9,2,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-057",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9 (weight 2) 3 4 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9,3,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-058",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9 (weight 2) 3 5 == some \u27e8\u27e8(1 : \u211a),(0 : \u211a)\u27e9,\u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9,3,[0,0,0,0],[0,2,2,2]\u27e9",
+      "id": "round86-059",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (4 : \u211a) 2 \u27e8((7 : \u211a) / 128),((-495 : \u211a) / 512)\u27e9 (weight 2) 3 6 == none",
+      "id": "round86-060",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 0) 0 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-061",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 0) 0 1 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9,1,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-062",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 0) 0 2 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(1 : \u211a),((-1 : \u211a) / 2)\u27e9,2,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-063",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 0) 0 3 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(-1 : \u211a)\u27e9,3,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-064",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 0) 0 4 == none",
+      "id": "round86-065",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 0) 1 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-066",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 0) 1 1 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9,1,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-067",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 0) 1 2 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(1 : \u211a),((-1 : \u211a) / 2)\u27e9,2,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-068",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 0) 1 3 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(-1 : \u211a)\u27e9,3,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-069",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 0) 1 4 == none",
+      "id": "round86-070",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((-1 : \u211a) / 2)\u27e9 (weight 0) 2 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-071",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((-1 : \u211a) / 2)\u27e9 (weight 0) 2 1 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9,1,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-072",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((-1 : \u211a) / 2)\u27e9 (weight 0) 2 2 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(1 : \u211a),((-1 : \u211a) / 2)\u27e9,2,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-073",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((-1 : \u211a) / 2)\u27e9 (weight 0) 2 3 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(-1 : \u211a)\u27e9,3,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-074",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((-1 : \u211a) / 2)\u27e9 (weight 0) 2 4 == none",
+      "id": "round86-075",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(-1 : \u211a)\u27e9 (weight 0) 3 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(1 : \u211a)\u27e9,0,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-076",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(-1 : \u211a)\u27e9 (weight 0) 3 1 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9,1,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-077",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(-1 : \u211a)\u27e9 (weight 0) 3 2 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(1 : \u211a),((-1 : \u211a) / 2)\u27e9,2,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-078",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(-1 : \u211a)\u27e9 (weight 0) 3 3 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(-1 : \u211a)\u27e9,3,[0,0,0,0,4,4,6,6],[1,1,1,1,0,0,0,0]\u27e9",
+      "id": "round86-079",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(-1 : \u211a)\u27e9 (weight 0) 3 4 == none",
+      "id": "round86-080",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(-1 : \u211a),((-1 : \u211a) / 2)\u27e9 (weight 0) 4 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),((-1 : \u211a) / 2)\u27e9,4,[0,0,0,0,4,4,6,6],[0,0,0,0,1,1,0,0]\u27e9",
+      "id": "round86-081",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(-1 : \u211a),((-1 : \u211a) / 2)\u27e9 (weight 0) 4 1 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),((1 : \u211a) / 2)\u27e9,5,[0,0,0,0,4,4,6,6],[0,0,0,0,1,1,0,0]\u27e9",
+      "id": "round86-082",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(-1 : \u211a),((-1 : \u211a) / 2)\u27e9 (weight 0) 4 2 == none",
+      "id": "round86-083",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(-1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 0) 5 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),((-1 : \u211a) / 2)\u27e9,4,[0,0,0,0,4,4,6,6],[0,0,0,0,1,1,0,0]\u27e9",
+      "id": "round86-084",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(-1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 0) 5 1 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(-1 : \u211a),((1 : \u211a) / 2)\u27e9,5,[0,0,0,0,4,4,6,6],[0,0,0,0,1,1,0,0]\u27e9",
+      "id": "round86-085",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(-1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 0) 5 2 == none",
+      "id": "round86-086",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 0) 6 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(1 : \u211a)\u27e9,6,[0,0,0,0,4,4,6,6],[0,0,0,0,0,0,1,1]\u27e9",
+      "id": "round86-087",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 0) 6 1 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9,7,[0,0,0,0,4,4,6,6],[0,0,0,0,0,0,1,1]\u27e9",
+      "id": "round86-088",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 0) 6 2 == none",
+      "id": "round86-089",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 0) 7 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(1 : \u211a)\u27e9,6,[0,0,0,0,4,4,6,6],[0,0,0,0,0,0,1,1]\u27e9",
+      "id": "round86-090",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 0) 7 1 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9,7,[0,0,0,0,4,4,6,6],[0,0,0,0,0,0,1,1]\u27e9",
+      "id": "round86-091",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) (4 : \u211a) 3 \u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 0) 7 2 == none",
+      "id": "round86-092",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) ((1 : \u211a) / 2) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(1 : \u211a)\u27e9,0,[0,1,2,3,4,5,6,7],[1,0,0,0,0,0,0,0]\u27e9",
+      "id": "round86-093",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) ((1 : \u211a) / 2) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 1) 0 1 == none",
+      "id": "round86-094",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) ((1 : \u211a) / 2) 3 \u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 1) 1 0 == none",
+      "id": "round86-095",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) ((1 : \u211a) / 2) 3 \u27e8(1 : \u211a),((-1 : \u211a) / 2)\u27e9 (weight 1) 2 0 == none",
+      "id": "round86-096",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) ((1 : \u211a) / 2) 3 \u27e8(0 : \u211a),(-1 : \u211a)\u27e9 (weight 1) 3 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(-1 : \u211a)\u27e9,3,[0,1,2,3,4,5,6,7],[0,0,0,1,0,0,0,0]\u27e9",
+      "id": "round86-097",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) ((1 : \u211a) / 2) 3 \u27e8(0 : \u211a),(-1 : \u211a)\u27e9 (weight 1) 3 1 == none",
+      "id": "round86-098",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) ((1 : \u211a) / 2) 3 \u27e8(-1 : \u211a),((-1 : \u211a) / 2)\u27e9 (weight 1) 4 0 == none",
+      "id": "round86-099",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) ((1 : \u211a) / 2) 3 \u27e8(-1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 1) 5 0 == none",
+      "id": "round86-100",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) ((1 : \u211a) / 2) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 1) 6 0 == some \u27e8\u27e8(0 : \u211a),(1 : \u211a)\u27e9,\u27e8(0 : \u211a),(1 : \u211a)\u27e9,6,[0,1,2,3,4,5,6,7],[0,0,0,0,0,0,1,0]\u27e9",
+      "id": "round86-101",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) ((1 : \u211a) / 2) 3 \u27e8(0 : \u211a),(1 : \u211a)\u27e9 (weight 1) 6 1 == none",
+      "id": "round86-102",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow (1 : \u211a) ((1 : \u211a) / 2) 3 \u27e8(1 : \u211a),((1 : \u211a) / 2)\u27e9 (weight 1) 7 0 == none",
+      "id": "round86-103",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8(1 : \u211a),(1 : \u211a)\u27e9 (weight 0) 0 0 == some \u27e8\u27e8(1 : \u211a),(1 : \u211a)\u27e9,\u27e8(1 : \u211a),(1 : \u211a)\u27e9,0,[0,1,2,3,4,4,6,7],[1,0,0,0,0,0,0,0]\u27e9",
+      "id": "round86-104",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8(1 : \u211a),(1 : \u211a)\u27e9 (weight 0) 0 1 == none",
+      "id": "round86-105",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((11 : \u211a) / 8),((13 : \u211a) / 32)\u27e9 (weight 0) 1 0 == none",
+      "id": "round86-106",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((45 : \u211a) / 32),((-37 : \u211a) / 128)\u27e9 (weight 0) 2 0 == none",
+      "id": "round86-107",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((139 : \u211a) / 128),((-467 : \u211a) / 512)\u27e9 (weight 0) 3 0 == none",
+      "id": "round86-108",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((253 : \u211a) / 512),((-2677 : \u211a) / 2048)\u27e9 (weight 0) 4 0 == some \u27e8\u27e8(1 : \u211a),(1 : \u211a)\u27e9,\u27e8((253 : \u211a) / 512),((-2677 : \u211a) / 2048)\u27e9,4,[0,1,2,3,4,4,6,7],[0,0,0,0,1,1,0,0]\u27e9",
+      "id": "round86-109",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((253 : \u211a) / 512),((-2677 : \u211a) / 2048)\u27e9 (weight 0) 4 1 == some \u27e8\u27e8(1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-453 : \u211a) / 2048),((-11267 : \u211a) / 8192)\u27e9,5,[0,1,2,3,4,4,6,7],[0,0,0,0,1,1,0,0]\u27e9",
+      "id": "round86-110",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((253 : \u211a) / 512),((-2677 : \u211a) / 2048)\u27e9 (weight 0) 4 2 == none",
+      "id": "round86-111",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((-453 : \u211a) / 2048),((-11267 : \u211a) / 8192)\u27e9 (weight 0) 5 0 == some \u27e8\u27e8(1 : \u211a),(1 : \u211a)\u27e9,\u27e8((253 : \u211a) / 512),((-2677 : \u211a) / 2048)\u27e9,4,[0,1,2,3,4,4,6,7],[0,0,0,0,1,1,0,0]\u27e9",
+      "id": "round86-112",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((-453 : \u211a) / 2048),((-11267 : \u211a) / 8192)\u27e9 (weight 0) 5 1 == some \u27e8\u27e8(1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-453 : \u211a) / 2048),((-11267 : \u211a) / 8192)\u27e9,5,[0,1,2,3,4,4,6,7],[0,0,0,0,1,1,0,0]\u27e9",
+      "id": "round86-113",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((-453 : \u211a) / 2048),((-11267 : \u211a) / 8192)\u27e9 (weight 0) 5 2 == none",
+      "id": "round86-114",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((-7219 : \u211a) / 8192),((-36037 : \u211a) / 32768)\u27e9 (weight 0) 6 0 == some \u27e8\u27e8(1 : \u211a),(1 : \u211a)\u27e9,\u27e8((-7219 : \u211a) / 8192),((-36037 : \u211a) / 32768)\u27e9,6,[0,1,2,3,4,4,6,7],[0,0,0,0,0,0,1,0]\u27e9",
+      "id": "round86-115",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((-7219 : \u211a) / 8192),((-36037 : \u211a) / 32768)\u27e9 (weight 0) 6 1 == none",
+      "id": "round86-116",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "checkedWindow ((1 : \u211a) / 2) (1 : \u211a) 3 \u27e8((-43285 : \u211a) / 32768),((-71987 : \u211a) / 131072)\u27e9 (weight 0) 7 0 == none",
+      "id": "round86-117",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-exact-rank"
+    },
+    {
+      "guard": "(checkedWindow 0 2 2 \u27e80,1\u27e9 (weight 0) 0 0).isNone",
+      "id": "round86-118",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-invalid"
+    },
+    {
+      "guard": "(checkedWindow 1 2 13 \u27e80,1\u27e9 (weight 0) 0 0).isNone",
+      "id": "round86-119",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-invalid"
+    },
+    {
+      "guard": "(checkedWindow 1 2 2 \u27e80,1\u27e9 (weight 0) 4 0).isNone",
+      "id": "round86-120",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-invalid"
+    },
+    {
+      "guard": "(checkedWindow 1 0 0 \u27e81,1\u27e9 (weight 0) 0 0).isNone",
+      "id": "round86-121",
+      "related_acceptance": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "suite": "window-invalid"
+    },
+    {
+      "guard": "execute c0 t0 ((-1 : \u211a) / 4) 3 == some \u27e8\u27e8\u27e83,[((-17258210123440375334959957475245970570769 : \u211a) / 174224571863520493293247799005065324265472)],\u27e80,(0 : \u211a),(-2 : \u211a),(-2 : \u211a)\u27e9,[\u27e80,(0 : \u211a),(0 : \u211a)\u27e9],[(1 : \u211a)]\u27e9,[((3819405251663 : \u211a) / 140737488355328),((-1197748604844442434811146337 : \u211a) / 4951760157141521099596496896),((-17258210123440375334959957475245970570769 : \u211a) / 174224571863520493293247799005065324265472)],3\u27e9,[\u27e8((277 : \u211a) / 2048),(1 : \u211a),((-93866589634747876251769169739495 : \u211a) / 664613997892457936451903530140172288),true,(1 : \u211a)\u27e9,\u27e8((277 : \u211a) / 2048),(1 : \u211a),((108689914710019663565396098034040415735666941630124237216377 : \u211a) / 822752278660603021077484591278675252491367932816789931674304512),true,((2047 : \u211a) / 2048)\u27e9,\u27e8((277 : \u211a) / 2048),(1 : \u211a),((-113413525715667150484708979580101285489973382792117938280506911102024697854164762249255 : \u211a) / 1018517988167243043134222844204689080525734196832968125318070224677190649881668353091698688),true,(1 : \u211a)\u27e9]\u27e9",
+      "id": "round86-122",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-empty-warmup"
+      ],
+      "suite": "adaptive-oracle"
+    },
+    {
+      "guard": "splitRun c0 t0 ((-1 : \u211a) / 4) 0 3 == execute c0 t0 ((-1 : \u211a) / 4) 3",
+      "id": "round86-123",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-empty-warmup"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c0 t0 ((-1 : \u211a) / 4) 1 2 == execute c0 t0 ((-1 : \u211a) / 4) 3",
+      "id": "round86-124",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-empty-warmup"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c0 t0 ((-1 : \u211a) / 4) 2 1 == execute c0 t0 ((-1 : \u211a) / 4) 3",
+      "id": "round86-125",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-empty-warmup"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c0 t0 ((-1 : \u211a) / 4) 3 0 == execute c0 t0 ((-1 : \u211a) / 4) 3",
+      "id": "round86-126",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-empty-warmup"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "execute c1 t1 ((-1 : \u211a) / 4) 3 == some \u27e8\u27e8\u27e83,[((-17788732208976459592617241408538842857553 : \u211a) / 174224571863520493293247799005065324265472)],\u27e81,((-1 : \u211a) / 20),((-39 : \u211a) / 20),((-79 : \u211a) / 40)\u27e9,[\u27e80,(0 : \u211a),(0 : \u211a)\u27e9],[(1 : \u211a)]\u27e9,[((-1235627113997771927378520449 : \u211a) / 4951760157141521099596496896),((-17788732208976459592617241408538842857553 : \u211a) / 174224571863520493293247799005065324265472)],3\u27e9,[\u27e8((277 : \u211a) / 2048),(1 : \u211a),((-93866589634747876251769169739495 : \u211a) / 664613997892457936451903530140172288),true,(1 : \u211a)\u27e9,\u27e8((285 : \u211a) / 2048),(1 : \u211a),((122545414312858242055069503957799992117442121307465746327625 : \u211a) / 822752278660603021077484591278675252491367932816789931674304512),true,((2047 : \u211a) / 2048)\u27e9,\u27e8((285 : \u211a) / 2048),(1 : \u211a),((-127816969639025419184887733525459054484447971579504085129051140312974889227861989348375 : \u211a) / 1018517988167243043134222844204689080525734196832968125318070224677190649881668353091698688),true,(1 : \u211a)\u27e9]\u27e9",
+      "id": "round86-127",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-short-warmup"
+      ],
+      "suite": "adaptive-oracle"
+    },
+    {
+      "guard": "splitRun c1 t1 ((-1 : \u211a) / 4) 0 3 == execute c1 t1 ((-1 : \u211a) / 4) 3",
+      "id": "round86-128",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-short-warmup"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c1 t1 ((-1 : \u211a) / 4) 1 2 == execute c1 t1 ((-1 : \u211a) / 4) 3",
+      "id": "round86-129",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-short-warmup"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c1 t1 ((-1 : \u211a) / 4) 2 1 == execute c1 t1 ((-1 : \u211a) / 4) 3",
+      "id": "round86-130",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-short-warmup"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c1 t1 ((-1 : \u211a) / 4) 3 0 == execute c1 t1 ((-1 : \u211a) / 4) 3",
+      "id": "round86-131",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-short-warmup"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "execute c2 t2 ((-1 : \u211a) / 4) 4 == some \u27e8\u27e8\u27e84,[((-6456230390828919049903369279888820698000051934958785 : \u211a) / 23945242826029513411849172299223580994042798784118784)],\u27e82,((-4091 : \u211a) / 51200),((-47109 : \u211a) / 25600),((-148229 : \u211a) / 76800)\u27e9,[\u27e80,(0 : \u211a),(0 : \u211a)\u27e9],[((1 : \u211a) / 4)]\u27e9,[((3729060058125758512893677476064228114783 : \u211a) / 10889035741470030830827987437816582766592),((-6456230390828919049903369279888820698000051934958785 : \u211a) / 23945242826029513411849172299223580994042798784118784)],4\u27e9,[\u27e8((277 : \u211a) / 2048),(1 : \u211a),((-93866589634747876251769169739495 : \u211a) / 664613997892457936451903530140172288),true,(1 : \u211a)\u27e9,\u27e8((291 : \u211a) / 2048),(1 : \u211a),((133765232482845081249093454110720668908623442902306468588489 : \u211a) / 822752278660603021077484591278675252491367932816789931674304512),true,((2047 : \u211a) / 2048)\u27e9,\u27e8((297 : \u211a) / 2048),((1 : \u211a) / 4),((545123339892086655550187448240107819828960759533904623762151112215506967567965941201 : \u211a) / 994646472819573284310764496293641680200912301594695434880927953786318994025066751066112),true,((2047 : \u211a) / 2048)\u27e9,\u27e8((297 : \u211a) / 2048),((1 : \u211a) / 4),((-2254784500414757892271461502167666465985543207535952997298469898705487348118440486588711088858904262340548079 : \u211a) / 4809815209520810450717656262224562232065397860164239095208531909697964083434718092213655548692006303809402830848),true,(1 : \u211a)\u27e9]\u27e9",
+      "id": "round86-132",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "adaptive-oracle"
+    },
+    {
+      "guard": "splitRun c2 t2 ((-1 : \u211a) / 4) 0 4 == execute c2 t2 ((-1 : \u211a) / 4) 4",
+      "id": "round86-133",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c2 t2 ((-1 : \u211a) / 4) 1 3 == execute c2 t2 ((-1 : \u211a) / 4) 4",
+      "id": "round86-134",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c2 t2 ((-1 : \u211a) / 4) 2 2 == execute c2 t2 ((-1 : \u211a) / 4) 4",
+      "id": "round86-135",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c2 t2 ((-1 : \u211a) / 4) 3 1 == execute c2 t2 ((-1 : \u211a) / 4) 4",
+      "id": "round86-136",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c2 t2 ((-1 : \u211a) / 4) 4 0 == execute c2 t2 ((-1 : \u211a) / 4) 4",
+      "id": "round86-137",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "execute c3 t3 (0 : \u211a) 15 == some \u27e8\u27e8\u27e815,[(0 : \u211a)],\u27e812,((-4 : \u211a) / 25),((-46 : \u211a) / 25),((-453505093 : \u211a) / 246005760)\u27e9,[\u27e80,(0 : \u211a),(0 : \u211a)\u27e9],[((1 : \u211a) / 4)]\u27e9,[(0 : \u211a),(0 : \u211a),(0 : \u211a)],15\u27e9,[\u27e8((277 : \u211a) / 2048),(1 : \u211a),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((291 : \u211a) / 2048),(1 : \u211a),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((301 : \u211a) / 2048),(1 : \u211a),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((307 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((311 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((315 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((317 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((319 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((321 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((323 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((323 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((325 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((325 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((325 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9,\u27e8((325 : \u211a) / 2048),((1 : \u211a) / 4),(0 : \u211a),true,(1 : \u211a)\u27e9]\u27e9",
+      "id": "round86-138",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-oracle"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 0 15 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-139",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 1 14 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-140",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 2 13 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-141",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 3 12 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-142",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 4 11 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-143",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 5 10 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-144",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 6 9 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-145",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 7 8 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-146",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 8 7 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-147",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 9 6 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-148",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 10 5 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-149",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 11 4 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-150",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 12 3 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-151",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 13 2 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-152",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 14 1 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-153",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "splitRun c3 t3 (0 : \u211a) 15 0 == execute c3 t3 (0 : \u211a) 15",
+      "id": "round86-154",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity",
+        "adaptation-window-boundaries"
+      ],
+      "suite": "adaptive-serialized-resume"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (restoreAdaptiveText {c1 with leaps := 1} t1 (saveAdaptiveText c1 t1 s)).isNone)",
+      "id": "round86-155",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (restoreAdaptiveText {c1 with exp := {c1.exp with bits := 11}} t1 (saveAdaptiveText c1 t1 s)).isNone)",
+      "id": "round86-156",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (restoreAdaptiveText {c1 with identity := {ident with dataRevision := \"wrong\"}} t1 (saveAdaptiveText c1 t1 s)).isNone)",
+      "id": "round86-157",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (restoreAdaptiveText c1 t1.reverse (saveAdaptiveText c1 t1 s)).isNone)",
+      "id": "round86-158",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (restoreAdaptiveText c1 (tape [(2,-1)]) (saveAdaptiveText c1 t1 s)).isNone)",
+      "id": "round86-159",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (restoreAdaptiveText c1 t1 (saveAdaptiveText c1 t1 s ++ \" \")).isNone)",
+      "id": "round86-160",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun _s => (restoreAdaptiveText c1 t1 \"{\\\"bad\\\": 1}\").isNone)",
+      "id": "round86-161",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (restoreAdaptive c1 t1 {saveAdaptive c1 t1 s with version := 2}).isNone)",
+      "id": "round86-162",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (restoreAdaptive c1 t1 (saveAdaptive c1 t1 {s with diagnostics := []})).isNone)",
+      "id": "round86-163",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (restoreAdaptive c1 t1 (saveAdaptive c1 t1 {s with state := {s.state with accepted := 10}})).isNone)",
+      "id": "round86-164",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (sessionRun c1 (t1++t1) s 0).isNone)",
+      "id": "round86-165",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (sessionRun c1 (t1++t1) s 1).isNone)",
+      "id": "round86-166",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (sessionRun c1 [] s 1).isNone)",
+      "id": "round86-167",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 t1 (-1/4) 1).any (fun s => (sessionRun c1 t1 {s with diagnostics := []} 0).isNone)",
+      "id": "round86-168",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-reject"
+    },
+    {
+      "guard": "(execute c1 (tape [(1,-1)]) 0 2).isNone",
+      "id": "round86-169",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-failed-prefix"
+    },
+    {
+      "guard": "splitRun c1 (tape [(1,-1)]) 0 1 1 == execute c1 (tape [(1,-1)]) 0 2",
+      "id": "round86-170",
+      "related_acceptance": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "suite": "checkpoint-same-failure"
+    },
+    {
+      "guard": "trustBoundary stiff ((2 : \u211a),(-1 : \u211a)) ((2 : \u211a),(-1 : \u211a)) ((-2 : \u211a),(10000 : \u211a)) ((1 : \u211a) / 4) ((1 : \u211a) / 100) ((1 : \u211a) / 256) 16 == some \u27e8(((6553273 : \u211a) / 3276800),((-8209 : \u211a) / 16384)),\u27e8((327 : \u211a) / 6553600),((41 : \u211a) / 819200)\u27e9,false\u27e9",
+      "id": "round86-171",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary stiff ((2 : \u211a),(-1 : \u211a)) ((2 : \u211a),(-1 : \u211a)) ((-2 : \u211a),(10000 : \u211a)) ((1 : \u211a) / 16) ((1 : \u211a) / 100) ((1 : \u211a) / 256) 16 == some \u27e8(((6553437 : \u211a) / 3276800),((-12309 : \u211a) / 16384)),\u27e8((163 : \u211a) / 6553600),((41 : \u211a) / 1638400)\u27e9,false\u27e9",
+      "id": "round86-172",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary stiff ((2 : \u211a),(-1 : \u211a)) ((2 : \u211a),(-1 : \u211a)) ((-2 : \u211a),(10000 : \u211a)) ((1 : \u211a) / 4) ((1 : \u211a) / 100) ((1 : \u211a) / 256) 0 == none",
+      "id": "round86-173",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary stiff ((2 : \u211a),(-1 : \u211a)) ((2 : \u211a),(-1 : \u211a)) ((-2 : \u211a),(10000 : \u211a)) ((1 : \u211a) / 4) ((1 : \u211a) / 100) ((1 : \u211a) / 65536) 4 == none",
+      "id": "round86-174",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary stiff ((2 : \u211a),(-1 : \u211a)) ((2 : \u211a),(-1 : \u211a)) ((-2 : \u211a),(10000 : \u211a)) (0 : \u211a) ((1 : \u211a) / 100) ((1 : \u211a) / 256) 16 == none",
+      "id": "round86-175",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustCGStep stiff ((2 : \u211a),(-1 : \u211a)) ((1 : \u211a) / 64) ((1 : \u211a) / 100) ((1 : \u211a) / 256) 16 (cgInit stiff ((2 : \u211a),(-1 : \u211a))) == some (.boundary \u27e8(((6553519 : \u211a) / 3276800),((-14359 : \u211a) / 16384)),\u27e8((81 : \u211a) / 6553600),((41 : \u211a) / 3276800)\u27e9,false\u27e9)",
+      "id": "round86-176",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-integrated"
+    },
+    {
+      "guard": "trustBoundary saddle ((0 : \u211a),(1 : \u211a)) ((0 : \u211a),(1 : \u211a)) ((0 : \u211a),(1 : \u211a)) ((1 : \u211a) / 4) (2 : \u211a) ((1 : \u211a) / 256) 16 == some \u27e8((0 : \u211a),((3 : \u211a) / 2)),\u27e8((1 : \u211a) / 2),((16385 : \u211a) / 32768)\u27e9,true\u27e9",
+      "id": "round86-177",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary saddle ((0 : \u211a),(1 : \u211a)) ((0 : \u211a),(1 : \u211a)) ((0 : \u211a),(1 : \u211a)) ((1 : \u211a) / 16) (2 : \u211a) ((1 : \u211a) / 256) 16 == some \u27e8((0 : \u211a),((5 : \u211a) / 4)),\u27e8((1 : \u211a) / 4),((8193 : \u211a) / 32768)\u27e9,true\u27e9",
+      "id": "round86-178",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary saddle ((0 : \u211a),(1 : \u211a)) ((0 : \u211a),(1 : \u211a)) ((0 : \u211a),(1 : \u211a)) ((1 : \u211a) / 4) (2 : \u211a) ((1 : \u211a) / 256) 0 == none",
+      "id": "round86-179",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary saddle ((0 : \u211a),(1 : \u211a)) ((0 : \u211a),(1 : \u211a)) ((0 : \u211a),(1 : \u211a)) ((1 : \u211a) / 4) (2 : \u211a) ((1 : \u211a) / 65536) 4 == none",
+      "id": "round86-180",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary saddle ((0 : \u211a),(1 : \u211a)) ((0 : \u211a),(1 : \u211a)) ((0 : \u211a),(1 : \u211a)) (0 : \u211a) (2 : \u211a) ((1 : \u211a) / 256) 16 == none",
+      "id": "round86-181",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustCGStep saddle ((0 : \u211a),(1 : \u211a)) ((1 : \u211a) / 64) (2 : \u211a) ((1 : \u211a) / 256) 16 (cgInit saddle ((0 : \u211a),(1 : \u211a))) == some (.boundary \u27e8((0 : \u211a),((9 : \u211a) / 8)),\u27e8((1 : \u211a) / 8),((4097 : \u211a) / 32768)\u27e9,true\u27e9)",
+      "id": "round86-182",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-integrated"
+    },
+    {
+      "guard": "trustBoundary rankDeficient ((1 : \u211a),(1 : \u211a)) ((1 : \u211a),(1 : \u211a)) ((-1 : \u211a),(0 : \u211a)) ((1 : \u211a) / 4) (2 : \u211a) ((1 : \u211a) / 256) 16 == some \u27e8(((1 : \u211a) / 2),(1 : \u211a)),\u27e8((1 : \u211a) / 2),((16385 : \u211a) / 32768)\u27e9,false\u27e9",
+      "id": "round86-183",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary rankDeficient ((1 : \u211a),(1 : \u211a)) ((1 : \u211a),(1 : \u211a)) ((-1 : \u211a),(0 : \u211a)) ((1 : \u211a) / 16) (2 : \u211a) ((1 : \u211a) / 256) 16 == some \u27e8(((3 : \u211a) / 4),(1 : \u211a)),\u27e8((1 : \u211a) / 4),((8193 : \u211a) / 32768)\u27e9,false\u27e9",
+      "id": "round86-184",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary rankDeficient ((1 : \u211a),(1 : \u211a)) ((1 : \u211a),(1 : \u211a)) ((-1 : \u211a),(0 : \u211a)) ((1 : \u211a) / 4) (2 : \u211a) ((1 : \u211a) / 256) 0 == none",
+      "id": "round86-185",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary rankDeficient ((1 : \u211a),(1 : \u211a)) ((1 : \u211a),(1 : \u211a)) ((-1 : \u211a),(0 : \u211a)) ((1 : \u211a) / 4) (2 : \u211a) ((1 : \u211a) / 65536) 4 == none",
+      "id": "round86-186",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary rankDeficient ((1 : \u211a),(1 : \u211a)) ((1 : \u211a),(1 : \u211a)) ((-1 : \u211a),(0 : \u211a)) (0 : \u211a) (2 : \u211a) ((1 : \u211a) / 256) 16 == none",
+      "id": "round86-187",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustCGStep rankDeficient ((1 : \u211a),(1 : \u211a)) ((1 : \u211a) / 64) (2 : \u211a) ((1 : \u211a) / 256) 16 (cgInit rankDeficient ((1 : \u211a),(1 : \u211a))) == some (.boundary \u27e8(((7 : \u211a) / 8),(1 : \u211a)),\u27e8((1 : \u211a) / 8),((4097 : \u211a) / 32768)\u27e9,false\u27e9)",
+      "id": "round86-188",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-integrated"
+    },
+    {
+      "guard": "trustBoundary correlated ((2 : \u211a),(-1 : \u211a)) ((2 : \u211a),(-1 : \u211a)) ((-3 : \u211a),(-4 : \u211a)) ((1 : \u211a) / 4) (2 : \u211a) ((1 : \u211a) / 256) 16 == some \u27e8(((13927 : \u211a) / 8192),((-2867 : \u211a) / 2048)),\u27e8((819 : \u211a) / 8192),((3277 : \u211a) / 32768)\u27e9,false\u27e9",
+      "id": "round86-189",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary correlated ((2 : \u211a),(-1 : \u211a)) ((2 : \u211a),(-1 : \u211a)) ((-3 : \u211a),(-4 : \u211a)) ((1 : \u211a) / 16) (2 : \u211a) ((1 : \u211a) / 256) 16 == some \u27e8(((30311 : \u211a) / 16384),((-4915 : \u211a) / 4096)),\u27e8((819 : \u211a) / 16384),((1639 : \u211a) / 32768)\u27e9,false\u27e9",
+      "id": "round86-190",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary correlated ((2 : \u211a),(-1 : \u211a)) ((2 : \u211a),(-1 : \u211a)) ((-3 : \u211a),(-4 : \u211a)) ((1 : \u211a) / 4) (2 : \u211a) ((1 : \u211a) / 256) 0 == none",
+      "id": "round86-191",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary correlated ((2 : \u211a),(-1 : \u211a)) ((2 : \u211a),(-1 : \u211a)) ((-3 : \u211a),(-4 : \u211a)) ((1 : \u211a) / 4) (2 : \u211a) ((1 : \u211a) / 65536) 4 == none",
+      "id": "round86-192",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustBoundary correlated ((2 : \u211a),(-1 : \u211a)) ((2 : \u211a),(-1 : \u211a)) ((-3 : \u211a),(-4 : \u211a)) (0 : \u211a) (2 : \u211a) ((1 : \u211a) / 256) 16 == none",
+      "id": "round86-193",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-boundary"
+    },
+    {
+      "guard": "trustCGStep correlated ((2 : \u211a),(-1 : \u211a)) ((1 : \u211a) / 64) (2 : \u211a) ((1 : \u211a) / 256) 16 (cgInit correlated ((2 : \u211a),(-1 : \u211a))) == some (.boundary \u27e8(((63079 : \u211a) / 32768),((-9011 : \u211a) / 8192)),\u27e8((819 : \u211a) / 32768),((205 : \u211a) / 8192)\u27e9,false\u27e9)",
+      "id": "round86-194",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-integrated"
+    },
+    {
+      "guard": "(trustCGStep correlated (2,-1) 1 2 (1/256) 16 \u27e8(2,-1),(0,0),(1,1)\u27e9).isNone",
+      "id": "round86-195",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-invalid"
+    },
+    {
+      "guard": "(trustCGStep saddle (0,1) (1/64) 2 (1/256) 0 (cgInit saddle (0,1))).isNone",
+      "id": "round86-196",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-invalid"
+    },
+    {
+      "guard": "(trustBoundary correlated (2,-1) (2,-1) (3,4) (1/4) 2 (1/256) 16).isNone",
+      "id": "round86-197",
+      "related_acceptance": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "suite": "trust-invalid"
+    }
+  ],
+  "policy": "Related bounded evidence only, not acceptance closure.",
+  "round": 86
+}
