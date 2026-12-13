@@ -51,20 +51,13 @@ def fr (x y : ℚ) : FullRankState 2 := ⟨fun i => if i = 0 then x else y,fun _
 def grad {d : Nat} (b : Box d) : Box d := fun i => (RatInterval.point 0).sub (b i)
 def noiseMF : Fin 2 → Box 1 := fun j _ => RatInterval.point (if j = 0 then -1 else 1)
 def noiseFR : Fin 4 → Box 2 := fun j i => RatInterval.point (if (j.val / (2^i.val)) % 2 = 0 then -1 else 1)
--- Materialize finite outputs between steps. Otherwise repeated calls to the
--- reference's lazy coordinate functions recompute the entire previous batch.
-def snapshot {d : Nat} (v : Fin d → ℚ) : Fin d → ℚ :=
-  let xs := List.ofFn v
-  fun i => xs[i.val]!
-def snapshotMatrix {d : Nat} (v : Fin d → Fin d → ℚ) : Fin d → Fin d → ℚ :=
-  let xs := List.ofFn (fun i => List.ofFn (v i))
-  fun i j => (xs[i.val]!)[j.val]!
+-- Eager steps are proved extensionally equal to the original steps, for
+-- arbitrary inputs and complete schedules (including failed attempts).
+-- Materializing internal batches avoids recomputing nested closures.
 def mfUpdate (s : MeanFieldState 1) (eta : ℚ) :=
-  (meanFieldStep 18 12 1 eta (1/65536) s noiseMF grad).map (fun t =>
-    (⟨snapshot t.location,snapshot t.logScale⟩ : MeanFieldState 1))
+  AxiomInfer.VIReference.eagerMFStep 18 12 1 eta (1/65536) s noiseMF grad
 def frUpdate (s : FullRankState 2) (eta : ℚ) :=
-  (fullRankStep 18 12 1 eta (1/65536) s noiseFR grad).map (fun t =>
-    (⟨snapshot t.location,snapshot t.logDiagonal,snapshotMatrix t.strictLower⟩ : FullRankState 2))
+  AxiomInfer.VIReference.eagerFRStep 18 12 1 eta (1/65536) s noiseFR grad
 ''',
     'SMCRun': '''def containsQ (b : RatInterval) (x : ℚ) : Bool := decide (b.lo ≤ x ∧ x ≤ b.hi)
 def stageA : RealBoxStage 2 := ⟨fun i => RatInterval.point (if i = 0 then 1 else 3),

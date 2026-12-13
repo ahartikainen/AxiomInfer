@@ -211,3 +211,8 @@ retains the Gaussian provider dependency audit.
 For the hosted development audit, download only the combined
 `AxiomInfer-development-evidence-<run-id>-<attempt>` artifact. See
 [Round 88 evidence collection](docs/round88.md).
+
+Round 89 adds an [eager VI equivalence and acceptance campaign](docs/round89.md)
+with a continuous Beta–Bernoulli oracle and a source-bound review of all 26
+frozen deferred acceptance specifications. The development audit replays the
+unchanged registered VI expectations and includes the new proof inventories.

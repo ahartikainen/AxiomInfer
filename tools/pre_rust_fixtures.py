@@ -38,7 +38,7 @@ IMPORTS = {
     'Coupled': ('AxiomInfer.MCMC.RMHMC.CoupledPolynomial', 'AxiomInfer.MCMC.RMHMC.VectorResidual', 'Mathlib.Tactic.NormNum'),
     'LBFGS': ('AxiomInfer.Optimization.DiagonalConvergence', 'AxiomInfer.Optimization.NewtonCG', 'Mathlib.Tactic.NormNum'),
     'HMCRun': ('AxiomInfer.MCMC.HMC.RepeatedTransition', 'Mathlib.Tactic.NormNum'),
-    'VIRun': ('AxiomInfer.Variational.StochasticRun', 'Mathlib.Tactic.NormNum'),
+    'VIRun': ('AxiomInferVIReference.EagerStochastic', 'Mathlib.Tactic.NormNum'),
     'SMCRun': ('AxiomInfer.SMC.RealParticleRun', 'AxiomInfer.SMC.ParticleStep', 'Mathlib.Tactic.NormNum'),
     'RawTape': ('AxiomInferL4Campaign.RawSource', 'Mathlib.Tactic.NormNum'),
     'Adaptive': ('AxiomInfer.SMC.AnnealingTape', 'Mathlib.Tactic.NormNum'),

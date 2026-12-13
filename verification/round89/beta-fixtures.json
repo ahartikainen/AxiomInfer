@@ -1,0 +1,691 @@
+{
+  "cases": [
+    {
+      "guard": "betaMoment 0 0 == (1 : \u211a)",
+      "id": "beta89-001",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 0 1 == ((1 : \u211a) / 2)",
+      "id": "beta89-002",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 0 2 == ((1 : \u211a) / 3)",
+      "id": "beta89-003",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 0 3 == ((1 : \u211a) / 4)",
+      "id": "beta89-004",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 0 4 == ((1 : \u211a) / 5)",
+      "id": "beta89-005",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 0 5 == ((1 : \u211a) / 6)",
+      "id": "beta89-006",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 0 6 == ((1 : \u211a) / 7)",
+      "id": "beta89-007",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 1 0 == ((1 : \u211a) / 2)",
+      "id": "beta89-008",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 1 1 == ((1 : \u211a) / 6)",
+      "id": "beta89-009",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 1 2 == ((1 : \u211a) / 12)",
+      "id": "beta89-010",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 1 3 == ((1 : \u211a) / 20)",
+      "id": "beta89-011",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 1 4 == ((1 : \u211a) / 30)",
+      "id": "beta89-012",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 1 5 == ((1 : \u211a) / 42)",
+      "id": "beta89-013",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 1 6 == ((1 : \u211a) / 56)",
+      "id": "beta89-014",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 2 0 == ((1 : \u211a) / 3)",
+      "id": "beta89-015",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 2 1 == ((1 : \u211a) / 12)",
+      "id": "beta89-016",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 2 2 == ((1 : \u211a) / 30)",
+      "id": "beta89-017",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 2 3 == ((1 : \u211a) / 60)",
+      "id": "beta89-018",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 2 4 == ((1 : \u211a) / 105)",
+      "id": "beta89-019",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 2 5 == ((1 : \u211a) / 168)",
+      "id": "beta89-020",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 2 6 == ((1 : \u211a) / 252)",
+      "id": "beta89-021",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 3 0 == ((1 : \u211a) / 4)",
+      "id": "beta89-022",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 3 1 == ((1 : \u211a) / 20)",
+      "id": "beta89-023",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 3 2 == ((1 : \u211a) / 60)",
+      "id": "beta89-024",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 3 3 == ((1 : \u211a) / 140)",
+      "id": "beta89-025",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 3 4 == ((1 : \u211a) / 280)",
+      "id": "beta89-026",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 3 5 == ((1 : \u211a) / 504)",
+      "id": "beta89-027",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 3 6 == ((1 : \u211a) / 840)",
+      "id": "beta89-028",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 4 0 == ((1 : \u211a) / 5)",
+      "id": "beta89-029",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 4 1 == ((1 : \u211a) / 30)",
+      "id": "beta89-030",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 4 2 == ((1 : \u211a) / 105)",
+      "id": "beta89-031",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 4 3 == ((1 : \u211a) / 280)",
+      "id": "beta89-032",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 4 4 == ((1 : \u211a) / 630)",
+      "id": "beta89-033",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 4 5 == ((1 : \u211a) / 1260)",
+      "id": "beta89-034",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 4 6 == ((1 : \u211a) / 2310)",
+      "id": "beta89-035",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 5 0 == ((1 : \u211a) / 6)",
+      "id": "beta89-036",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 5 1 == ((1 : \u211a) / 42)",
+      "id": "beta89-037",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 5 2 == ((1 : \u211a) / 168)",
+      "id": "beta89-038",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 5 3 == ((1 : \u211a) / 504)",
+      "id": "beta89-039",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 5 4 == ((1 : \u211a) / 1260)",
+      "id": "beta89-040",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 5 5 == ((1 : \u211a) / 2772)",
+      "id": "beta89-041",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 5 6 == ((1 : \u211a) / 5544)",
+      "id": "beta89-042",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 6 0 == ((1 : \u211a) / 7)",
+      "id": "beta89-043",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 6 1 == ((1 : \u211a) / 56)",
+      "id": "beta89-044",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 6 2 == ((1 : \u211a) / 252)",
+      "id": "beta89-045",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 6 3 == ((1 : \u211a) / 840)",
+      "id": "beta89-046",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 6 4 == ((1 : \u211a) / 2310)",
+      "id": "beta89-047",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 6 5 == ((1 : \u211a) / 5544)",
+      "id": "beta89-048",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 6 6 == ((1 : \u211a) / 12012)",
+      "id": "beta89-049",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 7 0 == ((1 : \u211a) / 8)",
+      "id": "beta89-050",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 7 1 == ((1 : \u211a) / 72)",
+      "id": "beta89-051",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 7 2 == ((1 : \u211a) / 360)",
+      "id": "beta89-052",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 7 3 == ((1 : \u211a) / 1320)",
+      "id": "beta89-053",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 7 4 == ((1 : \u211a) / 3960)",
+      "id": "beta89-054",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 7 5 == ((1 : \u211a) / 10296)",
+      "id": "beta89-055",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 7 6 == ((1 : \u211a) / 24024)",
+      "id": "beta89-056",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 8 0 == ((1 : \u211a) / 9)",
+      "id": "beta89-057",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 8 1 == ((1 : \u211a) / 90)",
+      "id": "beta89-058",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 8 2 == ((1 : \u211a) / 495)",
+      "id": "beta89-059",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 8 3 == ((1 : \u211a) / 1980)",
+      "id": "beta89-060",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 8 4 == ((1 : \u211a) / 6435)",
+      "id": "beta89-061",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 8 5 == ((1 : \u211a) / 18018)",
+      "id": "beta89-062",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 8 6 == ((1 : \u211a) / 45045)",
+      "id": "beta89-063",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 9 0 == ((1 : \u211a) / 10)",
+      "id": "beta89-064",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 9 1 == ((1 : \u211a) / 110)",
+      "id": "beta89-065",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 9 2 == ((1 : \u211a) / 660)",
+      "id": "beta89-066",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 9 3 == ((1 : \u211a) / 2860)",
+      "id": "beta89-067",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 9 4 == ((1 : \u211a) / 10010)",
+      "id": "beta89-068",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 9 5 == ((1 : \u211a) / 30030)",
+      "id": "beta89-069",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "betaMoment 9 6 == ((1 : \u211a) / 80080)",
+      "id": "beta89-070",
+      "kind": "continuous-normalizer"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run []) == \u27e81,2,(1 : \u211a)\u27e9",
+      "id": "beta89-071",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true]) == \u27e82,2,((2 : \u211a) / 5)\u27e9",
+      "id": "beta89-072",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true]) == \u27e83,2,((1 : \u211a) / 5)\u27e9",
+      "id": "beta89-073",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true]) == \u27e84,2,((4 : \u211a) / 35)\u27e9",
+      "id": "beta89-074",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true]) == \u27e85,2,((1 : \u211a) / 14)\u27e9",
+      "id": "beta89-075",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true]) == \u27e86,2,((1 : \u211a) / 21)\u27e9",
+      "id": "beta89-076",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true]) == \u27e87,2,((1 : \u211a) / 30)\u27e9",
+      "id": "beta89-077",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true]) == \u27e88,2,((4 : \u211a) / 165)\u27e9",
+      "id": "beta89-078",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false]) == \u27e88,3,((1 : \u211a) / 165)\u27e9",
+      "id": "beta89-079",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false]) == \u27e88,4,((4 : \u211a) / 2145)\u27e9",
+      "id": "beta89-080",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == \u27e88,5,((2 : \u211a) / 3003)\u27e9",
+      "id": "beta89-081",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == (((BetaState.mk 1 2 1).run []).run [true,true,true,true,true,true,true,false,false,false])",
+      "id": "beta89-082",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == (((BetaState.mk 1 2 1).run [true]).run [true,true,true,true,true,true,false,false,false])",
+      "id": "beta89-083",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == (((BetaState.mk 1 2 1).run [true,true]).run [true,true,true,true,true,false,false,false])",
+      "id": "beta89-084",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == (((BetaState.mk 1 2 1).run [true,true,true]).run [true,true,true,true,false,false,false])",
+      "id": "beta89-085",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == (((BetaState.mk 1 2 1).run [true,true,true,true]).run [true,true,true,false,false,false])",
+      "id": "beta89-086",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == (((BetaState.mk 1 2 1).run [true,true,true,true,true]).run [true,true,false,false,false])",
+      "id": "beta89-087",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == (((BetaState.mk 1 2 1).run [true,true,true,true,true,true]).run [true,false,false,false])",
+      "id": "beta89-088",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == (((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true]).run [false,false,false])",
+      "id": "beta89-089",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == (((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false]).run [false,false])",
+      "id": "beta89-090",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == (((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false]).run [false])",
+      "id": "beta89-091",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]) == (((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]).run [])",
+      "id": "beta89-092",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run []) == \u27e81,2,(1 : \u211a)\u27e9",
+      "id": "beta89-093",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false]) == \u27e81,3,((3 : \u211a) / 5)\u27e9",
+      "id": "beta89-094",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false]) == \u27e81,4,((2 : \u211a) / 5)\u27e9",
+      "id": "beta89-095",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false]) == \u27e81,5,((2 : \u211a) / 7)\u27e9",
+      "id": "beta89-096",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true]) == \u27e82,5,((1 : \u211a) / 14)\u27e9",
+      "id": "beta89-097",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true]) == \u27e83,5,((1 : \u211a) / 42)\u27e9",
+      "id": "beta89-098",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true]) == \u27e84,5,((1 : \u211a) / 105)\u27e9",
+      "id": "beta89-099",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true]) == \u27e85,5,((1 : \u211a) / 231)\u27e9",
+      "id": "beta89-100",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true]) == \u27e86,5,((1 : \u211a) / 462)\u27e9",
+      "id": "beta89-101",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true]) == \u27e87,5,((1 : \u211a) / 858)\u27e9",
+      "id": "beta89-102",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == \u27e88,5,((2 : \u211a) / 3003)\u27e9",
+      "id": "beta89-103",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == (((BetaState.mk 1 2 1).run []).run [false,false,false,true,true,true,true,true,true,true])",
+      "id": "beta89-104",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == (((BetaState.mk 1 2 1).run [false]).run [false,false,true,true,true,true,true,true,true])",
+      "id": "beta89-105",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == (((BetaState.mk 1 2 1).run [false,false]).run [false,true,true,true,true,true,true,true])",
+      "id": "beta89-106",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == (((BetaState.mk 1 2 1).run [false,false,false]).run [true,true,true,true,true,true,true])",
+      "id": "beta89-107",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == (((BetaState.mk 1 2 1).run [false,false,false,true]).run [true,true,true,true,true,true])",
+      "id": "beta89-108",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == (((BetaState.mk 1 2 1).run [false,false,false,true,true]).run [true,true,true,true,true])",
+      "id": "beta89-109",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == (((BetaState.mk 1 2 1).run [false,false,false,true,true,true]).run [true,true,true,true])",
+      "id": "beta89-110",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == (((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true]).run [true,true,true])",
+      "id": "beta89-111",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == (((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true]).run [true,true])",
+      "id": "beta89-112",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == (((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true]).run [true])",
+      "id": "beta89-113",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]) == (((BetaState.mk 1 2 1).run [false,false,false,true,true,true,true,true,true,true]).run [])",
+      "id": "beta89-114",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run []) == \u27e81,2,(1 : \u211a)\u27e9",
+      "id": "beta89-115",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true]) == \u27e82,2,((2 : \u211a) / 5)\u27e9",
+      "id": "beta89-116",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false]) == \u27e82,3,((1 : \u211a) / 5)\u27e9",
+      "id": "beta89-117",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true]) == \u27e83,3,((3 : \u211a) / 35)\u27e9",
+      "id": "beta89-118",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false]) == \u27e83,4,((3 : \u211a) / 70)\u27e9",
+      "id": "beta89-119",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true]) == \u27e84,4,((2 : \u211a) / 105)\u27e9",
+      "id": "beta89-120",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false]) == \u27e84,5,((1 : \u211a) / 105)\u27e9",
+      "id": "beta89-121",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true]) == \u27e85,5,((1 : \u211a) / 231)\u27e9",
+      "id": "beta89-122",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true]) == \u27e86,5,((1 : \u211a) / 462)\u27e9",
+      "id": "beta89-123",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true]) == \u27e87,5,((1 : \u211a) / 858)\u27e9",
+      "id": "beta89-124",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == \u27e88,5,((2 : \u211a) / 3003)\u27e9",
+      "id": "beta89-125",
+      "kind": "sequential-evidence"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == (((BetaState.mk 1 2 1).run []).run [true,false,true,false,true,false,true,true,true,true])",
+      "id": "beta89-126",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == (((BetaState.mk 1 2 1).run [true]).run [false,true,false,true,false,true,true,true,true])",
+      "id": "beta89-127",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == (((BetaState.mk 1 2 1).run [true,false]).run [true,false,true,false,true,true,true,true])",
+      "id": "beta89-128",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == (((BetaState.mk 1 2 1).run [true,false,true]).run [false,true,false,true,true,true,true])",
+      "id": "beta89-129",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == (((BetaState.mk 1 2 1).run [true,false,true,false]).run [true,false,true,true,true,true])",
+      "id": "beta89-130",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == (((BetaState.mk 1 2 1).run [true,false,true,false,true]).run [false,true,true,true,true])",
+      "id": "beta89-131",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == (((BetaState.mk 1 2 1).run [true,false,true,false,true,false]).run [true,true,true,true])",
+      "id": "beta89-132",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == (((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true]).run [true,true,true])",
+      "id": "beta89-133",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == (((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true]).run [true,true])",
+      "id": "beta89-134",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == (((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true]).run [true])",
+      "id": "beta89-135",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]) == (((BetaState.mk 1 2 1).run [true,false,true,false,true,false,true,true,true,true]).run [])",
+      "id": "beta89-136",
+      "kind": "split-replay"
+    },
+    {
+      "guard": "((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]).evidence == ((2 : \u211a) / 3003) && ((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]).mean == ((3 : \u211a) / 5) && ((BetaState.mk 1 2 1).run [true,true,true,true,true,true,true,false,false,false]).variance == ((3 : \u211a) / 200)",
+      "id": "beta89-137",
+      "kind": "frozen-posterior"
+    }
+  ],
+  "model": "bernoulli_beta_7_of_10",
+  "policy": "Exact analytic continuous evidence; not particle execution or certification."
+}

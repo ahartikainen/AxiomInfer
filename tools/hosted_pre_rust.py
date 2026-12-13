@@ -25,6 +25,8 @@ from . import audit_vi_reference as vi
 from . import audit_consolidated_reference as consolidated
 from . import audit_adaptive_reference as adaptive
 from . import audit_round86 as round86
+from . import beta_reference_cases as beta
+from . import review_acceptance as acceptance
 from . import replay_pre_rust_shards as replay
 
 ROOT = pre.ROOT
@@ -38,6 +40,7 @@ REFERENCES = {
     'round85': (consolidated.fixtures, consolidated.SOURCES, consolidated.PREFIX),
     'round85-adaptive': (adaptive.fixtures, (adaptive.MODULE,), consolidated.PREFIX),
     'round86': (round86.cases, round86.SOURCES, consolidated.PREFIX),
+    'round89-beta': (beta, (Path('AxiomInferPreRustReference/BetaEvidence.lean'),), consolidated.PREFIX),
 }
 SUITES = (*REGISTERED, *REFERENCES)
 SHARD_SIZE = 4
@@ -84,6 +87,14 @@ def make_plan(suite, registry=None):
         parts = list(replay.shards(code, SHARD_SIZE))
         if digest(ROOT / fixture) != row['sha256'] or sum(len(ids) for ids, _ in parts) != row['case_count']:
             raise ValueError('registered fixture drift: ' + suite)
+        if suite == 'VIRun':
+            # The original expected values and guard expressions are unchanged;
+            # audit the equivalence of the eager implementation in the same job.
+            sources = [Path('AxiomInferVIReference/EagerStochastic.lean')]
+            names = ['AxiomInfer.VIReference.' + n for n in warmup.theorem_names(
+                (ROOT / sources[0]).read_text(encoding='utf-8'))]
+            if not names or len(names) != len(set(names)):
+                raise ValueError('eager VI theorem inventory mismatch')
     else:
         generator, sources, prefix = REFERENCES[suite]
         fixture = Path(generator.TEST).resolve().relative_to(ROOT) if Path(generator.TEST).is_absolute() else Path(generator.TEST)
@@ -114,6 +125,7 @@ def make_plan(suite, registry=None):
     inputs = [fixture, *extra, *LOCKS, WORKFLOW, DRIVER, pre.REGISTRY,
               Path('tools/replay_pre_rust_shards.py'), Path('tools/audit_warmup_reference.py'),
               Path('tools/audit_pre_rust.py'), Path('tools/proof_batch.py'),
+              Path('tools/review_acceptance.py'), acceptance.MANIFEST,
               *(Path(d['path']) for d in deps)]
     axiom_source = ('\n'.join('import ' + m for m in modules) + '\n' +
                     '\n'.join('#print axioms ' + n for n in names) + '\n') if names else None
@@ -340,15 +352,18 @@ def verify_report(suite, directory, current, registry=None):
             'failed_or_timed_out_shard_ids': sorted(failed_ids),
             'not_run_ids': sorted(set(all_ids) - set(passed_ids) - set(failed_ids)),
             'theorems': len(plan['theorems']), 'checked_theorems': len(checked_names),
+            'checked_names': sorted(checked_names),
             'error': report.get('error')}
 
 
 def collect(directory, out):
     current, registry = identity(), pre.check(ROOT)
     results = {}
+    plans = {}
     prefix = 'AxiomInfer-pre-rust-' + current['run_id'] + '-'
     for suite in SUITES:
         plan = make_plan(suite, registry)[0]
+        plans[suite] = plan
         try:
             results[suite] = verify_report(suite, directory / (prefix + suite), current, registry)
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
@@ -365,11 +380,14 @@ def collect(directory, out):
               'registered_passed': sum(results[s]['passed_cases'] for s in REGISTERED),
               'reference_cases': sum(results[s]['cases'] for s in REFERENCES),
               'reference_passed': sum(results[s]['passed_cases'] for s in REFERENCES),
-              'reference_theorems': sum(results[s]['theorems'] for s in REFERENCES),
-              'checked_theorems': sum(results[s]['checked_theorems'] for s in REFERENCES),
+              'reference_theorems': sum(results[s]['theorems'] for s in SUITES),
+              'checked_theorems': sum(results[s]['checked_theorems'] for s in SUITES),
               'open_pre_rust_gates': registry['open_pre_rust_gates'], 'deferred_case_count': registry['deferred_case_count'],
               'ready_for_full_rust': False, 'native_l4': 0}
     out.mkdir(parents=True, exist_ok=True)
+    reviewed = acceptance.evaluate(plans, results)
+    write(out / 'acceptance.json', reviewed)
+    report['acceptance_review'] = reviewed['counts']
     write(out / 'summary.json', report)
     lines = ['## Pre-Rust consolidated audit', '', '| Suite | Result | Guards | Theorems | Attempt |', '|---|---|---:|---:|---:|']
     for suite, r in results.items():
@@ -379,6 +397,7 @@ def collect(directory, out):
                   f"Reference guards: {report['reference_passed']}/{report['reference_cases']}",
                   f"Reference theorem axiom audits: {report['checked_theorems']}/{report['reference_theorems']}",
                   f"Deferred acceptance cases: {report['deferred_case_count']}; open reference/numerical gates: {report['open_pre_rust_gates']}.",
+                  'Acceptance review: ' + ', '.join(k + '=' + str(v) for k,v in reviewed['counts'].items()),
                   'This is scoped reference evidence; native L4 remains unclaimed.'])
     text = '\n'.join(lines) + '\n'
     (out / 'summary.md').write_text(text, encoding='utf-8')
