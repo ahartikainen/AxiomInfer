@@ -207,3 +207,7 @@ Round 78 retains the completed convergence audit and stages [convergent Gaussian
 Prior provider workflow names in the historical round notes are archival. Their
 definitions are in `research/workflow-archive/`; the active development audit
 retains the Gaussian provider dependency audit.
+
+For the hosted development audit, download only the combined
+`AxiomInfer-development-evidence-<run-id>-<attempt>` artifact. See
+[Round 88 evidence collection](docs/round88.md).

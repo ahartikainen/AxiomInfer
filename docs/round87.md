@@ -73,10 +73,11 @@ run durations. The earlier Gaussian provider job keeps its existing budget.
   receipt for that suite in the same run. The summary records the attempt
   from which each accepted receipt originated.
 
-Download `AxiomInfer-pre-rust-summary-<run-id>-<attempt>` after the run. It
-contains the summary and downloaded per-suite receipts. The existing Gaussian
-provider job uploads its own evidence separately. If a job is killed before
-uploading, its missing evidence remains explicitly incomplete.
+For Round 87, `AxiomInfer-pre-rust-summary-<run-id>-<attempt>` contains the
+summary and per-suite receipts; the Gaussian provider is separate. Starting
+with Round 88, download only `AxiomInfer-development-evidence-<run-id>-<attempt>`
+(see [Round 88](round88.md)). If a job is killed before uploading, its missing
+evidence remains explicitly incomplete.
 
 ## Interpretation
 

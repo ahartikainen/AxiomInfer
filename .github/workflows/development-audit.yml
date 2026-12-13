@@ -113,16 +113,35 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check registries and run independent regression suite
+        shell: bash
         run: |
-          python -m tools.audit_pre_rust check
-          python -m unittest discover -s tests -v
+          out="$RUNNER_TEMP/regression-evidence"
+          mkdir -p "$out"
+          set +e
+          (python -u -m tools.audit_pre_rust check && python -u -m unittest discover -s tests -v) 2>&1 | tee "$out/regression.log"
+          rc=$?
+          set -e
+          python -m tools.collect_development_evidence record-regression --out "$out" --returncode "$rc"
+          exit "$rc"
+      - name: Upload regression evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AxiomInfer-regression-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/regression-evidence/
+          if-no-files-found: warn
+          retention-days: 30
 
   pre-rust-summary:
-    name: Pre-Rust / consolidated evidence
-    needs: [pre-rust, pre-rust-regression]
+    name: Development / consolidated evidence
+    needs: [provider, pre-rust, pre-rust-regression]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      MATRIX_RESULT: ${{ needs.pre-rust.result }}
+      REGRESSION_RESULT: ${{ needs.pre-rust-regression.result }}
+      PROVIDER_RESULT: ${{ needs.provider.result }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -131,27 +150,41 @@ jobs:
         with:
           python-version: '3.12'
       - name: Download this workflow run's suite receipts
+        if: always()
         uses: actions/download-artifact@v4
         with:
           pattern: AxiomInfer-pre-rust-${{ github.run_id }}-*
-          path: ${{ runner.temp }}/pre-rust-receipts
+          path: ${{ runner.temp }}/development-evidence/pre-rust-receipts
           merge-multiple: false
-      - name: Verify receipts and write consolidated report
+      - name: Download this workflow run's Gaussian provider receipts
         if: always()
-        env:
-          MATRIX_RESULT: ${{ needs.pre-rust.result }}
-          REGRESSION_RESULT: ${{ needs.pre-rust-regression.result }}
+        uses: actions/download-artifact@v4
+        with:
+          pattern: AxiomInfer-rm-gaussian-provider-audit-${{ github.sha }}-${{ github.run_id }}-*
+          path: ${{ runner.temp }}/development-evidence/provider-receipts
+          merge-multiple: false
+      - name: Download this workflow run's regression receipts
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          pattern: AxiomInfer-regression-${{ github.run_id }}-*
+          path: ${{ runner.temp }}/development-evidence/regression-receipts
+          merge-multiple: false
+      - name: Verify receipts and write consolidated pre-Rust report
+        if: always()
         run: |
           python -u -m tools.hosted_pre_rust collect \
-            --artifacts "$RUNNER_TEMP/pre-rust-receipts" \
-            --out "$RUNNER_TEMP/pre-rust-summary"
-      - name: Upload consolidated evidence (including incomplete results)
+            --artifacts "$RUNNER_TEMP/development-evidence/pre-rust-receipts" \
+            --out "$RUNNER_TEMP/development-evidence/pre-rust-summary"
+      - name: Verify provider and regression receipts and inventory bundle
+        if: always()
+        run: |
+          python -u -m tools.collect_development_evidence collect --bundle "$RUNNER_TEMP/development-evidence"
+      - name: Upload single development evidence bundle (including incomplete results)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: AxiomInfer-pre-rust-summary-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/pre-rust-summary/
-            ${{ runner.temp }}/pre-rust-receipts/
-          if-no-files-found: warn
+          name: AxiomInfer-development-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/development-evidence/
+          if-no-files-found: error
           retention-days: 30
