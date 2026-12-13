@@ -199,9 +199,11 @@ Round 78 retains the completed convergence audit and stages [convergent Gaussian
 * **AxiomInfer CI**: core Lean and Python regression checks.
 * **AxiomInfer proof batch**: exploratory bank selected by `manifest=current`.
 * **AxiomInfer verification**: integrated proof library audit.
-* **AxiomInfer development audit**: current reference-provider extension and
-  its full dependency audit (convergent Gaussian tapes in Round 78). No inputs needed.
+* **AxiomInfer development audit**: consolidated pre-Rust replay (Round 87)
+  and the existing convergent Gaussian provider audit. No inputs needed.
+  The heavy registered VI, adaptive SMC and spectral groups and the staged
+  Round 82–86 reference audits run independently. See [Round 87](docs/round87.md).
 
 Prior provider workflow names in the historical round notes are archival. Their
 definitions are in `research/workflow-archive/`; the active development audit
-rebuilds the prior dependency chain.
+retains the Gaussian provider dependency audit.

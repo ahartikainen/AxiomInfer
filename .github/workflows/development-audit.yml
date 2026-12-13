@@ -50,3 +50,108 @@ jobs:
             !verification/local/rm-gaussian-provider/**/olean/**
           if-no-files-found: error
           retention-days: 30
+
+  pre-rust:
+    name: Pre-Rust / ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        suite: [VIRun, Adaptive, Spectral, round82, round83, round84, round85, round85-adaptive, round86]
+    env:
+      LEAN_NUM_THREADS: '1'
+      SUITE: ${{ matrix.suite }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Lean and Mathlib
+        timeout-minutes: 30
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build fresh import closure and replay exact guards and axioms
+        timeout-minutes: 305
+        run: |
+          python -u -m tools.hosted_pre_rust run --suite "$SUITE" \
+            --out verification/local/hosted --budget-seconds 18000 \
+            --module-timeout 2400 --guard-timeout 2400
+      - name: Upload source-bound replay evidence
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@v4
+        with:
+          # Same run id on a failed-job retry; replace that suite's receipt only.
+          name: AxiomInfer-pre-rust-${{ github.run_id }}-${{ matrix.suite }}
+          path: |
+            verification/local/hosted/
+            !verification/local/hosted/olean/**
+          overwrite: true
+          if-no-files-found: warn
+          retention-days: 30
+
+  pre-rust-regression:
+    name: Pre-Rust / Python regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check registries and run independent regression suite
+        run: |
+          python -m tools.audit_pre_rust check
+          python -m unittest discover -s tests -v
+
+  pre-rust-summary:
+    name: Pre-Rust / consolidated evidence
+    needs: [pre-rust, pre-rust-regression]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download this workflow run's suite receipts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: AxiomInfer-pre-rust-${{ github.run_id }}-*
+          path: ${{ runner.temp }}/pre-rust-receipts
+          merge-multiple: false
+      - name: Verify receipts and write consolidated report
+        if: always()
+        env:
+          MATRIX_RESULT: ${{ needs.pre-rust.result }}
+          REGRESSION_RESULT: ${{ needs.pre-rust-regression.result }}
+        run: |
+          python -u -m tools.hosted_pre_rust collect \
+            --artifacts "$RUNNER_TEMP/pre-rust-receipts" \
+            --out "$RUNNER_TEMP/pre-rust-summary"
+      - name: Upload consolidated evidence (including incomplete results)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AxiomInfer-pre-rust-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pre-rust-summary/
+            ${{ runner.temp }}/pre-rust-receipts/
+          if-no-files-found: warn
+          retention-days: 30
