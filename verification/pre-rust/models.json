@@ -1,0 +1,278 @@
+{
+  "models": [
+    {
+      "direction": [
+        2,
+        -1
+      ],
+      "expected": {
+        "covariance": [
+          [
+            "3/5",
+            "-1/5"
+          ],
+          [
+            "-1/5",
+            "2/5"
+          ]
+        ],
+        "gradient": [
+          -3,
+          -4
+        ],
+        "hessian": [
+          [
+            -2,
+            -1
+          ],
+          [
+            -1,
+            -3
+          ]
+        ],
+        "hvp": [
+          -3,
+          1
+        ],
+        "unnormalized_log_density": "-7/2"
+      },
+      "id": "gaussian_correlated_2d",
+      "kind": "precision_gaussian",
+      "mean": [
+        1,
+        -2
+      ],
+      "position": [
+        2,
+        -1
+      ],
+      "precision": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "direction": [
+        1,
+        1
+      ],
+      "expected": {
+        "covariance": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            "1/10000"
+          ]
+        ],
+        "gradient": [
+          -1,
+          -100
+        ],
+        "hessian": [
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            -10000
+          ]
+        ],
+        "hvp": [
+          -1,
+          -10000
+        ],
+        "unnormalized_log_density": -1
+      },
+      "id": "gaussian_stiff_2d",
+      "kind": "precision_gaussian",
+      "mean": [
+        0,
+        0
+      ],
+      "position": [
+        1,
+        "1/100"
+      ],
+      "precision": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          10000
+        ]
+      ]
+    },
+    {
+      "alpha": 2,
+      "beta": 3,
+      "expected": {
+        "mean": "3/5",
+        "ordered_data_evidence": "2/3003",
+        "posterior_alpha": 9,
+        "posterior_beta": 6,
+        "variance": "3/200"
+      },
+      "failures": 3,
+      "id": "bernoulli_beta_7_of_10",
+      "kind": "beta_bernoulli",
+      "successes": 7
+    },
+    {
+      "expected": {
+        "evidence": "295/2592",
+        "posterior_final": [
+          "27/59",
+          "32/59"
+        ],
+        "unnormalized_final": [
+          "5/96",
+          "5/81"
+        ]
+      },
+      "id": "two_state_hmm",
+      "initial": [
+        "2/3",
+        "1/3"
+      ],
+      "kind": "finite_hmm",
+      "observation_likelihoods": [
+        [
+          "1/2",
+          "1/4"
+        ],
+        [
+          "1/3",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "2/3"
+        ]
+      ],
+      "transition": [
+        [
+          "3/4",
+          "1/4"
+        ],
+        [
+          "1/3",
+          "2/3"
+        ]
+      ]
+    },
+    {
+      "direction": [
+        1,
+        -2
+      ],
+      "expected": {
+        "gradient": [
+          396,
+          200
+        ],
+        "hessian": [
+          [
+            402,
+            400
+          ],
+          [
+            400,
+            200
+          ]
+        ],
+        "hvp": [
+          -398,
+          0
+        ],
+        "objective": 104,
+        "optimum": [
+          1,
+          1
+        ]
+      },
+      "id": "rosenbrock_2d",
+      "kind": "rosenbrock",
+      "position": [
+        -1,
+        2
+      ]
+    },
+    {
+      "direction": [
+        1,
+        -2
+      ],
+      "expected": {
+        "gradient": [
+          "-15/2",
+          0
+        ],
+        "hessian": [
+          [
+            -12,
+            "-1/2"
+          ],
+          [
+            "-1/2",
+            -1
+          ]
+        ],
+        "hvp": [
+          -11,
+          "3/2"
+        ],
+        "third_xxx": -12,
+        "unnormalized_log_density": "-7/2"
+      },
+      "id": "coupled_quartic_2d",
+      "kind": "coupled_quartic",
+      "position": [
+        2,
+        -1
+      ]
+    }
+  ],
+  "policy": "Analytic oracle fixtures; no sampler, optimizer or native benchmark result is claimed.",
+  "schema_version": 1,
+  "statistical_protocol": {
+    "reference_and_native_policy": "Freeze exact data, transforms, model identity, tolerances and baseline revision before comparative execution; statistical tests supplement proofs.",
+    "required_models": [
+      "normal_iid",
+      "normal_correlated",
+      "bernoulli_beta",
+      "gaussian_glm",
+      "bernoulli_glm",
+      "poisson_glm",
+      "gp_rbf_fixed",
+      "gp_rbf_hyperparameters",
+      "funnel"
+    ],
+    "sbc": {
+      "acceptance": "Predeclare independent replicate sampling, calibrated rank test and multiple comparison adjustment; report Monte Carlo uncertainty and failures, not just a p value.",
+      "familywise_alpha": "1/100",
+      "posterior_draws_per_replicate": 32,
+      "rank_bins": 8,
+      "replicates": 256,
+      "tie_policy": "randomized rank using separately addressed draw"
+    },
+    "seeds": [
+      1729,
+      2027,
+      6067,
+      8917
+    ],
+    "status": "planned_pending_executable_complete_reference"
+  }
+}
