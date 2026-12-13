@@ -125,7 +125,7 @@ class EvidenceValidationTests(unittest.TestCase):
         self.assertNotIn('inputs:', active)
         self.assertIn('timeout-minutes: 180', active)
         self.assertIn('if: always()', active)
-        self.assertIn('python -u -m tools.audit_rm_convergence_provider audit', active)
+        self.assertIn('python -u -m tools.audit_rm_gaussian_provider audit', active)
 
 
 if __name__ == '__main__':

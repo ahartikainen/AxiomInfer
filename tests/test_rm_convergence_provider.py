@@ -63,8 +63,8 @@ class RMConvergenceProviderTests(unittest.TestCase):
         self.assertIn('workflow_dispatch:', workflow)
         self.assertNotIn('inputs:', workflow)
         self.assertIn('if: always()', workflow)
-        self.assertIn('verification/rm-completion-provider-audit-receipt.json', workflow)
-        self.assertIn('!verification/local/rm-convergence-provider/**/olean/**', workflow)
+        self.assertIn('verification/rm-convergence-provider-audit-receipt.json', workflow)
+        self.assertIn('!verification/local/rm-gaussian-provider/**/olean/**', workflow)
 
     def test_previous_bank_unchanged(self):
         self.assertEqual(resume.make_plan()['wanted'], [])

@@ -1,0 +1,74 @@
+{
+  "convergence_archive_sha256": "e18b95d39312a69c9d430cd6d5f31101147460bc4fea9fec01cde73d7374a968",
+  "convergence_registry_sha256": "dc7b212bcaed3f59f451f809aa702d5dcfc7590312321938b3903a3ea4048cca",
+  "core_imports": [
+    "AxiomInfer.MCMC.HMC.GeneratedMomentum"
+  ],
+  "modules": [
+    {
+      "module": "AxiomInferGaussianProvider.Trial",
+      "path": "AxiomInferGaussianProvider/Trial.lean",
+      "sha256": "2030d2a0e4a44485c3247de19db258e4a12e4a597209b8e37bd3809b528c575d",
+      "theorems": [
+        "AxiomInfer.Provider.gaussian_tightening_point",
+        "AxiomInfer.Provider.gaussian_tightening_neg",
+        "AxiomInfer.Provider.gaussian_tightening_sub",
+        "AxiomInfer.Provider.gaussian_tightening_mul",
+        "AxiomInfer.Provider.gaussian_series_threshold_sound",
+        "AxiomInfer.Provider.gaussian_series_decision_sound",
+        "AxiomInfer.Provider.gaussian_series_trial_sound",
+        "AxiomInfer.Provider.gaussian_series_threshold_tightening",
+        "AxiomInfer.Provider.gaussian_series_trial_progress"
+      ]
+    },
+    {
+      "module": "AxiomInferGaussianProvider.Tape",
+      "path": "AxiomInferGaussianProvider/Tape.lean",
+      "sha256": "a1da0d650030a8332c8225d1f1d02cc11bac3df0815fd6126b40d0ff90ede264",
+      "theorems": [
+        "AxiomInfer.Provider.gaussian_series_run_sound",
+        "AxiomInfer.Provider.gaussian_series_draw_progress",
+        "AxiomInfer.Provider.gaussian_series_run_progress"
+      ]
+    },
+    {
+      "module": "AxiomInferGaussianProvider.Vector",
+      "path": "AxiomInferGaussianProvider/Vector.lean",
+      "sha256": "262dcbc530cdeeddb354df8faba82cb0a98ec4e86d1d79e773749d2f71e3337f",
+      "theorems": [
+        "AxiomInfer.Provider.gaussian_series_unit_momentum_eq",
+        "AxiomInfer.Provider.gaussian_series_standard_box_sound",
+        "AxiomInfer.Provider.gaussian_series_standard_box_progress"
+      ]
+    },
+    {
+      "module": "AxiomInferGaussianProvider.Model",
+      "path": "AxiomInferGaussianProvider/Model.lean",
+      "sha256": "de71245637289e78ded6a9ed3406715b93b8700cb023320d7f174218ddeeb431",
+      "theorems": [
+        "AxiomInfer.Provider.provider_series_momentum_refresh_sound",
+        "AxiomInfer.Provider.provider_series_completion_box_sound"
+      ]
+    },
+    {
+      "module": "AxiomInferGaussianProvider",
+      "path": "AxiomInferGaussianProvider.lean",
+      "sha256": "b861e2ad3df62674eda2c4588c0c8dfb5fbc174bbd1e0382e16080f73f04a8b3",
+      "theorems": []
+    }
+  ],
+  "native_l4": [],
+  "schema_version": 1,
+  "smokes": [
+    {
+      "path": "tests/RMGaussianSeriesSmoke.lean",
+      "sha256": "74d00f1e1bcd35138e69347bd28bb4bb1cda95f3241c05d2cb8feb381f8118eb"
+    },
+    {
+      "path": "tests/RMGaussianProviderSmoke.lean",
+      "sha256": "80f3f429869af6f703b339fdf5cf6fa2080d4a259226a9f74ea4225c82f56402"
+    }
+  ],
+  "source_context": "871dc85e5cd15e139abc99b9af8694bcd1785c6df0bf730d70061081f225ffde",
+  "status": "authored_requires_rm_gaussian_provider_audit"
+}

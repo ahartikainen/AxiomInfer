@@ -16,12 +16,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Test convergence registry and evidence validation
+      - name: Test Gaussian registry and evidence validation
         timeout-minutes: 15
         run: |
           python -m unittest discover -s tests -p test_evidence_validation.py -v
           python -m unittest discover -s tests -p test_rm_convergence_provider.py -v
-          python -u -m tools.audit_rm_convergence_provider check
+          python -m unittest discover -s tests -p test_rm_gaussian_provider.py -v
+          python -u -m tools.audit_rm_gaussian_provider check
       - name: Install pinned Lean and Mathlib
         timeout-minutes: 30
         run: |
@@ -33,19 +34,19 @@ jobs:
           lake exe cache get
           git diff --exit-code -- lean-toolchain lakefile.lean lake-manifest.json
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Audit joint-source completion and certified logarithm convergence
+      - name: Audit convergent Gaussian tapes and model-bound completion
         timeout-minutes: 120
-        run: python -u -m tools.audit_rm_convergence_provider audit --out verification/local/rm-convergence-provider
+        run: python -u -m tools.audit_rm_gaussian_provider audit --out verification/local/rm-gaussian-provider
       - name: Upload provider evidence
         timeout-minutes: 10
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: AxiomInfer-rm-convergence-provider-audit-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: AxiomInfer-rm-gaussian-provider-audit-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            verification/rm-convergence-provider-contracts.json
-            verification/rm-completion-provider-audit-receipt.json
-            verification/local/rm-convergence-provider/
-            !verification/local/rm-convergence-provider/**/olean/**
+            verification/rm-gaussian-provider-contracts.json
+            verification/rm-convergence-provider-audit-receipt.json
+            verification/local/rm-gaussian-provider/
+            !verification/local/rm-gaussian-provider/**/olean/**
           if-no-files-found: error
           retention-days: 30

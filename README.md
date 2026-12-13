@@ -192,6 +192,7 @@ Round 76 stages [certified logarithm convergence and joint-source completion](do
 Round 77 removes repeated read-only historical validation within a single
 traversal, without reusing checks across compilation or accepting incomplete
 reports. See [Round 77](docs/round77.md).
+Round 78 retains the completed convergence audit and stages [convergent Gaussian tapes](docs/round78.md) with a direct-log momentum and position provider.
 
 ### Current GitHub Actions entry points
 
@@ -199,7 +200,7 @@ reports. See [Round 77](docs/round77.md).
 * **AxiomInfer proof batch**: exploratory bank selected by `manifest=current`.
 * **AxiomInfer verification**: integrated proof library audit.
 * **AxiomInfer development audit**: current reference-provider extension and
-  its full dependency audit (RMHMC convergence in Round 77). No inputs needed.
+  its full dependency audit (convergent Gaussian tapes in Round 78). No inputs needed.
 
 Prior provider workflow names in the historical round notes are archival. Their
 definitions are in `research/workflow-archive/`; the active development audit
