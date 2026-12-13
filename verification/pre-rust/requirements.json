@@ -950,7 +950,7 @@
         "Mathlib.Tactic.NormNum"
       ],
       "path": "tests/pre_rust/VIRun.lean",
-      "sha256": "e4c85d860b1fd8eecc0af9903d6fcf48391d9a3f0455aad724977d41ed75f615"
+      "sha256": "1a3fa88c8a940e8793f2045b356da6668ef7e9a810f5da0529de18d0a654c310"
     }
   },
   "input_hashes": {
@@ -963,7 +963,7 @@
     "tests/test_pre_rust.py": "629d84d4d69cfd48e9ee889d2892c45158df9e04c3f9e7f04c98a33a36b59d05",
     "tests/test_pre_rust_models.py": "7a6b224ab48109c82e572352c54ddbeb921df3c88581c47e63808766aeecbf6d",
     "tools/audit_pre_rust.py": "850410a50c8ac561625b3b5115e039ffd6a101c3b53267458bbda2041f52cd69",
-    "tools/pre_rust_extended.py": "1da4b4a062172397da6f15f19808d11a417282771b622ca9eac2756e9d7a0b19",
+    "tools/pre_rust_extended.py": "13907213a8fafa949d0209501510248f5d28d49beeda6e05aecee6196626eb4f",
     "tools/pre_rust_fixtures.py": "d8a63b3cd5647bcdb1ce67aa9fdcf15a0859efeb0c5325ffac2bc0f079a5c2f1",
     "tools/pre_rust_plan.py": "e78f0ba3346a7f3138a80c650518fdaccb7c4ce75f65632e2248ac60d6e98cde",
     "verification/axiomad-reuse.json": "f14db4eb0c2f707f0220b45439693179cabff26dad1268caf7d0d173cdf253b1",

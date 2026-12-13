@@ -58,7 +58,7 @@ def snapshot {d : Nat} (v : Fin d → ℚ) : Fin d → ℚ :=
   fun i => xs[i.val]!
 def snapshotMatrix {d : Nat} (v : Fin d → Fin d → ℚ) : Fin d → Fin d → ℚ :=
   let xs := List.ofFn (fun i => List.ofFn (v i))
-  fun i j => xs[i.val]![j.val]!
+  fun i j => (xs[i.val]!)[j.val]!
 def mfUpdate (s : MeanFieldState 1) (eta : ℚ) :=
   (meanFieldStep 18 12 1 eta (1/65536) s noiseMF grad).map (fun t =>
     (⟨snapshot t.location,snapshot t.logScale⟩ : MeanFieldState 1))
