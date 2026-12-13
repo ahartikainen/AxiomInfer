@@ -1,0 +1,4181 @@
+{
+  "cases": [
+    {
+      "category": "start",
+      "expected": true,
+      "id": "warmup-001",
+      "input": {
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 0,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          0,
+          "0/1",
+          "-2/1",
+          "-2/1"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "0/1",
+          "0/1"
+        ]
+      },
+      "id": "warmup-002",
+      "input": {
+        "prefix": 0,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-003",
+      "input": {
+        "prefix": 0,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 1,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          0,
+          "0/1",
+          "-2/1",
+          "-2/1"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "1/1",
+          "2/1"
+        ]
+      },
+      "id": "warmup-004",
+      "input": {
+        "prefix": 1,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-005",
+      "input": {
+        "prefix": 1,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 2,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          0,
+          "0/1",
+          "-2/1",
+          "-2/1"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "-1/1",
+          "0/1"
+        ]
+      },
+      "id": "warmup-006",
+      "input": {
+        "prefix": 2,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-007",
+      "input": {
+        "prefix": 2,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 3,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          0,
+          "0/1",
+          "-2/1",
+          "-2/1"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "4/1",
+          "-3/1"
+        ]
+      },
+      "id": "warmup-008",
+      "input": {
+        "prefix": 3,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-009",
+      "input": {
+        "prefix": 3,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-010",
+      "input": {
+        "scenario": "empty",
+        "split": 0
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-011",
+      "input": {
+        "scenario": "empty",
+        "split": 1
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-012",
+      "input": {
+        "scenario": "empty",
+        "split": 2
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-013",
+      "input": {
+        "scenario": "empty",
+        "split": 3
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-014",
+      "input": {
+        "prefix": 0,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-015",
+      "input": {
+        "prefix": 1,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-016",
+      "input": {
+        "prefix": 2,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-017",
+      "input": {
+        "prefix": 3,
+        "scenario": "empty"
+      }
+    },
+    {
+      "category": "start",
+      "expected": true,
+      "id": "warmup-018",
+      "input": {
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 0,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          0,
+          "0/1",
+          "-2/1",
+          "-2/1"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "0/1",
+          "0/1"
+        ]
+      },
+      "id": "warmup-019",
+      "input": {
+        "prefix": 0,
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-020",
+      "input": {
+        "prefix": 0,
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 1,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          1,
+          "3/40",
+          "-43/40",
+          "-43/40"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "1/1",
+          "1/1"
+        ]
+      },
+      "id": "warmup-021",
+      "input": {
+        "prefix": 1,
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-022",
+      "input": {
+        "prefix": 1,
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 2,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          1,
+          "3/40",
+          "-43/40",
+          "-43/40"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "9/1",
+          "-1/1"
+        ]
+      },
+      "id": "warmup-023",
+      "input": {
+        "prefix": 2,
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-024",
+      "input": {
+        "prefix": 2,
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 3,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          1,
+          "3/40",
+          "-43/40",
+          "-43/40"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "0/1",
+          "2/1"
+        ]
+      },
+      "id": "warmup-025",
+      "input": {
+        "prefix": 3,
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-026",
+      "input": {
+        "prefix": 3,
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-027",
+      "input": {
+        "scenario": "short",
+        "split": 0
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-028",
+      "input": {
+        "scenario": "short",
+        "split": 1
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-029",
+      "input": {
+        "scenario": "short",
+        "split": 2
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-030",
+      "input": {
+        "scenario": "short",
+        "split": 3
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-031",
+      "input": {
+        "prefix": 1,
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-032",
+      "input": {
+        "prefix": 2,
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-033",
+      "input": {
+        "prefix": 3,
+        "scenario": "short"
+      }
+    },
+    {
+      "category": "start",
+      "expected": true,
+      "id": "warmup-034",
+      "input": {
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 0,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          0,
+          "0/1",
+          "-2/1",
+          "-2/1"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "0/1",
+          "0/1"
+        ]
+      },
+      "id": "warmup-035",
+      "input": {
+        "prefix": 0,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-036",
+      "input": {
+        "prefix": 0,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 1,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          1,
+          "3/40",
+          "-43/40",
+          "-43/40"
+        ],
+        "moments": [
+          [
+            1,
+            "1/1",
+            "0/1"
+          ],
+          [
+            1,
+            "1/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "1/1",
+          "1/1"
+        ]
+      },
+      "id": "warmup-037",
+      "input": {
+        "prefix": 1,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-038",
+      "input": {
+        "prefix": 1,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 2,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          2,
+          "3/25",
+          "-59/50",
+          "-451/400"
+        ],
+        "moments": [
+          [
+            2,
+            "1/1",
+            "0/1"
+          ],
+          [
+            2,
+            "1/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "1/1",
+          "1/1"
+        ]
+      },
+      "id": "warmup-039",
+      "input": {
+        "prefix": 2,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-040",
+      "input": {
+        "prefix": 2,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 3,
+        "diagonal": [
+          "1/100",
+          "1/100"
+        ],
+        "dual": [
+          3,
+          "3/20",
+          "-13/10",
+          "-237/200"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "1/1",
+          "1/1"
+        ]
+      },
+      "id": "warmup-041",
+      "input": {
+        "prefix": 3,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-042",
+      "input": {
+        "prefix": 3,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 4,
+        "diagonal": [
+          "1/100",
+          "1/100"
+        ],
+        "dual": [
+          3,
+          "3/20",
+          "-13/10",
+          "-237/200"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "5/1",
+          "4/1"
+        ]
+      },
+      "id": "warmup-043",
+      "input": {
+        "prefix": 4,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-044",
+      "input": {
+        "prefix": 4,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-045",
+      "input": {
+        "scenario": "singular",
+        "split": 0
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-046",
+      "input": {
+        "scenario": "singular",
+        "split": 1
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-047",
+      "input": {
+        "scenario": "singular",
+        "split": 2
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-048",
+      "input": {
+        "scenario": "singular",
+        "split": 3
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-049",
+      "input": {
+        "scenario": "singular",
+        "split": 4
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-050",
+      "input": {
+        "prefix": 3,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-051",
+      "input": {
+        "prefix": 4,
+        "scenario": "singular"
+      }
+    },
+    {
+      "category": "start",
+      "expected": true,
+      "id": "warmup-052",
+      "input": {
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 0,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          0,
+          "0/1",
+          "-2/1",
+          "-2/1"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "0/1",
+          "0/1"
+        ]
+      },
+      "id": "warmup-053",
+      "input": {
+        "prefix": 0,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-054",
+      "input": {
+        "prefix": 0,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 1,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          1,
+          "1/5",
+          "-6/5",
+          "-6/5"
+        ],
+        "moments": [
+          [
+            1,
+            "-4/1",
+            "0/1"
+          ],
+          [
+            1,
+            "-2/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "-4/1",
+          "-2/1"
+        ]
+      },
+      "id": "warmup-055",
+      "input": {
+        "prefix": 1,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-056",
+      "input": {
+        "prefix": 1,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 2,
+        "diagonal": [
+          "1/1",
+          "2/1"
+        ],
+        "dual": [
+          2,
+          "27/100",
+          "-281/200",
+          "-521/400"
+        ],
+        "moments": [
+          [
+            2,
+            "-7/2",
+            "1/2"
+          ],
+          [
+            2,
+            "-3/2",
+            "1/2"
+          ]
+        ],
+        "position": [
+          "-3/1",
+          "-1/1"
+        ]
+      },
+      "id": "warmup-057",
+      "input": {
+        "prefix": 2,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-058",
+      "input": {
+        "prefix": 2,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 3,
+        "diagonal": [
+          "1/1",
+          "1/1"
+        ],
+        "dual": [
+          3,
+          "11/40",
+          "-31/20",
+          "-277/200"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "-2/1",
+          "0/1"
+        ]
+      },
+      "id": "warmup-059",
+      "input": {
+        "prefix": 3,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-060",
+      "input": {
+        "prefix": 3,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 4,
+        "diagonal": [
+          "1/1",
+          "1/1"
+        ],
+        "dual": [
+          4,
+          "17/70",
+          "-45/28",
+          "-8067/5600"
+        ],
+        "moments": [
+          [
+            1,
+            "-1/1",
+            "0/1"
+          ],
+          [
+            1,
+            "1/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "-1/1",
+          "1/1"
+        ]
+      },
+      "id": "warmup-061",
+      "input": {
+        "prefix": 4,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-062",
+      "input": {
+        "prefix": 4,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 5,
+        "diagonal": [
+          "1/1",
+          "1/1"
+        ],
+        "dual": [
+          5,
+          "3/16",
+          "-25/16",
+          "-20509/14000"
+        ],
+        "moments": [
+          [
+            2,
+            "-1/2",
+            "1/2"
+          ],
+          [
+            2,
+            "-1/2",
+            "9/2"
+          ]
+        ],
+        "position": [
+          "0/1",
+          "-2/1"
+        ]
+      },
+      "id": "warmup-063",
+      "input": {
+        "prefix": 5,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-064",
+      "input": {
+        "prefix": 5,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 6,
+        "diagonal": [
+          "1/1",
+          "1/1"
+        ],
+        "dual": [
+          6,
+          "23/90",
+          "-341/180",
+          "-232321/151200"
+        ],
+        "moments": [
+          [
+            3,
+            "0/1",
+            "2/1"
+          ],
+          [
+            3,
+            "-2/3",
+            "14/3"
+          ]
+        ],
+        "position": [
+          "1/1",
+          "-1/1"
+        ]
+      },
+      "id": "warmup-065",
+      "input": {
+        "prefix": 6,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-066",
+      "input": {
+        "prefix": 6,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 7,
+        "diagonal": [
+          "5/3",
+          "5/3"
+        ],
+        "dual": [
+          7,
+          "57/200",
+          "-107/50",
+          "-286249/176400"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "2/1",
+          "0/1"
+        ]
+      },
+      "id": "warmup-067",
+      "input": {
+        "prefix": 7,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-068",
+      "input": {
+        "prefix": 7,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 8,
+        "diagonal": [
+          "5/3",
+          "5/3"
+        ],
+        "dual": [
+          8,
+          "63/220",
+          "-1007/440",
+          "-3783149/2217600"
+        ],
+        "moments": [
+          [
+            1,
+            "3/1",
+            "0/1"
+          ],
+          [
+            1,
+            "1/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "3/1",
+          "1/1"
+        ]
+      },
+      "id": "warmup-069",
+      "input": {
+        "prefix": 8,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-070",
+      "input": {
+        "prefix": 8,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 9,
+        "diagonal": [
+          "5/3",
+          "5/3"
+        ],
+        "dual": [
+          9,
+          "4/15",
+          "-7/3",
+          "-4429949/2494800"
+        ],
+        "moments": [
+          [
+            2,
+            "7/2",
+            "1/2"
+          ],
+          [
+            2,
+            "-1/2",
+            "9/2"
+          ]
+        ],
+        "position": [
+          "4/1",
+          "-2/1"
+        ]
+      },
+      "id": "warmup-071",
+      "input": {
+        "prefix": 9,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-072",
+      "input": {
+        "prefix": 9,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 10,
+        "diagonal": [
+          "5/3",
+          "5/3"
+        ],
+        "dual": [
+          10,
+          "3/13",
+          "-59/26",
+          "-65766737/36036000"
+        ],
+        "moments": [
+          [
+            3,
+            "4/1",
+            "2/1"
+          ],
+          [
+            3,
+            "-2/3",
+            "14/3"
+          ]
+        ],
+        "position": [
+          "5/1",
+          "-1/1"
+        ]
+      },
+      "id": "warmup-073",
+      "input": {
+        "prefix": 10,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-074",
+      "input": {
+        "prefix": 10,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 11,
+        "diagonal": [
+          "5/3",
+          "5/3"
+        ],
+        "dual": [
+          11,
+          "19/70",
+          "-92/35",
+          "-75239057/39639600"
+        ],
+        "moments": [
+          [
+            4,
+            "9/2",
+            "5/1"
+          ],
+          [
+            4,
+            "-1/2",
+            "5/1"
+          ]
+        ],
+        "position": [
+          "6/1",
+          "0/1"
+        ]
+      },
+      "id": "warmup-075",
+      "input": {
+        "prefix": 11,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-076",
+      "input": {
+        "prefix": 11,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 12,
+        "diagonal": [
+          "5/2",
+          "17/10"
+        ],
+        "dual": [
+          12,
+          "29/100",
+          "-577/200",
+          "-85635443/43243200"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "7/1",
+          "1/1"
+        ]
+      },
+      "id": "warmup-077",
+      "input": {
+        "prefix": 12,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-078",
+      "input": {
+        "prefix": 12,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 13,
+        "diagonal": [
+          "5/2",
+          "17/10"
+        ],
+        "dual": [
+          12,
+          "29/100",
+          "-577/200",
+          "-85635443/43243200"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "8/1",
+          "-2/1"
+        ]
+      },
+      "id": "warmup-079",
+      "input": {
+        "prefix": 13,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-080",
+      "input": {
+        "prefix": 13,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 14,
+        "diagonal": [
+          "5/2",
+          "17/10"
+        ],
+        "dual": [
+          12,
+          "29/100",
+          "-577/200",
+          "-85635443/43243200"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "9/1",
+          "-1/1"
+        ]
+      },
+      "id": "warmup-081",
+      "input": {
+        "prefix": 14,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-082",
+      "input": {
+        "prefix": 14,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 15,
+        "diagonal": [
+          "5/2",
+          "17/10"
+        ],
+        "dual": [
+          12,
+          "29/100",
+          "-577/200",
+          "-85635443/43243200"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "10/1",
+          "0/1"
+        ]
+      },
+      "id": "warmup-083",
+      "input": {
+        "prefix": 15,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-084",
+      "input": {
+        "prefix": 15,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-085",
+      "input": {
+        "scenario": "windows",
+        "split": 0
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-086",
+      "input": {
+        "scenario": "windows",
+        "split": 1
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-087",
+      "input": {
+        "scenario": "windows",
+        "split": 2
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-088",
+      "input": {
+        "scenario": "windows",
+        "split": 3
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-089",
+      "input": {
+        "scenario": "windows",
+        "split": 4
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-090",
+      "input": {
+        "scenario": "windows",
+        "split": 5
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-091",
+      "input": {
+        "scenario": "windows",
+        "split": 6
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-092",
+      "input": {
+        "scenario": "windows",
+        "split": 7
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-093",
+      "input": {
+        "scenario": "windows",
+        "split": 8
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-094",
+      "input": {
+        "scenario": "windows",
+        "split": 9
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-095",
+      "input": {
+        "scenario": "windows",
+        "split": 10
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-096",
+      "input": {
+        "scenario": "windows",
+        "split": 11
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-097",
+      "input": {
+        "scenario": "windows",
+        "split": 12
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-098",
+      "input": {
+        "scenario": "windows",
+        "split": 13
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-099",
+      "input": {
+        "scenario": "windows",
+        "split": 14
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-100",
+      "input": {
+        "scenario": "windows",
+        "split": 15
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-101",
+      "input": {
+        "prefix": 12,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-102",
+      "input": {
+        "prefix": 13,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-103",
+      "input": {
+        "prefix": 14,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-104",
+      "input": {
+        "prefix": 15,
+        "scenario": "windows"
+      }
+    },
+    {
+      "category": "start",
+      "expected": true,
+      "id": "warmup-105",
+      "input": {
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 0,
+        "diagonal": [],
+        "dual": [
+          0,
+          "0/1",
+          "-2/1",
+          "-2/1"
+        ],
+        "moments": [],
+        "position": []
+      },
+      "id": "warmup-106",
+      "input": {
+        "prefix": 0,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-107",
+      "input": {
+        "prefix": 0,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 1,
+        "diagonal": [],
+        "dual": [
+          1,
+          "-1/20",
+          "-19/20",
+          "-19/20"
+        ],
+        "moments": [],
+        "position": []
+      },
+      "id": "warmup-108",
+      "input": {
+        "prefix": 1,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-109",
+      "input": {
+        "prefix": 1,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 2,
+        "diagonal": [],
+        "dual": [
+          2,
+          "3/25",
+          "-59/50",
+          "-213/200"
+        ],
+        "moments": [],
+        "position": []
+      },
+      "id": "warmup-110",
+      "input": {
+        "prefix": 2,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-111",
+      "input": {
+        "prefix": 2,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 3,
+        "diagonal": [],
+        "dual": [
+          2,
+          "3/25",
+          "-59/50",
+          "-213/200"
+        ],
+        "moments": [],
+        "position": []
+      },
+      "id": "warmup-112",
+      "input": {
+        "prefix": 3,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-113",
+      "input": {
+        "prefix": 3,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 4,
+        "diagonal": [],
+        "dual": [
+          2,
+          "3/25",
+          "-59/50",
+          "-213/200"
+        ],
+        "moments": [],
+        "position": []
+      },
+      "id": "warmup-114",
+      "input": {
+        "prefix": 4,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-115",
+      "input": {
+        "prefix": 4,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-116",
+      "input": {
+        "scenario": "zero_dim",
+        "split": 0
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-117",
+      "input": {
+        "scenario": "zero_dim",
+        "split": 1
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-118",
+      "input": {
+        "scenario": "zero_dim",
+        "split": 2
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-119",
+      "input": {
+        "scenario": "zero_dim",
+        "split": 3
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-120",
+      "input": {
+        "scenario": "zero_dim",
+        "split": 4
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-121",
+      "input": {
+        "prefix": 2,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-122",
+      "input": {
+        "prefix": 3,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-123",
+      "input": {
+        "prefix": 4,
+        "scenario": "zero_dim"
+      }
+    },
+    {
+      "category": "start",
+      "expected": true,
+      "id": "warmup-124",
+      "input": {
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 0,
+        "diagonal": [
+          "1/1"
+        ],
+        "dual": [
+          0,
+          "0/1",
+          "-2/1",
+          "-2/1"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "1000000000000/1"
+        ]
+      },
+      "id": "warmup-125",
+      "input": {
+        "prefix": 0,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-126",
+      "input": {
+        "prefix": 0,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 1,
+        "diagonal": [
+          "1/1"
+        ],
+        "dual": [
+          1,
+          "11/80",
+          "-91/80",
+          "-91/80"
+        ],
+        "moments": [
+          [
+            1,
+            "1000000000000/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "1000000000000/1"
+        ]
+      },
+      "id": "warmup-127",
+      "input": {
+        "prefix": 1,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-128",
+      "input": {
+        "prefix": 1,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 2,
+        "diagonal": [
+          "1/1"
+        ],
+        "dual": [
+          2,
+          "3/25",
+          "-59/50",
+          "-927/800"
+        ],
+        "moments": [
+          [
+            2,
+            "200000000000001/200",
+            "1/20000"
+          ]
+        ],
+        "position": [
+          "100000000000001/100"
+        ]
+      },
+      "id": "warmup-129",
+      "input": {
+        "prefix": 2,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-130",
+      "input": {
+        "prefix": 2,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 3,
+        "diagonal": [
+          "1/1"
+        ],
+        "dual": [
+          3,
+          "23/120",
+          "-83/60",
+          "-4441/3600"
+        ],
+        "moments": [
+          [
+            3,
+            "100000000000001/100",
+            "1/5000"
+          ]
+        ],
+        "position": [
+          "50000000000001/50"
+        ]
+      },
+      "id": "warmup-131",
+      "input": {
+        "prefix": 3,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-132",
+      "input": {
+        "prefix": 3,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 4,
+        "diagonal": [
+          "1/100"
+        ],
+        "dual": [
+          4,
+          "6/35",
+          "-10/7",
+          "-43087/33600"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "100000000000003/100"
+        ]
+      },
+      "id": "warmup-133",
+      "input": {
+        "prefix": 4,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-134",
+      "input": {
+        "prefix": 4,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 5,
+        "diagonal": [
+          "1/100"
+        ],
+        "dual": [
+          4,
+          "6/35",
+          "-10/7",
+          "-43087/33600"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "25000000000001/25"
+        ]
+      },
+      "id": "warmup-135",
+      "input": {
+        "prefix": 5,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-136",
+      "input": {
+        "prefix": 5,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 6,
+        "diagonal": [
+          "1/100"
+        ],
+        "dual": [
+          4,
+          "6/35",
+          "-10/7",
+          "-43087/33600"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "20000000000001/20"
+        ]
+      },
+      "id": "warmup-137",
+      "input": {
+        "prefix": 6,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-138",
+      "input": {
+        "prefix": 6,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-139",
+      "input": {
+        "scenario": "offset",
+        "split": 0
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-140",
+      "input": {
+        "scenario": "offset",
+        "split": 1
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-141",
+      "input": {
+        "scenario": "offset",
+        "split": 2
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-142",
+      "input": {
+        "scenario": "offset",
+        "split": 3
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-143",
+      "input": {
+        "scenario": "offset",
+        "split": 4
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-144",
+      "input": {
+        "scenario": "offset",
+        "split": 5
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-145",
+      "input": {
+        "scenario": "offset",
+        "split": 6
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-146",
+      "input": {
+        "prefix": 4,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-147",
+      "input": {
+        "prefix": 5,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-148",
+      "input": {
+        "prefix": 6,
+        "scenario": "offset"
+      }
+    },
+    {
+      "category": "start",
+      "expected": true,
+      "id": "warmup-149",
+      "input": {
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 0,
+        "diagonal": [
+          "1/1",
+          "2/1",
+          "3/1"
+        ],
+        "dual": [
+          0,
+          "0/1",
+          "-2/1",
+          "-2/1"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "0/1",
+          "0/1",
+          "0/1"
+        ]
+      },
+      "id": "warmup-150",
+      "input": {
+        "prefix": 0,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-151",
+      "input": {
+        "prefix": 0,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 1,
+        "diagonal": [
+          "1/1",
+          "2/1",
+          "3/1"
+        ],
+        "dual": [
+          1,
+          "1/5",
+          "-6/5",
+          "-6/5"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "0/1",
+          "0/1",
+          "0/1"
+        ]
+      },
+      "id": "warmup-152",
+      "input": {
+        "prefix": 1,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-153",
+      "input": {
+        "prefix": 1,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 2,
+        "diagonal": [
+          "1/1",
+          "2/1",
+          "3/1"
+        ],
+        "dual": [
+          2,
+          "43/150",
+          "-143/100",
+          "-263/200"
+        ],
+        "moments": [
+          [
+            1,
+            "1/3",
+            "0/1"
+          ],
+          [
+            1,
+            "-1/5",
+            "0/1"
+          ],
+          [
+            1,
+            "1/7",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "1/3",
+          "-1/5",
+          "1/7"
+        ]
+      },
+      "id": "warmup-154",
+      "input": {
+        "prefix": 2,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-155",
+      "input": {
+        "prefix": 2,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 3,
+        "diagonal": [
+          "1/18",
+          "1/50",
+          "1/98"
+        ],
+        "dual": [
+          3,
+          "19/60",
+          "-49/30",
+          "-1279/900"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "2/3",
+          "-2/5",
+          "0/1"
+        ]
+      },
+      "id": "warmup-156",
+      "input": {
+        "prefix": 3,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-157",
+      "input": {
+        "prefix": 3,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 4,
+        "diagonal": [
+          "1/18",
+          "1/50",
+          "1/98"
+        ],
+        "dual": [
+          4,
+          "11/35",
+          "-25/14",
+          "-12703/8400"
+        ],
+        "moments": [
+          [
+            1,
+            "1/1",
+            "0/1"
+          ],
+          [
+            1,
+            "-3/5",
+            "0/1"
+          ],
+          [
+            1,
+            "1/7",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "1/1",
+          "-3/5",
+          "1/7"
+        ]
+      },
+      "id": "warmup-158",
+      "input": {
+        "prefix": 4,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-159",
+      "input": {
+        "prefix": 4,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 5,
+        "diagonal": [
+          "1/18",
+          "1/50",
+          "1/98"
+        ],
+        "dual": [
+          5,
+          "7/24",
+          "-15/8",
+          "-33281/21000"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "4/3",
+          "-4/5",
+          "0/1"
+        ]
+      },
+      "id": "warmup-160",
+      "input": {
+        "prefix": 5,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-161",
+      "input": {
+        "prefix": 5,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 6,
+        "diagonal": [
+          "1/18",
+          "1/50",
+          "1/98"
+        ],
+        "dual": [
+          5,
+          "7/24",
+          "-15/8",
+          "-33281/21000"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "5/3",
+          "-1/1",
+          "1/7"
+        ]
+      },
+      "id": "warmup-162",
+      "input": {
+        "prefix": 6,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-163",
+      "input": {
+        "prefix": 6,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 7,
+        "diagonal": [
+          "1/18",
+          "1/50",
+          "1/98"
+        ],
+        "dual": [
+          5,
+          "7/24",
+          "-15/8",
+          "-33281/21000"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "2/1",
+          "-6/5",
+          "0/1"
+        ]
+      },
+      "id": "warmup-164",
+      "input": {
+        "prefix": 7,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-165",
+      "input": {
+        "prefix": 7,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "exact-prefix",
+      "expected": {
+        "cursor": 8,
+        "diagonal": [
+          "1/18",
+          "1/50",
+          "1/98"
+        ],
+        "dual": [
+          5,
+          "7/24",
+          "-15/8",
+          "-33281/21000"
+        ],
+        "moments": [
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ],
+          [
+            0,
+            "0/1",
+            "0/1"
+          ]
+        ],
+        "position": [
+          "7/3",
+          "-7/5",
+          "1/7"
+        ]
+      },
+      "id": "warmup-166",
+      "input": {
+        "prefix": 8,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "canonical-json-restore",
+      "expected": true,
+      "id": "warmup-167",
+      "input": {
+        "prefix": 8,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-168",
+      "input": {
+        "scenario": "fractional",
+        "split": 0
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-169",
+      "input": {
+        "scenario": "fractional",
+        "split": 1
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-170",
+      "input": {
+        "scenario": "fractional",
+        "split": 2
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-171",
+      "input": {
+        "scenario": "fractional",
+        "split": 3
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-172",
+      "input": {
+        "scenario": "fractional",
+        "split": 4
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-173",
+      "input": {
+        "scenario": "fractional",
+        "split": 5
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-174",
+      "input": {
+        "scenario": "fractional",
+        "split": 6
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-175",
+      "input": {
+        "scenario": "fractional",
+        "split": 7
+      }
+    },
+    {
+      "category": "serialized-split-replay",
+      "expected": true,
+      "id": "warmup-176",
+      "input": {
+        "scenario": "fractional",
+        "split": 8
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-177",
+      "input": {
+        "prefix": 5,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-178",
+      "input": {
+        "prefix": 6,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-179",
+      "input": {
+        "prefix": 7,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "production-frozen",
+      "expected": true,
+      "id": "warmup-180",
+      "input": {
+        "prefix": 8,
+        "scenario": "fractional"
+      }
+    },
+    {
+      "category": "identity-mismatch",
+      "expected": null,
+      "id": "warmup-181",
+      "input": {
+        "field": "model"
+      }
+    },
+    {
+      "category": "identity-mismatch",
+      "expected": null,
+      "id": "warmup-182",
+      "input": {
+        "field": "modelRevision"
+      }
+    },
+    {
+      "category": "identity-mismatch",
+      "expected": null,
+      "id": "warmup-183",
+      "input": {
+        "field": "dataRevision"
+      }
+    },
+    {
+      "category": "identity-mismatch",
+      "expected": null,
+      "id": "warmup-184",
+      "input": {
+        "field": "parameterOrder"
+      }
+    },
+    {
+      "category": "identity-mismatch",
+      "expected": null,
+      "id": "warmup-185",
+      "input": {
+        "field": "algorithm"
+      }
+    },
+    {
+      "category": "identity-mismatch",
+      "expected": null,
+      "id": "warmup-186",
+      "input": {
+        "field": "backend"
+      }
+    },
+    {
+      "category": "identity-mismatch",
+      "expected": null,
+      "id": "warmup-187",
+      "input": {
+        "field": "precision"
+      }
+    },
+    {
+      "category": "identity-mismatch",
+      "expected": null,
+      "id": "warmup-188",
+      "input": {
+        "field": "run"
+      }
+    },
+    {
+      "category": "identity-mismatch",
+      "expected": null,
+      "id": "warmup-189",
+      "input": {
+        "field": "chain"
+      }
+    },
+    {
+      "category": "identity-mismatch",
+      "expected": null,
+      "id": "warmup-190",
+      "input": {
+        "field": "source"
+      }
+    },
+    {
+      "category": "plan-mismatch",
+      "expected": null,
+      "id": "warmup-191",
+      "input": {
+        "field": "initialLog"
+      }
+    },
+    {
+      "category": "plan-mismatch",
+      "expected": null,
+      "id": "warmup-192",
+      "input": {
+        "field": "initialDiagonal"
+      }
+    },
+    {
+      "category": "plan-mismatch",
+      "expected": null,
+      "id": "warmup-193",
+      "input": {
+        "field": "floor"
+      }
+    },
+    {
+      "category": "plan-mismatch",
+      "expected": null,
+      "id": "warmup-194",
+      "input": {
+        "field": "target"
+      }
+    },
+    {
+      "category": "plan-mismatch",
+      "expected": null,
+      "id": "warmup-195",
+      "input": {
+        "field": "mu"
+      }
+    },
+    {
+      "category": "plan-mismatch",
+      "expected": null,
+      "id": "warmup-196",
+      "input": {
+        "field": "t0"
+      }
+    },
+    {
+      "category": "plan-mismatch",
+      "expected": null,
+      "id": "warmup-197",
+      "input": {
+        "field": "gains"
+      }
+    },
+    {
+      "category": "state-invariant-rejection",
+      "expected": null,
+      "id": "warmup-198",
+      "input": {
+        "field": "position",
+        "value": "[0]"
+      }
+    },
+    {
+      "category": "state-invariant-rejection",
+      "expected": null,
+      "id": "warmup-199",
+      "input": {
+        "field": "diagonal",
+        "value": "[0,1]"
+      }
+    },
+    {
+      "category": "state-invariant-rejection",
+      "expected": null,
+      "id": "warmup-200",
+      "input": {
+        "field": "moments",
+        "value": "[]"
+      }
+    },
+    {
+      "category": "state-invariant-rejection",
+      "expected": null,
+      "id": "warmup-201",
+      "input": {
+        "field": "cursor",
+        "value": "1"
+      }
+    },
+    {
+      "category": "state-invariant-rejection",
+      "expected": null,
+      "id": "warmup-202",
+      "input": {
+        "field": "dual",
+        "value": "{cp.state.dual with iter := 0}"
+      }
+    },
+    {
+      "category": "state-invariant-rejection",
+      "expected": null,
+      "id": "warmup-203",
+      "input": {
+        "field": "dual",
+        "value": "{cp.state.dual with hbar := 2}"
+      }
+    },
+    {
+      "category": "state-invariant-rejection",
+      "expected": null,
+      "id": "warmup-204",
+      "input": {
+        "field": "moments",
+        "value": "[\u27e82,0,-1\u27e9,\u27e82,0,1\u27e9]"
+      }
+    },
+    {
+      "category": "state-invariant-rejection",
+      "expected": null,
+      "id": "warmup-205",
+      "input": {
+        "field": "initial_log"
+      }
+    },
+    {
+      "category": "state-invariant-rejection",
+      "expected": null,
+      "id": "warmup-206",
+      "input": {
+        "field": "single_sample_m2"
+      }
+    },
+    {
+      "category": "version-mismatch",
+      "expected": null,
+      "id": "warmup-207",
+      "input": {
+        "version": 0
+      }
+    },
+    {
+      "category": "version-mismatch",
+      "expected": null,
+      "id": "warmup-208",
+      "input": {
+        "version": 2
+      }
+    },
+    {
+      "category": "version-mismatch",
+      "expected": null,
+      "id": "warmup-209",
+      "input": {
+        "version": 999
+      }
+    },
+    {
+      "category": "invalid-json",
+      "expected": null,
+      "id": "warmup-210",
+      "input": {
+        "text": ""
+      }
+    },
+    {
+      "category": "invalid-json",
+      "expected": null,
+      "id": "warmup-211",
+      "input": {
+        "text": "null"
+      }
+    },
+    {
+      "category": "invalid-json",
+      "expected": null,
+      "id": "warmup-212",
+      "input": {
+        "text": "{}"
+      }
+    },
+    {
+      "category": "invalid-json",
+      "expected": null,
+      "id": "warmup-213",
+      "input": {
+        "text": "{\"version\":1,\"version\":1}"
+      }
+    },
+    {
+      "category": "invalid-json",
+      "expected": null,
+      "id": "warmup-214",
+      "input": {
+        "text": "[1,2]"
+      }
+    },
+    {
+      "category": "invalid-json",
+      "expected": null,
+      "id": "warmup-215",
+      "input": {
+        "text": "{\"version\":-1}"
+      }
+    },
+    {
+      "category": "noncanonical-json",
+      "expected": null,
+      "id": "warmup-216",
+      "input": {
+        "suffix": "space"
+      }
+    },
+    {
+      "category": "noncanonical-json",
+      "expected": null,
+      "id": "warmup-217",
+      "input": {
+        "extra_key": true
+      }
+    },
+    {
+      "category": "wrong-address",
+      "expected": null,
+      "id": "warmup-218",
+      "input": {
+        "field": "run"
+      }
+    },
+    {
+      "category": "wrong-address",
+      "expected": null,
+      "id": "warmup-219",
+      "input": {
+        "field": "chain"
+      }
+    },
+    {
+      "category": "wrong-address",
+      "expected": null,
+      "id": "warmup-220",
+      "input": {
+        "field": "source"
+      }
+    },
+    {
+      "category": "wrong-address",
+      "expected": null,
+      "id": "warmup-221",
+      "input": {
+        "field": "transition"
+      }
+    },
+    {
+      "category": "invalid-acceptance",
+      "expected": null,
+      "id": "warmup-222",
+      "input": {
+        "value": "-1/10"
+      }
+    },
+    {
+      "category": "invalid-acceptance",
+      "expected": null,
+      "id": "warmup-223",
+      "input": {
+        "value": "11/10"
+      }
+    },
+    {
+      "category": "invalid-observation-shape",
+      "expected": null,
+      "id": "warmup-224",
+      "input": {}
+    },
+    {
+      "category": "unresolved-step",
+      "expected": null,
+      "id": "warmup-225",
+      "input": {}
+    },
+    {
+      "category": "failure-prefix",
+      "expected": null,
+      "id": "warmup-226",
+      "input": {}
+    },
+    {
+      "category": "retry-same-address",
+      "expected": true,
+      "id": "warmup-227",
+      "input": {}
+    },
+    {
+      "category": "invalid-plan",
+      "expected": null,
+      "id": "warmup-228",
+      "input": {
+        "field": "floor",
+        "value": "0"
+      }
+    },
+    {
+      "category": "invalid-plan",
+      "expected": null,
+      "id": "warmup-229",
+      "input": {
+        "field": "target",
+        "value": "0"
+      }
+    },
+    {
+      "category": "invalid-plan",
+      "expected": null,
+      "id": "warmup-230",
+      "input": {
+        "field": "target",
+        "value": "1"
+      }
+    },
+    {
+      "category": "invalid-plan",
+      "expected": null,
+      "id": "warmup-231",
+      "input": {
+        "field": "t0",
+        "value": "0"
+      }
+    },
+    {
+      "category": "invalid-plan",
+      "expected": null,
+      "id": "warmup-232",
+      "input": {
+        "field": "initialDiagonal",
+        "value": "[0,1]"
+      }
+    },
+    {
+      "category": "invalid-plan",
+      "expected": null,
+      "id": "warmup-233",
+      "input": {
+        "field": "gains",
+        "value": "[\u27e81,1,false\u27e9]"
+      }
+    },
+    {
+      "category": "invalid-plan",
+      "expected": null,
+      "id": "warmup-234",
+      "input": {
+        "field": "gains",
+        "value": "[\u27e80,1,true\u27e9]"
+      }
+    },
+    {
+      "category": "invalid-plan",
+      "expected": null,
+      "id": "warmup-235",
+      "input": {
+        "field": "gains",
+        "value": "[\u27e81,2,true\u27e9]"
+      }
+    },
+    {
+      "category": "invalid-plan",
+      "expected": null,
+      "id": "warmup-236",
+      "input": {
+        "field": "gains",
+        "value": "[\u27e81,0,true\u27e9]"
+      }
+    },
+    {
+      "category": "duplicate-parameter-name",
+      "expected": null,
+      "id": "warmup-237",
+      "input": {}
+    },
+    {
+      "category": "invalid-initial-position",
+      "expected": null,
+      "id": "warmup-238",
+      "input": {}
+    },
+    {
+      "category": "canonical-rational",
+      "expected": null,
+      "id": "warmup-239",
+      "input": {
+        "denominator": 0,
+        "numerator": 0
+      }
+    },
+    {
+      "category": "canonical-rational",
+      "expected": null,
+      "id": "warmup-240",
+      "input": {
+        "denominator": 0,
+        "numerator": 1
+      }
+    },
+    {
+      "category": "canonical-rational",
+      "expected": null,
+      "id": "warmup-241",
+      "input": {
+        "denominator": 2,
+        "numerator": 2
+      }
+    },
+    {
+      "category": "canonical-rational",
+      "expected": null,
+      "id": "warmup-242",
+      "input": {
+        "denominator": 4,
+        "numerator": -2
+      }
+    },
+    {
+      "category": "canonical-rational",
+      "expected": null,
+      "id": "warmup-243",
+      "input": {
+        "denominator": 2,
+        "numerator": 0
+      }
+    },
+    {
+      "category": "canonical-rational",
+      "expected": "0/1",
+      "id": "warmup-244",
+      "input": {
+        "denominator": 1,
+        "numerator": 0
+      }
+    },
+    {
+      "category": "canonical-rational",
+      "expected": "1/1",
+      "id": "warmup-245",
+      "input": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "category": "canonical-rational",
+      "expected": "-1/2",
+      "id": "warmup-246",
+      "input": {
+        "denominator": 2,
+        "numerator": -1
+      }
+    },
+    {
+      "category": "canonical-rational",
+      "expected": "3/7",
+      "id": "warmup-247",
+      "input": {
+        "denominator": 7,
+        "numerator": 3
+      }
+    },
+    {
+      "category": "canonical-rational",
+      "expected": "100000000000000000000000000000000000000000000000001/1",
+      "id": "warmup-248",
+      "input": {
+        "denominator": 1,
+        "numerator": 100000000000000000000000000000000000000000000000001
+      }
+    },
+    {
+      "category": "batch-moments",
+      "expected": [
+        0,
+        "0/1",
+        "0/1"
+      ],
+      "id": "warmup-249",
+      "input": {
+        "tape": []
+      }
+    },
+    {
+      "category": "batch-moments",
+      "expected": [
+        1,
+        "3/7",
+        "0/1"
+      ],
+      "id": "warmup-250",
+      "input": {
+        "tape": [
+          "3/7"
+        ]
+      }
+    },
+    {
+      "category": "batch-moments",
+      "expected": [
+        3,
+        "4/1",
+        "0/1"
+      ],
+      "id": "warmup-251",
+      "input": {
+        "tape": [
+          "4/1",
+          "4/1",
+          "4/1"
+        ]
+      }
+    },
+    {
+      "category": "batch-moments",
+      "expected": [
+        3,
+        "2/1",
+        "50/1"
+      ],
+      "id": "warmup-252",
+      "input": {
+        "tape": [
+          "-3/1",
+          "2/1",
+          "7/1"
+        ]
+      }
+    },
+    {
+      "category": "batch-moments",
+      "expected": [
+        2,
+        "200000000000001/200",
+        "1/20000"
+      ],
+      "id": "warmup-253",
+      "input": {
+        "tape": [
+          "1000000000000/1",
+          "100000000000001/100"
+        ]
+      }
+    },
+    {
+      "category": "batch-moments",
+      "expected": [
+        4,
+        "703/4620",
+        "1544489/1778700"
+      ],
+      "id": "warmup-254",
+      "input": {
+        "tape": [
+          "-1/7",
+          "1/3",
+          "9/11",
+          "-2/5"
+        ]
+      }
+    },
+    {
+      "category": "failure-after-prefix",
+      "expected": null,
+      "id": "warmup-255",
+      "input": {
+        "fault": "duplicate-address",
+        "prefix": 2
+      }
+    },
+    {
+      "category": "failure-after-prefix",
+      "expected": null,
+      "id": "warmup-256",
+      "input": {
+        "fault": "skipped-address",
+        "prefix": 2
+      }
+    },
+    {
+      "category": "failure-after-prefix",
+      "expected": null,
+      "id": "warmup-257",
+      "input": {
+        "fault": "unresolved",
+        "prefix": 2
+      }
+    },
+    {
+      "category": "failure-after-prefix",
+      "expected": null,
+      "id": "warmup-258",
+      "input": {
+        "fault": "wrong-source",
+        "prefix": 2
+      }
+    },
+    {
+      "category": "failure-after-prefix",
+      "expected": null,
+      "id": "warmup-259",
+      "input": {
+        "fault": "wrong-shape",
+        "prefix": 2
+      }
+    },
+    {
+      "category": "failure-after-prefix",
+      "expected": null,
+      "id": "warmup-260",
+      "input": {
+        "fault": "bad-acceptance",
+        "prefix": 2
+      }
+    },
+    {
+      "category": "noncanonical-json",
+      "expected": null,
+      "id": "warmup-261",
+      "input": {
+        "duplicate_existing_key": "version"
+      }
+    },
+    {
+      "category": "noncanonical-json",
+      "expected": null,
+      "id": "warmup-262",
+      "input": {
+        "duplicate_conflicting_key": "version"
+      }
+    },
+    {
+      "category": "production-invalid-address",
+      "expected": null,
+      "id": "warmup-263",
+      "input": {}
+    },
+    {
+      "category": "production-unresolved",
+      "expected": null,
+      "id": "warmup-264",
+      "input": {}
+    }
+  ],
+  "policy": "Bounded reference only; not a sampler, full release gate, or native certificate.",
+  "scenarios": [
+    {
+      "acceptances": [
+        "0/1",
+        "1/1",
+        "1/2"
+      ],
+      "initial_position": [
+        "0/1",
+        "0/1"
+      ],
+      "name": "empty",
+      "plan": [
+        "-2/1",
+        [
+          "1/1",
+          "2/1"
+        ],
+        "1/100",
+        "4/5",
+        "-1/1",
+        "3/1",
+        []
+      ],
+      "positions": [
+        [
+          "1/1",
+          "2/1"
+        ],
+        [
+          "-1/1",
+          "0/1"
+        ],
+        [
+          "4/1",
+          "-3/1"
+        ]
+      ]
+    },
+    {
+      "acceptances": [
+        "1/2",
+        "0/1",
+        "1/1"
+      ],
+      "initial_position": [
+        "0/1",
+        "0/1"
+      ],
+      "name": "short",
+      "plan": [
+        "-2/1",
+        [
+          "1/1",
+          "2/1"
+        ],
+        "1/100",
+        "4/5",
+        "-1/1",
+        "3/1",
+        [
+          [
+            "1/1",
+            "1/1",
+            true
+          ]
+        ]
+      ],
+      "positions": [
+        [
+          "1/1",
+          "1/1"
+        ],
+        [
+          "9/1",
+          "-1/1"
+        ],
+        [
+          "0/1",
+          "2/1"
+        ]
+      ]
+    },
+    {
+      "acceptances": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "initial_position": [
+        "0/1",
+        "0/1"
+      ],
+      "name": "singular",
+      "plan": [
+        "-2/1",
+        [
+          "1/1",
+          "2/1"
+        ],
+        "1/100",
+        "4/5",
+        "-1/1",
+        "3/1",
+        [
+          [
+            "1/1",
+            "1/1",
+            false
+          ],
+          [
+            "3/2",
+            "1/2",
+            false
+          ],
+          [
+            "2/1",
+            "1/3",
+            true
+          ]
+        ]
+      ],
+      "positions": [
+        [
+          "1/1",
+          "1/1"
+        ],
+        [
+          "1/1",
+          "1/1"
+        ],
+        [
+          "1/1",
+          "1/1"
+        ],
+        [
+          "5/1",
+          "4/1"
+        ]
+      ]
+    },
+    {
+      "acceptances": [
+        "0/1",
+        "1/4",
+        "1/2",
+        "3/4",
+        "1/1",
+        "0/1",
+        "1/4",
+        "1/2",
+        "3/4",
+        "1/1",
+        "0/1",
+        "1/4",
+        "1/2",
+        "3/4",
+        "1/1"
+      ],
+      "initial_position": [
+        "0/1",
+        "0/1"
+      ],
+      "name": "windows",
+      "plan": [
+        "-2/1",
+        [
+          "1/1",
+          "2/1"
+        ],
+        "1/100",
+        "4/5",
+        "-1/1",
+        "3/1",
+        [
+          [
+            "1/1",
+            "1/1",
+            false
+          ],
+          [
+            "3/2",
+            "1/2",
+            false
+          ],
+          [
+            "2/1",
+            "1/3",
+            true
+          ],
+          [
+            "5/2",
+            "1/4",
+            false
+          ],
+          [
+            "3/1",
+            "1/5",
+            false
+          ],
+          [
+            "7/2",
+            "1/6",
+            false
+          ],
+          [
+            "4/1",
+            "1/7",
+            true
+          ],
+          [
+            "9/2",
+            "1/8",
+            false
+          ],
+          [
+            "5/1",
+            "1/9",
+            false
+          ],
+          [
+            "11/2",
+            "1/10",
+            false
+          ],
+          [
+            "6/1",
+            "1/11",
+            false
+          ],
+          [
+            "13/2",
+            "1/12",
+            true
+          ]
+        ]
+      ],
+      "positions": [
+        [
+          "-4/1",
+          "-2/1"
+        ],
+        [
+          "-3/1",
+          "-1/1"
+        ],
+        [
+          "-2/1",
+          "0/1"
+        ],
+        [
+          "-1/1",
+          "1/1"
+        ],
+        [
+          "0/1",
+          "-2/1"
+        ],
+        [
+          "1/1",
+          "-1/1"
+        ],
+        [
+          "2/1",
+          "0/1"
+        ],
+        [
+          "3/1",
+          "1/1"
+        ],
+        [
+          "4/1",
+          "-2/1"
+        ],
+        [
+          "5/1",
+          "-1/1"
+        ],
+        [
+          "6/1",
+          "0/1"
+        ],
+        [
+          "7/1",
+          "1/1"
+        ],
+        [
+          "8/1",
+          "-2/1"
+        ],
+        [
+          "9/1",
+          "-1/1"
+        ],
+        [
+          "10/1",
+          "0/1"
+        ]
+      ]
+    },
+    {
+      "acceptances": [
+        "1/1",
+        "0/1",
+        "1/3",
+        "2/3"
+      ],
+      "initial_position": [],
+      "name": "zero_dim",
+      "plan": [
+        "-2/1",
+        [],
+        "1/100",
+        "4/5",
+        "-1/1",
+        "3/1",
+        [
+          [
+            "1/1",
+            "1/1",
+            false
+          ],
+          [
+            "3/2",
+            "1/2",
+            true
+          ]
+        ]
+      ],
+      "positions": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "acceptances": [
+        "1/4",
+        "3/4",
+        "1/4",
+        "3/4",
+        "1/4",
+        "3/4"
+      ],
+      "initial_position": [
+        "1000000000000/1"
+      ],
+      "name": "offset",
+      "plan": [
+        "-2/1",
+        [
+          "1/1"
+        ],
+        "1/100",
+        "4/5",
+        "-1/1",
+        "3/1",
+        [
+          [
+            "1/1",
+            "1/1",
+            false
+          ],
+          [
+            "3/2",
+            "1/2",
+            false
+          ],
+          [
+            "2/1",
+            "1/3",
+            false
+          ],
+          [
+            "5/2",
+            "1/4",
+            true
+          ]
+        ]
+      ],
+      "positions": [
+        [
+          "1000000000000/1"
+        ],
+        [
+          "100000000000001/100"
+        ],
+        [
+          "50000000000001/50"
+        ],
+        [
+          "100000000000003/100"
+        ],
+        [
+          "25000000000001/25"
+        ],
+        [
+          "20000000000001/20"
+        ]
+      ]
+    },
+    {
+      "acceptances": [
+        "0/1",
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3",
+        "5/6",
+        "1/1",
+        "0/1"
+      ],
+      "initial_position": [
+        "0/1",
+        "0/1",
+        "0/1"
+      ],
+      "name": "fractional",
+      "plan": [
+        "-2/1",
+        [
+          "1/1",
+          "2/1",
+          "3/1"
+        ],
+        "1/100",
+        "4/5",
+        "-1/1",
+        "3/1",
+        [
+          [
+            "1/1",
+            "1/1",
+            true
+          ],
+          [
+            "3/2",
+            "1/2",
+            false
+          ],
+          [
+            "2/1",
+            "1/3",
+            true
+          ],
+          [
+            "5/2",
+            "1/4",
+            false
+          ],
+          [
+            "3/1",
+            "1/5",
+            true
+          ]
+        ]
+      ],
+      "positions": [
+        [
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        [
+          "1/3",
+          "-1/5",
+          "1/7"
+        ],
+        [
+          "2/3",
+          "-2/5",
+          "0/1"
+        ],
+        [
+          "1/1",
+          "-3/5",
+          "1/7"
+        ],
+        [
+          "4/3",
+          "-4/5",
+          "0/1"
+        ],
+        [
+          "5/3",
+          "-1/1",
+          "1/7"
+        ],
+        [
+          "2/1",
+          "-6/5",
+          "0/1"
+        ],
+        [
+          "7/3",
+          "-7/5",
+          "1/7"
+        ]
+      ]
+    }
+  ],
+  "schema_version": 1
+}
