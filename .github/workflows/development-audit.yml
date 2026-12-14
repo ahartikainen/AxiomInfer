@@ -66,7 +66,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        suite: [VIRun, Adaptive, Spectral, round82, round83, round84, round85, round85-adaptive, round86, round89-beta, round93-native-reference]
+        suite: [VIRun, Adaptive, Spectral, round82, round83, round84, round85, round85-adaptive, round86, round89-beta, round93-native-reference, round95-l4-contracts]
     env:
       LEAN_NUM_THREADS: '1'
       SUITE: ${{ matrix.suite }}
