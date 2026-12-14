@@ -3,8 +3,9 @@
 
 Each suite owns its entire repository import closure. Only the pinned Lean and
 Mathlib package cache is shared with the environment. The collector checks
-source-bound receipts from the same commit and workflow run, not external
-compiled objects. Passing here never promotes a reference or native L4 gate.
+source-bound receipts, never external compiled objects. Incremental reuse
+validates an original receipt against its historical and current plans.
+Passing here never promotes a reference or native L4 gate.
 """
 from __future__ import annotations
 
@@ -314,7 +315,12 @@ def run_suite(suite, out, budget_seconds=18000, module_timeout=2400, guard_timeo
 
 def verify_report(suite, directory, current, registry=None):
     """Check only this run's receipts. No imported olean is executed here."""
-    plan, texts, axiom_source = make_plan(suite, registry)
+    return verify_report_context(suite, directory, current, make_plan(suite, registry))
+
+
+def verify_report_context(suite, directory, current, plan_context):
+    """Verify exact receipt against an independently established plan and origin."""
+    plan, texts, axiom_source = plan_context
     report = json.loads((directory / 'report.json').read_text(encoding='utf-8'))
     origin = report['identity']
     if (report['schema_version'] != 1 or report['plan'] != plan
@@ -409,6 +415,7 @@ def verify_report(suite, directory, current, registry=None):
 
 
 def collect(directory, out):
+    from . import incremental_pre_rust as incremental
     current, registry = identity(), pre.check(ROOT)
     results = {}
     plans = {}
@@ -417,8 +424,8 @@ def collect(directory, out):
         plan = make_plan(suite, registry)[0]
         plans[suite] = plan
         try:
-            results[suite] = verify_report(suite, directory / (prefix + suite), current, registry)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            results[suite] = incremental.verify_current(suite, directory / (prefix + suite), current, registry)
+        except incremental.ERRORS as exc:
             results[suite] = {'status': 'missing_or_invalid', 'cases': sum(len(s['case_ids']) for s in plan['shards']),
                               'passed_cases': 0, 'theorems': len(plan['theorems']), 'checked_theorems': 0,
                               'error': str(exc)}
@@ -434,6 +441,11 @@ def collect(directory, out):
               'reference_passed': sum(results[s]['passed_cases'] for s in REFERENCES),
               'reference_theorems': sum(results[s]['theorems'] for s in SUITES),
               'checked_theorems': sum(results[s]['checked_theorems'] for s in SUITES),
+              'audit_mode': os.environ.get('AUDIT_MODE', 'incremental'),
+              'reused_suites': [s for s, r in results.items() if r.get('execution') == 'reused'],
+              'fresh_suites': [s for s, r in results.items() if r.get('execution') == 'fresh'],
+              'reused_cases': sum(r['passed_cases'] for r in results.values() if r.get('execution') == 'reused'),
+              'reused_theorems': sum(r['checked_theorems'] for r in results.values() if r.get('execution') == 'reused'),
               'open_pre_rust_gates': registry['open_pre_rust_gates'], 'deferred_case_count': registry['deferred_case_count'],
               'ready_for_full_rust': False, 'native_l4': 0}
     out.mkdir(parents=True, exist_ok=True)
@@ -441,13 +453,17 @@ def collect(directory, out):
     write(out / 'acceptance.json', reviewed)
     report['acceptance_review'] = reviewed['counts']
     write(out / 'summary.json', report)
-    lines = ['## Pre-Rust consolidated audit', '', '| Suite | Result | Guards | Theorems | Attempt |', '|---|---|---:|---:|---:|']
+    lines = ['## Pre-Rust consolidated audit', '', '| Suite | Result | Execution | Guards | Theorems | Origin run |', '|---|---|---|---:|---:|---|']
     for suite, r in results.items():
-        lines.append(f"| {suite} | {r['status']} | {r['passed_cases']}/{r['cases']} | {r['checked_theorems']}/{r['theorems']} | {r.get('attempt', '-')} |")
+        origin = r.get('origin', {})
+        lines.append(f"| {suite} | {r['status']} | {r.get('execution', '-')} | {r['passed_cases']}/{r['cases']} | {r['checked_theorems']}/{r['theorems']} | {origin.get('run_id', '-')} / {origin.get('attempt', '-')} |")
     lines.extend(['', f"Workflow jobs: {', '.join(k + '=' + v for k, v in jobs.items()) or 'local collection'}",
                   f"Registered heavy guards: {report['registered_passed']}/{report['registered_cases']}",
                   f"Reference guards: {report['reference_passed']}/{report['reference_cases']}",
                   f"Reference theorem axiom audits: {report['checked_theorems']}/{report['reference_theorems']}",
+                  f"Reused: {report['reused_cases']} guards, {report['reused_theorems']} theorem audits ({len(report['reused_suites'])} suites).",
+                  'Fresh passing guards: ' + str(report['registered_passed'] + report['reference_passed'] - report['reused_cases']),
+                  'Fresh theorem audits: ' + str(report['checked_theorems'] - report['reused_theorems']),
                   f"Deferred acceptance cases: {report['deferred_case_count']}; open reference/numerical gates: {report['open_pre_rust_gates']}.",
                   'Acceptance review: ' + ', '.join(k + '=' + str(v) for k,v in reviewed['counts'].items()),
                   'This is scoped reference evidence; native L4 remains unclaimed.'])

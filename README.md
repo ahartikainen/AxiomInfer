@@ -203,6 +203,8 @@ Round 78 retains the completed convergence audit and stages [convergent Gaussian
   and the existing convergent Gaussian provider audit. No inputs needed.
   The heavy registered VI, adaptive SMC and spectral groups and the staged
   Round 82–86 reference audits run independently. See [Round 87](docs/round87.md).
+  Round 94 defaults to [dependency-aware incremental replay](docs/round94.md);
+  choose `full` for an independent fresh audit of every suite.
 
 Prior provider workflow names in the historical round notes are archival. Their
 definitions are in `research/workflow-archive/`; the active development audit

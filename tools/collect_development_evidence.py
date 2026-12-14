@@ -144,6 +144,11 @@ def collect(bundle):
                 'registered_cases': summary['registered_cases'], 'reference_passed': summary['reference_passed'],
                 'reference_cases': summary['reference_cases'], 'checked_theorems': summary['checked_theorems'],
                 'reference_theorems': summary['reference_theorems'],
+                'audit_mode': summary.get('audit_mode', 'full'),
+                'reused_cases': summary.get('reused_cases', 0),
+                'reused_theorems': summary.get('reused_theorems', 0),
+                'reused_suites': summary.get('reused_suites', []),
+                'fresh_suites': summary.get('fresh_suites', []),
                 'open_pre_rust_gates': summary['open_pre_rust_gates'],
                 'deferred_case_count': summary['deferred_case_count']}
 

@@ -61,7 +61,11 @@ class RMConvergenceProviderTests(unittest.TestCase):
         workflow = (pb.ROOT/'.github/workflows/development-audit.yml').read_text()
         self.assertIn('name: AxiomInfer development audit', workflow)
         self.assertIn('workflow_dispatch:', workflow)
-        self.assertNotIn('inputs:', workflow)
+        dispatch = workflow.split('\npermissions:', 1)[0].split('  workflow_dispatch:\n', 1)[1]
+        self.assertEqual(dispatch, ('    inputs:\n      mode:\n'
+                                    '        description: Verification mode (incremental reuses unchanged passing suites)\n'
+                                    '        type: choice\n        options: [incremental, full]\n'
+                                    '        default: incremental'))
         self.assertIn('if: always()', workflow)
         self.assertIn('verification/rm-convergence-provider-audit-receipt.json', workflow)
         self.assertIn('!verification/local/rm-gaussian-provider/**/olean/**', workflow)

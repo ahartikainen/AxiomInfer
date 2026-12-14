@@ -122,7 +122,11 @@ class EvidenceValidationTests(unittest.TestCase):
         self.assertEqual(paths, {'lean.yml', 'proof-batch.yml', 'integrated-proofs.yml', 'development-audit.yml'})
         active = (pb.ROOT/'.github/workflows/development-audit.yml').read_text()
         self.assertIn('name: AxiomInfer development audit', active)
-        self.assertNotIn('inputs:', active)
+        dispatch = active.split('\npermissions:', 1)[0].split('  workflow_dispatch:\n', 1)[1]
+        self.assertEqual(dispatch, ('    inputs:\n      mode:\n'
+                                    '        description: Verification mode (incremental reuses unchanged passing suites)\n'
+                                    '        type: choice\n        options: [incremental, full]\n'
+                                    '        default: incremental'))
         self.assertIn('timeout-minutes: 180', active)
         self.assertIn('if: always()', active)
         self.assertIn('python -u -m tools.audit_rm_gaussian_provider audit', active)
