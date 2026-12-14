@@ -209,8 +209,8 @@ definitions are in `research/workflow-archive/`; the active development audit
 retains the Gaussian provider dependency audit.
 
 For the hosted development audit, download only the combined
-`AxiomInfer-development-evidence-<run-id>-<attempt>` artifact. See
-[Round 88 evidence collection](docs/round88.md).
+`zip-AxiomInfer-development-evidence-<run-id>-<attempt>` artifact. See
+[Round 90 verification diagnostics and evidence collection](docs/round90.md).
 
 Round 89 adds an [eager VI equivalence and acceptance campaign](docs/round89.md)
 with a continuous Beta–Bernoulli oracle and a source-bound review of all 26

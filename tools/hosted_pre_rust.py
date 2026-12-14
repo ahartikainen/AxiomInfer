@@ -28,6 +28,8 @@ from . import audit_round86 as round86
 from . import beta_reference_cases as beta
 from . import review_acceptance as acceptance
 from . import replay_pre_rust_shards as replay
+from . import vi_diagnostic
+from .live_process import run_logged
 
 ROOT = pre.ROOT
 REGISTERED = replay.PENDING
@@ -84,7 +86,7 @@ def make_plan(suite, registry=None):
         row = registry['groups'][suite]
         fixture = Path(row['path'])
         code = (ROOT / fixture).read_text(encoding='utf-8')
-        parts = list(replay.shards(code, SHARD_SIZE))
+        parts = list(replay.shards(code, 1 if suite == 'VIRun' else SHARD_SIZE))
         if digest(ROOT / fixture) != row['sha256'] or sum(len(ids) for ids, _ in parts) != row['case_count']:
             raise ValueError('registered fixture drift: ' + suite)
         if suite == 'VIRun':
@@ -126,6 +128,8 @@ def make_plan(suite, registry=None):
               Path('tools/replay_pre_rust_shards.py'), Path('tools/audit_warmup_reference.py'),
               Path('tools/audit_pre_rust.py'), Path('tools/proof_batch.py'),
               Path('tools/review_acceptance.py'), acceptance.MANIFEST,
+              Path('tools/live_process.py'), Path('tools/vi_diagnostic.py'),
+              Path('tools/vi_trace_template.lean'),
               *(Path(d['path']) for d in deps)]
     axiom_source = ('\n'.join('import ' + m for m in modules) + '\n' +
                     '\n'.join('#print axioms ' + n for n in names) + '\n') if names else None
@@ -135,6 +139,9 @@ def make_plan(suite, registry=None):
             'shards': [{'id': f'{i:04d}', 'case_ids': ids, 'sha256': text_sha(text)}
                        for i, (ids, text) in enumerate(parts)],
             'theorems': names, 'axiom_source_sha256': text_sha(axiom_source) if names else None}
+    if suite == 'VIRun':
+        for shard, (ids, text) in zip(plan['shards'], parts, strict=True):
+            shard['diagnostic_sha256'] = text_sha(vi_diagnostic.source(text, ids[0]))
     return plan, [text for _, text in parts], axiom_source
 
 
@@ -189,8 +196,8 @@ def hosted_environment(build):
     return env
 
 
-def run_suite(suite, out, budget_seconds=18000, module_timeout=2400, guard_timeout=2400):
-    if min(budget_seconds, module_timeout, guard_timeout) < 1:
+def run_suite(suite, out, budget_seconds=18000, module_timeout=2400, guard_timeout=2400, diagnostic_timeout=180):
+    if min(budget_seconds, module_timeout, guard_timeout, diagnostic_timeout) < 1:
         raise ValueError('timeouts must be positive')
     out = out.resolve()
     plan, texts, axiom_source = make_plan(suite)
@@ -199,7 +206,7 @@ def run_suite(suite, out, budget_seconds=18000, module_timeout=2400, guard_timeo
     for p in (build, logs, derived):
         p.mkdir()
     report = {'schema_version': 1, 'identity': identity(), 'plan': plan,
-              'status': 'incomplete', 'modules': {}, 'shards': {},
+              'status': 'incomplete', 'modules': {}, 'shards': {}, 'diagnostics': {},
               'axiom_audit': None, 'reference_only': True,
               'ready_for_full_rust': False, 'native_l4': 0}
     target = out / 'report.json'
@@ -214,12 +221,8 @@ def run_suite(suite, out, budget_seconds=18000, module_timeout=2400, guard_timeo
             raise TimeoutError('suite wall-clock budget exhausted')
         log = logs / (key + '.log')
         start = time.monotonic()
-        with log.open('wb') as stream:
-            try:
-                rc = subprocess.run(cmd + args, cwd=ROOT, env=env, stdout=stream,
-                                    stderr=subprocess.STDOUT, timeout=min(remaining, limit)).returncode
-            except subprocess.TimeoutExpired:
-                rc = 124
+        rc = run_logged(cmd + args, cwd=ROOT, env=env, log=log,
+                        timeout=min(remaining, limit), label=suite + ' ' + key)
         result = {'returncode': rc, 'seconds': round(time.monotonic() - start, 3), 'log_sha256': digest(log)}
         print(suite, key, rc, result['seconds'], flush=True)
         return result
@@ -252,9 +255,12 @@ def run_suite(suite, out, budget_seconds=18000, module_timeout=2400, guard_timeo
             key = shard['id']
             source = derived / (key + '.lean')
             source.write_text(text, encoding='utf-8')
+            print(f"GUARD {suite} {key} cases={','.join(shard['case_ids'])}", flush=True)
             result = execute(['-DwarningAsError=true', str(source)], 'guard-' + key, guard_timeout)
             report['shards'][key] = {**result, 'source_sha256': digest(source)}
             save()  # A failing shard must not prevent independent later guards.
+        # Prioritize the original guards and axiom audit over diagnostics. The
+        # latter are never used as passing evidence, even if their predicate holds.
         if axiom_source is not None:
             source = out / 'Axioms.lean'
             source.write_text(axiom_source, encoding='utf-8')
@@ -263,6 +269,20 @@ def run_suite(suite, out, budget_seconds=18000, module_timeout=2400, guard_timeo
             save()
             if row['returncode'] == 0:
                 report['axiom_audit']['inventory'] = axiom_inventory((logs / 'axioms.log').read_text(encoding='utf-8'), plan['theorems'])
+                save()
+        if suite == 'VIRun':
+            for shard, text in zip(plan['shards'], texts, strict=True):
+                key = shard['id']
+                rc = report['shards'].get(key, {}).get('returncode')
+                if rc is None or rc == 0:
+                    continue
+                if deadline - time.monotonic() <= 1:
+                    break
+                source = derived / ('trace-' + key + '.lean')
+                source.write_text(vi_diagnostic.source(text, shard['case_ids'][0]), encoding='utf-8')
+                print(f"DIAGNOSTIC {shard['case_ids'][0]} (not guard evidence)", flush=True)
+                row = execute(['-DwarningAsError=true', '--run', str(source)], 'trace-' + key, diagnostic_timeout)
+                report['diagnostics'][key] = {**row, 'source_sha256': digest(source)}
                 save()
     except (OSError, ValueError, RuntimeError, KeyError, subprocess.SubprocessError) as exc:
         report['error'] = str(exc)
@@ -330,6 +350,32 @@ def verify_report(suite, directory, current, registry=None):
         if path.read_text(encoding='utf-8') != text or row['source_sha256'] != shard['sha256']:
             raise ValueError('guard source mismatch')
         (passed_ids if log_ok(row, 'guard-' + key) else failed_ids).extend(shard['case_ids'])
+    diagnostics = report.get('diagnostics', {})
+    if not set(diagnostics) <= set(expected_shards) or (diagnostics and suite != 'VIRun'):
+        raise ValueError('unexpected diagnostic receipt')
+    for key, row in diagnostics.items():
+        shard, text = expected_shards[key]
+        expected = vi_diagnostic.source(text, shard['case_ids'][0])
+        path = directory / 'shards' / ('trace-' + key + '.lean')
+        if path.read_text(encoding='utf-8') != expected or row['source_sha256'] != shard['diagnostic_sha256']:
+            raise ValueError('diagnostic source mismatch')
+        log_ok(row, 'trace-' + key)
+    vi_cases = {}
+    if suite == 'VIRun':
+        for key, (shard, _) in expected_shards.items():
+            guard = report['shards'].get(key)
+            row = diagnostics.get(key)
+            case = {'status': 'not_run' if guard is None else
+                    'passed' if guard['returncode'] == 0 else
+                    'timeout' if guard['returncode'] == 124 else 'failed',
+                    'seconds': None if guard is None else guard['seconds']}
+            if row is not None:
+                markers = [line for line in (directory / 'logs' / ('trace-' + key + '.log')).read_text(
+                    encoding='utf-8', errors='replace').splitlines()
+                    if line.startswith(('START ', 'ITERATION ', 'BEGIN ', 'END ', 'REJECT ', 'FINAL '))]
+                case.update(diagnostic_returncode=row['returncode'], diagnostic_seconds=row['seconds'],
+                            diagnostic_last_marker=markers[-1] if markers else None)
+            vi_cases[shard['case_ids'][0]] = case
     checked_names = []
     row = report['axiom_audit']
     if row is not None:
@@ -353,6 +399,8 @@ def verify_report(suite, directory, current, registry=None):
             'not_run_ids': sorted(set(all_ids) - set(passed_ids) - set(failed_ids)),
             'theorems': len(plan['theorems']), 'checked_theorems': len(checked_names),
             'checked_names': sorted(checked_names),
+            'diagnostics': {expected_shards[k][0]['case_ids'][0]: r['returncode'] for k, r in diagnostics.items()},
+            'vi_cases': vi_cases,
             'error': report.get('error')}
 
 
@@ -399,6 +447,14 @@ def collect(directory, out):
                   f"Deferred acceptance cases: {report['deferred_case_count']}; open reference/numerical gates: {report['open_pre_rust_gates']}.",
                   'Acceptance review: ' + ', '.join(k + '=' + str(v) for k,v in reviewed['counts'].items()),
                   'This is scoped reference evidence; native L4 remains unclaimed.'])
+    cases = results.get('VIRun', {}).get('vi_cases', {})
+    if cases:
+        lines.extend(['', '### Exact VI guards and non-certifying diagnostics', '',
+                      '| Case | Guard | Seconds | Diagnostic exit | Last diagnostic marker |',
+                      '|---|---|---:|---:|---|'])
+        for case, row in sorted(cases.items()):
+            marker = (row.get('diagnostic_last_marker') or '-').replace('|', '/').replace('`', "'")
+            lines.append(f"| {case} | {row['status']} | {row['seconds']} | {row.get('diagnostic_returncode', '-')} | {marker} |")
     text = '\n'.join(lines) + '\n'
     (out / 'summary.md').write_text(text, encoding='utf-8')
     if os.environ.get('GITHUB_STEP_SUMMARY'):
@@ -413,11 +469,13 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     r = sub.add_parser('run'); r.add_argument('--suite', choices=SUITES, required=True); r.add_argument('--out', type=Path, required=True)
     r.add_argument('--budget-seconds', type=int, default=18000); r.add_argument('--module-timeout', type=int, default=2400); r.add_argument('--guard-timeout', type=int, default=2400)
+    r.add_argument('--diagnostic-timeout', type=int, default=180)
     c = sub.add_parser('collect'); c.add_argument('--artifacts', type=Path, required=True); c.add_argument('--out', type=Path, required=True)
+    c.add_argument('--allow-incomplete', action='store_true', help='collect evidence without making the verification-gate decision')
     args = parser.parse_args()
-    report = (run_suite(args.suite, args.out, args.budget_seconds, args.module_timeout, args.guard_timeout)
+    report = (run_suite(args.suite, args.out, args.budget_seconds, args.module_timeout, args.guard_timeout, args.diagnostic_timeout)
               if args.command == 'run' else collect(args.artifacts, args.out))
-    return int(report['status'] != 'passed')
+    return int(report['status'] != 'passed' and not getattr(args, 'allow_incomplete', False))
 
 
 if __name__ == '__main__':

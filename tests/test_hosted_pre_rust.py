@@ -3,7 +3,6 @@ import contextlib
 import io
 import json
 import os
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -43,30 +42,35 @@ class HostedPreRustTests(unittest.TestCase):
         plan, _, _ = hosted.make_plan(suite, self.registry)
         invoked = []
         def process(argv, **kwargs):
-            log = kwargs['stdout']
+            log = kwargs['log']
+            log.touch()
             if '-o' in argv:
                 dest = Path(argv[argv.index('-o') + 1])
                 invoked.append('module')
                 if fail_module:
-                    log.write(b'compiler error\n')
-                    return subprocess.CompletedProcess(argv, 1)
+                    log.write_bytes(b'compiler error\n')
+                    return 1
                 dest.write_bytes(b'simulated compiler output')
                 dest.with_suffix('.olean.private').write_bytes(b'simulated split artifact')
             elif argv[-1].endswith('Axioms.lean'):
                 invoked.append('axiom')
                 axiom = 'sorryAx' if bad_axiom else 'propext'
                 for name in plan['theorems']:
-                    log.write(f"'{name}' depends on axioms: [{axiom}]\n".encode())
+                    with log.open("ab") as stream:
+                        stream.write(f"'{name}' depends on axioms: [{axiom}]\n".encode())
+            elif '--run' in argv:
+                invoked.append('diagnostic')
+                log.write_bytes(b'simulated diagnostic success\n')
             else:
                 invoked.append('guard')
                 if fail_first_guard and invoked.count('guard') == 1:
-                    log.write(b'simulated timeout\n')
-                    raise subprocess.TimeoutExpired(argv, kwargs['timeout'])
-            return subprocess.CompletedProcess(argv, 0)
+                    log.write_bytes(b'simulated timeout\n')
+                    return 124
+            return 0
         with (patch.object(hosted, 'identity', return_value=self.origin),
               patch.object(hosted, 'hosted_environment', return_value={}),
               patch.object(hosted, 'verify_hosted_toolchain', return_value=self.pins),
-              patch.object(hosted.subprocess, 'run', side_effect=process),
+              patch.object(hosted, 'run_logged', side_effect=process),
               contextlib.redirect_stdout(io.StringIO())):
             result = hosted.run_suite(suite, out)
         return result, invoked
@@ -75,13 +79,15 @@ class HostedPreRustTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / 'suite'
             report, called = self.simulated_run('VIRun', out, fail_first_guard=True)
-            self.assertEqual(called.count('guard'), 5)
+            self.assertEqual(called.count('guard'), 17)
+            self.assertEqual(called.count('diagnostic'), 1)
             self.assertEqual(report['status'], 'incomplete')
             self.assertEqual(report['shards']['0000']['returncode'], 124)
             # A later attempt may consume valid evidence from this run only.
             result = hosted.verify_report('VIRun', out, {**self.origin, 'attempt': 2}, self.registry)
-            self.assertEqual(result['passed_cases'], 13)
-            self.assertEqual(len(result['failed_or_timed_out_shard_ids']), 4)
+            self.assertEqual(result['passed_cases'], 16)
+            self.assertEqual(result['diagnostics'], {'virun-001': 0})
+            self.assertEqual(result['failed_or_timed_out_shard_ids'], ['virun-001'])
             self.assertEqual(result['not_run_ids'], [])
             self.assertEqual(result['status'], 'incomplete')
 

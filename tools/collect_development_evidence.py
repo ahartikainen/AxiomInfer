@@ -141,7 +141,7 @@ def collect(bundle):
     # The bundle includes original receipts even on failure. Inventory all
     # evidence files (not the generated bundle manifest or Markdown summary).
     files = {}
-    for folder in ('pre-rust-summary', 'pre-rust-receipts', 'provider-receipts', 'regression-receipts'):
+    for folder in ('pre-rust-summary', 'pre-rust-receipts', 'provider-receipts', 'regression-receipts', 'history'):
         for path in sorted((bundle / folder).rglob('*')):
             if path.is_file():
                 files[path.relative_to(bundle).as_posix()] = {'sha256': hosted.digest(path), 'bytes': path.stat().st_size}
@@ -156,7 +156,7 @@ def collect(bundle):
     text = '\n'.join(['## Consolidated development evidence', '',
                       *[f"- {name}: {row['status']}" for name, row in results.items()], '',
                       f"Overall: {report['status']}. {len(files)} evidence files inventoried.",
-                      'Download only the AxiomInfer-development-evidence artifact. Intermediate artifacts are retained for retries.',
+                      'Download only the zip-AxiomInfer-development-evidence artifact. Verified uploads retain prior receipts for selective retries.',
                       'Reference evidence only: no certification gates or native L4 claims promoted.']) + '\n'
     (bundle / 'README.md').write_text(text, encoding='utf-8')
     if os.environ.get('GITHUB_STEP_SUMMARY'):
@@ -174,11 +174,12 @@ def main():
     r.add_argument('--returncode', type=int, required=True)
     c = sub.add_parser('collect')
     c.add_argument('--bundle', type=Path, required=True)
+    c.add_argument('--allow-incomplete', action='store_true', help='report verification independently of artifact collection')
     args = parser.parse_args()
     if args.command == 'record-regression':
         record_regression(args.out, args.returncode)
         return 0
-    return int(collect(args.bundle)['status'] != 'passed')
+    return int(collect(args.bundle)['status'] != 'passed' and not args.allow_incomplete)
 
 
 if __name__ == '__main__':

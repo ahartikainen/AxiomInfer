@@ -84,9 +84,11 @@ jobs:
       - name: Build fresh import closure and replay exact guards and axioms
         timeout-minutes: 305
         run: |
+          guard_timeout=2400
+          if [ "$SUITE" = VIRun ]; then guard_timeout=600; fi
           python -u -m tools.hosted_pre_rust run --suite "$SUITE" \
             --out verification/local/hosted --budget-seconds 18000 \
-            --module-timeout 2400 --guard-timeout 2400
+            --module-timeout 2400 --guard-timeout "$guard_timeout" --diagnostic-timeout 180
       - name: Upload source-bound replay evidence
         if: always()
         timeout-minutes: 10
@@ -135,9 +137,14 @@ jobs:
   pre-rust-summary:
     name: Development / consolidated evidence
     needs: [provider, pre-rust, pre-rust-regression]
-    if: always()
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: write
+    outputs:
+      verification-status: ${{ steps.result.outputs.status }}
     env:
       MATRIX_RESULT: ${{ needs.pre-rust.result }}
       REGRESSION_RESULT: ${{ needs.pre-rust-regression.result }}
@@ -149,42 +156,56 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Download this workflow run's suite receipts
-        if: always()
-        uses: actions/download-artifact@v4
-        with:
-          pattern: AxiomInfer-pre-rust-${{ github.run_id }}-*
-          path: ${{ runner.temp }}/development-evidence/pre-rust-receipts
-          merge-multiple: false
-      - name: Download this workflow run's Gaussian provider receipts
-        if: always()
-        uses: actions/download-artifact@v4
-        with:
-          pattern: AxiomInfer-rm-gaussian-provider-audit-${{ github.sha }}-${{ github.run_id }}-*
-          path: ${{ runner.temp }}/development-evidence/provider-receipts
-          merge-multiple: false
-      - name: Download this workflow run's regression receipts
-        if: always()
-        uses: actions/download-artifact@v4
-        with:
-          pattern: AxiomInfer-regression-${{ github.run_id }}-*
-          path: ${{ runner.temp }}/development-evidence/regression-receipts
-          merge-multiple: false
-      - name: Verify receipts and write consolidated pre-Rust report
-        if: always()
+      - name: Recover this run's current and previous-attempt receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python -u -m tools.hosted_pre_rust collect \
+          python -u -m tools.manage_development_artifacts prepare \
+            --bundle "$RUNNER_TEMP/development-evidence" \
+            --journal "$RUNNER_TEMP/development-artifact-journal.json"
+      - name: Verify receipts and write consolidated pre-Rust report
+        run: |
+          python -u -m tools.hosted_pre_rust collect --allow-incomplete \
             --artifacts "$RUNNER_TEMP/development-evidence/pre-rust-receipts" \
             --out "$RUNNER_TEMP/development-evidence/pre-rust-summary"
       - name: Verify provider and regression receipts and inventory bundle
-        if: always()
         run: |
-          python -u -m tools.collect_development_evidence collect --bundle "$RUNNER_TEMP/development-evidence"
+          python -u -m tools.collect_development_evidence collect --allow-incomplete \
+            --bundle "$RUNNER_TEMP/development-evidence"
+      - name: Record mathematical verification result separately
+        id: result
+        run: |
+          python -c 'import json, os; from pathlib import Path; r=json.loads((Path(os.environ["RUNNER_TEMP"])/"development-evidence/bundle.json").read_text()); assert r["status"] in ("passed", "incomplete"); print("status="+r["status"])' >> "$GITHUB_OUTPUT"
       - name: Upload single development evidence bundle (including incomplete results)
-        if: always()
+        id: upload
         uses: actions/upload-artifact@v4
         with:
-          name: AxiomInfer-development-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          name: zip-AxiomInfer-development-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/development-evidence/
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 30
+      - name: Download and verify uploaded ZIP before retiring source artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMBINED_ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+        run: |
+          python -u -m tools.manage_development_artifacts cleanup \
+            --bundle "$RUNNER_TEMP/development-evidence" \
+            --journal "$RUNNER_TEMP/development-artifact-journal.json" \
+            --combined-id "$COMBINED_ARTIFACT_ID"
+
+  verification-gate:
+    name: Development / verification gate
+    needs: [pre-rust-summary]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require complete source-bound verification evidence
+        env:
+          COLLECTION_RESULT: ${{ needs.pre-rust-summary.result }}
+          VERIFICATION_STATUS: ${{ needs.pre-rust-summary.outputs.verification-status }}
+        run: |
+          echo "Collection: $COLLECTION_RESULT; verification: $VERIFICATION_STATUS"
+          test "$COLLECTION_RESULT" = success && test "$VERIFICATION_STATUS" = passed
