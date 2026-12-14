@@ -110,3 +110,27 @@ suites. These are separately counted, explicitly blocked, and not executable
 guards. The registry rejects an attempt to relabel one as passed. They must
 be converted to actual tests against reviewed implementations before the
 readiness gate may be reconsidered.
+
+### Repeated VI execution (Round 91)
+
+The Round 90 hosted trace showed that re-reading the first full-rank VI state
+cost about as much as initially reading it; the second gradient collection
+already took 11 seconds. The pinned Lean 4.36 compiler's generated C revealed
+why: the previous `freeze` returned `Fin n → A`, so eta expansion moved
+`Array.ofFn` into each coordinate call, even with `@[noinline]`. The mathematical
+`freeze_eq` theorem was correct; the intended runtime sharing was not achieved.
+
+`AxiomInferVIReference/PackedStochastic.lean` keeps `Vector` data through the
+scale, factor, gradient, batch and readout boundaries. Only after a successful
+step are the already-materialized vectors exposed through the original public
+state's function-valued fields. Bounds are carried by the vector type. The
+proofs compare the packed operations to the original rational interval
+operations and complete stochastic runs, not to the analytic optimum alone.
+The original case IDs, exact guard predicates, step counts, noise and tolerances
+are unchanged; the historical eager source and its proofs are retained.
+The hosted audit checks both proof inventories and the same 17 guards.
+
+The partial Round 90 VI receipt had 11 successful guards, six timeouts and 13
+successful axiom checks but no final context check because the run was cancelled.
+It must not be used as a complete verified receipt. This change does not close
+any reference, numerical or native L4 gate automatically.

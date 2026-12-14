@@ -1824,8 +1824,8 @@
           ],
           "suite": "VIRun",
           "theorems": [
-            "AxiomInfer.VIReference.eager_mf_run_eq",
-            "AxiomInfer.VIReference.eager_fr_run_eq"
+            "AxiomInfer.VIReference.packed_mf_run_eq",
+            "AxiomInfer.VIReference.packed_fr_run_eq"
           ]
         }
       ],

@@ -34,9 +34,26 @@ class HostedPreRustTests(unittest.TestCase):
             totals[suite] = len(ids), len(plan['theorems'])
         self.assertEqual([totals[k][0] for k in hosted.REGISTERED], [17, 41, 33])
         self.assertEqual(sum(totals[k][0] for k in hosted.REFERENCES), 2305)
-        self.assertEqual(len(all_theorems), 311)
+        self.assertEqual(len(all_theorems), 324)
         self.assertEqual(self.registry['open_pre_rust_gates'], 126)
         self.assertEqual(self.registry['deferred_case_count'], 26)
+
+    def test_packed_vi_preserves_all_original_predicates(self):
+        plan, texts, _ = hosted.make_plan('VIRun', self.registry)
+        guards = [line for text in texts for line in text.splitlines() if line.startswith('#guard ')]
+        # Round 90 frozen predicates: update helpers change, not schedules,
+        # tolerances, expected rational values, or the failure case.
+        self.assertEqual(len(guards), 17)
+        self.assertEqual(hosted.text_sha('\n'.join(guards) + '\n'),
+                         '7f1d0fb1a3283a4f94e6ca48a40cb4e6e06e3663f44e18b08f1764e7e1fa85ee')
+        self.assertTrue(all('VIReference.packedMFStep' in text and
+                            'VIReference.packedFRStep' in text for text in texts))
+        for name in ('packed_mf_step_eq', 'packed_fr_step_eq', 'packed_mf_run_eq', 'packed_fr_run_eq'):
+            self.assertIn('AxiomInfer.VIReference.' + name, plan['theorems'])
+        trace = hosted.vi_diagnostic.source(texts[5], 'virun-006')
+        self.assertIn('packedFRGradient', trace)
+        self.assertIn('packedUpdate', trace)
+        self.assertNotIn('eagerFRGradient', trace)
 
     def simulated_run(self, suite, out, *, fail_first_guard=False, fail_module=False, bad_axiom=False):
         plan, _, _ = hosted.make_plan(suite, self.registry)

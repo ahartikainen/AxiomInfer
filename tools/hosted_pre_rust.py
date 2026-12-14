@@ -91,12 +91,14 @@ def make_plan(suite, registry=None):
             raise ValueError('registered fixture drift: ' + suite)
         if suite == 'VIRun':
             # The original expected values and guard expressions are unchanged;
-            # audit the equivalence of the eager implementation in the same job.
-            sources = [Path('AxiomInferVIReference/EagerStochastic.lean')]
-            names = ['AxiomInfer.VIReference.' + n for n in warmup.theorem_names(
-                (ROOT / sources[0]).read_text(encoding='utf-8'))]
+            # Audit both the historical eager equivalence and the explicit
+            # packed-data equivalence, including complete schedules and failure.
+            sources = [Path('AxiomInferVIReference/EagerStochastic.lean'),
+                       Path('AxiomInferVIReference/PackedStochastic.lean')]
+            names = ['AxiomInfer.VIReference.' + n for p in sources
+                     for n in warmup.theorem_names((ROOT / p).read_text(encoding='utf-8'))]
             if not names or len(names) != len(set(names)):
-                raise ValueError('eager VI theorem inventory mismatch')
+                raise ValueError('VI theorem inventory mismatch')
     else:
         generator, sources, prefix = REFERENCES[suite]
         fixture = Path(generator.TEST).resolve().relative_to(ROOT) if Path(generator.TEST).is_absolute() else Path(generator.TEST)

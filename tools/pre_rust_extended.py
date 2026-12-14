@@ -51,13 +51,13 @@ def fr (x y : ℚ) : FullRankState 2 := ⟨fun i => if i = 0 then x else y,fun _
 def grad {d : Nat} (b : Box d) : Box d := fun i => (RatInterval.point 0).sub (b i)
 def noiseMF : Fin 2 → Box 1 := fun j _ => RatInterval.point (if j = 0 then -1 else 1)
 def noiseFR : Fin 4 → Box 2 := fun j i => RatInterval.point (if (j.val / (2^i.val)) % 2 = 0 then -1 else 1)
--- Eager steps are proved extensionally equal to the original steps, for
--- arbitrary inputs and complete schedules (including failed attempts).
--- Materializing internal batches avoids recomputing nested closures.
+-- Packed steps preserve the original steps and complete schedules, including
+-- failures. Explicit array data prevents eta-expansion from rematerializing
+-- a function-returning cache at every coordinate access.
 def mfUpdate (s : MeanFieldState 1) (eta : ℚ) :=
-  AxiomInfer.VIReference.eagerMFStep 18 12 1 eta (1/65536) s noiseMF grad
+  AxiomInfer.VIReference.packedMFStep 18 12 1 eta (1/65536) s noiseMF grad
 def frUpdate (s : FullRankState 2) (eta : ℚ) :=
-  AxiomInfer.VIReference.eagerFRStep 18 12 1 eta (1/65536) s noiseFR grad
+  AxiomInfer.VIReference.packedFRStep 18 12 1 eta (1/65536) s noiseFR grad
 ''',
     'SMCRun': '''def containsQ (b : RatInterval) (x : ℚ) : Bool := decide (b.lo ≤ x ∧ x ≤ b.hi)
 def stageA : RealBoxStage 2 := ⟨fun i => RatInterval.point (if i = 0 then 1 else 3),

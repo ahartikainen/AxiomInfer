@@ -1,5 +1,5 @@
 -- Diagnostic only: this instrumented runner is not a replacement for #guard.
--- It calls the same eager subroutines in the same order, but snapshots
+-- It calls the same packed subroutines in the same order, but snapshots
 -- intermediate states and reports wall-clock time to the actual stdout.
 open AxiomInfer.VIReference
 
@@ -27,30 +27,30 @@ def snapshotFR (s : FullRankState 2) : Array ℚ :=
 
 def traceMF (s : MeanFieldState 1) (eta : ℚ) : IO (Option (MeanFieldState 1)) := do
   let some gs ← tracePhase "batch/gradient collection" (fun _ =>
-    eagerGather (fun j => eagerMFGradient 18 12 1 s.location s.logScale (freeze (noiseMF j)) grad))
+    packedGather (fun j => packedMFGradient 18 12 1 s.location s.logScale (noiseMF j) grad))
     | traceLog "REJECT batch"; return none
   let some mu ← tracePhase "location readout/update" (fun _ =>
-    eagerUpdate 18 eta (1/65536) s.location (fun j => (gs j).1))
+    packedUpdate 18 eta (1/65536) s.location (fun j => (gs.get j).1.get))
     | traceLog "REJECT location"; return none
   let some ls ← tracePhase "log-scale readout/update" (fun _ =>
-    eagerUpdate 18 eta (1/65536) s.logScale (fun j => (gs j).2))
+    packedUpdate 18 eta (1/65536) s.logScale (fun j => (gs.get j).2.get))
     | traceLog "REJECT log-scale"; return none
-  return some ⟨mu,ls⟩
+  return some ⟨mu.get,ls.get⟩
 
 def traceFR (s : FullRankState 2) (eta : ℚ) : IO (Option (FullRankState 2)) := do
   let some gs ← tracePhase "batch/gradient collection" (fun _ =>
-    eagerGather (fun j => eagerFRGradient 18 12 1 s.location s.logDiagonal s.strictLower (freeze (noiseFR j)) grad))
+    packedGather (fun j => packedFRGradient 18 12 1 s.location s.logDiagonal s.strictLower (noiseFR j) grad))
     | traceLog "REJECT batch"; return none
   let some mu ← tracePhase "location readout/update" (fun _ =>
-    eagerUpdate 18 eta (1/65536) s.location (fun j => (gs j).location))
+    packedUpdate 18 eta (1/65536) s.location (fun j => (gs.get j).location.get))
     | traceLog "REJECT location"; return none
   let some ls ← tracePhase "log-diagonal readout/update" (fun _ =>
-    eagerUpdate 18 eta (1/65536) s.logDiagonal (fun j => (gs j).logDiagonal))
+    packedUpdate 18 eta (1/65536) s.logDiagonal (fun j => (gs.get j).logDiagonal.get))
     | traceLog "REJECT log-diagonal"; return none
   let some low ← tracePhase "lower-factor readout/update" (fun _ =>
-    eagerGather (fun i => eagerUpdate 18 eta (1/65536) (s.strictLower i) (fun j => (gs j).strictLower i)))
+    packedGather (fun i => packedUpdate 18 eta (1/65536) (s.strictLower i) (fun j => ((gs.get j).strictLower.get i).get)))
     | traceLog "REJECT lower-factor"; return none
-  return some ⟨mu,ls,low⟩
+  return some ⟨mu.get,ls.get,matrixGet low⟩
 
 def traceRun {S : Type} (step : S → ℚ → IO (Option S)) (snapshot : S → Array ℚ)
     (etas : List ℚ) (initial : S) : IO (Option S) := do

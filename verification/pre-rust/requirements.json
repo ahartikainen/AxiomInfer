@@ -546,6 +546,11 @@
       "sha256": "37cecc8bf796c01805c426f9636755dbe9d781b533ad5d8ab5cadebc5ee402a4"
     },
     {
+      "module": "AxiomInferVIReference.PackedStochastic",
+      "path": "AxiomInferVIReference/PackedStochastic.lean",
+      "sha256": "2aee3915e9c91e1c8cb6cd1aa704e80e503883f769a137a478695d8421c524ce"
+    },
+    {
       "module": "AxiomInfer.SMC.ContinuousRun",
       "path": "AxiomInfer/SMC/ContinuousRun.lean",
       "sha256": "be8afec11cf03ed6bdf06f7573e43a06a4aed39d27710366c6c392f7dd97afae"
@@ -951,11 +956,11 @@
     "VIRun": {
       "case_count": 17,
       "imports": [
-        "AxiomInferVIReference.EagerStochastic",
+        "AxiomInferVIReference.PackedStochastic",
         "Mathlib.Tactic.NormNum"
       ],
       "path": "tests/pre_rust/VIRun.lean",
-      "sha256": "ad577ae8c2140c5d76919f9b2ad7032ce5627ca41737cb367723815e962c6ddc"
+      "sha256": "000f0452094b52bb027a958ce9039924e718b4acc909625dd2addc784ae771ac"
     }
   },
   "input_hashes": {
@@ -963,13 +968,13 @@
     "benchmarks/plan.md": "71367a1c7a2f24a67cfc6699b7240d6647bfbcd22f26a653f68e9a6e604d0e24",
     "docs/api.md": "84dd60b7c50a78780c5b85624084f9c5e741be352721fec8d8e7ec465c2b3f8b",
     "docs/execution.md": "3f6ab6fe2cf6cc9db70facdf0bce33fc39ca90ee0f88c61ac34ade56bb144ab5",
-    "docs/pre-rust.md": "6f88dc5faadf30fbfd581920286c0a1b4269263f2054b03b56108398bac298f9",
+    "docs/pre-rust.md": "98a30a715f91a6d15fdeb232067ca04e6f6ce9adb2f6700f25ccce041626e01a",
     "docs/verification.md": "341dc7b76e649101eab21605c3906aae457f131f20bc68f2cb950977f74a4651",
     "tests/test_pre_rust.py": "629d84d4d69cfd48e9ee889d2892c45158df9e04c3f9e7f04c98a33a36b59d05",
     "tests/test_pre_rust_models.py": "7a6b224ab48109c82e572352c54ddbeb921df3c88581c47e63808766aeecbf6d",
     "tools/audit_pre_rust.py": "850410a50c8ac561625b3b5115e039ffd6a101c3b53267458bbda2041f52cd69",
-    "tools/pre_rust_extended.py": "b14bde90aa110ab761b6e4225a3783e15bb95c09ba6d4d9e512f416537eda033",
-    "tools/pre_rust_fixtures.py": "b5157510c521feab6400006d8da6c9d0a3f8f1e8e68e1d407e1ac5e7dd7c45a9",
+    "tools/pre_rust_extended.py": "3f484a882449f142ae70e067176279794045703a52b3e650de3803316b2646f8",
+    "tools/pre_rust_fixtures.py": "7e3db123f251b00d27eac209dda0a8fef42c06c2f3b22c43200532d9b6c100f4",
     "tools/pre_rust_plan.py": "e78f0ba3346a7f3138a80c650518fdaccb7c4ce75f65632e2248ac60d6e98cde",
     "verification/axiomad-reuse.json": "f14db4eb0c2f707f0220b45439693179cabff26dad1268caf7d0d173cdf253b1",
     "verification/l4-campaign.json": "5eec447c6519f3ef526e21a7b2723bd7606c87f21a5896ecd5ff1050da81253b",
