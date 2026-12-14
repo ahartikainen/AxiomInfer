@@ -10,10 +10,10 @@ jobs:
     env:
       LEAN_NUM_THREADS: '2'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Test Gaussian registry and evidence validation
@@ -40,7 +40,7 @@ jobs:
       - name: Upload provider evidence
         timeout-minutes: 10
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: AxiomInfer-rm-gaussian-provider-audit-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -64,10 +64,10 @@ jobs:
       LEAN_NUM_THREADS: '1'
       SUITE: ${{ matrix.suite }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install pinned Lean and Mathlib
@@ -92,7 +92,7 @@ jobs:
       - name: Upload source-bound replay evidence
         if: always()
         timeout-minutes: 10
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           # Same run id on a failed-job retry; replace that suite's receipt only.
           name: AxiomInfer-pre-rust-${{ github.run_id }}-${{ matrix.suite }}
@@ -108,10 +108,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Check registries and run independent regression suite
@@ -127,7 +127,7 @@ jobs:
           exit "$rc"
       - name: Upload regression evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: AxiomInfer-regression-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/regression-evidence/
@@ -150,10 +150,10 @@ jobs:
       REGRESSION_RESULT: ${{ needs.pre-rust-regression.result }}
       PROVIDER_RESULT: ${{ needs.provider.result }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Recover this run's current and previous-attempt receipts
@@ -178,7 +178,7 @@ jobs:
           python -c 'import json, os; from pathlib import Path; r=json.loads((Path(os.environ["RUNNER_TEMP"])/"development-evidence/bundle.json").read_text()); assert r["status"] in ("passed", "incomplete"); print("status="+r["status"])' >> "$GITHUB_OUTPUT"
       - name: Upload single development evidence bundle (including incomplete results)
         id: upload
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zip-AxiomInfer-development-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/development-evidence/

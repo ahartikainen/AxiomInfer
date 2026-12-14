@@ -47,10 +47,10 @@ jobs:
       has_work: ${{ steps.plan.outputs.has_work }}
       artifact_prefix: ${{ steps.plan.outputs.artifact_prefix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Validate bank and construct exact source plan
@@ -91,7 +91,7 @@ jobs:
               f.write('has_work=' + ('true' if ids else 'false') + '\n')
           print('Selected:', len(plan['selected']), 'skipped:', len(plan['skipped']), 'shards:', len(ids))
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.plan.outputs.artifact_prefix }}-plan
           path: ${{ runner.temp }}/plan/
@@ -111,10 +111,10 @@ jobs:
       BUDGET: ${{ inputs.budget_minutes || '180' }}
       LEAN_NUM_THREADS: '2'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Create evidence directory
@@ -124,7 +124,7 @@ jobs:
           uname -a > "$RUNNER_TEMP/shard-$SHARD/runner.txt"
           free -m >> "$RUNNER_TEMP/shard-$SHARD/runner.txt"
           nproc >> "$RUNNER_TEMP/shard-$SHARD/runner.txt"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: ${{ needs.plan.outputs.artifact_prefix }}-plan
           path: ${{ runner.temp }}/plan/
@@ -170,7 +170,7 @@ jobs:
           PY
       - name: Upload evidence from successful and failed shards
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ needs.plan.outputs.artifact_prefix }}-s${{ matrix.shard }}
           path: ${{ runner.temp }}/shard-${{ matrix.shard }}/
@@ -185,20 +185,20 @@ jobs:
       contents: read
       actions: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: ${{ needs.plan.outputs.artifact_prefix }}-plan
           path: ${{ runner.temp }}/plan/
       - name: Download shard evidence
         if: needs.plan.outputs.has_work == 'true'
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           pattern: ${{ needs.plan.outputs.artifact_prefix }}-s*
           path: ${{ runner.temp }}/downloaded/
@@ -234,7 +234,7 @@ jobs:
       - name: Upload combined ZIP even for incomplete batches
         id: upload_combined
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ needs.plan.outputs.artifact_prefix }}-combined
           path: ${{ runner.temp }}/combined/
