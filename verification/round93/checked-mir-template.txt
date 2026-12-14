@@ -1,0 +1,50 @@
+fn @FUNCTION@(_1: i64, _2: i64) -> Option<i64> {
+    debug a => _1;
+    debug b => _2;
+    let mut _0: std::option::Option<i64>;
+    scope 1 (inlined core::num::<impl i64>::checked_@OP@) {
+        let _3: i64;
+        let _4: bool;
+        let mut _5: (i64, bool);
+        scope 2 {
+            scope 5 (inlined std::intrinsics::unlikely) {
+                let _6: ();
+            }
+        }
+        scope 3 (inlined core::num::<impl i64>::overflowing_@OP@) {
+            scope 4 {
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_5);
+        _5 = @INSTRUCTION@WithOverflow(copy _1, copy _2);
+        StorageLive(_3);
+        _3 = copy (_5.0: i64);
+        StorageLive(_4);
+        _4 = copy (_5.1: bool);
+        StorageDead(_5);
+        switchInt(copy _4) -> [0: bb4, otherwise: bb2];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2: {
+        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        _0 = const Option::<i64>::None;
+        goto -> bb1;
+    }
+
+    bb4: {
+        _0 = Option::<i64>::Some(copy _3);
+        goto -> bb1;
+    }
+}

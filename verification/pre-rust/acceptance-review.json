@@ -2998,11 +2998,32 @@
             "AxiomInfer.PreRustReference.retry_same_draw",
             "AxiomInfer.PreRustReference.draw_map_append"
           ]
+        },
+        {
+          "case_ids": [
+            "native93-0566",
+            "native93-0567",
+            "native93-0568",
+            "native93-0569",
+            "native93-0570",
+            "native93-0571",
+            "native93-0572",
+            "native93-0573",
+            "native93-0574",
+            "native93-0575",
+            "native93-0576",
+            "native93-0577"
+          ],
+          "suite": "round93-native-reference",
+          "theorems": [
+            "AxiomInfer.NativeReference.decode_encode",
+            "AxiomInfer.NativeReference.encode_injective"
+          ]
         }
       ],
       "id": "ideal-source-logical-address-replay",
       "match": "scoped_partial",
-      "remaining": "Finite tape addresses and retry determinism are checked; an actual ideal random-source law and executable reorder/mask policy for every declared logical purpose remain open.",
+      "remaining": "Finite tape retry determinism and an injective four-word address encoding are checked. Actual source law, full reorder/mask execution for all logical purposes, native extraction and stream implementation remain open.",
       "spec_sha256": "20a410409453ad2b486837ee7c1fb40741f1ee80ee144f9b2a203622a2bb8a0a"
     },
     {

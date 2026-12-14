@@ -18,11 +18,16 @@ class DevelopmentEvidenceTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        self.native_verify = patch.object(bundle.native, 'verify', return_value={'status': 'passed_candidate_audit', 'native_l4': 0})
+        self.native_verify.start()
+        self.addCleanup(self.native_verify.stop)
 
     def regression(self, attempt, rc=0):
         path = self.root / 'regression-receipts' / f'AxiomInfer-regression-123-{attempt}'
         path.mkdir(parents=True)
         (path / 'regression.log').write_text('simulated test output\n')
+        (path / 'native').mkdir()
+        (path / 'native/native-report.json').write_text('simulated candidate receipt\n')
         with patch.object(hosted, 'identity', return_value={**self.current, 'attempt': attempt}):
             bundle.record_regression(path, rc)
         return path
@@ -39,6 +44,14 @@ class DevelopmentEvidenceTests(unittest.TestCase):
         self.assertEqual(bundle.verify_regression(older.parent, {**self.current, 'attempt': 1})['status'], 'passed')
         with self.assertRaises(ValueError):
             bundle.verify_regression(older.parent, {**self.current, 'run_id': 'wrong'})
+
+    def test_regression_missing_native_evidence_rejected(self):
+        path = self.regression(2)
+        (path / 'native/native-report.json').unlink()
+        with patch.object(hosted, 'identity', return_value=self.current):
+            bundle.record_regression(path, 0)
+        with self.assertRaises(ValueError):
+            bundle.verify_regression(path.parent, self.current)
 
     def test_regression_wrong_commit_rejected(self):
         path = self.regression(2)

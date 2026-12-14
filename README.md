@@ -216,3 +216,11 @@ Round 89 adds an [eager VI equivalence and acceptance campaign](docs/round89.md)
 with a continuous Beta–Bernoulli oracle and a source-bound review of all 26
 frozen deferred acceptance specifications. The development audit replays the
 unchanged registered VI expectations and includes the new proof inventories.
+
+### Native L4 campaign (Round 93)
+
+See [the full L4 campaign worklist](docs/l4-native-campaign.md). The initial
+`native/` crate contains bounded exact-integer CPU-serial building blocks, not a
+certified sampler backend. All 378 certification gates remain open. The existing
+development audit now includes a native candidate build and its Lean models,
+without promoting any L4 claim.

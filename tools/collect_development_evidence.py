@@ -15,6 +15,7 @@ from pathlib import Path
 
 from . import audit_rm_gaussian_provider as gaussian
 from . import hosted_pre_rust as hosted
+from . import native_foundation_audit as native
 
 ROOT = hosted.ROOT
 
@@ -94,7 +95,9 @@ def verify_provider(directory, current):
 
 def record_regression(directory, returncode):
     report = {'schema_version': 1, 'identity': hosted.identity(),
-              'returncode': returncode, 'log_sha256': hosted.digest(directory / 'regression.log')}
+              'returncode': returncode, 'log_sha256': hosted.digest(directory / 'regression.log'),
+              'native_report_sha256': hosted.digest(directory / 'native/native-report.json')
+              if (directory / 'native/native-report.json').is_file() else None}
     hosted.write(directory / 'report.json', report)
     return report
 
@@ -107,8 +110,17 @@ def verify_regression(directory, current):
             or type(report['returncode']) is not int
             or hosted.digest(artifact / 'regression.log') != report['log_sha256']):
         raise ValueError('regression receipt context or log mismatch')
-    return {'status': 'passed' if report['returncode'] == 0 else 'incomplete',
-            'attempt': attempt, 'artifact': artifact.name, 'returncode': report['returncode']}
+    native_report = artifact / 'native/native-report.json'
+    if report.get('native_report_sha256') is not None:
+        if report['native_report_sha256'] != hosted.digest(native_report):
+            raise ValueError('native candidate report hash mismatch')
+    result = {'status': 'passed' if report['returncode'] == 0 else 'incomplete',
+              'attempt': attempt, 'artifact': artifact.name, 'returncode': report['returncode']}
+    if report['returncode'] == 0:
+        if report.get('native_report_sha256') is None:
+            raise ValueError('successful regression is missing required native candidate evidence')
+        result['native_candidate'] = native.verify(native_report.parent, {**current, 'attempt': attempt})
+    return result
 
 
 def collect(bundle):
