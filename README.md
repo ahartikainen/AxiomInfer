@@ -256,3 +256,6 @@ Round 98 adds a [checked signed-MIR decoder and typed interpreter](docs/round98-
 for the three checked signed-integer functions. This is a fixed-subset Lean
 translation and execution proof with explicit compiler and text-normalization
 boundaries, not a native L4 certificate.
+
+Round 99 stages checked unsigned word MIR execution for bounded-rank sampling
+and both address-codec functions. See [the word MIR contracts and limitations](docs/round99-word-mir.md).

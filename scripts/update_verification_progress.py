@@ -296,6 +296,16 @@ def build(contexts=None):
             dependencies=dependencies+[suite]
             status='Checked MIR decoder pass; native refinement open' if suite in current and matching_mir else 'Checked MIR decoder staged; matching audit pending'
             remaining='Restricted textual decoder and Lean operational semantics; raw normalization tested separately. Compiler, text fidelity, Rust primitive semantics and ABI/code generation remain trusted.'
+        word_ops={'bounded_rank':'rank','encode_address':'encode','decode_address':'decode'}
+        if n in word_ops and 'round99-word-mir' in contexts:
+            op=word_ops[n]; suite='round99-word-mir'; plan=contexts[suite][0]
+            checked_links=[t for t in plan['theorems'] if t.rsplit('.',1)[-1] in (op+'_decoded',op+'_graph_exec',op+'_lines_refine',op+'_text_refines','accepted_'+op+'_refines')]
+            require(len(checked_links)==5,'word MIR checker theorem inventory changed')
+            links=links+checked_links
+            native_sources=native_sources+[d['path'] for d in plan['dependencies']]
+            dependencies=dependencies+[suite]
+            status='Checked word MIR decoder pass; native refinement open' if suite in current and matching_mir else 'Checked word MIR decoder staged; matching audit pending'
+            remaining='Restricted reviewed instruction mapping and Lean word execution. Storage markers retained but memory/lifetime and move semantics not certified; compiler, raw normalization and ABI remain trusted/tested boundaries.'
         native.append(entry(n,'CPU serial candidate primitives',status=status,evidence=ev,description=r['reference'],remaining=remaining,theorems=links,depends_on=dependencies,sources=native_sources))
     core=[]
     for t,r in indexed(read('verification/proofs.json')['theorems'],'theorem').items():

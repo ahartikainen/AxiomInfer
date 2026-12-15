@@ -64,6 +64,12 @@ class VerificationProgressTests(unittest.TestCase):
                 self.assertIn('round98-checked-mir', r['depends_on'])
                 self.assertTrue(any(t.endswith(r['id'][:-2]+'_decoded') for t in r['theorems']))
                 self.assertIsNone(r['level'])
+        for r in self.views['native']:
+            word_ops={'bounded_rank':'rank','encode_address':'encode','decode_address':'decode'}
+            if r['id'] in word_ops:
+                self.assertIn('round99-word-mir', r['depends_on'])
+                self.assertTrue(any(t.endswith(word_ops[r['id']]+'_decoded') for t in r['theorems']))
+                self.assertIsNone(r['level'])
 
     def test_illegal_registration_rejected(self):
         original=atlas.load('verification/levels.json');original['components'][0]['level']='L4'
