@@ -251,3 +251,8 @@ without promoting any L4 claim.
 Round 96 extends native candidate evidence with exact full-module release MIR
 matching and trap-aware typed word semantics for the ten existing primitives.
 See [the MIR bridge and its trust boundary](docs/round96-mir-bridge.md).
+
+Round 98 adds a [checked signed-MIR decoder and typed interpreter](docs/round98-checked-mir.md)
+for the three checked signed-integer functions. This is a fixed-subset Lean
+translation and execution proof with explicit compiler and text-normalization
+boundaries, not a native L4 certificate.

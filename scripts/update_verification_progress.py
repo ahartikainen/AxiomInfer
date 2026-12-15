@@ -282,7 +282,21 @@ def build(contexts=None):
     for n,r in native_rows.items():
         ev='campaign' if matching_mir and sha(raw(r['source']))==r['source_sha256'] else 'historical'
         prior=prior_native.get(n,{})
-        native.append(entry(n,'CPU serial candidate primitives',status='Reviewed MIR match; refinement open' if ev=='campaign' else r['status'],evidence=ev,description=r['reference'],remaining=prior.get('remaining','Independently checked extraction and native refinement remain open.'),theorems=r['reference_theorems']+prior.get('round95_handwritten_model_theorems',[]),depends_on=r['obligations']+r['scopes'],sources=[r['source'],r['reference_source']]))
+        status='Reviewed MIR match; refinement open' if ev=='campaign' else r['status']
+        links=r['reference_theorems']+prior.get('round95_handwritten_model_theorems',[])
+        native_sources=[r['source'],r['reference_source']]
+        remaining=prior.get('remaining','Independently checked extraction and native refinement remain open.')
+        dependencies=r['obligations']+r['scopes']
+        if n in ('add64','sub64','mul64') and 'round98-checked-mir' in contexts:
+            op=n[:-2]; suite='round98-checked-mir'; plan=contexts[suite][0]
+            checked_links=[t for t in plan['theorems'] if t.rsplit('.',1)[-1] in (op+'_decoded',op+'_lines_refine',op+'_text_refines','accepted_no_trap','accepted_overflow_iff','accepted_result_exact')]
+            require(len(checked_links)==6,'signed MIR checker theorem inventory changed')
+            links=links+checked_links
+            native_sources=native_sources+[d['path'] for d in plan['dependencies']]
+            dependencies=dependencies+[suite]
+            status='Checked MIR decoder pass; native refinement open' if suite in current and matching_mir else 'Checked MIR decoder staged; matching audit pending'
+            remaining='Restricted textual decoder and Lean operational semantics; raw normalization tested separately. Compiler, text fidelity, Rust primitive semantics and ABI/code generation remain trusted.'
+        native.append(entry(n,'CPU serial candidate primitives',status=status,evidence=ev,description=r['reference'],remaining=remaining,theorems=links,depends_on=dependencies,sources=native_sources))
     core=[]
     for t,r in indexed(read('verification/proofs.json')['theorems'],'theorem').items():
         core.append(entry(t,r['source'].split('/')[1] if '/' in r['source'] else 'Core',status='Registered theorem; separate core audit',evidence='registered',sources=[r['source']],description='Source inventory, not a new successful replay. See the core CI audit.'))
@@ -314,6 +328,7 @@ def build(contexts=None):
         aad.append(entry(r['id'],'AxiomAD reuse candidates',status='Unbound dependency contract',description=r['required_adapter_work'],depends_on=r['obligations'],sources=['verification/axiomad-reuse.json']))
     views=[('maturity','Registered maturity',maturity),('gates','Closure gates',gate_rows),('obligations','Major obligations',obs),('acceptance','Acceptance cases',accepts),('native','Native functions',native),('suites','Hosted suites',suite_rows),('audits','Hosted theorem audits',audit_rows),('guards','Executable guards',guard_rows),('core','Core theorem inventory',core),('bank','Proof bank / integrated',bank_rows),('provider','Provider theorems',provider),('reference','Reference campaign',campaign),('aad','AxiomAD dependencies',aad)]
     counts=dict(scopes=len(scopes),l4=0,open_gates=len(gate_rows),major_obligations=len(obs),acceptance=len(accepts),native=len(native),mir_matches=latest['mir_matches'] if matching_mir else 0,
+                reviewed_guards=latest['guards'] if latest else 0,reviewed_audits=latest['theorem_audits'] if latest else 0,reviewed_mir_matches=latest['mir_matches'] if latest else 0,reviewed_suites=len(latest['suites']) if latest else 0,
                 suite_count=len(suite_rows),matching_suites=len(current),guards=len(guard_rows),passed_guards=sum(len(s['case_ids']) for _,s in current.values()),theorem_audits=len(audit_rows),passed_audits=sum(len(s['theorems']) for _,s in current.values()),core=len(core),bank=len(bank_rows),provider=len(provider),reference_campaign=len(campaign))
     return dict(repository=REPO,palette=PALETTE,level_definitions=LEVELS,counts=counts,levels=dict(Counter(r['level'] for r in maturity)),views=[dict(id=i,name=n,items=rows) for i,n,rows in views],
                 runs=[{k:v for k,v in r.items() if k not in ('suites','native_source_hashes','provider','regression')} for r in runs],sources=sources)
@@ -356,9 +371,10 @@ def make_svg(data):
     section('Native and hosted verification','Actual native primitives and complete source-bound hosted suite receipts.',v['native']+v['suites'])
     # The complete proof/case inventory is searchable in the linked HTML; the
     # README remains readable instead of displaying thousands of tiny circles.
-    rect(22,y,1036,88,rx=12);text(42,y+28,'Proof and test inventories — explore all items in the HTML',19,weight=650)
+    rect(22,y,1036,108,rx=12);text(42,y+28,'Proof and test inventories — explore all items in the HTML',19,weight=650)
     text(42,y+50,f"{c['core']:,} core theorem entries  |  {c['bank']:,} proof-bank targets  |  {c['provider']:,} provider theorem entries",13,'#53677f')
-    text(42,y+70,f"{c['passed_guards']:,}/{c['guards']:,} hosted guards  |  {c['passed_audits']:,}/{c['theorem_audits']:,} theorem audits  |  {c['matching_suites']}/{c['suite_count']} matching suites",13,'#53677f');y+=100
+    text(42,y+70,f"Last reviewed audit: {c['reviewed_guards']:,} guards  |  {c['reviewed_audits']:,} theorem audits  |  {c['reviewed_suites']} suites",13,'#53677f')
+    text(42,y+90,f"Matching current plans: {c['passed_guards']:,}/{c['guards']:,} guards  |  {c['passed_audits']:,}/{c['theorem_audits']:,} audits  |  {c['matching_suites']}/{c['suite_count']} suites",13,'#53677f');y+=120
     text(24,y+10,'Whole-library L4 remains open. Inventories overlap; do not sum them into a completion percentage.',12,'#53677f');y+=25
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="{int(y+1)}" viewBox="0 0 1080 {int(y+1)}" role="img" aria-labelledby="atlas-title atlas-desc" font-family="Arial, Helvetica, sans-serif"><title id="atlas-title">AxiomInfer verification progress</title><desc id="atlas-desc">{c["scopes"]} scoped maturity entries; {c["open_gates"]} open gates. Whole-library L4 remains open.</desc><rect width="100%" height="100%" fill="#f4f7fb"/>'+''.join(out)+'</svg>\n'
 

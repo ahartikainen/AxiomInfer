@@ -44,7 +44,8 @@ specific AST serialization. The hosted reuse fingerprint remains separate. If
 shared runner files change, even to add another suite, the atlas may show earlier
 passes as historical until a new successful incremental audit is recorded. That
 is a presentation-level invalidation, not a change to the actual hosted reuse
-policy. The next hosted run can still skip the unchanged suites. Record the
+policy. Last reviewed audit totals remain visible separately from current
+matching-plan totals. The next hosted run can still skip the unchanged suites. Record the
 successful run before committing its ledger and generated views together.
 
 The initial evidence is development audit [49469826423](https://github.com/ahartikainen/AxiomInfer/actions/runs/49469826423),

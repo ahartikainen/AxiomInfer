@@ -1,0 +1,3242 @@
+{
+  "bodies": {
+    "add": "475e95c1a88bf33ee537eec27c53cb3b2753da244ea8342b2e702f7af2fc3ddb",
+    "mul": "0507402b427d82790e9fa6175fca97bfcf7848fc25a7d4de8a89d09daade8694",
+    "sub": "11939aad28cb78727e49988ef57853f29374f63fde86b6484493810f9429fb2e"
+  },
+  "cases": [
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "tokenize addText == addLines",
+      "id": "mir98-0001",
+      "kind": "raw_normalization",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "checked .add addText == some (graph .add)",
+      "id": "mir98-0002",
+      "kind": "raw_graph_decode",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: u64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0003",
+      "kind": "reject_argument_type",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0004",
+      "kind": "reject_overflow_opcode",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _2, copy _1);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0005",
+      "kind": "reject_operand_order",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.1: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0006",
+      "kind": "reject_wrong_projection",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        \\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0007",
+      "kind": "reject_missing_storage_live",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageDead(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0008",
+      "kind": "reject_early_storage_dead",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb2, otherwise: bb4];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0009",
+      "kind": "reject_swapped_branch",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb4, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0010",
+      "kind": "reject_wrong_cold_target",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0011",
+      "kind": "reject_wrong_return",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb0;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0012",
+      "kind": "reject_wrong_jump",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb2: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0013",
+      "kind": "reject_duplicate_block",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        nop;\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0014",
+      "kind": "reject_unknown_instruction",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\\nunreachable;\").isNone",
+      "id": "mir98-0015",
+      "kind": "reject_trailing_text",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "(checked .add \"fn add64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n\").isNone",
+      "id": "mir98-0016",
+      "kind": "reject_truncation",
+      "original_case": null
+    },
+    {
+      "args": [
+        "add"
+      ],
+      "expected": true,
+      "guard": "checked .add \"\\nfn add64(_1: i64, _2: i64) -> Option<i64> {\\r\\n    debug a => _1;\\r\\n    debug b => _2;\\r\\n    let mut _0: std::option::Option<i64>;\\r\\n    scope 1 (inlined core::num::<impl i64>::checked_add) {\\r\\n        let _3: i64;\\r\\n        let _4: bool;\\r\\n        let mut _5: (i64, bool);\\r\\n        scope 2 {\\r\\n            scope 5 (inlined std::intrinsics::unlikely) {\\r\\n                let _6: ();\\r\\n            }\\r\\n        }\\r\\n        scope 3 (inlined core::num::<impl i64>::overflowing_add) {\\r\\n            scope 4 {\\r\\n            }\\r\\n        }\\r\\n    }\\r\\n\\r\\n    bb0: {\\r\\n        StorageLive(_5);\\r\\n        _5 = AddWithOverflow(copy _1, copy _2);\\r\\n        StorageLive(_3);\\r\\n        _3 = copy (_5.0: i64);\\r\\n        StorageLive(_4);\\r\\n        _4 = copy (_5.1: bool);\\r\\n        StorageDead(_5);\\r\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\r\\n    }\\r\\n\\r\\n    bb1: {\\r\\n        StorageDead(_4);\\r\\n        StorageDead(_3);\\r\\n        return;\\r\\n    }\\r\\n\\r\\n    bb2: {\\r\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\r\\n    }\\r\\n\\r\\n    bb3: {\\r\\n        _0 = const Option::<i64>::None;\\r\\n        goto -> bb1;\\r\\n    }\\r\\n\\r\\n    bb4: {\\r\\n        _0 = Option::<i64>::Some(copy _3);\\r\\n        goto -> bb1;\\r\\n    }\\r\\n}\\n\" == some (graph .add)",
+      "id": "mir98-0017",
+      "kind": "layout",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "tokenize subText == subLines",
+      "id": "mir98-0018",
+      "kind": "raw_normalization",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "checked .sub subText == some (graph .sub)",
+      "id": "mir98-0019",
+      "kind": "raw_graph_decode",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: u64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0020",
+      "kind": "reject_argument_type",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0021",
+      "kind": "reject_overflow_opcode",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _2, copy _1);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0022",
+      "kind": "reject_operand_order",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.1: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0023",
+      "kind": "reject_wrong_projection",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        \\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0024",
+      "kind": "reject_missing_storage_live",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageDead(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0025",
+      "kind": "reject_early_storage_dead",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb2, otherwise: bb4];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0026",
+      "kind": "reject_swapped_branch",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb4, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0027",
+      "kind": "reject_wrong_cold_target",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0028",
+      "kind": "reject_wrong_return",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb0;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0029",
+      "kind": "reject_wrong_jump",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb2: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0030",
+      "kind": "reject_duplicate_block",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        nop;\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0031",
+      "kind": "reject_unknown_instruction",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\\nunreachable;\").isNone",
+      "id": "mir98-0032",
+      "kind": "reject_trailing_text",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "(checked .sub \"fn sub64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = SubWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n\").isNone",
+      "id": "mir98-0033",
+      "kind": "reject_truncation",
+      "original_case": null
+    },
+    {
+      "args": [
+        "sub"
+      ],
+      "expected": true,
+      "guard": "checked .sub \"\\nfn sub64(_1: i64, _2: i64) -> Option<i64> {\\r\\n    debug a => _1;\\r\\n    debug b => _2;\\r\\n    let mut _0: std::option::Option<i64>;\\r\\n    scope 1 (inlined core::num::<impl i64>::checked_sub) {\\r\\n        let _3: i64;\\r\\n        let _4: bool;\\r\\n        let mut _5: (i64, bool);\\r\\n        scope 2 {\\r\\n            scope 5 (inlined std::intrinsics::unlikely) {\\r\\n                let _6: ();\\r\\n            }\\r\\n        }\\r\\n        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {\\r\\n            scope 4 {\\r\\n            }\\r\\n        }\\r\\n    }\\r\\n\\r\\n    bb0: {\\r\\n        StorageLive(_5);\\r\\n        _5 = SubWithOverflow(copy _1, copy _2);\\r\\n        StorageLive(_3);\\r\\n        _3 = copy (_5.0: i64);\\r\\n        StorageLive(_4);\\r\\n        _4 = copy (_5.1: bool);\\r\\n        StorageDead(_5);\\r\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\r\\n    }\\r\\n\\r\\n    bb1: {\\r\\n        StorageDead(_4);\\r\\n        StorageDead(_3);\\r\\n        return;\\r\\n    }\\r\\n\\r\\n    bb2: {\\r\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\r\\n    }\\r\\n\\r\\n    bb3: {\\r\\n        _0 = const Option::<i64>::None;\\r\\n        goto -> bb1;\\r\\n    }\\r\\n\\r\\n    bb4: {\\r\\n        _0 = Option::<i64>::Some(copy _3);\\r\\n        goto -> bb1;\\r\\n    }\\r\\n}\\n\" == some (graph .sub)",
+      "id": "mir98-0034",
+      "kind": "layout",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "tokenize mulText == mulLines",
+      "id": "mir98-0035",
+      "kind": "raw_normalization",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "checked .mul mulText == some (graph .mul)",
+      "id": "mir98-0036",
+      "kind": "raw_graph_decode",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: u64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0037",
+      "kind": "reject_argument_type",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = AddWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0038",
+      "kind": "reject_overflow_opcode",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _2, copy _1);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0039",
+      "kind": "reject_operand_order",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.1: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0040",
+      "kind": "reject_wrong_projection",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        \\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0041",
+      "kind": "reject_missing_storage_live",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageDead(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0042",
+      "kind": "reject_early_storage_dead",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb2, otherwise: bb4];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0043",
+      "kind": "reject_swapped_branch",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb4, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0044",
+      "kind": "reject_wrong_cold_target",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0045",
+      "kind": "reject_wrong_return",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb0;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0046",
+      "kind": "reject_wrong_jump",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb2: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0047",
+      "kind": "reject_duplicate_block",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        nop;\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\").isNone",
+      "id": "mir98-0048",
+      "kind": "reject_unknown_instruction",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n}\\nunreachable;\").isNone",
+      "id": "mir98-0049",
+      "kind": "reject_trailing_text",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "(checked .mul \"fn mul64(_1: i64, _2: i64) -> Option<i64> {\\n    debug a => _1;\\n    debug b => _2;\\n    let mut _0: std::option::Option<i64>;\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\n        let _3: i64;\\n        let _4: bool;\\n        let mut _5: (i64, bool);\\n        scope 2 {\\n            scope 5 (inlined std::intrinsics::unlikely) {\\n                let _6: ();\\n            }\\n        }\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\n            scope 4 {\\n            }\\n        }\\n    }\\n\\n    bb0: {\\n        StorageLive(_5);\\n        _5 = MulWithOverflow(copy _1, copy _2);\\n        StorageLive(_3);\\n        _3 = copy (_5.0: i64);\\n        StorageLive(_4);\\n        _4 = copy (_5.1: bool);\\n        StorageDead(_5);\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\n    }\\n\\n    bb1: {\\n        StorageDead(_4);\\n        StorageDead(_3);\\n        return;\\n    }\\n\\n    bb2: {\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\n    }\\n\\n    bb3: {\\n        _0 = const Option::<i64>::None;\\n        goto -> bb1;\\n    }\\n\\n    bb4: {\\n        _0 = Option::<i64>::Some(copy _3);\\n        goto -> bb1;\\n    }\\n\").isNone",
+      "id": "mir98-0050",
+      "kind": "reject_truncation",
+      "original_case": null
+    },
+    {
+      "args": [
+        "mul"
+      ],
+      "expected": true,
+      "guard": "checked .mul \"\\nfn mul64(_1: i64, _2: i64) -> Option<i64> {\\r\\n    debug a => _1;\\r\\n    debug b => _2;\\r\\n    let mut _0: std::option::Option<i64>;\\r\\n    scope 1 (inlined core::num::<impl i64>::checked_mul) {\\r\\n        let _3: i64;\\r\\n        let _4: bool;\\r\\n        let mut _5: (i64, bool);\\r\\n        scope 2 {\\r\\n            scope 5 (inlined std::intrinsics::unlikely) {\\r\\n                let _6: ();\\r\\n            }\\r\\n        }\\r\\n        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {\\r\\n            scope 4 {\\r\\n            }\\r\\n        }\\r\\n    }\\r\\n\\r\\n    bb0: {\\r\\n        StorageLive(_5);\\r\\n        _5 = MulWithOverflow(copy _1, copy _2);\\r\\n        StorageLive(_3);\\r\\n        _3 = copy (_5.0: i64);\\r\\n        StorageLive(_4);\\r\\n        _4 = copy (_5.1: bool);\\r\\n        StorageDead(_5);\\r\\n        switchInt(copy _4) -> [0: bb4, otherwise: bb2];\\r\\n    }\\r\\n\\r\\n    bb1: {\\r\\n        StorageDead(_4);\\r\\n        StorageDead(_3);\\r\\n        return;\\r\\n    }\\r\\n\\r\\n    bb2: {\\r\\n        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];\\r\\n    }\\r\\n\\r\\n    bb3: {\\r\\n        _0 = const Option::<i64>::None;\\r\\n        goto -> bb1;\\r\\n    }\\r\\n\\r\\n    bb4: {\\r\\n        _0 = Option::<i64>::Some(copy _3);\\r\\n        goto -> bb1;\\r\\n    }\\r\\n}\\n\" == some (graph .mul)",
+      "id": "mir98-0051",
+      "kind": "layout",
+      "original_case": null
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .add addText (-9223372036854775808) (-9223372036854775808) == some (none)",
+      "id": "mir98-0052",
+      "kind": "add64",
+      "original_case": "native93-0001"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .add addText (-9223372036854775808) (-9223372036854775807) == some (none)",
+      "id": "mir98-0053",
+      "kind": "add64",
+      "original_case": "native93-0002"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -2
+      ],
+      "expected": null,
+      "guard": "runText .add addText (-9223372036854775808) (-2) == some (none)",
+      "id": "mir98-0054",
+      "kind": "add64",
+      "original_case": "native93-0003"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -1
+      ],
+      "expected": null,
+      "guard": "runText .add addText (-9223372036854775808) (-1) == some (none)",
+      "id": "mir98-0055",
+      "kind": "add64",
+      "original_case": "native93-0004"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        0
+      ],
+      "expected": -9223372036854775808,
+      "guard": "runText .add addText (-9223372036854775808) (0) == some (some (-9223372036854775808))",
+      "id": "mir98-0056",
+      "kind": "add64",
+      "original_case": "native93-0005"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        1
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .add addText (-9223372036854775808) (1) == some (some (-9223372036854775807))",
+      "id": "mir98-0057",
+      "kind": "add64",
+      "original_case": "native93-0006"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        2
+      ],
+      "expected": -9223372036854775806,
+      "guard": "runText .add addText (-9223372036854775808) (2) == some (some (-9223372036854775806))",
+      "id": "mir98-0058",
+      "kind": "add64",
+      "original_case": "native93-0007"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        9223372036854775806
+      ],
+      "expected": -2,
+      "guard": "runText .add addText (-9223372036854775808) (9223372036854775806) == some (some (-2))",
+      "id": "mir98-0059",
+      "kind": "add64",
+      "original_case": "native93-0008"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        9223372036854775807
+      ],
+      "expected": -1,
+      "guard": "runText .add addText (-9223372036854775808) (9223372036854775807) == some (some (-1))",
+      "id": "mir98-0060",
+      "kind": "add64",
+      "original_case": "native93-0009"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .add addText (-9223372036854775807) (-9223372036854775808) == some (none)",
+      "id": "mir98-0061",
+      "kind": "add64",
+      "original_case": "native93-0010"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .add addText (-9223372036854775807) (-9223372036854775807) == some (none)",
+      "id": "mir98-0062",
+      "kind": "add64",
+      "original_case": "native93-0011"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -2
+      ],
+      "expected": null,
+      "guard": "runText .add addText (-9223372036854775807) (-2) == some (none)",
+      "id": "mir98-0063",
+      "kind": "add64",
+      "original_case": "native93-0012"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -1
+      ],
+      "expected": -9223372036854775808,
+      "guard": "runText .add addText (-9223372036854775807) (-1) == some (some (-9223372036854775808))",
+      "id": "mir98-0064",
+      "kind": "add64",
+      "original_case": "native93-0013"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        0
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .add addText (-9223372036854775807) (0) == some (some (-9223372036854775807))",
+      "id": "mir98-0065",
+      "kind": "add64",
+      "original_case": "native93-0014"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        1
+      ],
+      "expected": -9223372036854775806,
+      "guard": "runText .add addText (-9223372036854775807) (1) == some (some (-9223372036854775806))",
+      "id": "mir98-0066",
+      "kind": "add64",
+      "original_case": "native93-0015"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        2
+      ],
+      "expected": -9223372036854775805,
+      "guard": "runText .add addText (-9223372036854775807) (2) == some (some (-9223372036854775805))",
+      "id": "mir98-0067",
+      "kind": "add64",
+      "original_case": "native93-0016"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        9223372036854775806
+      ],
+      "expected": -1,
+      "guard": "runText .add addText (-9223372036854775807) (9223372036854775806) == some (some (-1))",
+      "id": "mir98-0068",
+      "kind": "add64",
+      "original_case": "native93-0017"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        9223372036854775807
+      ],
+      "expected": 0,
+      "guard": "runText .add addText (-9223372036854775807) (9223372036854775807) == some (some (0))",
+      "id": "mir98-0069",
+      "kind": "add64",
+      "original_case": "native93-0018"
+    },
+    {
+      "args": [
+        -2,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .add addText (-2) (-9223372036854775808) == some (none)",
+      "id": "mir98-0070",
+      "kind": "add64",
+      "original_case": "native93-0019"
+    },
+    {
+      "args": [
+        -2,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .add addText (-2) (-9223372036854775807) == some (none)",
+      "id": "mir98-0071",
+      "kind": "add64",
+      "original_case": "native93-0020"
+    },
+    {
+      "args": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "guard": "runText .add addText (-2) (-2) == some (some (-4))",
+      "id": "mir98-0072",
+      "kind": "add64",
+      "original_case": "native93-0021"
+    },
+    {
+      "args": [
+        -2,
+        -1
+      ],
+      "expected": -3,
+      "guard": "runText .add addText (-2) (-1) == some (some (-3))",
+      "id": "mir98-0073",
+      "kind": "add64",
+      "original_case": "native93-0022"
+    },
+    {
+      "args": [
+        -2,
+        0
+      ],
+      "expected": -2,
+      "guard": "runText .add addText (-2) (0) == some (some (-2))",
+      "id": "mir98-0074",
+      "kind": "add64",
+      "original_case": "native93-0023"
+    },
+    {
+      "args": [
+        -2,
+        1
+      ],
+      "expected": -1,
+      "guard": "runText .add addText (-2) (1) == some (some (-1))",
+      "id": "mir98-0075",
+      "kind": "add64",
+      "original_case": "native93-0024"
+    },
+    {
+      "args": [
+        -2,
+        2
+      ],
+      "expected": 0,
+      "guard": "runText .add addText (-2) (2) == some (some (0))",
+      "id": "mir98-0076",
+      "kind": "add64",
+      "original_case": "native93-0025"
+    },
+    {
+      "args": [
+        -2,
+        9223372036854775806
+      ],
+      "expected": 9223372036854775804,
+      "guard": "runText .add addText (-2) (9223372036854775806) == some (some (9223372036854775804))",
+      "id": "mir98-0077",
+      "kind": "add64",
+      "original_case": "native93-0026"
+    },
+    {
+      "args": [
+        -2,
+        9223372036854775807
+      ],
+      "expected": 9223372036854775805,
+      "guard": "runText .add addText (-2) (9223372036854775807) == some (some (9223372036854775805))",
+      "id": "mir98-0078",
+      "kind": "add64",
+      "original_case": "native93-0027"
+    },
+    {
+      "args": [
+        -1,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .add addText (-1) (-9223372036854775808) == some (none)",
+      "id": "mir98-0079",
+      "kind": "add64",
+      "original_case": "native93-0028"
+    },
+    {
+      "args": [
+        -1,
+        -9223372036854775807
+      ],
+      "expected": -9223372036854775808,
+      "guard": "runText .add addText (-1) (-9223372036854775807) == some (some (-9223372036854775808))",
+      "id": "mir98-0080",
+      "kind": "add64",
+      "original_case": "native93-0029"
+    },
+    {
+      "args": [
+        -1,
+        -2
+      ],
+      "expected": -3,
+      "guard": "runText .add addText (-1) (-2) == some (some (-3))",
+      "id": "mir98-0081",
+      "kind": "add64",
+      "original_case": "native93-0030"
+    },
+    {
+      "args": [
+        -1,
+        -1
+      ],
+      "expected": -2,
+      "guard": "runText .add addText (-1) (-1) == some (some (-2))",
+      "id": "mir98-0082",
+      "kind": "add64",
+      "original_case": "native93-0031"
+    },
+    {
+      "args": [
+        -1,
+        0
+      ],
+      "expected": -1,
+      "guard": "runText .add addText (-1) (0) == some (some (-1))",
+      "id": "mir98-0083",
+      "kind": "add64",
+      "original_case": "native93-0032"
+    },
+    {
+      "args": [
+        -1,
+        1
+      ],
+      "expected": 0,
+      "guard": "runText .add addText (-1) (1) == some (some (0))",
+      "id": "mir98-0084",
+      "kind": "add64",
+      "original_case": "native93-0033"
+    },
+    {
+      "args": [
+        -1,
+        2
+      ],
+      "expected": 1,
+      "guard": "runText .add addText (-1) (2) == some (some (1))",
+      "id": "mir98-0085",
+      "kind": "add64",
+      "original_case": "native93-0034"
+    },
+    {
+      "args": [
+        -1,
+        9223372036854775806
+      ],
+      "expected": 9223372036854775805,
+      "guard": "runText .add addText (-1) (9223372036854775806) == some (some (9223372036854775805))",
+      "id": "mir98-0086",
+      "kind": "add64",
+      "original_case": "native93-0035"
+    },
+    {
+      "args": [
+        -1,
+        9223372036854775807
+      ],
+      "expected": 9223372036854775806,
+      "guard": "runText .add addText (-1) (9223372036854775807) == some (some (9223372036854775806))",
+      "id": "mir98-0087",
+      "kind": "add64",
+      "original_case": "native93-0036"
+    },
+    {
+      "args": [
+        0,
+        -9223372036854775808
+      ],
+      "expected": -9223372036854775808,
+      "guard": "runText .add addText (0) (-9223372036854775808) == some (some (-9223372036854775808))",
+      "id": "mir98-0088",
+      "kind": "add64",
+      "original_case": "native93-0037"
+    },
+    {
+      "args": [
+        0,
+        -9223372036854775807
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .add addText (0) (-9223372036854775807) == some (some (-9223372036854775807))",
+      "id": "mir98-0089",
+      "kind": "add64",
+      "original_case": "native93-0038"
+    },
+    {
+      "args": [
+        0,
+        -2
+      ],
+      "expected": -2,
+      "guard": "runText .add addText (0) (-2) == some (some (-2))",
+      "id": "mir98-0090",
+      "kind": "add64",
+      "original_case": "native93-0039"
+    },
+    {
+      "args": [
+        0,
+        -1
+      ],
+      "expected": -1,
+      "guard": "runText .add addText (0) (-1) == some (some (-1))",
+      "id": "mir98-0091",
+      "kind": "add64",
+      "original_case": "native93-0040"
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "guard": "runText .add addText (0) (0) == some (some (0))",
+      "id": "mir98-0092",
+      "kind": "add64",
+      "original_case": "native93-0041"
+    },
+    {
+      "args": [
+        0,
+        1
+      ],
+      "expected": 1,
+      "guard": "runText .add addText (0) (1) == some (some (1))",
+      "id": "mir98-0093",
+      "kind": "add64",
+      "original_case": "native93-0042"
+    },
+    {
+      "args": [
+        0,
+        2
+      ],
+      "expected": 2,
+      "guard": "runText .add addText (0) (2) == some (some (2))",
+      "id": "mir98-0094",
+      "kind": "add64",
+      "original_case": "native93-0043"
+    },
+    {
+      "args": [
+        0,
+        9223372036854775806
+      ],
+      "expected": 9223372036854775806,
+      "guard": "runText .add addText (0) (9223372036854775806) == some (some (9223372036854775806))",
+      "id": "mir98-0095",
+      "kind": "add64",
+      "original_case": "native93-0044"
+    },
+    {
+      "args": [
+        0,
+        9223372036854775807
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .add addText (0) (9223372036854775807) == some (some (9223372036854775807))",
+      "id": "mir98-0096",
+      "kind": "add64",
+      "original_case": "native93-0045"
+    },
+    {
+      "args": [
+        1,
+        -9223372036854775808
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .add addText (1) (-9223372036854775808) == some (some (-9223372036854775807))",
+      "id": "mir98-0097",
+      "kind": "add64",
+      "original_case": "native93-0046"
+    },
+    {
+      "args": [
+        1,
+        -9223372036854775807
+      ],
+      "expected": -9223372036854775806,
+      "guard": "runText .add addText (1) (-9223372036854775807) == some (some (-9223372036854775806))",
+      "id": "mir98-0098",
+      "kind": "add64",
+      "original_case": "native93-0047"
+    },
+    {
+      "args": [
+        1,
+        -2
+      ],
+      "expected": -1,
+      "guard": "runText .add addText (1) (-2) == some (some (-1))",
+      "id": "mir98-0099",
+      "kind": "add64",
+      "original_case": "native93-0048"
+    },
+    {
+      "args": [
+        1,
+        -1
+      ],
+      "expected": 0,
+      "guard": "runText .add addText (1) (-1) == some (some (0))",
+      "id": "mir98-0100",
+      "kind": "add64",
+      "original_case": "native93-0049"
+    },
+    {
+      "args": [
+        1,
+        0
+      ],
+      "expected": 1,
+      "guard": "runText .add addText (1) (0) == some (some (1))",
+      "id": "mir98-0101",
+      "kind": "add64",
+      "original_case": "native93-0050"
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "expected": 2,
+      "guard": "runText .add addText (1) (1) == some (some (2))",
+      "id": "mir98-0102",
+      "kind": "add64",
+      "original_case": "native93-0051"
+    },
+    {
+      "args": [
+        1,
+        2
+      ],
+      "expected": 3,
+      "guard": "runText .add addText (1) (2) == some (some (3))",
+      "id": "mir98-0103",
+      "kind": "add64",
+      "original_case": "native93-0052"
+    },
+    {
+      "args": [
+        1,
+        9223372036854775806
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .add addText (1) (9223372036854775806) == some (some (9223372036854775807))",
+      "id": "mir98-0104",
+      "kind": "add64",
+      "original_case": "native93-0053"
+    },
+    {
+      "args": [
+        1,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .add addText (1) (9223372036854775807) == some (none)",
+      "id": "mir98-0105",
+      "kind": "add64",
+      "original_case": "native93-0054"
+    },
+    {
+      "args": [
+        2,
+        -9223372036854775808
+      ],
+      "expected": -9223372036854775806,
+      "guard": "runText .add addText (2) (-9223372036854775808) == some (some (-9223372036854775806))",
+      "id": "mir98-0106",
+      "kind": "add64",
+      "original_case": "native93-0055"
+    },
+    {
+      "args": [
+        2,
+        -9223372036854775807
+      ],
+      "expected": -9223372036854775805,
+      "guard": "runText .add addText (2) (-9223372036854775807) == some (some (-9223372036854775805))",
+      "id": "mir98-0107",
+      "kind": "add64",
+      "original_case": "native93-0056"
+    },
+    {
+      "args": [
+        2,
+        -2
+      ],
+      "expected": 0,
+      "guard": "runText .add addText (2) (-2) == some (some (0))",
+      "id": "mir98-0108",
+      "kind": "add64",
+      "original_case": "native93-0057"
+    },
+    {
+      "args": [
+        2,
+        -1
+      ],
+      "expected": 1,
+      "guard": "runText .add addText (2) (-1) == some (some (1))",
+      "id": "mir98-0109",
+      "kind": "add64",
+      "original_case": "native93-0058"
+    },
+    {
+      "args": [
+        2,
+        0
+      ],
+      "expected": 2,
+      "guard": "runText .add addText (2) (0) == some (some (2))",
+      "id": "mir98-0110",
+      "kind": "add64",
+      "original_case": "native93-0059"
+    },
+    {
+      "args": [
+        2,
+        1
+      ],
+      "expected": 3,
+      "guard": "runText .add addText (2) (1) == some (some (3))",
+      "id": "mir98-0111",
+      "kind": "add64",
+      "original_case": "native93-0060"
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "expected": 4,
+      "guard": "runText .add addText (2) (2) == some (some (4))",
+      "id": "mir98-0112",
+      "kind": "add64",
+      "original_case": "native93-0061"
+    },
+    {
+      "args": [
+        2,
+        9223372036854775806
+      ],
+      "expected": null,
+      "guard": "runText .add addText (2) (9223372036854775806) == some (none)",
+      "id": "mir98-0113",
+      "kind": "add64",
+      "original_case": "native93-0062"
+    },
+    {
+      "args": [
+        2,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .add addText (2) (9223372036854775807) == some (none)",
+      "id": "mir98-0114",
+      "kind": "add64",
+      "original_case": "native93-0063"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -9223372036854775808
+      ],
+      "expected": -2,
+      "guard": "runText .add addText (9223372036854775806) (-9223372036854775808) == some (some (-2))",
+      "id": "mir98-0115",
+      "kind": "add64",
+      "original_case": "native93-0064"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -9223372036854775807
+      ],
+      "expected": -1,
+      "guard": "runText .add addText (9223372036854775806) (-9223372036854775807) == some (some (-1))",
+      "id": "mir98-0116",
+      "kind": "add64",
+      "original_case": "native93-0065"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -2
+      ],
+      "expected": 9223372036854775804,
+      "guard": "runText .add addText (9223372036854775806) (-2) == some (some (9223372036854775804))",
+      "id": "mir98-0117",
+      "kind": "add64",
+      "original_case": "native93-0066"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -1
+      ],
+      "expected": 9223372036854775805,
+      "guard": "runText .add addText (9223372036854775806) (-1) == some (some (9223372036854775805))",
+      "id": "mir98-0118",
+      "kind": "add64",
+      "original_case": "native93-0067"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        0
+      ],
+      "expected": 9223372036854775806,
+      "guard": "runText .add addText (9223372036854775806) (0) == some (some (9223372036854775806))",
+      "id": "mir98-0119",
+      "kind": "add64",
+      "original_case": "native93-0068"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        1
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .add addText (9223372036854775806) (1) == some (some (9223372036854775807))",
+      "id": "mir98-0120",
+      "kind": "add64",
+      "original_case": "native93-0069"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        2
+      ],
+      "expected": null,
+      "guard": "runText .add addText (9223372036854775806) (2) == some (none)",
+      "id": "mir98-0121",
+      "kind": "add64",
+      "original_case": "native93-0070"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        9223372036854775806
+      ],
+      "expected": null,
+      "guard": "runText .add addText (9223372036854775806) (9223372036854775806) == some (none)",
+      "id": "mir98-0122",
+      "kind": "add64",
+      "original_case": "native93-0071"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .add addText (9223372036854775806) (9223372036854775807) == some (none)",
+      "id": "mir98-0123",
+      "kind": "add64",
+      "original_case": "native93-0072"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -9223372036854775808
+      ],
+      "expected": -1,
+      "guard": "runText .add addText (9223372036854775807) (-9223372036854775808) == some (some (-1))",
+      "id": "mir98-0124",
+      "kind": "add64",
+      "original_case": "native93-0073"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -9223372036854775807
+      ],
+      "expected": 0,
+      "guard": "runText .add addText (9223372036854775807) (-9223372036854775807) == some (some (0))",
+      "id": "mir98-0125",
+      "kind": "add64",
+      "original_case": "native93-0074"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -2
+      ],
+      "expected": 9223372036854775805,
+      "guard": "runText .add addText (9223372036854775807) (-2) == some (some (9223372036854775805))",
+      "id": "mir98-0126",
+      "kind": "add64",
+      "original_case": "native93-0075"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -1
+      ],
+      "expected": 9223372036854775806,
+      "guard": "runText .add addText (9223372036854775807) (-1) == some (some (9223372036854775806))",
+      "id": "mir98-0127",
+      "kind": "add64",
+      "original_case": "native93-0076"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        0
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .add addText (9223372036854775807) (0) == some (some (9223372036854775807))",
+      "id": "mir98-0128",
+      "kind": "add64",
+      "original_case": "native93-0077"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        1
+      ],
+      "expected": null,
+      "guard": "runText .add addText (9223372036854775807) (1) == some (none)",
+      "id": "mir98-0129",
+      "kind": "add64",
+      "original_case": "native93-0078"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        2
+      ],
+      "expected": null,
+      "guard": "runText .add addText (9223372036854775807) (2) == some (none)",
+      "id": "mir98-0130",
+      "kind": "add64",
+      "original_case": "native93-0079"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        9223372036854775806
+      ],
+      "expected": null,
+      "guard": "runText .add addText (9223372036854775807) (9223372036854775806) == some (none)",
+      "id": "mir98-0131",
+      "kind": "add64",
+      "original_case": "native93-0080"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .add addText (9223372036854775807) (9223372036854775807) == some (none)",
+      "id": "mir98-0132",
+      "kind": "add64",
+      "original_case": "native93-0081"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -9223372036854775808
+      ],
+      "expected": 0,
+      "guard": "runText .sub subText (-9223372036854775808) (-9223372036854775808) == some (some (0))",
+      "id": "mir98-0133",
+      "kind": "sub64",
+      "original_case": "native93-0082"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -9223372036854775807
+      ],
+      "expected": -1,
+      "guard": "runText .sub subText (-9223372036854775808) (-9223372036854775807) == some (some (-1))",
+      "id": "mir98-0134",
+      "kind": "sub64",
+      "original_case": "native93-0083"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -2
+      ],
+      "expected": -9223372036854775806,
+      "guard": "runText .sub subText (-9223372036854775808) (-2) == some (some (-9223372036854775806))",
+      "id": "mir98-0135",
+      "kind": "sub64",
+      "original_case": "native93-0084"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -1
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .sub subText (-9223372036854775808) (-1) == some (some (-9223372036854775807))",
+      "id": "mir98-0136",
+      "kind": "sub64",
+      "original_case": "native93-0085"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        0
+      ],
+      "expected": -9223372036854775808,
+      "guard": "runText .sub subText (-9223372036854775808) (0) == some (some (-9223372036854775808))",
+      "id": "mir98-0137",
+      "kind": "sub64",
+      "original_case": "native93-0086"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        1
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (-9223372036854775808) (1) == some (none)",
+      "id": "mir98-0138",
+      "kind": "sub64",
+      "original_case": "native93-0087"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        2
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (-9223372036854775808) (2) == some (none)",
+      "id": "mir98-0139",
+      "kind": "sub64",
+      "original_case": "native93-0088"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        9223372036854775806
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (-9223372036854775808) (9223372036854775806) == some (none)",
+      "id": "mir98-0140",
+      "kind": "sub64",
+      "original_case": "native93-0089"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (-9223372036854775808) (9223372036854775807) == some (none)",
+      "id": "mir98-0141",
+      "kind": "sub64",
+      "original_case": "native93-0090"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -9223372036854775808
+      ],
+      "expected": 1,
+      "guard": "runText .sub subText (-9223372036854775807) (-9223372036854775808) == some (some (1))",
+      "id": "mir98-0142",
+      "kind": "sub64",
+      "original_case": "native93-0091"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -9223372036854775807
+      ],
+      "expected": 0,
+      "guard": "runText .sub subText (-9223372036854775807) (-9223372036854775807) == some (some (0))",
+      "id": "mir98-0143",
+      "kind": "sub64",
+      "original_case": "native93-0092"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -2
+      ],
+      "expected": -9223372036854775805,
+      "guard": "runText .sub subText (-9223372036854775807) (-2) == some (some (-9223372036854775805))",
+      "id": "mir98-0144",
+      "kind": "sub64",
+      "original_case": "native93-0093"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -1
+      ],
+      "expected": -9223372036854775806,
+      "guard": "runText .sub subText (-9223372036854775807) (-1) == some (some (-9223372036854775806))",
+      "id": "mir98-0145",
+      "kind": "sub64",
+      "original_case": "native93-0094"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        0
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .sub subText (-9223372036854775807) (0) == some (some (-9223372036854775807))",
+      "id": "mir98-0146",
+      "kind": "sub64",
+      "original_case": "native93-0095"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        1
+      ],
+      "expected": -9223372036854775808,
+      "guard": "runText .sub subText (-9223372036854775807) (1) == some (some (-9223372036854775808))",
+      "id": "mir98-0147",
+      "kind": "sub64",
+      "original_case": "native93-0096"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        2
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (-9223372036854775807) (2) == some (none)",
+      "id": "mir98-0148",
+      "kind": "sub64",
+      "original_case": "native93-0097"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        9223372036854775806
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (-9223372036854775807) (9223372036854775806) == some (none)",
+      "id": "mir98-0149",
+      "kind": "sub64",
+      "original_case": "native93-0098"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (-9223372036854775807) (9223372036854775807) == some (none)",
+      "id": "mir98-0150",
+      "kind": "sub64",
+      "original_case": "native93-0099"
+    },
+    {
+      "args": [
+        -2,
+        -9223372036854775808
+      ],
+      "expected": 9223372036854775806,
+      "guard": "runText .sub subText (-2) (-9223372036854775808) == some (some (9223372036854775806))",
+      "id": "mir98-0151",
+      "kind": "sub64",
+      "original_case": "native93-0100"
+    },
+    {
+      "args": [
+        -2,
+        -9223372036854775807
+      ],
+      "expected": 9223372036854775805,
+      "guard": "runText .sub subText (-2) (-9223372036854775807) == some (some (9223372036854775805))",
+      "id": "mir98-0152",
+      "kind": "sub64",
+      "original_case": "native93-0101"
+    },
+    {
+      "args": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "guard": "runText .sub subText (-2) (-2) == some (some (0))",
+      "id": "mir98-0153",
+      "kind": "sub64",
+      "original_case": "native93-0102"
+    },
+    {
+      "args": [
+        -2,
+        -1
+      ],
+      "expected": -1,
+      "guard": "runText .sub subText (-2) (-1) == some (some (-1))",
+      "id": "mir98-0154",
+      "kind": "sub64",
+      "original_case": "native93-0103"
+    },
+    {
+      "args": [
+        -2,
+        0
+      ],
+      "expected": -2,
+      "guard": "runText .sub subText (-2) (0) == some (some (-2))",
+      "id": "mir98-0155",
+      "kind": "sub64",
+      "original_case": "native93-0104"
+    },
+    {
+      "args": [
+        -2,
+        1
+      ],
+      "expected": -3,
+      "guard": "runText .sub subText (-2) (1) == some (some (-3))",
+      "id": "mir98-0156",
+      "kind": "sub64",
+      "original_case": "native93-0105"
+    },
+    {
+      "args": [
+        -2,
+        2
+      ],
+      "expected": -4,
+      "guard": "runText .sub subText (-2) (2) == some (some (-4))",
+      "id": "mir98-0157",
+      "kind": "sub64",
+      "original_case": "native93-0106"
+    },
+    {
+      "args": [
+        -2,
+        9223372036854775806
+      ],
+      "expected": -9223372036854775808,
+      "guard": "runText .sub subText (-2) (9223372036854775806) == some (some (-9223372036854775808))",
+      "id": "mir98-0158",
+      "kind": "sub64",
+      "original_case": "native93-0107"
+    },
+    {
+      "args": [
+        -2,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (-2) (9223372036854775807) == some (none)",
+      "id": "mir98-0159",
+      "kind": "sub64",
+      "original_case": "native93-0108"
+    },
+    {
+      "args": [
+        -1,
+        -9223372036854775808
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .sub subText (-1) (-9223372036854775808) == some (some (9223372036854775807))",
+      "id": "mir98-0160",
+      "kind": "sub64",
+      "original_case": "native93-0109"
+    },
+    {
+      "args": [
+        -1,
+        -9223372036854775807
+      ],
+      "expected": 9223372036854775806,
+      "guard": "runText .sub subText (-1) (-9223372036854775807) == some (some (9223372036854775806))",
+      "id": "mir98-0161",
+      "kind": "sub64",
+      "original_case": "native93-0110"
+    },
+    {
+      "args": [
+        -1,
+        -2
+      ],
+      "expected": 1,
+      "guard": "runText .sub subText (-1) (-2) == some (some (1))",
+      "id": "mir98-0162",
+      "kind": "sub64",
+      "original_case": "native93-0111"
+    },
+    {
+      "args": [
+        -1,
+        -1
+      ],
+      "expected": 0,
+      "guard": "runText .sub subText (-1) (-1) == some (some (0))",
+      "id": "mir98-0163",
+      "kind": "sub64",
+      "original_case": "native93-0112"
+    },
+    {
+      "args": [
+        -1,
+        0
+      ],
+      "expected": -1,
+      "guard": "runText .sub subText (-1) (0) == some (some (-1))",
+      "id": "mir98-0164",
+      "kind": "sub64",
+      "original_case": "native93-0113"
+    },
+    {
+      "args": [
+        -1,
+        1
+      ],
+      "expected": -2,
+      "guard": "runText .sub subText (-1) (1) == some (some (-2))",
+      "id": "mir98-0165",
+      "kind": "sub64",
+      "original_case": "native93-0114"
+    },
+    {
+      "args": [
+        -1,
+        2
+      ],
+      "expected": -3,
+      "guard": "runText .sub subText (-1) (2) == some (some (-3))",
+      "id": "mir98-0166",
+      "kind": "sub64",
+      "original_case": "native93-0115"
+    },
+    {
+      "args": [
+        -1,
+        9223372036854775806
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .sub subText (-1) (9223372036854775806) == some (some (-9223372036854775807))",
+      "id": "mir98-0167",
+      "kind": "sub64",
+      "original_case": "native93-0116"
+    },
+    {
+      "args": [
+        -1,
+        9223372036854775807
+      ],
+      "expected": -9223372036854775808,
+      "guard": "runText .sub subText (-1) (9223372036854775807) == some (some (-9223372036854775808))",
+      "id": "mir98-0168",
+      "kind": "sub64",
+      "original_case": "native93-0117"
+    },
+    {
+      "args": [
+        0,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (0) (-9223372036854775808) == some (none)",
+      "id": "mir98-0169",
+      "kind": "sub64",
+      "original_case": "native93-0118"
+    },
+    {
+      "args": [
+        0,
+        -9223372036854775807
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .sub subText (0) (-9223372036854775807) == some (some (9223372036854775807))",
+      "id": "mir98-0170",
+      "kind": "sub64",
+      "original_case": "native93-0119"
+    },
+    {
+      "args": [
+        0,
+        -2
+      ],
+      "expected": 2,
+      "guard": "runText .sub subText (0) (-2) == some (some (2))",
+      "id": "mir98-0171",
+      "kind": "sub64",
+      "original_case": "native93-0120"
+    },
+    {
+      "args": [
+        0,
+        -1
+      ],
+      "expected": 1,
+      "guard": "runText .sub subText (0) (-1) == some (some (1))",
+      "id": "mir98-0172",
+      "kind": "sub64",
+      "original_case": "native93-0121"
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "guard": "runText .sub subText (0) (0) == some (some (0))",
+      "id": "mir98-0173",
+      "kind": "sub64",
+      "original_case": "native93-0122"
+    },
+    {
+      "args": [
+        0,
+        1
+      ],
+      "expected": -1,
+      "guard": "runText .sub subText (0) (1) == some (some (-1))",
+      "id": "mir98-0174",
+      "kind": "sub64",
+      "original_case": "native93-0123"
+    },
+    {
+      "args": [
+        0,
+        2
+      ],
+      "expected": -2,
+      "guard": "runText .sub subText (0) (2) == some (some (-2))",
+      "id": "mir98-0175",
+      "kind": "sub64",
+      "original_case": "native93-0124"
+    },
+    {
+      "args": [
+        0,
+        9223372036854775806
+      ],
+      "expected": -9223372036854775806,
+      "guard": "runText .sub subText (0) (9223372036854775806) == some (some (-9223372036854775806))",
+      "id": "mir98-0176",
+      "kind": "sub64",
+      "original_case": "native93-0125"
+    },
+    {
+      "args": [
+        0,
+        9223372036854775807
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .sub subText (0) (9223372036854775807) == some (some (-9223372036854775807))",
+      "id": "mir98-0177",
+      "kind": "sub64",
+      "original_case": "native93-0126"
+    },
+    {
+      "args": [
+        1,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (1) (-9223372036854775808) == some (none)",
+      "id": "mir98-0178",
+      "kind": "sub64",
+      "original_case": "native93-0127"
+    },
+    {
+      "args": [
+        1,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (1) (-9223372036854775807) == some (none)",
+      "id": "mir98-0179",
+      "kind": "sub64",
+      "original_case": "native93-0128"
+    },
+    {
+      "args": [
+        1,
+        -2
+      ],
+      "expected": 3,
+      "guard": "runText .sub subText (1) (-2) == some (some (3))",
+      "id": "mir98-0180",
+      "kind": "sub64",
+      "original_case": "native93-0129"
+    },
+    {
+      "args": [
+        1,
+        -1
+      ],
+      "expected": 2,
+      "guard": "runText .sub subText (1) (-1) == some (some (2))",
+      "id": "mir98-0181",
+      "kind": "sub64",
+      "original_case": "native93-0130"
+    },
+    {
+      "args": [
+        1,
+        0
+      ],
+      "expected": 1,
+      "guard": "runText .sub subText (1) (0) == some (some (1))",
+      "id": "mir98-0182",
+      "kind": "sub64",
+      "original_case": "native93-0131"
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "expected": 0,
+      "guard": "runText .sub subText (1) (1) == some (some (0))",
+      "id": "mir98-0183",
+      "kind": "sub64",
+      "original_case": "native93-0132"
+    },
+    {
+      "args": [
+        1,
+        2
+      ],
+      "expected": -1,
+      "guard": "runText .sub subText (1) (2) == some (some (-1))",
+      "id": "mir98-0184",
+      "kind": "sub64",
+      "original_case": "native93-0133"
+    },
+    {
+      "args": [
+        1,
+        9223372036854775806
+      ],
+      "expected": -9223372036854775805,
+      "guard": "runText .sub subText (1) (9223372036854775806) == some (some (-9223372036854775805))",
+      "id": "mir98-0185",
+      "kind": "sub64",
+      "original_case": "native93-0134"
+    },
+    {
+      "args": [
+        1,
+        9223372036854775807
+      ],
+      "expected": -9223372036854775806,
+      "guard": "runText .sub subText (1) (9223372036854775807) == some (some (-9223372036854775806))",
+      "id": "mir98-0186",
+      "kind": "sub64",
+      "original_case": "native93-0135"
+    },
+    {
+      "args": [
+        2,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (2) (-9223372036854775808) == some (none)",
+      "id": "mir98-0187",
+      "kind": "sub64",
+      "original_case": "native93-0136"
+    },
+    {
+      "args": [
+        2,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (2) (-9223372036854775807) == some (none)",
+      "id": "mir98-0188",
+      "kind": "sub64",
+      "original_case": "native93-0137"
+    },
+    {
+      "args": [
+        2,
+        -2
+      ],
+      "expected": 4,
+      "guard": "runText .sub subText (2) (-2) == some (some (4))",
+      "id": "mir98-0189",
+      "kind": "sub64",
+      "original_case": "native93-0138"
+    },
+    {
+      "args": [
+        2,
+        -1
+      ],
+      "expected": 3,
+      "guard": "runText .sub subText (2) (-1) == some (some (3))",
+      "id": "mir98-0190",
+      "kind": "sub64",
+      "original_case": "native93-0139"
+    },
+    {
+      "args": [
+        2,
+        0
+      ],
+      "expected": 2,
+      "guard": "runText .sub subText (2) (0) == some (some (2))",
+      "id": "mir98-0191",
+      "kind": "sub64",
+      "original_case": "native93-0140"
+    },
+    {
+      "args": [
+        2,
+        1
+      ],
+      "expected": 1,
+      "guard": "runText .sub subText (2) (1) == some (some (1))",
+      "id": "mir98-0192",
+      "kind": "sub64",
+      "original_case": "native93-0141"
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "expected": 0,
+      "guard": "runText .sub subText (2) (2) == some (some (0))",
+      "id": "mir98-0193",
+      "kind": "sub64",
+      "original_case": "native93-0142"
+    },
+    {
+      "args": [
+        2,
+        9223372036854775806
+      ],
+      "expected": -9223372036854775804,
+      "guard": "runText .sub subText (2) (9223372036854775806) == some (some (-9223372036854775804))",
+      "id": "mir98-0194",
+      "kind": "sub64",
+      "original_case": "native93-0143"
+    },
+    {
+      "args": [
+        2,
+        9223372036854775807
+      ],
+      "expected": -9223372036854775805,
+      "guard": "runText .sub subText (2) (9223372036854775807) == some (some (-9223372036854775805))",
+      "id": "mir98-0195",
+      "kind": "sub64",
+      "original_case": "native93-0144"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (9223372036854775806) (-9223372036854775808) == some (none)",
+      "id": "mir98-0196",
+      "kind": "sub64",
+      "original_case": "native93-0145"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (9223372036854775806) (-9223372036854775807) == some (none)",
+      "id": "mir98-0197",
+      "kind": "sub64",
+      "original_case": "native93-0146"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -2
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (9223372036854775806) (-2) == some (none)",
+      "id": "mir98-0198",
+      "kind": "sub64",
+      "original_case": "native93-0147"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -1
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .sub subText (9223372036854775806) (-1) == some (some (9223372036854775807))",
+      "id": "mir98-0199",
+      "kind": "sub64",
+      "original_case": "native93-0148"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        0
+      ],
+      "expected": 9223372036854775806,
+      "guard": "runText .sub subText (9223372036854775806) (0) == some (some (9223372036854775806))",
+      "id": "mir98-0200",
+      "kind": "sub64",
+      "original_case": "native93-0149"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        1
+      ],
+      "expected": 9223372036854775805,
+      "guard": "runText .sub subText (9223372036854775806) (1) == some (some (9223372036854775805))",
+      "id": "mir98-0201",
+      "kind": "sub64",
+      "original_case": "native93-0150"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        2
+      ],
+      "expected": 9223372036854775804,
+      "guard": "runText .sub subText (9223372036854775806) (2) == some (some (9223372036854775804))",
+      "id": "mir98-0202",
+      "kind": "sub64",
+      "original_case": "native93-0151"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        9223372036854775806
+      ],
+      "expected": 0,
+      "guard": "runText .sub subText (9223372036854775806) (9223372036854775806) == some (some (0))",
+      "id": "mir98-0203",
+      "kind": "sub64",
+      "original_case": "native93-0152"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        9223372036854775807
+      ],
+      "expected": -1,
+      "guard": "runText .sub subText (9223372036854775806) (9223372036854775807) == some (some (-1))",
+      "id": "mir98-0204",
+      "kind": "sub64",
+      "original_case": "native93-0153"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (9223372036854775807) (-9223372036854775808) == some (none)",
+      "id": "mir98-0205",
+      "kind": "sub64",
+      "original_case": "native93-0154"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (9223372036854775807) (-9223372036854775807) == some (none)",
+      "id": "mir98-0206",
+      "kind": "sub64",
+      "original_case": "native93-0155"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -2
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (9223372036854775807) (-2) == some (none)",
+      "id": "mir98-0207",
+      "kind": "sub64",
+      "original_case": "native93-0156"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -1
+      ],
+      "expected": null,
+      "guard": "runText .sub subText (9223372036854775807) (-1) == some (none)",
+      "id": "mir98-0208",
+      "kind": "sub64",
+      "original_case": "native93-0157"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        0
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .sub subText (9223372036854775807) (0) == some (some (9223372036854775807))",
+      "id": "mir98-0209",
+      "kind": "sub64",
+      "original_case": "native93-0158"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        1
+      ],
+      "expected": 9223372036854775806,
+      "guard": "runText .sub subText (9223372036854775807) (1) == some (some (9223372036854775806))",
+      "id": "mir98-0210",
+      "kind": "sub64",
+      "original_case": "native93-0159"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        2
+      ],
+      "expected": 9223372036854775805,
+      "guard": "runText .sub subText (9223372036854775807) (2) == some (some (9223372036854775805))",
+      "id": "mir98-0211",
+      "kind": "sub64",
+      "original_case": "native93-0160"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        9223372036854775806
+      ],
+      "expected": 1,
+      "guard": "runText .sub subText (9223372036854775807) (9223372036854775806) == some (some (1))",
+      "id": "mir98-0212",
+      "kind": "sub64",
+      "original_case": "native93-0161"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        9223372036854775807
+      ],
+      "expected": 0,
+      "guard": "runText .sub subText (9223372036854775807) (9223372036854775807) == some (some (0))",
+      "id": "mir98-0213",
+      "kind": "sub64",
+      "original_case": "native93-0162"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775808) (-9223372036854775808) == some (none)",
+      "id": "mir98-0214",
+      "kind": "mul64",
+      "original_case": "native93-0163"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775808) (-9223372036854775807) == some (none)",
+      "id": "mir98-0215",
+      "kind": "mul64",
+      "original_case": "native93-0164"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -2
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775808) (-2) == some (none)",
+      "id": "mir98-0216",
+      "kind": "mul64",
+      "original_case": "native93-0165"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        -1
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775808) (-1) == some (none)",
+      "id": "mir98-0217",
+      "kind": "mul64",
+      "original_case": "native93-0166"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        0
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (-9223372036854775808) (0) == some (some (0))",
+      "id": "mir98-0218",
+      "kind": "mul64",
+      "original_case": "native93-0167"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        1
+      ],
+      "expected": -9223372036854775808,
+      "guard": "runText .mul mulText (-9223372036854775808) (1) == some (some (-9223372036854775808))",
+      "id": "mir98-0219",
+      "kind": "mul64",
+      "original_case": "native93-0168"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        2
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775808) (2) == some (none)",
+      "id": "mir98-0220",
+      "kind": "mul64",
+      "original_case": "native93-0169"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        9223372036854775806
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775808) (9223372036854775806) == some (none)",
+      "id": "mir98-0221",
+      "kind": "mul64",
+      "original_case": "native93-0170"
+    },
+    {
+      "args": [
+        -9223372036854775808,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775808) (9223372036854775807) == some (none)",
+      "id": "mir98-0222",
+      "kind": "mul64",
+      "original_case": "native93-0171"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775807) (-9223372036854775808) == some (none)",
+      "id": "mir98-0223",
+      "kind": "mul64",
+      "original_case": "native93-0172"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775807) (-9223372036854775807) == some (none)",
+      "id": "mir98-0224",
+      "kind": "mul64",
+      "original_case": "native93-0173"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -2
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775807) (-2) == some (none)",
+      "id": "mir98-0225",
+      "kind": "mul64",
+      "original_case": "native93-0174"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        -1
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .mul mulText (-9223372036854775807) (-1) == some (some (9223372036854775807))",
+      "id": "mir98-0226",
+      "kind": "mul64",
+      "original_case": "native93-0175"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        0
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (-9223372036854775807) (0) == some (some (0))",
+      "id": "mir98-0227",
+      "kind": "mul64",
+      "original_case": "native93-0176"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        1
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .mul mulText (-9223372036854775807) (1) == some (some (-9223372036854775807))",
+      "id": "mir98-0228",
+      "kind": "mul64",
+      "original_case": "native93-0177"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        2
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775807) (2) == some (none)",
+      "id": "mir98-0229",
+      "kind": "mul64",
+      "original_case": "native93-0178"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        9223372036854775806
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775807) (9223372036854775806) == some (none)",
+      "id": "mir98-0230",
+      "kind": "mul64",
+      "original_case": "native93-0179"
+    },
+    {
+      "args": [
+        -9223372036854775807,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-9223372036854775807) (9223372036854775807) == some (none)",
+      "id": "mir98-0231",
+      "kind": "mul64",
+      "original_case": "native93-0180"
+    },
+    {
+      "args": [
+        -2,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-2) (-9223372036854775808) == some (none)",
+      "id": "mir98-0232",
+      "kind": "mul64",
+      "original_case": "native93-0181"
+    },
+    {
+      "args": [
+        -2,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-2) (-9223372036854775807) == some (none)",
+      "id": "mir98-0233",
+      "kind": "mul64",
+      "original_case": "native93-0182"
+    },
+    {
+      "args": [
+        -2,
+        -2
+      ],
+      "expected": 4,
+      "guard": "runText .mul mulText (-2) (-2) == some (some (4))",
+      "id": "mir98-0234",
+      "kind": "mul64",
+      "original_case": "native93-0183"
+    },
+    {
+      "args": [
+        -2,
+        -1
+      ],
+      "expected": 2,
+      "guard": "runText .mul mulText (-2) (-1) == some (some (2))",
+      "id": "mir98-0235",
+      "kind": "mul64",
+      "original_case": "native93-0184"
+    },
+    {
+      "args": [
+        -2,
+        0
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (-2) (0) == some (some (0))",
+      "id": "mir98-0236",
+      "kind": "mul64",
+      "original_case": "native93-0185"
+    },
+    {
+      "args": [
+        -2,
+        1
+      ],
+      "expected": -2,
+      "guard": "runText .mul mulText (-2) (1) == some (some (-2))",
+      "id": "mir98-0237",
+      "kind": "mul64",
+      "original_case": "native93-0186"
+    },
+    {
+      "args": [
+        -2,
+        2
+      ],
+      "expected": -4,
+      "guard": "runText .mul mulText (-2) (2) == some (some (-4))",
+      "id": "mir98-0238",
+      "kind": "mul64",
+      "original_case": "native93-0187"
+    },
+    {
+      "args": [
+        -2,
+        9223372036854775806
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-2) (9223372036854775806) == some (none)",
+      "id": "mir98-0239",
+      "kind": "mul64",
+      "original_case": "native93-0188"
+    },
+    {
+      "args": [
+        -2,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-2) (9223372036854775807) == some (none)",
+      "id": "mir98-0240",
+      "kind": "mul64",
+      "original_case": "native93-0189"
+    },
+    {
+      "args": [
+        -1,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (-1) (-9223372036854775808) == some (none)",
+      "id": "mir98-0241",
+      "kind": "mul64",
+      "original_case": "native93-0190"
+    },
+    {
+      "args": [
+        -1,
+        -9223372036854775807
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .mul mulText (-1) (-9223372036854775807) == some (some (9223372036854775807))",
+      "id": "mir98-0242",
+      "kind": "mul64",
+      "original_case": "native93-0191"
+    },
+    {
+      "args": [
+        -1,
+        -2
+      ],
+      "expected": 2,
+      "guard": "runText .mul mulText (-1) (-2) == some (some (2))",
+      "id": "mir98-0243",
+      "kind": "mul64",
+      "original_case": "native93-0192"
+    },
+    {
+      "args": [
+        -1,
+        -1
+      ],
+      "expected": 1,
+      "guard": "runText .mul mulText (-1) (-1) == some (some (1))",
+      "id": "mir98-0244",
+      "kind": "mul64",
+      "original_case": "native93-0193"
+    },
+    {
+      "args": [
+        -1,
+        0
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (-1) (0) == some (some (0))",
+      "id": "mir98-0245",
+      "kind": "mul64",
+      "original_case": "native93-0194"
+    },
+    {
+      "args": [
+        -1,
+        1
+      ],
+      "expected": -1,
+      "guard": "runText .mul mulText (-1) (1) == some (some (-1))",
+      "id": "mir98-0246",
+      "kind": "mul64",
+      "original_case": "native93-0195"
+    },
+    {
+      "args": [
+        -1,
+        2
+      ],
+      "expected": -2,
+      "guard": "runText .mul mulText (-1) (2) == some (some (-2))",
+      "id": "mir98-0247",
+      "kind": "mul64",
+      "original_case": "native93-0196"
+    },
+    {
+      "args": [
+        -1,
+        9223372036854775806
+      ],
+      "expected": -9223372036854775806,
+      "guard": "runText .mul mulText (-1) (9223372036854775806) == some (some (-9223372036854775806))",
+      "id": "mir98-0248",
+      "kind": "mul64",
+      "original_case": "native93-0197"
+    },
+    {
+      "args": [
+        -1,
+        9223372036854775807
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .mul mulText (-1) (9223372036854775807) == some (some (-9223372036854775807))",
+      "id": "mir98-0249",
+      "kind": "mul64",
+      "original_case": "native93-0198"
+    },
+    {
+      "args": [
+        0,
+        -9223372036854775808
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (0) (-9223372036854775808) == some (some (0))",
+      "id": "mir98-0250",
+      "kind": "mul64",
+      "original_case": "native93-0199"
+    },
+    {
+      "args": [
+        0,
+        -9223372036854775807
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (0) (-9223372036854775807) == some (some (0))",
+      "id": "mir98-0251",
+      "kind": "mul64",
+      "original_case": "native93-0200"
+    },
+    {
+      "args": [
+        0,
+        -2
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (0) (-2) == some (some (0))",
+      "id": "mir98-0252",
+      "kind": "mul64",
+      "original_case": "native93-0201"
+    },
+    {
+      "args": [
+        0,
+        -1
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (0) (-1) == some (some (0))",
+      "id": "mir98-0253",
+      "kind": "mul64",
+      "original_case": "native93-0202"
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (0) (0) == some (some (0))",
+      "id": "mir98-0254",
+      "kind": "mul64",
+      "original_case": "native93-0203"
+    },
+    {
+      "args": [
+        0,
+        1
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (0) (1) == some (some (0))",
+      "id": "mir98-0255",
+      "kind": "mul64",
+      "original_case": "native93-0204"
+    },
+    {
+      "args": [
+        0,
+        2
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (0) (2) == some (some (0))",
+      "id": "mir98-0256",
+      "kind": "mul64",
+      "original_case": "native93-0205"
+    },
+    {
+      "args": [
+        0,
+        9223372036854775806
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (0) (9223372036854775806) == some (some (0))",
+      "id": "mir98-0257",
+      "kind": "mul64",
+      "original_case": "native93-0206"
+    },
+    {
+      "args": [
+        0,
+        9223372036854775807
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (0) (9223372036854775807) == some (some (0))",
+      "id": "mir98-0258",
+      "kind": "mul64",
+      "original_case": "native93-0207"
+    },
+    {
+      "args": [
+        1,
+        -9223372036854775808
+      ],
+      "expected": -9223372036854775808,
+      "guard": "runText .mul mulText (1) (-9223372036854775808) == some (some (-9223372036854775808))",
+      "id": "mir98-0259",
+      "kind": "mul64",
+      "original_case": "native93-0208"
+    },
+    {
+      "args": [
+        1,
+        -9223372036854775807
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .mul mulText (1) (-9223372036854775807) == some (some (-9223372036854775807))",
+      "id": "mir98-0260",
+      "kind": "mul64",
+      "original_case": "native93-0209"
+    },
+    {
+      "args": [
+        1,
+        -2
+      ],
+      "expected": -2,
+      "guard": "runText .mul mulText (1) (-2) == some (some (-2))",
+      "id": "mir98-0261",
+      "kind": "mul64",
+      "original_case": "native93-0210"
+    },
+    {
+      "args": [
+        1,
+        -1
+      ],
+      "expected": -1,
+      "guard": "runText .mul mulText (1) (-1) == some (some (-1))",
+      "id": "mir98-0262",
+      "kind": "mul64",
+      "original_case": "native93-0211"
+    },
+    {
+      "args": [
+        1,
+        0
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (1) (0) == some (some (0))",
+      "id": "mir98-0263",
+      "kind": "mul64",
+      "original_case": "native93-0212"
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "expected": 1,
+      "guard": "runText .mul mulText (1) (1) == some (some (1))",
+      "id": "mir98-0264",
+      "kind": "mul64",
+      "original_case": "native93-0213"
+    },
+    {
+      "args": [
+        1,
+        2
+      ],
+      "expected": 2,
+      "guard": "runText .mul mulText (1) (2) == some (some (2))",
+      "id": "mir98-0265",
+      "kind": "mul64",
+      "original_case": "native93-0214"
+    },
+    {
+      "args": [
+        1,
+        9223372036854775806
+      ],
+      "expected": 9223372036854775806,
+      "guard": "runText .mul mulText (1) (9223372036854775806) == some (some (9223372036854775806))",
+      "id": "mir98-0266",
+      "kind": "mul64",
+      "original_case": "native93-0215"
+    },
+    {
+      "args": [
+        1,
+        9223372036854775807
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .mul mulText (1) (9223372036854775807) == some (some (9223372036854775807))",
+      "id": "mir98-0267",
+      "kind": "mul64",
+      "original_case": "native93-0216"
+    },
+    {
+      "args": [
+        2,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (2) (-9223372036854775808) == some (none)",
+      "id": "mir98-0268",
+      "kind": "mul64",
+      "original_case": "native93-0217"
+    },
+    {
+      "args": [
+        2,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (2) (-9223372036854775807) == some (none)",
+      "id": "mir98-0269",
+      "kind": "mul64",
+      "original_case": "native93-0218"
+    },
+    {
+      "args": [
+        2,
+        -2
+      ],
+      "expected": -4,
+      "guard": "runText .mul mulText (2) (-2) == some (some (-4))",
+      "id": "mir98-0270",
+      "kind": "mul64",
+      "original_case": "native93-0219"
+    },
+    {
+      "args": [
+        2,
+        -1
+      ],
+      "expected": -2,
+      "guard": "runText .mul mulText (2) (-1) == some (some (-2))",
+      "id": "mir98-0271",
+      "kind": "mul64",
+      "original_case": "native93-0220"
+    },
+    {
+      "args": [
+        2,
+        0
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (2) (0) == some (some (0))",
+      "id": "mir98-0272",
+      "kind": "mul64",
+      "original_case": "native93-0221"
+    },
+    {
+      "args": [
+        2,
+        1
+      ],
+      "expected": 2,
+      "guard": "runText .mul mulText (2) (1) == some (some (2))",
+      "id": "mir98-0273",
+      "kind": "mul64",
+      "original_case": "native93-0222"
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "expected": 4,
+      "guard": "runText .mul mulText (2) (2) == some (some (4))",
+      "id": "mir98-0274",
+      "kind": "mul64",
+      "original_case": "native93-0223"
+    },
+    {
+      "args": [
+        2,
+        9223372036854775806
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (2) (9223372036854775806) == some (none)",
+      "id": "mir98-0275",
+      "kind": "mul64",
+      "original_case": "native93-0224"
+    },
+    {
+      "args": [
+        2,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (2) (9223372036854775807) == some (none)",
+      "id": "mir98-0276",
+      "kind": "mul64",
+      "original_case": "native93-0225"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775806) (-9223372036854775808) == some (none)",
+      "id": "mir98-0277",
+      "kind": "mul64",
+      "original_case": "native93-0226"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775806) (-9223372036854775807) == some (none)",
+      "id": "mir98-0278",
+      "kind": "mul64",
+      "original_case": "native93-0227"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -2
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775806) (-2) == some (none)",
+      "id": "mir98-0279",
+      "kind": "mul64",
+      "original_case": "native93-0228"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        -1
+      ],
+      "expected": -9223372036854775806,
+      "guard": "runText .mul mulText (9223372036854775806) (-1) == some (some (-9223372036854775806))",
+      "id": "mir98-0280",
+      "kind": "mul64",
+      "original_case": "native93-0229"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        0
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (9223372036854775806) (0) == some (some (0))",
+      "id": "mir98-0281",
+      "kind": "mul64",
+      "original_case": "native93-0230"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        1
+      ],
+      "expected": 9223372036854775806,
+      "guard": "runText .mul mulText (9223372036854775806) (1) == some (some (9223372036854775806))",
+      "id": "mir98-0282",
+      "kind": "mul64",
+      "original_case": "native93-0231"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        2
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775806) (2) == some (none)",
+      "id": "mir98-0283",
+      "kind": "mul64",
+      "original_case": "native93-0232"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        9223372036854775806
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775806) (9223372036854775806) == some (none)",
+      "id": "mir98-0284",
+      "kind": "mul64",
+      "original_case": "native93-0233"
+    },
+    {
+      "args": [
+        9223372036854775806,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775806) (9223372036854775807) == some (none)",
+      "id": "mir98-0285",
+      "kind": "mul64",
+      "original_case": "native93-0234"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -9223372036854775808
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775807) (-9223372036854775808) == some (none)",
+      "id": "mir98-0286",
+      "kind": "mul64",
+      "original_case": "native93-0235"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775807) (-9223372036854775807) == some (none)",
+      "id": "mir98-0287",
+      "kind": "mul64",
+      "original_case": "native93-0236"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -2
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775807) (-2) == some (none)",
+      "id": "mir98-0288",
+      "kind": "mul64",
+      "original_case": "native93-0237"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        -1
+      ],
+      "expected": -9223372036854775807,
+      "guard": "runText .mul mulText (9223372036854775807) (-1) == some (some (-9223372036854775807))",
+      "id": "mir98-0289",
+      "kind": "mul64",
+      "original_case": "native93-0238"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        0
+      ],
+      "expected": 0,
+      "guard": "runText .mul mulText (9223372036854775807) (0) == some (some (0))",
+      "id": "mir98-0290",
+      "kind": "mul64",
+      "original_case": "native93-0239"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        1
+      ],
+      "expected": 9223372036854775807,
+      "guard": "runText .mul mulText (9223372036854775807) (1) == some (some (9223372036854775807))",
+      "id": "mir98-0291",
+      "kind": "mul64",
+      "original_case": "native93-0240"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        2
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775807) (2) == some (none)",
+      "id": "mir98-0292",
+      "kind": "mul64",
+      "original_case": "native93-0241"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        9223372036854775806
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775807) (9223372036854775806) == some (none)",
+      "id": "mir98-0293",
+      "kind": "mul64",
+      "original_case": "native93-0242"
+    },
+    {
+      "args": [
+        9223372036854775807,
+        9223372036854775807
+      ],
+      "expected": null,
+      "guard": "runText .mul mulText (9223372036854775807) (9223372036854775807) == some (none)",
+      "id": "mir98-0294",
+      "kind": "mul64",
+      "original_case": "native93-0243"
+    },
+    {
+      "args": [],
+      "expected": true,
+      "guard": "(step 1 2 {} .projectWord).isNone",
+      "id": "mir98-0295",
+      "kind": "dead_local_read",
+      "original_case": null
+    },
+    {
+      "args": [],
+      "expected": true,
+      "guard": "(steps 1 2 [.live .word, .live .word] {}).isNone",
+      "id": "mir98-0296",
+      "kind": "double_live",
+      "original_case": null
+    },
+    {
+      "args": [],
+      "expected": true,
+      "guard": "(step 1 2 {} (.overflow .add)).isNone",
+      "id": "mir98-0297",
+      "kind": "dead_local_write",
+      "original_case": null
+    },
+    {
+      "args": [],
+      "expected": true,
+      "guard": "(steps 1 2 [.live .word, .someResult] {}).isNone",
+      "id": "mir98-0298",
+      "kind": "uninitialized_word",
+      "original_case": null
+    },
+    {
+      "args": [],
+      "expected": true,
+      "guard": "(run 1 2 [(0, ⟨[], .ret⟩)]).isNone",
+      "id": "mir98-0299",
+      "kind": "return_uninitialized",
+      "original_case": null
+    },
+    {
+      "args": [],
+      "expected": true,
+      "guard": "(run 1 2 [(0, ⟨[], .jump 0⟩)]).isNone",
+      "id": "mir98-0300",
+      "kind": "fuel_exhausted",
+      "original_case": null
+    }
+  ],
+  "reviewed_mir_sha256": "822ed9a6a1779a480812a503445573292c0fa829fe5d55798c8955e80584524c",
+  "schema_version": 1
+}

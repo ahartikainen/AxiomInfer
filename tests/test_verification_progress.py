@@ -54,6 +54,17 @@ class VerificationProgressTests(unittest.TestCase):
         r=next(r for v in d['views'] if v['id']=='suites' for r in v['items'] if r['id']==suite)
         self.assertNotEqual(r['evidence'],'campaign')
 
+    def test_historical_totals_and_checked_mir_inventory(self):
+        counts = self.data['counts']
+        last = self.data['runs'][-1]
+        self.assertEqual((counts['reviewed_guards'], counts['reviewed_audits']),
+                         (last['guards'], last['theorem_audits']))
+        for r in self.views['native']:
+            if r['id'] in ('add64','sub64','mul64'):
+                self.assertIn('round98-checked-mir', r['depends_on'])
+                self.assertTrue(any(t.endswith(r['id'][:-2]+'_decoded') for t in r['theorems']))
+                self.assertIsNone(r['level'])
+
     def test_illegal_registration_rejected(self):
         original=atlas.load('verification/levels.json');original['components'][0]['level']='L4'
         raw=atlas.raw

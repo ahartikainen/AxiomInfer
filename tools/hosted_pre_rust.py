@@ -30,6 +30,7 @@ from . import beta_reference_cases as beta
 from . import native_foundation_cases as native_foundation
 from . import round95_cases as round95
 from . import round96_cases as round96
+from . import round98_cases as round98
 from . import review_acceptance as acceptance
 from . import replay_pre_rust_shards as replay
 from . import vi_diagnostic
@@ -50,6 +51,7 @@ REFERENCES = {
     'round93-native-reference': (native_foundation, (Path('AxiomInferNativeReference/Foundation.lean'),), 'AxiomInfer.NativeReference.'),
     'round95-l4-contracts': (round95, round95.SOURCES, round95.PREFIX),
     'round96-mir-bridge': (round96, round96.SOURCES, round96.PREFIX),
+    'round98-checked-mir': (round98, round98.SOURCES, round98.PREFIX),
 }
 SUITES = (*REGISTERED, *REFERENCES)
 SHARD_SIZE = 4
