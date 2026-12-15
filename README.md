@@ -226,3 +226,7 @@ See [the full L4 campaign worklist](docs/l4-native-campaign.md). The initial
 certified sampler backend. All 378 certification gates remain open. The existing
 development audit now includes a native candidate build and its Lean models,
 without promoting any L4 claim.
+
+Round 96 extends native candidate evidence with exact full-module release MIR
+matching and trap-aware typed word semantics for the ten existing primitives.
+See [the MIR bridge and its trust boundary](docs/round96-mir-bridge.md).

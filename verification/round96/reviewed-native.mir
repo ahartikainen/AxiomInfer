@@ -1,0 +1,2133 @@
+// WARNING: This output format is intended for human consumers only
+// and is subject to change without notice. Knock yourself out.
+// HINT: See also -Z dump-mir for MIR at specific points during compilation.
+fn add64(_1: i64, _2: i64) -> Option<i64> {
+    debug a => _1;
+    debug b => _2;
+    let mut _0: std::option::Option<i64>;
+    scope 1 (inlined core::num::<impl i64>::checked_add) {
+        let _3: i64;
+        let _4: bool;
+        let mut _5: (i64, bool);
+        scope 2 {
+            scope 5 (inlined std::intrinsics::unlikely) {
+                let _6: ();
+            }
+        }
+        scope 3 (inlined core::num::<impl i64>::overflowing_add) {
+            scope 4 {
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_5);
+        _5 = AddWithOverflow(copy _1, copy _2);
+        StorageLive(_3);
+        _3 = copy (_5.0: i64);
+        StorageLive(_4);
+        _4 = copy (_5.1: bool);
+        StorageDead(_5);
+        switchInt(copy _4) -> [0: bb4, otherwise: bb2];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2: {
+        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        _0 = const Option::<i64>::None;
+        goto -> bb1;
+    }
+
+    bb4: {
+        _0 = Option::<i64>::Some(copy _3);
+        goto -> bb1;
+    }
+}
+
+alloc23 (size: 16, align: 8) {
+    00 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+fn sub64(_1: i64, _2: i64) -> Option<i64> {
+    debug a => _1;
+    debug b => _2;
+    let mut _0: std::option::Option<i64>;
+    scope 1 (inlined core::num::<impl i64>::checked_sub) {
+        let _3: i64;
+        let _4: bool;
+        let mut _5: (i64, bool);
+        scope 2 {
+            scope 5 (inlined std::intrinsics::unlikely) {
+                let _6: ();
+            }
+        }
+        scope 3 (inlined core::num::<impl i64>::overflowing_sub) {
+            scope 4 {
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_5);
+        _5 = SubWithOverflow(copy _1, copy _2);
+        StorageLive(_3);
+        _3 = copy (_5.0: i64);
+        StorageLive(_4);
+        _4 = copy (_5.1: bool);
+        StorageDead(_5);
+        switchInt(copy _4) -> [0: bb4, otherwise: bb2];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2: {
+        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        _0 = const Option::<i64>::None;
+        goto -> bb1;
+    }
+
+    bb4: {
+        _0 = Option::<i64>::Some(copy _3);
+        goto -> bb1;
+    }
+}
+
+alloc24 (size: 16, align: 8) {
+    00 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+fn mul64(_1: i64, _2: i64) -> Option<i64> {
+    debug a => _1;
+    debug b => _2;
+    let mut _0: std::option::Option<i64>;
+    scope 1 (inlined core::num::<impl i64>::checked_mul) {
+        let _3: i64;
+        let _4: bool;
+        let mut _5: (i64, bool);
+        scope 2 {
+            scope 5 (inlined std::intrinsics::unlikely) {
+                let _6: ();
+            }
+        }
+        scope 3 (inlined core::num::<impl i64>::overflowing_mul) {
+            scope 4 {
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_5);
+        _5 = MulWithOverflow(copy _1, copy _2);
+        StorageLive(_3);
+        _3 = copy (_5.0: i64);
+        StorageLive(_4);
+        _4 = copy (_5.1: bool);
+        StorageDead(_5);
+        switchInt(copy _4) -> [0: bb4, otherwise: bb2];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb2: {
+        _6 = std::intrinsics::cold_path() -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        _0 = const Option::<i64>::None;
+        goto -> bb1;
+    }
+
+    bb4: {
+        _0 = Option::<i64>::Some(copy _3);
+        goto -> bb1;
+    }
+}
+
+alloc25 (size: 16, align: 8) {
+    00 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+fn <impl at src/lib.rs:16:10: 16:15>::clone(_1: &Grid64) -> Grid64 {
+    debug self => _1;
+    let mut _0: Grid64;
+    scope 1 {
+    }
+
+    bb0: {
+        _0 = copy (*_1);
+        return;
+    }
+}
+
+fn <impl at src/lib.rs:16:23: 16:28>::fmt(_1: &Grid64, _2: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: std::result::Result<(), std::fmt::Error>;
+    let mut _3: &dyn std::fmt::Debug;
+    let _4: &i64;
+    let mut _5: &dyn std::fmt::Debug;
+    let _6: &&i64;
+    let _7: &i64;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &((*_1).0: i64);
+        _3 = copy _4 as &dyn std::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &((*_1).1: i64);
+        _6 = &_7;
+        _5 = copy _6 as &dyn std::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        _0 = Formatter::<'_>::debug_struct_field2_finish(move _2, const "Grid64", const "lo", move _3, const "hi", move _5) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+}
+
+alloc4 (size: 2, align: 1) {
+    68 69                                           │ hi
+}
+
+alloc3 (size: 2, align: 1) {
+    6c 6f                                           │ lo
+}
+
+alloc2 (size: 6, align: 1) {
+    47 72 69 64 36 34                               │ Grid64
+}
+
+fn <impl at src/lib.rs:16:30: 16:39>::eq(_1: &Grid64, _2: &Grid64) -> bool {
+    debug self => _1;
+    debug other => _2;
+    let mut _0: bool;
+    let mut _3: bool;
+    let mut _4: i64;
+    let mut _5: i64;
+    let mut _6: i64;
+    let mut _7: i64;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy ((*_1).0: i64);
+        StorageLive(_5);
+        _5 = copy ((*_2).0: i64);
+        _3 = Eq(move _4, move _5);
+        switchInt(move _3) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageLive(_6);
+        _6 = copy ((*_1).1: i64);
+        StorageLive(_7);
+        _7 = copy ((*_2).1: i64);
+        _0 = Eq(move _6, move _7);
+        StorageDead(_7);
+        StorageDead(_6);
+        goto -> bb3;
+    }
+
+    bb2: {
+        StorageDead(_5);
+        StorageDead(_4);
+        _0 = const false;
+        goto -> bb3;
+    }
+
+    bb3: {
+        StorageDead(_3);
+        return;
+    }
+}
+
+fn <impl at src/lib.rs:16:41: 16:43>::assert_fields_are_eq(_1: &Grid64) -> () {
+    debug self => _1;
+    let mut _0: ();
+    scope 1 {
+    }
+
+    bb0: {
+        return;
+    }
+}
+
+fn <impl at src/lib.rs:21:10: 21:15>::clone(_1: &MhResult) -> MhResult {
+    debug self => _1;
+    let mut _0: MhResult;
+
+    bb0: {
+        _0 = copy (*_1);
+        return;
+    }
+}
+
+fn <impl at src/lib.rs:21:23: 21:28>::fmt(_1: &MhResult, _2: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: std::result::Result<(), std::fmt::Error>;
+    let mut _3: &str;
+    let mut _4: isize;
+
+    bb0: {
+        StorageLive(_3);
+        _4 = discriminant((*_1));
+        switchInt(move _4) -> [0: bb6, 1: bb5, 2: bb4, 3: bb3, 4: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        unreachable;
+    }
+
+    bb2: {
+        _3 = const "Ambiguous";
+        goto -> bb7;
+    }
+
+    bb3: {
+        _3 = const "Reject";
+        goto -> bb7;
+    }
+
+    bb4: {
+        _3 = const "Accept";
+        goto -> bb7;
+    }
+
+    bb5: {
+        _3 = const "Overflow";
+        goto -> bb7;
+    }
+
+    bb6: {
+        _3 = const "InvalidInterval";
+        goto -> bb7;
+    }
+
+    bb7: {
+        _0 = Formatter::<'_>::write_str(move _2, move _3) -> [return: bb8, unwind continue];
+    }
+
+    bb8: {
+        StorageDead(_3);
+        return;
+    }
+}
+
+alloc9 (size: 9, align: 1) {
+    41 6d 62 69 67 75 6f 75 73                      │ Ambiguous
+}
+
+alloc8 (size: 6, align: 1) {
+    52 65 6a 65 63 74                               │ Reject
+}
+
+alloc7 (size: 6, align: 1) {
+    41 63 63 65 70 74                               │ Accept
+}
+
+alloc6 (size: 8, align: 1) {
+    4f 76 65 72 66 6c 6f 77                         │ Overflow
+}
+
+alloc5 (size: 15, align: 1) {
+    49 6e 76 61 6c 69 64 49 6e 74 65 72 76 61 6c    │ InvalidInterval
+}
+
+fn <impl at src/lib.rs:21:30: 21:39>::eq(_1: &MhResult, _2: &MhResult) -> bool {
+    debug self => _1;
+    debug other => _2;
+    let mut _0: bool;
+    let mut _3: isize;
+    let mut _4: isize;
+
+    bb0: {
+        StorageLive(_3);
+        _3 = discriminant((*_1));
+        StorageLive(_4);
+        _4 = discriminant((*_2));
+        _0 = Eq(move _3, move _4);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+}
+
+fn mh64(_1: Grid64, _2: Grid64, _3: Grid64) -> MhResult {
+    debug u => _1;
+    debug old => _2;
+    debug new => _3;
+    let mut _0: MhResult;
+    let mut _4: bool;
+    let mut _5: i64;
+    let mut _6: i64;
+    let mut _7: bool;
+    let mut _8: i64;
+    let mut _9: i64;
+    let mut _10: bool;
+    let mut _11: i64;
+    let mut _12: i64;
+    let _13: i64;
+    let _14: i64;
+    let mut _15: std::option::Option<i64>;
+    let mut _16: std::option::Option<i64>;
+    let mut _19: bool;
+    let mut _20: bool;
+    scope 1 {
+        debug lo => _13;
+        debug hi => _14;
+        let _17: i64;
+        scope 2 {
+            debug lo => _17;
+            let _18: i64;
+            scope 3 {
+                debug hi => _18;
+            }
+            scope 17 (inlined std::cmp::impls::<impl Ord for i64>::min) {
+            }
+        }
+        scope 16 (inlined std::cmp::impls::<impl Ord for i64>::min) {
+        }
+    }
+    scope 4 (inlined sub64) {
+        scope 5 (inlined core::num::<impl i64>::checked_sub) {
+            let _21: i64;
+            let _22: bool;
+            let mut _23: (i64, bool);
+            scope 6 {
+                scope 9 (inlined std::intrinsics::unlikely) {
+                    let _24: ();
+                }
+            }
+            scope 7 (inlined core::num::<impl i64>::overflowing_sub) {
+                scope 8 {
+                }
+            }
+        }
+    }
+    scope 10 (inlined sub64) {
+        scope 11 (inlined core::num::<impl i64>::checked_sub) {
+            let _25: i64;
+            let _26: bool;
+            let mut _27: (i64, bool);
+            scope 12 {
+                scope 15 (inlined std::intrinsics::unlikely) {
+                    let _28: ();
+                }
+            }
+            scope 13 (inlined core::num::<impl i64>::overflowing_sub) {
+                scope 14 {
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_4);
+        _5 = copy (_1.0: i64);
+        _6 = copy (_1.1: i64);
+        _4 = Gt(copy _5, copy _6);
+        switchInt(move _4) -> [0: bb1, otherwise: bb3];
+    }
+
+    bb1: {
+        StorageLive(_7);
+        _8 = copy (_2.0: i64);
+        _9 = copy (_2.1: i64);
+        _7 = Gt(copy _8, copy _9);
+        switchInt(move _7) -> [0: bb2, otherwise: bb3];
+    }
+
+    bb2: {
+        StorageLive(_10);
+        _11 = copy (_3.0: i64);
+        _12 = copy (_3.1: i64);
+        _10 = Gt(copy _11, copy _12);
+        switchInt(move _10) -> [0: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        _0 = const MhResult::InvalidInterval;
+        StorageDead(_10);
+        StorageDead(_7);
+        StorageDead(_4);
+        goto -> bb12;
+    }
+
+    bb4: {
+        StorageDead(_10);
+        StorageDead(_7);
+        StorageDead(_4);
+        StorageLive(_23);
+        _23 = SubWithOverflow(copy _8, copy _12);
+        StorageLive(_21);
+        _21 = copy (_23.0: i64);
+        StorageLive(_22);
+        _22 = copy (_23.1: bool);
+        StorageDead(_23);
+        switchInt(copy _22) -> [0: bb15, otherwise: bb13];
+    }
+
+    bb5: {
+        _0 = const MhResult::Overflow;
+        goto -> bb12;
+    }
+
+    bb6: {
+        _0 = const MhResult::Accept;
+        goto -> bb11;
+    }
+
+    bb7: {
+        StorageLive(_20);
+        _20 = Lt(copy _18, copy _5);
+        switchInt(move _20) -> [0: bb9, otherwise: bb8];
+    }
+
+    bb8: {
+        _0 = const MhResult::Reject;
+        goto -> bb10;
+    }
+
+    bb9: {
+        _0 = const MhResult::Ambiguous;
+        goto -> bb10;
+    }
+
+    bb10: {
+        StorageDead(_20);
+        goto -> bb11;
+    }
+
+    bb11: {
+        StorageDead(_19);
+        StorageDead(_18);
+        StorageDead(_17);
+        StorageDead(_14);
+        StorageDead(_13);
+        goto -> bb12;
+    }
+
+    bb12: {
+        return;
+    }
+
+    bb13: {
+        _24 = std::intrinsics::cold_path() -> [return: bb14, unwind unreachable];
+    }
+
+    bb14: {
+        StorageDead(_22);
+        StorageDead(_21);
+        StorageLive(_27);
+        _27 = SubWithOverflow(copy _9, copy _11);
+        StorageLive(_25);
+        StorageLive(_26);
+        _26 = copy (_27.1: bool);
+        StorageDead(_27);
+        switchInt(copy _26) -> [0: bb19, otherwise: bb18];
+    }
+
+    bb15: {
+        _15 = Option::<i64>::Some(copy _21);
+        StorageDead(_22);
+        StorageDead(_21);
+        StorageLive(_27);
+        _27 = SubWithOverflow(copy _9, copy _11);
+        StorageLive(_25);
+        _25 = copy (_27.0: i64);
+        StorageLive(_26);
+        _26 = copy (_27.1: bool);
+        StorageDead(_27);
+        switchInt(copy _26) -> [0: bb22, otherwise: bb21];
+    }
+
+    bb16: {
+        StorageLive(_18);
+        _18 = integer_min::<i64>(move _14, const 0_i64) -> [return: bb17, unwind unreachable];
+    }
+
+    bb17: {
+        StorageLive(_19);
+        _19 = Le(copy _6, copy _17);
+        switchInt(move _19) -> [0: bb7, otherwise: bb6];
+    }
+
+    bb18: {
+        _28 = std::intrinsics::cold_path() -> [return: bb20, unwind unreachable];
+    }
+
+    bb19: {
+        StorageDead(_26);
+        StorageDead(_25);
+        goto -> bb5;
+    }
+
+    bb20: {
+        StorageDead(_26);
+        StorageDead(_25);
+        goto -> bb5;
+    }
+
+    bb21: {
+        _28 = std::intrinsics::cold_path() -> [return: bb23, unwind unreachable];
+    }
+
+    bb22: {
+        _16 = Option::<i64>::Some(copy _25);
+        StorageDead(_26);
+        StorageDead(_25);
+        StorageLive(_13);
+        _13 = copy ((_15 as Some).0: i64);
+        StorageLive(_14);
+        _14 = copy ((_16 as Some).0: i64);
+        StorageLive(_17);
+        _17 = integer_min::<i64>(move _13, const 0_i64) -> [return: bb16, unwind unreachable];
+    }
+
+    bb23: {
+        StorageDead(_26);
+        StorageDead(_25);
+        goto -> bb5;
+    }
+}
+
+fn select_rank(_1: &[u64], _2: u64) -> Option<usize> {
+    debug weights => _1;
+    debug rank => _2;
+    let mut _0: std::option::Option<usize>;
+    let mut _3: std::iter::Enumerate<std::slice::Iter<'_, u64>>;
+    let mut _4: std::slice::Iter<'_, u64>;
+    let mut _5: std::iter::Enumerate<std::slice::Iter<'_, u64>>;
+    let mut _6: std::option::Option<(usize, &u64)>;
+    let mut _7: &mut std::iter::Enumerate<std::slice::Iter<'_, u64>>;
+    let mut _8: isize;
+    let mut _11: bool;
+    let mut _12: u64;
+    let mut _13: (u64, bool);
+    let mut _14: &u64;
+    scope 1 {
+        debug iter => _5;
+        let _9: usize;
+        let _10: u64;
+        scope 2 {
+            debug i => _9;
+            debug weight => _10;
+        }
+    }
+    scope 3 (inlined core::slice::<impl [u64]>::iter) {
+        scope 4 (inlined std::slice::Iter::<'_, u64>::new) {
+            let _15: usize;
+            let mut _17: std::ptr::NonNull<[u64]>;
+            let mut _19: *mut u64;
+            let mut _20: *mut u64;
+            scope 5 {
+                let _16: std::ptr::NonNull<u64>;
+                scope 6 {
+                    let _18: *const u64;
+                    scope 7 {
+                    }
+                    scope 11 (inlined std::ptr::without_provenance::<u64>) {
+                        scope 12 (inlined std::ptr::without_provenance_mut::<u64>) {
+                        }
+                    }
+                    scope 13 (inlined NonNull::<u64>::as_ptr) {
+                    }
+                    scope 14 (inlined #[track_caller] std::ptr::mut_ptr::<impl *mut u64>::add) {
+                    }
+                }
+                scope 8 (inlined NonNull::<[u64]>::from_ref) {
+                    let mut _21: *const [u64];
+                }
+                scope 9 (inlined NonNull::<[u64]>::cast::<u64>) {
+                    let mut _22: *mut u64;
+                    let mut _23: *mut [u64];
+                    scope 10 (inlined NonNull::<[u64]>::as_ptr) {
+                    }
+                }
+            }
+        }
+    }
+    scope 15 (inlined <std::slice::Iter<'_, u64> as Iterator>::enumerate) {
+        scope 16 (inlined Enumerate::<std::slice::Iter<'_, u64>>::new) {
+        }
+    }
+    scope 17 (inlined <Enumerate<std::slice::Iter<'_, u64>> as IntoIterator>::into_iter) {
+    }
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_18);
+        StorageLive(_15);
+        _15 = PtrMetadata(copy _1);
+        StorageLive(_16);
+        StorageLive(_17);
+        StorageLive(_21);
+        _21 = &raw const (*_1);
+        _17 = copy _21 as std::ptr::NonNull<[u64]> (Transmute);
+        StorageDead(_21);
+        StorageLive(_22);
+        StorageLive(_23);
+        _23 = copy _17 as *mut [u64] (Transmute);
+        _22 = copy _23 as *mut u64 (PtrToPtr);
+        StorageDead(_23);
+        _16 = copy _22 as std::ptr::NonNull<u64> (Transmute);
+        StorageDead(_22);
+        StorageDead(_17);
+        StorageLive(_19);
+        StorageLive(_20);
+        _20 = copy _16 as *mut u64 (Transmute);
+        _19 = Offset(copy _20, copy _15);
+        StorageDead(_20);
+        _18 = copy _19 as *const u64 (PtrToPtr);
+        StorageDead(_19);
+        _4 = std::slice::Iter::<'_, u64> { ptr: copy _16, end_or_len: copy _18, _marker: const PhantomData::<&u64> };
+        StorageDead(_16);
+        StorageDead(_15);
+        StorageDead(_18);
+        _3 = Enumerate::<std::slice::Iter<'_, u64>> { iter: copy _4, count: const 0_usize };
+        StorageDead(_4);
+        StorageLive(_5);
+        _5 = copy _3;
+        goto -> bb1;
+    }
+
+    bb1: {
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &mut _5;
+        _6 = <Enumerate<std::slice::Iter<'_, u64>> as Iterator>::next(move _7) -> [return: bb2, unwind continue];
+    }
+
+    bb2: {
+        _8 = discriminant(_6);
+        switchInt(move _8) -> [0: bb5, 1: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        unreachable;
+    }
+
+    bb4: {
+        StorageLive(_9);
+        _9 = copy (((_6 as Some).0: (usize, &u64)).0: usize);
+        StorageLive(_10);
+        _14 = no_retag copy (((_6 as Some).0: (usize, &u64)).1: &u64);
+        _10 = copy (*_14);
+        StorageLive(_11);
+        StorageLive(_12);
+        _12 = copy _2;
+        _11 = Lt(move _12, copy _10);
+        switchInt(move _11) -> [0: bb7, otherwise: bb6];
+    }
+
+    bb5: {
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_5);
+        _0 = const Option::<usize>::None;
+        goto -> bb9;
+    }
+
+    bb6: {
+        StorageDead(_12);
+        _0 = Option::<usize>::Some(copy _9);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_5);
+        goto -> bb9;
+    }
+
+    bb7: {
+        StorageDead(_12);
+        StorageDead(_11);
+        _13 = SubWithOverflow(copy _2, copy _10);
+        assert(!move (_13.1: bool), "attempt to compute `{} - {}`, which would overflow", copy _2, copy _10) -> [success: bb8, unwind continue];
+    }
+
+    bb8: {
+        _2 = move (_13.0: u64);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_7);
+        StorageDead(_6);
+        goto -> bb1;
+    }
+
+    bb9: {
+        return;
+    }
+}
+
+alloc33 (size: 16, align: 8) {
+    00 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+const CAPACITY: u128 = {
+    let mut _0: u128;
+    let mut _1: u32;
+    let mut _2: bool;
+
+    bb0: {
+        _1 = const 64_i32 as u32 (IntToInt);
+        _2 = Lt(move _1, const 128_u32);
+        assert(move _2, "attempt to shift left by `{}`, which would overflow", const 64_i32) -> [success: bb1, unwind continue];
+    }
+
+    bb1: {
+        _0 = Shl(const 1_u128, const 64_i32);
+        return;
+    }
+}
+
+fn <impl at src/lib.rs:62:10: 62:15>::clone(_1: &RankResult) -> RankResult {
+    debug self => _1;
+    let mut _0: RankResult;
+    scope 1 {
+    }
+
+    bb0: {
+        _0 = copy (*_1);
+        return;
+    }
+}
+
+fn <impl at src/lib.rs:62:23: 62:28>::fmt(_1: &RankResult, _2: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: std::result::Result<(), std::fmt::Error>;
+    let mut _3: isize;
+    let _4: &u64;
+    let mut _5: &dyn std::fmt::Debug;
+    let _6: &&u64;
+    scope 1 {
+        debug __self_0 => _4;
+    }
+
+    bb0: {
+        _3 = discriminant((*_1));
+        switchInt(move _3) -> [0: bb4, 1: bb3, 2: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        unreachable;
+    }
+
+    bb2: {
+        StorageLive(_4);
+        _4 = &(((*_1) as Rank).0: u64);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &_4;
+        _5 = copy _6 as &dyn std::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        _0 = Formatter::<'_>::debug_tuple_field1_finish(move _2, const "Rank", move _5) -> [return: bb5, unwind continue];
+    }
+
+    bb3: {
+        _0 = Formatter::<'_>::write_str(move _2, const "Retry") -> [return: bb6, unwind continue];
+    }
+
+    bb4: {
+        _0 = Formatter::<'_>::write_str(move _2, const "InvalidBound") -> [return: bb6, unwind continue];
+    }
+
+    bb5: {
+        StorageDead(_5);
+        StorageDead(_6);
+        StorageDead(_4);
+        goto -> bb6;
+    }
+
+    bb6: {
+        return;
+    }
+}
+
+alloc12 (size: 4, align: 1) {
+    52 61 6e 6b                                     │ Rank
+}
+
+alloc11 (size: 5, align: 1) {
+    52 65 74 72 79                                  │ Retry
+}
+
+alloc10 (size: 12, align: 1) {
+    49 6e 76 61 6c 69 64 42 6f 75 6e 64             │ InvalidBound
+}
+
+fn <impl at src/lib.rs:62:30: 62:39>::eq(_1: &RankResult, _2: &RankResult) -> bool {
+    debug self => _1;
+    debug other => _2;
+    let mut _0: bool;
+    let mut _3: bool;
+    let mut _4: isize;
+    let mut _5: isize;
+    let _6: &u64;
+    let _7: &u64;
+    let mut _10: bool;
+    scope 1 {
+        debug __self_0 => _6;
+        debug __arg1_0 => _7;
+        scope 2 (inlined std::cmp::impls::<impl PartialEq for &u64>::eq) {
+            scope 3 (inlined std::cmp::impls::<impl PartialEq for u64>::eq) {
+                let mut _8: u64;
+                let mut _9: u64;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        _4 = discriminant((*_1));
+        _5 = discriminant((*_2));
+        _3 = Eq(copy _4, copy _5);
+        switchInt(move _3) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _10 = Ne(copy _4, copy _5);
+        switchInt(move _10) -> [0: bb6, otherwise: bb3];
+    }
+
+    bb2: {
+        _0 = const false;
+        goto -> bb5;
+    }
+
+    bb3: {
+        _0 = const true;
+        goto -> bb5;
+    }
+
+    bb4: {
+        // DBG: _6 = &(((*_1) as Rank).0: u64);
+        // DBG: _7 = &(((*_2) as Rank).0: u64);
+        StorageLive(_8);
+        _8 = copy (((*_1) as Rank).0: u64);
+        StorageLive(_9);
+        _9 = copy (((*_2) as Rank).0: u64);
+        _0 = Eq(move _8, move _9);
+        StorageDead(_9);
+        StorageDead(_8);
+        goto -> bb5;
+    }
+
+    bb5: {
+        StorageDead(_3);
+        return;
+    }
+
+    bb6: {
+        switchInt(copy _4) -> [2: bb4, otherwise: bb3];
+    }
+}
+
+fn <impl at src/lib.rs:62:41: 62:43>::assert_fields_are_eq(_1: &RankResult) -> () {
+    debug self => _1;
+    let mut _0: ();
+    scope 1 {
+    }
+
+    bb0: {
+        return;
+    }
+}
+
+fn bounded_rank(_1: u128, _2: u64) -> RankResult {
+    debug bound => _1;
+    debug word => _2;
+    let mut _0: RankResult;
+    let mut _3: bool;
+    let _4: u128;
+    let mut _6: u128;
+    let mut _7: (u128, bool);
+    let mut _8: bool;
+    let mut _9: u64;
+    let mut _10: u128;
+    scope 1 {
+        debug w => _4;
+        let _5: u128;
+        scope 2 {
+            debug cutoff => _5;
+        }
+    }
+    scope 3 (inlined convert::num::<impl From<u64> for u128>::from) {
+    }
+
+    bb0: {
+        switchInt(copy _1) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageLive(_3);
+        _3 = Gt(copy _1, const 18446744073709551616_u128);
+        switchInt(move _3) -> [0: bb3, otherwise: bb2];
+    }
+
+    bb2: {
+        _0 = const RankResult::InvalidBound;
+        StorageDead(_3);
+        goto -> bb8;
+    }
+
+    bb3: {
+        StorageDead(_3);
+        StorageLive(_4);
+        _4 = copy _2 as u128 (IntToInt);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = Div(const 18446744073709551616_u128, copy _1);
+        _7 = MulWithOverflow(copy _6, copy _1);
+        assert(!move (_7.1: bool), "attempt to compute `{} * {}`, which would overflow", move _6, copy _1) -> [success: bb4, unwind continue];
+    }
+
+    bb4: {
+        _5 = move (_7.0: u128);
+        StorageDead(_6);
+        StorageLive(_8);
+        _8 = Ge(copy _4, copy _5);
+        switchInt(move _8) -> [0: bb6, otherwise: bb5];
+    }
+
+    bb5: {
+        _0 = const RankResult::Retry;
+        goto -> bb7;
+    }
+
+    bb6: {
+        StorageLive(_9);
+        StorageLive(_10);
+        _10 = Rem(copy _4, copy _1);
+        _9 = move _10 as u64 (IntToInt);
+        StorageDead(_10);
+        _0 = RankResult::Rank(move _9);
+        StorageDead(_9);
+        goto -> bb7;
+    }
+
+    bb7: {
+        StorageDead(_8);
+        StorageDead(_5);
+        StorageDead(_4);
+        goto -> bb8;
+    }
+
+    bb8: {
+        return;
+    }
+}
+
+alloc35 (size: 16, align: 8) {
+    00 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+alloc34 (size: 16, align: 8) {
+    01 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+fn pack_pair(_1: u64, _2: u64, _3: u64) -> Option<u64> {
+    debug radix => _1;
+    debug high => _2;
+    debug low => _3;
+    let mut _0: std::option::Option<u64>;
+    let mut _4: bool;
+    let mut _5: std::ops::ControlFlow<std::option::Option<!>, u64>;
+    let mut _6: std::option::Option<u64>;
+    let mut _7: std::option::Option<!>;
+    let _8: u64;
+    scope 1 {
+        debug residual => const Option::<!>::None;
+        scope 2 {
+            scope 14 (inlined <Option<u64> as FromResidual<Option<!>>>::from_residual) {
+                let mut _18: isize;
+                let mut _19: bool;
+            }
+        }
+    }
+    scope 3 {
+        debug val => _8;
+        scope 4 {
+        }
+    }
+    scope 5 (inlined core::num::<impl u64>::checked_mul) {
+        let _9: u64;
+        let _10: bool;
+        let mut _11: (u64, bool);
+        scope 6 {
+            scope 9 (inlined std::intrinsics::unlikely) {
+                let _12: ();
+            }
+        }
+        scope 7 (inlined core::num::<impl u64>::overflowing_mul) {
+            scope 8 {
+            }
+        }
+    }
+    scope 10 (inlined <Option<u64> as Try>::branch) {
+        let _13: u64;
+        scope 11 {
+        }
+    }
+    scope 12 (inlined core::num::<impl u64>::checked_add) {
+        let mut _14: bool;
+        let mut _15: (u64, bool);
+        let mut _16: u64;
+        scope 13 (inlined std::intrinsics::unlikely) {
+            let _17: ();
+        }
+    }
+
+    bb0: {
+        StorageLive(_4);
+        _4 = Ge(copy _3, copy _1);
+        switchInt(move _4) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _0 = const Option::<u64>::None;
+        StorageDead(_4);
+        goto -> bb3;
+    }
+
+    bb2: {
+        StorageDead(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_11);
+        _11 = MulWithOverflow(copy _2, copy _1);
+        StorageLive(_9);
+        _9 = copy (_11.0: u64);
+        StorageLive(_10);
+        _10 = copy (_11.1: bool);
+        StorageDead(_11);
+        switchInt(copy _10) -> [0: bb6, otherwise: bb4];
+    }
+
+    bb3: {
+        return;
+    }
+
+    bb4: {
+        _12 = std::intrinsics::cold_path() -> [return: bb5, unwind unreachable];
+    }
+
+    bb5: {
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_6);
+        StorageLive(_18);
+        StorageLive(_19);
+        _18 = discriminant(_7);
+        _19 = Eq(copy _18, const 0_isize);
+        assume(move _19);
+        _0 = const Option::<u64>::None;
+        StorageDead(_19);
+        StorageDead(_18);
+        StorageDead(_5);
+        goto -> bb3;
+    }
+
+    bb6: {
+        _6 = Option::<u64>::Some(copy _9);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageLive(_13);
+        _13 = move ((_6 as Some).0: u64);
+        _5 = ControlFlow::<Option<!>, u64>::Continue(copy _13);
+        StorageDead(_13);
+        StorageDead(_6);
+        _8 = copy ((_5 as Continue).0: u64);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = AddWithOverflow(copy _8, copy _3);
+        _14 = copy (_15.1: bool);
+        switchInt(copy _14) -> [0: bb10, otherwise: bb8];
+    }
+
+    bb7: {
+        StorageDead(_5);
+        goto -> bb3;
+    }
+
+    bb8: {
+        _17 = std::intrinsics::cold_path() -> [return: bb9, unwind unreachable];
+    }
+
+    bb9: {
+        StorageDead(_15);
+        StorageDead(_14);
+        _0 = const Option::<u64>::None;
+        goto -> bb7;
+    }
+
+    bb10: {
+        StorageDead(_15);
+        StorageDead(_14);
+        StorageLive(_16);
+        _16 = AddUnchecked(copy _8, copy _3);
+        _0 = Option::<u64>::Some(move _16);
+        StorageDead(_16);
+        goto -> bb7;
+    }
+}
+
+alloc39 (size: 16, align: 8) {
+    00 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+alloc37 (size: 16, align: 8) {
+    00 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+fn <impl at src/lib.rs:93:10: 93:15>::clone(_1: &DrawAddress) -> DrawAddress {
+    debug self => _1;
+    let mut _0: DrawAddress;
+    scope 1 {
+        scope 2 {
+        }
+    }
+
+    bb0: {
+        _0 = copy (*_1);
+        return;
+    }
+}
+
+fn <impl at src/lib.rs:93:23: 93:28>::fmt(_1: &DrawAddress, _2: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: std::result::Result<(), std::fmt::Error>;
+    let mut _3: &dyn std::fmt::Debug;
+    let _4: &u64;
+    let mut _5: &dyn std::fmt::Debug;
+    let _6: &u32;
+    let mut _7: &dyn std::fmt::Debug;
+    let _8: &u64;
+    let mut _9: &dyn std::fmt::Debug;
+    let _10: &u32;
+    let mut _11: &dyn std::fmt::Debug;
+    let _12: &&u64;
+    let _13: &u64;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &((*_1).0: u64);
+        _3 = copy _4 as &dyn std::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &((*_1).1: u32);
+        _5 = copy _6 as &dyn std::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = &((*_1).2: u64);
+        _7 = copy _8 as &dyn std::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageLive(_9);
+        StorageLive(_10);
+        _10 = &((*_1).3: u32);
+        _9 = copy _10 as &dyn std::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = &((*_1).4: u64);
+        _12 = &_13;
+        _11 = copy _12 as &dyn std::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        _0 = Formatter::<'_>::debug_struct_field5_finish(move _2, const "DrawAddress", const "run", move _3, const "chain", move _5, const "transition", move _7, const "purpose", move _9, const "draw", move _11) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageDead(_13);
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+}
+
+alloc18 (size: 4, align: 1) {
+    64 72 61 77                                     │ draw
+}
+
+alloc17 (size: 7, align: 1) {
+    70 75 72 70 6f 73 65                            │ purpose
+}
+
+alloc16 (size: 10, align: 1) {
+    74 72 61 6e 73 69 74 69 6f 6e                   │ transition
+}
+
+alloc15 (size: 5, align: 1) {
+    63 68 61 69 6e                                  │ chain
+}
+
+alloc14 (size: 3, align: 1) {
+    72 75 6e                                        │ run
+}
+
+alloc13 (size: 11, align: 1) {
+    44 72 61 77 41 64 64 72 65 73 73                │ DrawAddress
+}
+
+fn <impl at src/lib.rs:93:30: 93:39>::eq(_1: &DrawAddress, _2: &DrawAddress) -> bool {
+    debug self => _1;
+    debug other => _2;
+    let mut _0: bool;
+    let mut _3: bool;
+    let mut _4: u64;
+    let mut _5: u64;
+    let mut _6: bool;
+    let mut _7: u32;
+    let mut _8: u32;
+    let mut _9: bool;
+    let mut _10: u64;
+    let mut _11: u64;
+    let mut _12: bool;
+    let mut _13: u32;
+    let mut _14: u32;
+    let mut _15: u64;
+    let mut _16: u64;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy ((*_1).0: u64);
+        StorageLive(_5);
+        _5 = copy ((*_2).0: u64);
+        _3 = Eq(move _4, move _5);
+        switchInt(move _3) -> [0: bb8, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = copy ((*_1).1: u32);
+        StorageLive(_8);
+        _8 = copy ((*_2).1: u32);
+        _6 = Eq(move _7, move _8);
+        switchInt(move _6) -> [0: bb7, otherwise: bb2];
+    }
+
+    bb2: {
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageLive(_9);
+        StorageLive(_10);
+        _10 = copy ((*_1).2: u64);
+        StorageLive(_11);
+        _11 = copy ((*_2).2: u64);
+        _9 = Eq(move _10, move _11);
+        switchInt(move _9) -> [0: bb6, otherwise: bb3];
+    }
+
+    bb3: {
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = copy ((*_1).3: u32);
+        StorageLive(_14);
+        _14 = copy ((*_2).3: u32);
+        _12 = Eq(move _13, move _14);
+        switchInt(move _12) -> [0: bb5, otherwise: bb4];
+    }
+
+    bb4: {
+        StorageDead(_14);
+        StorageDead(_13);
+        StorageLive(_15);
+        _15 = copy ((*_1).4: u64);
+        StorageLive(_16);
+        _16 = copy ((*_2).4: u64);
+        _0 = Eq(move _15, move _16);
+        StorageDead(_16);
+        StorageDead(_15);
+        goto -> bb10;
+    }
+
+    bb5: {
+        StorageDead(_14);
+        StorageDead(_13);
+        goto -> bb9;
+    }
+
+    bb6: {
+        StorageDead(_11);
+        StorageDead(_10);
+        goto -> bb9;
+    }
+
+    bb7: {
+        StorageDead(_8);
+        StorageDead(_7);
+        goto -> bb9;
+    }
+
+    bb8: {
+        StorageDead(_5);
+        StorageDead(_4);
+        goto -> bb9;
+    }
+
+    bb9: {
+        _0 = const false;
+        goto -> bb10;
+    }
+
+    bb10: {
+        StorageDead(_12);
+        StorageDead(_9);
+        StorageDead(_6);
+        StorageDead(_3);
+        return;
+    }
+}
+
+fn <impl at src/lib.rs:93:41: 93:43>::assert_fields_are_eq(_1: &DrawAddress) -> () {
+    debug self => _1;
+    let mut _0: ();
+    scope 1 {
+        scope 2 {
+        }
+    }
+
+    bb0: {
+        return;
+    }
+}
+
+fn encode_address(_1: DrawAddress) -> [u64; 4] {
+    debug a => _1;
+    let mut _0: [u64; 4];
+    let mut _2: u64;
+    let mut _3: u64;
+    let mut _4: u64;
+    let mut _5: u64;
+    let mut _6: u32;
+    let mut _7: (u64, bool);
+    let mut _8: u64;
+    let mut _9: u32;
+    let mut _10: (u64, bool);
+    let mut _11: u64;
+    let mut _12: u64;
+    scope 1 (inlined convert::num::<impl From<u32> for u64>::from) {
+    }
+    scope 2 (inlined convert::num::<impl From<u32> for u64>::from) {
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy (_1.0: u64);
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy (_1.1: u32);
+        _5 = copy _6 as u64 (IntToInt);
+        StorageDead(_6);
+        _7 = MulWithOverflow(copy _5, const 4294967296_u64);
+        assert(!move (_7.1: bool), "attempt to compute `{} * {}`, which would overflow", move _5, const 4294967296_u64) -> [success: bb1, unwind continue];
+    }
+
+    bb1: {
+        _4 = move (_7.0: u64);
+        StorageDead(_5);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = copy (_1.3: u32);
+        _8 = copy _9 as u64 (IntToInt);
+        StorageDead(_9);
+        _10 = AddWithOverflow(copy _4, copy _8);
+        assert(!move (_10.1: bool), "attempt to compute `{} + {}`, which would overflow", move _4, move _8) -> [success: bb2, unwind continue];
+    }
+
+    bb2: {
+        _3 = move (_10.0: u64);
+        StorageDead(_8);
+        StorageDead(_4);
+        StorageLive(_11);
+        _11 = copy (_1.2: u64);
+        StorageLive(_12);
+        _12 = copy (_1.4: u64);
+        _0 = [move _2, move _3, move _11, move _12];
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}
+
+const encode_address::{constant#0}: usize = const 4_usize;
+
+fn decode_address(_1: [u64; 4]) -> DrawAddress {
+    debug words => _1;
+    let mut _0: DrawAddress;
+    let mut _2: u64;
+    let mut _3: u32;
+    let mut _4: u64;
+    let mut _5: u64;
+    let mut _6: u64;
+    let mut _7: u32;
+    let mut _8: u64;
+    let mut _9: u64;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1[0 of 1];
+        StorageLive(_3);
+        StorageLive(_4);
+        _5 = copy _1[1 of 2];
+        _4 = Div(copy _5, const 4294967296_u64);
+        _3 = move _4 as u32 (IntToInt);
+        StorageDead(_4);
+        StorageLive(_6);
+        _6 = copy _1[2 of 3];
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = Rem(copy _5, const 4294967296_u64);
+        _7 = move _8 as u32 (IntToInt);
+        StorageDead(_8);
+        StorageLive(_9);
+        _9 = copy _1[3 of 4];
+        _0 = DrawAddress { run: move _2, chain: move _3, transition: move _6, purpose: move _7, draw: move _9 };
+        StorageDead(_9);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}
+
+const decode_address::{constant#0}: usize = const 4_usize;
+
+fn <impl at src/lib.rs:123:10: 123:15>::clone(_1: &ResampleResult) -> ResampleResult {
+    debug self => _1;
+    let mut _0: ResampleResult;
+    scope 1 {
+    }
+
+    bb0: {
+        _0 = copy (*_1);
+        return;
+    }
+}
+
+fn <impl at src/lib.rs:123:23: 123:28>::fmt(_1: &ResampleResult, _2: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {
+    debug self => _1;
+    debug f => _2;
+    let mut _0: std::result::Result<(), std::fmt::Error>;
+    let mut _3: isize;
+    let _4: &usize;
+    let mut _5: &dyn std::fmt::Debug;
+    let _6: &&usize;
+    scope 1 {
+        debug __self_0 => _4;
+    }
+
+    bb0: {
+        _3 = discriminant((*_1));
+        switchInt(move _3) -> [0: bb6, 1: bb5, 2: bb4, 3: bb3, 4: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        unreachable;
+    }
+
+    bb2: {
+        _0 = Formatter::<'_>::write_str(move _2, const "Inconsistent") -> [return: bb8, unwind continue];
+    }
+
+    bb3: {
+        StorageLive(_4);
+        _4 = &(((*_1) as Ancestor).0: usize);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &_4;
+        _5 = copy _6 as &dyn std::fmt::Debug (PointerCoercion(Unsize, Implicit));
+        _0 = Formatter::<'_>::debug_tuple_field1_finish(move _2, const "Ancestor", move _5) -> [return: bb7, unwind continue];
+    }
+
+    bb4: {
+        _0 = Formatter::<'_>::write_str(move _2, const "Retry") -> [return: bb8, unwind continue];
+    }
+
+    bb5: {
+        _0 = Formatter::<'_>::write_str(move _2, const "WeightOverflow") -> [return: bb8, unwind continue];
+    }
+
+    bb6: {
+        _0 = Formatter::<'_>::write_str(move _2, const "ZeroTotal") -> [return: bb8, unwind continue];
+    }
+
+    bb7: {
+        StorageDead(_5);
+        StorageDead(_6);
+        StorageDead(_4);
+        goto -> bb8;
+    }
+
+    bb8: {
+        return;
+    }
+}
+
+alloc22 (size: 12, align: 1) {
+    49 6e 63 6f 6e 73 69 73 74 65 6e 74             │ Inconsistent
+}
+
+alloc21 (size: 8, align: 1) {
+    41 6e 63 65 73 74 6f 72                         │ Ancestor
+}
+
+alloc20 (size: 14, align: 1) {
+    57 65 69 67 68 74 4f 76 65 72 66 6c 6f 77       │ WeightOverflow
+}
+
+alloc19 (size: 9, align: 1) {
+    5a 65 72 6f 54 6f 74 61 6c                      │ ZeroTotal
+}
+
+alloc11 (size: 5, align: 1) {
+    52 65 74 72 79                                  │ Retry
+}
+
+fn <impl at src/lib.rs:123:30: 123:39>::eq(_1: &ResampleResult, _2: &ResampleResult) -> bool {
+    debug self => _1;
+    debug other => _2;
+    let mut _0: bool;
+    let mut _3: bool;
+    let mut _4: isize;
+    let mut _5: isize;
+    let _6: &usize;
+    let _7: &usize;
+    let mut _10: bool;
+    scope 1 {
+        debug __self_0 => _6;
+        debug __arg1_0 => _7;
+        scope 2 (inlined std::cmp::impls::<impl PartialEq for &usize>::eq) {
+            scope 3 (inlined std::cmp::impls::<impl PartialEq for usize>::eq) {
+                let mut _8: usize;
+                let mut _9: usize;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        _4 = discriminant((*_1));
+        _5 = discriminant((*_2));
+        _3 = Eq(copy _4, copy _5);
+        switchInt(move _3) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _10 = Ne(copy _4, copy _5);
+        switchInt(move _10) -> [0: bb6, otherwise: bb3];
+    }
+
+    bb2: {
+        _0 = const false;
+        goto -> bb5;
+    }
+
+    bb3: {
+        _0 = const true;
+        goto -> bb5;
+    }
+
+    bb4: {
+        // DBG: _6 = &(((*_1) as Ancestor).0: usize);
+        // DBG: _7 = &(((*_2) as Ancestor).0: usize);
+        StorageLive(_8);
+        _8 = copy (((*_1) as Ancestor).0: usize);
+        StorageLive(_9);
+        _9 = copy (((*_2) as Ancestor).0: usize);
+        _0 = Eq(move _8, move _9);
+        StorageDead(_9);
+        StorageDead(_8);
+        goto -> bb5;
+    }
+
+    bb5: {
+        StorageDead(_3);
+        return;
+    }
+
+    bb6: {
+        switchInt(copy _4) -> [3: bb4, otherwise: bb3];
+    }
+}
+
+fn <impl at src/lib.rs:123:41: 123:43>::assert_fields_are_eq(_1: &ResampleResult) -> () {
+    debug self => _1;
+    let mut _0: ();
+    scope 1 {
+    }
+
+    bb0: {
+        return;
+    }
+}
+
+fn resample_one(_1: &[u64], _2: u64) -> ResampleResult {
+    debug weights => _1;
+    debug word => _2;
+    let mut _0: ResampleResult;
+    let mut _3: u128;
+    let mut _4: std::slice::Iter<'_, u64>;
+    let mut _5: std::option::Option<&u64>;
+    let mut _7: u128;
+    let mut _8: (u128, bool);
+    let mut _9: bool;
+    let mut _10: u128;
+    let mut _11: u128;
+    let mut _12: RankResult;
+    let mut _14: std::option::Option<usize>;
+    let mut _15: isize;
+    let mut _17: &u64;
+    scope 1 {
+        debug total => _3;
+        let _13: u64;
+        scope 2 {
+            debug iter => _4;
+            let _6: u64;
+            scope 3 {
+                debug w => _6;
+                scope 37 (inlined convert::num::<impl From<u64> for u128>::from) {
+                }
+            }
+            scope 19 (inlined <std::slice::Iter<'_, u64> as Iterator>::next) {
+                let _27: std::ptr::NonNull<u64>;
+                let mut _29: bool;
+                let _30: std::ptr::NonNull<u64>;
+                let mut _31: std::ptr::NonNull<u64>;
+                let _32: &u64;
+                scope 20 {
+                    let _28: *const u64;
+                    scope 21 {
+                        scope 22 {
+                            scope 25 (inlined #[track_caller] core::num::<impl usize>::unchecked_sub) {
+                                scope 26 (inlined core::ub_checks::check_language_ub) {
+                                    scope 27 (inlined core::ub_checks::check_language_ub::runtime) {
+                                    }
+                                }
+                            }
+                            scope 28 (inlined std::ptr::without_provenance_mut::<u64>) {
+                            }
+                        }
+                        scope 23 (inlined std::ptr::const_ptr::<impl *const u64>::addr) {
+                            scope 24 (inlined std::ptr::const_ptr::<impl *const u64>::cast::<()>) {
+                            }
+                        }
+                        scope 29 (inlined <NonNull<u64> as PartialEq>::eq) {
+                            let mut _33: *mut u64;
+                            let mut _34: *mut u64;
+                            scope 30 (inlined NonNull::<u64>::as_ptr) {
+                            }
+                            scope 31 (inlined NonNull::<u64>::as_ptr) {
+                            }
+                        }
+                        scope 32 (inlined NonNull::<u64>::add) {
+                            let mut _35: *mut u64;
+                            scope 33 (inlined NonNull::<u64>::as_ptr) {
+                            }
+                        }
+                        scope 34 (inlined NonNull::<u64>::as_ref::<'_>) {
+                            let _36: *const u64;
+                            scope 35 (inlined NonNull::<u64>::as_ptr) {
+                            }
+                            scope 36 (inlined std::ptr::mut_ptr::<impl *mut u64>::cast_const) {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        scope 4 {
+            debug rank => _13;
+            let _16: usize;
+            scope 5 {
+                debug i => _16;
+            }
+        }
+        scope 6 (inlined core::slice::iter::<impl IntoIterator for &[u64]>::into_iter) {
+            scope 7 (inlined core::slice::<impl [u64]>::iter) {
+                scope 8 (inlined std::slice::Iter::<'_, u64>::new) {
+                    let _18: usize;
+                    let mut _20: std::ptr::NonNull<[u64]>;
+                    let mut _22: *mut u64;
+                    let mut _23: *mut u64;
+                    scope 9 {
+                        let _19: std::ptr::NonNull<u64>;
+                        scope 10 {
+                            let _21: *const u64;
+                            scope 11 {
+                            }
+                            scope 15 (inlined std::ptr::without_provenance::<u64>) {
+                                scope 16 (inlined std::ptr::without_provenance_mut::<u64>) {
+                                }
+                            }
+                            scope 17 (inlined NonNull::<u64>::as_ptr) {
+                            }
+                            scope 18 (inlined #[track_caller] std::ptr::mut_ptr::<impl *mut u64>::add) {
+                            }
+                        }
+                        scope 12 (inlined NonNull::<[u64]>::from_ref) {
+                            let mut _24: *const [u64];
+                        }
+                        scope 13 (inlined NonNull::<[u64]>::cast::<u64>) {
+                            let mut _25: *mut u64;
+                            let mut _26: *mut [u64];
+                            scope 14 (inlined NonNull::<[u64]>::as_ptr) {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        scope 38 (inlined bounded_rank) {
+            let mut _37: bool;
+            let _38: u128;
+            let mut _40: u128;
+            let mut _41: (u128, bool);
+            let mut _42: bool;
+            let mut _43: u64;
+            let mut _44: u128;
+            scope 39 {
+                let _39: u128;
+                scope 40 {
+                }
+            }
+            scope 41 (inlined convert::num::<impl From<u64> for u128>::from) {
+            }
+        }
+    }
+
+    bb0: {
+        _3 = const 0_u128;
+        StorageLive(_21);
+        StorageLive(_18);
+        _18 = PtrMetadata(copy _1);
+        StorageLive(_19);
+        StorageLive(_20);
+        StorageLive(_24);
+        _24 = &raw const (*_1);
+        _20 = copy _24 as std::ptr::NonNull<[u64]> (Transmute);
+        StorageDead(_24);
+        StorageLive(_25);
+        StorageLive(_26);
+        _26 = copy _20 as *mut [u64] (Transmute);
+        _25 = copy _26 as *mut u64 (PtrToPtr);
+        StorageDead(_26);
+        _19 = copy _25 as std::ptr::NonNull<u64> (Transmute);
+        StorageDead(_25);
+        StorageDead(_20);
+        StorageLive(_22);
+        StorageLive(_23);
+        _23 = copy _19 as *mut u64 (Transmute);
+        _22 = Offset(copy _23, copy _18);
+        StorageDead(_23);
+        _21 = copy _22 as *const u64 (PtrToPtr);
+        StorageDead(_22);
+        _4 = std::slice::Iter::<'_, u64> { ptr: copy _19, end_or_len: copy _21, _marker: const PhantomData::<&u64> };
+        StorageDead(_19);
+        StorageDead(_18);
+        StorageDead(_21);
+        goto -> bb1;
+    }
+
+    bb1: {
+        StorageLive(_5);
+        StorageLive(_33);
+        StorageLive(_27);
+        _27 = copy (_4.0: std::ptr::NonNull<u64>);
+        StorageLive(_28);
+        _28 = copy (_4.1: *const u64);
+        StorageLive(_29);
+        StorageLive(_30);
+        _30 = copy _28 as std::ptr::NonNull<u64> (Transmute);
+        _33 = copy _27 as *mut u64 (Transmute);
+        StorageLive(_34);
+        _34 = copy _30 as *mut u64 (Transmute);
+        _29 = Eq(copy _33, copy _34);
+        StorageDead(_34);
+        switchInt(move _29) -> [0: bb16, otherwise: bb15];
+    }
+
+    bb2: {
+        unreachable;
+    }
+
+    bb3: {
+        _3 = move (_8.0: u128);
+        StorageDead(_7);
+        StorageLive(_9);
+        StorageLive(_10);
+        _10 = copy _3;
+        _9 = Gt(move _10, const 18446744073709551616_u128);
+        switchInt(move _9) -> [0: bb5, otherwise: bb4];
+    }
+
+    bb4: {
+        StorageDead(_10);
+        _0 = const ResampleResult::WeightOverflow;
+        StorageDead(_9);
+        StorageDead(_6);
+        StorageDead(_5);
+        goto -> bb13;
+    }
+
+    bb5: {
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_6);
+        StorageDead(_5);
+        goto -> bb1;
+    }
+
+    bb6: {
+        StorageDead(_11);
+        _0 = const ResampleResult::ZeroTotal;
+        goto -> bb13;
+    }
+
+    bb7: {
+        StorageDead(_11);
+        StorageLive(_12);
+        StorageLive(_41);
+        switchInt(copy _3) -> [0: bb18, otherwise: bb17];
+    }
+
+    bb8: {
+        _15 = discriminant(_14);
+        switchInt(move _15) -> [0: bb9, 1: bb10, otherwise: bb2];
+    }
+
+    bb9: {
+        _0 = const ResampleResult::Inconsistent;
+        goto -> bb11;
+    }
+
+    bb10: {
+        StorageLive(_16);
+        _16 = copy ((_14 as Some).0: usize);
+        _0 = ResampleResult::Ancestor(copy _16);
+        StorageDead(_16);
+        goto -> bb11;
+    }
+
+    bb11: {
+        StorageDead(_14);
+        StorageDead(_13);
+        goto -> bb12;
+    }
+
+    bb12: {
+        StorageDead(_12);
+        goto -> bb14;
+    }
+
+    bb13: {
+        goto -> bb14;
+    }
+
+    bb14: {
+        return;
+    }
+
+    bb15: {
+        StorageDead(_30);
+        StorageDead(_29);
+        StorageDead(_28);
+        StorageDead(_27);
+        StorageDead(_33);
+        StorageDead(_5);
+        StorageLive(_11);
+        _11 = copy _3;
+        switchInt(copy _11) -> [0: bb6, otherwise: bb7];
+    }
+
+    bb16: {
+        StorageDead(_30);
+        StorageDead(_29);
+        StorageLive(_31);
+        StorageLive(_35);
+        _35 = Offset(copy _33, const 1_usize);
+        _31 = copy _35 as std::ptr::NonNull<u64> (Transmute);
+        StorageDead(_35);
+        (_4.0: std::ptr::NonNull<u64>) = move _31;
+        StorageDead(_31);
+        StorageLive(_32);
+        StorageLive(_36);
+        _36 = copy _27 as *const u64 (Transmute);
+        _32 = &(*_36);
+        StorageDead(_36);
+        _5 = Option::<&u64>::Some(copy _32);
+        StorageDead(_32);
+        StorageDead(_28);
+        StorageDead(_27);
+        StorageDead(_33);
+        StorageLive(_6);
+        _17 = no_retag copy ((_5 as Some).0: &u64);
+        _6 = copy (*_17);
+        StorageLive(_7);
+        _7 = copy _6 as u128 (IntToInt);
+        _8 = AddWithOverflow(copy _3, copy _7);
+        assert(!move (_8.1: bool), "attempt to compute `{} + {}`, which would overflow", copy _3, move _7) -> [success: bb3, unwind continue];
+    }
+
+    bb17: {
+        StorageLive(_37);
+        _37 = Gt(copy _3, const 18446744073709551616_u128);
+        switchInt(move _37) -> [0: bb19, otherwise: bb18];
+    }
+
+    bb18: {
+        StorageDead(_37);
+        StorageDead(_41);
+        _0 = const ResampleResult::Inconsistent;
+        goto -> bb12;
+    }
+
+    bb19: {
+        StorageDead(_37);
+        StorageLive(_38);
+        _38 = copy _2 as u128 (IntToInt);
+        StorageLive(_39);
+        StorageLive(_40);
+        _40 = Div(const 18446744073709551616_u128, copy _3);
+        _41 = MulWithOverflow(copy _40, copy _3);
+        assert(!move (_41.1: bool), "attempt to compute `{} * {}`, which would overflow", move _40, copy _3) -> [success: bb20, unwind continue];
+    }
+
+    bb20: {
+        _39 = move (_41.0: u128);
+        StorageDead(_40);
+        StorageLive(_42);
+        _42 = Ge(copy _38, copy _39);
+        switchInt(move _42) -> [0: bb22, otherwise: bb21];
+    }
+
+    bb21: {
+        StorageDead(_42);
+        StorageDead(_39);
+        StorageDead(_38);
+        StorageDead(_41);
+        _0 = const ResampleResult::Retry;
+        goto -> bb12;
+    }
+
+    bb22: {
+        StorageLive(_43);
+        StorageLive(_44);
+        _44 = Rem(copy _38, copy _3);
+        _43 = move _44 as u64 (IntToInt);
+        StorageDead(_44);
+        _12 = RankResult::Rank(move _43);
+        StorageDead(_43);
+        StorageDead(_42);
+        StorageDead(_39);
+        StorageDead(_38);
+        StorageDead(_41);
+        StorageLive(_13);
+        _13 = copy ((_12 as Rank).0: u64);
+        StorageLive(_14);
+        _14 = select_rank(move _1, move _13) -> [return: bb8, unwind continue];
+    }
+}
+
+alloc44 (size: 16, align: 8) {
+    01 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+alloc43 (size: 16, align: 8) {
+    00 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+alloc42 (size: 16, align: 8) {
+    02 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+alloc41 (size: 16, align: 8) {
+    04 00 00 00 00 00 00 00 __ __ __ __ __ __ __ __ │ ........░░░░░░░░
+}
+
+fn RankResult::Rank(_1: u64) -> RankResult {
+    let mut _0: RankResult;
+
+    bb0: {
+        _0 = RankResult::Rank(move _1);
+        return;
+    }
+}
+
+// MIR FOR CTFE
+fn RankResult::Rank(_1: u64) -> RankResult {
+    let mut _0: RankResult;
+
+    bb0: {
+        _0 = RankResult::Rank(move _1);
+        return;
+    }
+}
+
+fn ResampleResult::Ancestor(_1: usize) -> ResampleResult {
+    let mut _0: ResampleResult;
+
+    bb0: {
+        _0 = ResampleResult::Ancestor(move _1);
+        return;
+    }
+}
+
+// MIR FOR CTFE
+fn ResampleResult::Ancestor(_1: usize) -> ResampleResult {
+    let mut _0: ResampleResult;
+
+    bb0: {
+        _0 = ResampleResult::Ancestor(move _1);
+        return;
+    }
+}

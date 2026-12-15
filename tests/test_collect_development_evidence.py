@@ -21,6 +21,9 @@ class DevelopmentEvidenceTests(unittest.TestCase):
         self.native_verify = patch.object(bundle.native, 'verify', return_value={'status': 'passed_candidate_audit', 'native_l4': 0})
         self.native_verify.start()
         self.addCleanup(self.native_verify.stop)
+        self.bridge_verify = patch.object(bundle.bridge, 'verify', return_value={'status': 'matched_reviewed_mir', 'native_l4': 0})
+        self.bridge_verify.start()
+        self.addCleanup(self.bridge_verify.stop)
 
     def regression(self, attempt, rc=0):
         path = self.root / 'regression-receipts' / f'AxiomInfer-regression-123-{attempt}'
@@ -28,6 +31,7 @@ class DevelopmentEvidenceTests(unittest.TestCase):
         (path / 'regression.log').write_text('simulated test output\n')
         (path / 'native').mkdir()
         (path / 'native/native-report.json').write_text('simulated candidate receipt\n')
+        (path / 'native' / bundle.bridge.RECEIPT).write_text('simulated bridge receipt\n')
         with patch.object(hosted, 'identity', return_value={**self.current, 'attempt': attempt}):
             bundle.record_regression(path, rc)
         return path
@@ -48,6 +52,14 @@ class DevelopmentEvidenceTests(unittest.TestCase):
     def test_regression_missing_native_evidence_rejected(self):
         path = self.regression(2)
         (path / 'native/native-report.json').unlink()
+        with patch.object(hosted, 'identity', return_value=self.current):
+            bundle.record_regression(path, 0)
+        with self.assertRaises(ValueError):
+            bundle.verify_regression(path.parent, self.current)
+
+    def test_regression_missing_bridge_evidence_rejected(self):
+        path = self.regression(2)
+        (path / 'native' / bundle.bridge.RECEIPT).unlink()
         with patch.object(hosted, 'identity', return_value=self.current):
             bundle.record_regression(path, 0)
         with self.assertRaises(ValueError):

@@ -16,6 +16,7 @@ from pathlib import Path
 from . import audit_rm_gaussian_provider as gaussian
 from . import hosted_pre_rust as hosted
 from . import native_foundation_audit as native
+from . import native_mir_bridge as bridge
 
 ROOT = hosted.ROOT
 
@@ -97,7 +98,9 @@ def record_regression(directory, returncode):
     report = {'schema_version': 1, 'identity': hosted.identity(),
               'returncode': returncode, 'log_sha256': hosted.digest(directory / 'regression.log'),
               'native_report_sha256': hosted.digest(directory / 'native/native-report.json')
-              if (directory / 'native/native-report.json').is_file() else None}
+              if (directory / 'native/native-report.json').is_file() else None,
+              'mir_bridge_sha256': hosted.digest(directory / 'native' / bridge.RECEIPT)
+              if (directory / 'native' / bridge.RECEIPT).is_file() else None}
     hosted.write(directory / 'report.json', report)
     return report
 
@@ -114,12 +117,19 @@ def verify_regression(directory, current):
     if report.get('native_report_sha256') is not None:
         if report['native_report_sha256'] != hosted.digest(native_report):
             raise ValueError('native candidate report hash mismatch')
+    bridge_report = artifact / 'native' / bridge.RECEIPT
+    if report.get('mir_bridge_sha256') is not None:
+        if report['mir_bridge_sha256'] != hosted.digest(bridge_report):
+            raise ValueError('MIR bridge report hash mismatch')
     result = {'status': 'passed' if report['returncode'] == 0 else 'incomplete',
               'attempt': attempt, 'artifact': artifact.name, 'returncode': report['returncode']}
     if report['returncode'] == 0:
         if report.get('native_report_sha256') is None:
             raise ValueError('successful regression is missing required native candidate evidence')
         result['native_candidate'] = native.verify(native_report.parent, {**current, 'attempt': attempt})
+        if report.get('mir_bridge_sha256') is None:
+            raise ValueError('successful regression is missing required MIR bridge evidence')
+        result['mir_bridge'] = bridge.verify(bridge_report.parent, {**current, 'attempt': attempt})
     return result
 
 
