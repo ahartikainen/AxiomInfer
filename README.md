@@ -8,7 +8,28 @@ transition and exact conditional finite-source probability law. Shared certified
 rational arithmetic, HMC interval transition/caching, local NUTS tests, scalar
 SoftAbs/residuals, L-BFGS/Armijo, VI and SMC subroutines have scoped numerical L3
 results. These do not certify complete continuous samplers or actual hardware.
-No Rust implementation or L4 claims yet. See the audit and scope ledger.
+The experimental Rust primitives are not a certified sampler backend. No native L4 is claimed. See the audit and scope ledger.
+
+<!-- verification-progress:begin -->
+## Verification progress — whole library
+
+[![AxiomInfer whole-library verification atlas: 0 L4 scopes; 378 open closure gates](docs/verification-progress.svg)](docs/verification-progress.html)
+
+**0 registered L4 scopes** · 63 reference scopes · 378 open closure gates · 32 major obligations. **Whole-library L4 remains open.** Latest reviewed development audit: [run 49469826423](https://github.com/ahartikainen/AxiomInfer/actions/runs/49469826423).
+
+[Interactive offline dashboard](docs/verification-progress.html) (download the HTML and open it in a browser). Each circle is one item in its inventory; click to inspect the scope, dependencies, evidence and remaining work. Colors follow AxiomAD: green is registered native L4 for that exact scope, blue is L3, purple L2, amber L1, grey L0 or unassessed. Outlines show supporting evidence, not certification. Counts across overlapping inventories are not a completion percentage.
+
+Regenerate both views after registry changes or successful development audits:
+
+```sh
+python scripts/update_verification_progress.py
+# After a successful development audit (requires gh and the audited commit locally):
+python scripts/update_verification_progress.py --record-run RUN_ID
+python scripts/update_verification_progress.py --check
+```
+
+See the [dashboard maintenance notes](research/progress/README.md).
+<!-- verification-progress:end -->
 
 ## Build and audit
 
@@ -43,7 +64,7 @@ HMC, NUTS and SoftAbs RMHMC are the principal sampler deliverables. Metropolis i
 foundational rather than the intended default. Every algorithm starts as a
 mathematical contract and exact reference transition, then executable Lean,
 numerical analysis, and only then native Rust refinement. Algorithms can progress
-independently. No Rust implementation is introduced in this patch.
+independently. Native candidate primitives are tracked separately from certified scopes.
 
 ## Layout
 
@@ -200,7 +221,7 @@ Round 78 retains the completed convergence audit and stages [convergent Gaussian
 * **AxiomInfer proof batch**: exploratory bank selected by `manifest=current`.
 * **AxiomInfer verification**: integrated proof library audit.
 * **AxiomInfer development audit**: consolidated pre-Rust replay (Round 87)
-  and the existing convergent Gaussian provider audit. No inputs needed.
+  and the existing convergent Gaussian provider audit. The default needs no input.
   The heavy registered VI, adaptive SMC and spectral groups and the staged
   Round 82–86 reference audits run independently. See [Round 87](docs/round87.md).
   Round 94 defaults to [dependency-aware incremental replay](docs/round94.md);
