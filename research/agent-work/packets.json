@@ -1,0 +1,1495 @@
+{
+  "schema_version": 1,
+  "purpose": "Prioritized routing packets for local agents; not a certification ledger, new scope registry or proof-count target.",
+  "baseline": {
+    "commit": "0ebe7f0770bf2bb513a1e4031f9c2a92524bdf8c",
+    "round": 99,
+    "note": "Snapshot identifying the starting point; re-evaluate prerequisites and existing evidence in the actual checkout."
+  },
+  "authority": {
+    "levels": "verification/levels.json",
+    "obligations": "verification/obligations.json",
+    "gate_tasks": "verification/round93/l4-worklist.json",
+    "coverage": "verification/l4-coverage.json",
+    "coverage_plan": "verification/l4-workplan.json",
+    "acceptance": "verification/pre-rust/deferred-cases.json",
+    "acceptance_review": "verification/pre-rust/acceptance-review.json",
+    "evidence_policy": "docs/verification.md",
+    "agent_workflow": "docs/local-agent-guide.md"
+  },
+  "selection_policy": {
+    "now": "Immediate independent native-primitive work. Check whether a newer checkout already supplies the deliverable.",
+    "parallel": "Useful independent work can start with existing mathematical abstractions; satisfy all required packet contracts before integration.",
+    "next": "Integration follows the relevant requires links; preparatory proofs can be attempted earlier.",
+    "later": "End-to-end integration, API, verification and scaling after the actual prerequisite for the chosen supported subpath exists.",
+    "requires": "Packet deliverables needed for integration, not proof claims or a new certification dependency graph. Work within each declared family can advance independently; shared release infrastructure is reused.",
+    "obligations": "Existing major IDs to inspect. Filter live gate_tasks by intersections; separately select exact scope and gate IDs in each handoff. No gate is closed solely by completing a packet.",
+    "sources": "Current repository paths or directories to begin inspection. Read overlap and current tests before editing.",
+    "acceptance_cases": "Existing frozen IDs related to the task. Linking and running independent cases is required but never automatically closes them."
+  },
+  "packets": [
+    {
+      "id": "MIR-MH",
+      "title": "Checked mh64 MIR graph and interval result",
+      "phase": "substrate",
+      "priority": "now",
+      "requires": [],
+      "obligations": [
+        "P01",
+        "F02",
+        "L401"
+      ],
+      "sources": [
+        "native/src/lib.rs",
+        "verification/round96/reviewed-native.mir",
+        "AxiomInferRound96/WordMir.lean",
+        "AxiomInferRound95/WordLoops.lean",
+        "AxiomInferRound98",
+        "AxiomInferRound99",
+        "AxiomInferNativeReference/Foundation.lean"
+      ],
+      "deliverables": [
+        "Decode the frozen body with exact field projections, signed comparisons, overflow branches and result tags; reject unknown or malformed lines.",
+        "Prove execution for every admitted Grid64 triple: invalid interval, overflow, clamped lower/upper threshold, acceptance at equality, strict rejection, ambiguity; no spurious trap.",
+        "Prove agreement with the existing mhRaw/mirMh reference and carry over its independent native vectors. Add branch, opcode, projection, tie and endpoint mutations."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Same-grid input and enclosure generation remain assumptions. Checked modeled execution is not compiler, ABI or actual transition certification."
+    },
+    {
+      "id": "MIR-PACK",
+      "title": "Checked pack_pair including residual control flow",
+      "phase": "substrate",
+      "priority": "now",
+      "requires": [],
+      "obligations": [
+        "E01",
+        "L401"
+      ],
+      "sources": [
+        "native/src/lib.rs",
+        "verification/round96/reviewed-native.mir",
+        "AxiomInferRound96/WordMir.lean",
+        "AxiomInferRound95/WordLoops.lean",
+        "AxiomInferRound99/WordProgram.lean",
+        "AxiomInferRound99/Syntax.lean",
+        "AxiomInferRound99/Contracts.lean",
+        "AxiomInferRound99/Bodies.lean",
+        "AxiomInferNativeReference/Foundation.lean"
+      ],
+      "deliverables": [
+        "Decode all blocks of the actual optimized body, including checked multiply, checked add, Option residual and uninhabited Option<!> branches.",
+        "Prove the low >= radix invalid case, exact success iff admitted product and sum fit u64, zero radix, both overflow outcomes, and dominance of any unchecked add by the nonoverflow branch.",
+        "Link parsed execution to mirPack/packPair and test frozen independent vectors, maximal words and each relevant mutated block."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Do not model unreachable residual branches as arbitrary successful values; prove reachability conditions. No actual random law follows from a codec."
+    },
+    {
+      "id": "MIR-SLICE",
+      "title": "Explicit immutable slice, pointer and iterator contracts",
+      "phase": "substrate",
+      "priority": "now",
+      "requires": [],
+      "obligations": [
+        "E02",
+        "S01",
+        "L401"
+      ],
+      "sources": [
+        "native/src/lib.rs",
+        "verification/round96/reviewed-native.mir",
+        "AxiomInferRound96/WordMir.lean",
+        "AxiomInferRound95/WordLoops.lean",
+        "AxiomInferNativeReference/Foundation.lean"
+      ],
+      "deliverables": [
+        "Read both emitted slice-function bodies and distinguish the pointer, allocation/provenance, layout, length, alignment and lifetime requirements from arithmetic.",
+        "Formalize read-only admitted slice and iterator state, current/end pointer or index, immutable weights snapshot, Enumerate::next count and exhaustion; prove progress, no wrap and no out-of-range element under explicit bounds.",
+        "Bind actual std/core operations or maintain named unresolved premises, including target usize width, valid Rust slices and nonzero element size; prove abstract list/index correspondence."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "A list iterator abstraction does not prove memory safety or Rust standard-library implementation equivalence. Track each unresolved premise independently."
+    },
+    {
+      "id": "MIR-SELECT",
+      "title": "Checked select_rank loop execution",
+      "phase": "substrate",
+      "priority": "next",
+      "requires": [
+        "MIR-SLICE"
+      ],
+      "obligations": [
+        "S01",
+        "E01",
+        "L401"
+      ],
+      "sources": [
+        "native/src/lib.rs",
+        "verification/round96/reviewed-native.mir",
+        "AxiomInferRound96/WordMir.lean",
+        "AxiomInferRound95/WordLoops.lean",
+        "AxiomInferNativeReference/Foundation.lean"
+      ],
+      "deliverables": [
+        "Decode the real graph including loop backedge, iterator results, checked increment and subtraction.",
+        "Prove the loop invariant for residual rank and prefix sums, exact selected interval/index, zero weights, no selected rank outside total, no subtraction underflow, termination under admitted length.",
+        "Connect to the reference scan and replay prior independent vectors plus empty, all-zero, boundary-index and invalid-state/mutation guards."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Only claim actual pointer/iterator semantics to the extent discharged by MIR-SLICE. Scan law does not itself produce uniform ranks."
+    },
+    {
+      "id": "MIR-RESAMPLE",
+      "title": "Checked resample_one composed loop and selection",
+      "phase": "substrate",
+      "priority": "next",
+      "requires": [
+        "MIR-SLICE",
+        "MIR-SELECT"
+      ],
+      "obligations": [
+        "S01",
+        "E01",
+        "F01",
+        "L401"
+      ],
+      "sources": [
+        "native/src/lib.rs",
+        "verification/round96/reviewed-native.mir",
+        "AxiomInferRound96/WordMir.lean",
+        "AxiomInferRound95/WordLoops.lean",
+        "AxiomInferRound99/WordProgram.lean",
+        "AxiomInferRound99/Syntax.lean",
+        "AxiomInferRound99/Contracts.lean",
+        "AxiomInferRound99/Bodies.lean",
+        "AxiomInferNativeReference/Foundation.lean"
+      ],
+      "deliverables": [
+        "Decode actual accumulation, early capacity check, exhaustion, rank mapping and selection branches; prove each intermediate sum fits u128.",
+        "Prove exact zero-total / overflow / retry / ancestor outcomes, and exclude Inconsistent for admitted inputs without assuming the desired result.",
+        "Compose checked bounded_rank and select_rank semantics; connect conditional preimage counts and frozen vectors. Test totals just below, equal to and above 2^64, mutations and malformed states."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Conditional ideal-word law is not continuous resampling or PRNG realization; std/core and native correspondence may remain open."
+    },
+    {
+      "id": "MIR-TRANSLATE",
+      "title": "Review the full extraction and execution trust chain",
+      "phase": "substrate",
+      "priority": "next",
+      "requires": [
+        "MIR-MH",
+        "MIR-PACK",
+        "MIR-SELECT",
+        "MIR-RESAMPLE"
+      ],
+      "obligations": [
+        "L401",
+        "E02",
+        "F01"
+      ],
+      "sources": [
+        "native/src/lib.rs",
+        "verification/round96/reviewed-native.mir",
+        "AxiomInferRound98",
+        "AxiomInferRound99",
+        "tools/native_mir_bridge.py",
+        "verification/round93/checked-mir-template.txt"
+      ],
+      "deliverables": [
+        "Inventory all ten function bodies and their dependencies. Prove/check normalization-to-typed decoding, initialization, storage lifetime and modeled primitive semantics; reject unmodeled instructions.",
+        "Establish a checked translation-validation or extraction contract tied to the actual emitted program; specify compiler, core/std, memory, move, ABI and machine assumptions precisely.",
+        "Design native-refinement verifier checks on exact source/IR/build identities and all relevant assumptions. Test targeted semantic mismatches, missing declarations and mutations; review trust changes before adopting tools."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Do not call matching text, parsing ten frozen bodies or an unverified extractor a general compiler proof. Independent verified extraction requires additional evidence."
+    },
+    {
+      "id": "AD-PIN",
+      "title": "Bind real AxiomAD model and derivative provider",
+      "phase": "substrate",
+      "priority": "parallel",
+      "requires": [],
+      "obligations": [
+        "AD01",
+        "L401",
+        "R02",
+        "H03",
+        "O03",
+        "V01",
+        "V02",
+        "F01"
+      ],
+      "sources": [
+        "verification/axiomad-reuse.json",
+        "AxiomInfer/Core/Model.lean",
+        "AxIProvider",
+        "AxIRMProvider",
+        "AxIRootProvider",
+        "AxiomInferConvergenceProvider",
+        "docs/api.md"
+      ],
+      "deliverables": [
+        "Resolve and review the actual audited AxiomAD revision and transitive contracts; match Lean/package pins, inputs, data/model identity, parameter order, layouts and units.",
+        "Prove adapter soundness for primal, gradient, fused results and HVP; treat full Hessian and Hessian directional derivatives as separate capabilities with corresponding evidence.",
+        "Prove no silent fallback to unsupported derivatives/domain. Check independent analytic oracles for zero dimension, layout mismatch, distinct data/position and unsupported inputs."
+      ],
+      "acceptance_cases": [
+        "model-oracles-zero-dimensional",
+        "model-oracles-identity-and-layout",
+        "model-oracles-unsupported-domain"
+      ],
+      "remaining_boundary": "Unbound source-candidate paths and abstract derivative-oracle premises are not native/FFI correspondence."
+    },
+    {
+      "id": "AD-TAPE",
+      "title": "Tape and cache lifecycle refinement",
+      "phase": "substrate",
+      "priority": "parallel",
+      "requires": [
+        "AD-PIN"
+      ],
+      "obligations": [
+        "AD02",
+        "E02",
+        "E03",
+        "L401"
+      ],
+      "sources": [
+        "AxiomInfer/Execution/Tape.lean",
+        "AxiomInfer/Execution/CertifiedBatch.lean",
+        "AxiomInfer/Core/Model.lean",
+        "AxIProvider",
+        "verification/axiomad-reuse.json"
+      ],
+      "deliverables": [
+        "Prove exact input and revision validity, owner/generation/device/precision/derivative order checks, reset and invalidation.",
+        "Connect actual AxiomAD buffer lifetimes and reuse to executable cache contracts. Establish recompute/cached/fused equivalence, no shared mutable adjoints and correctly shaped batched outputs.",
+        "Check stale model/data/tape, input aliasing, repeated reverse sweep, cancellation and ownership mutations. Keep parallel/device safety scope separate."
+      ],
+      "acceptance_cases": [
+        "model-oracles-identity-and-layout"
+      ],
+      "remaining_boundary": "A matching key or immutable graph alone is not a proof of mutable tape ownership."
+    },
+    {
+      "id": "FP-OPS",
+      "title": "Bind FloatSpec and real numeric primitives",
+      "phase": "substrate",
+      "priority": "parallel",
+      "requires": [],
+      "obligations": [
+        "F01",
+        "AD01",
+        "L401"
+      ],
+      "sources": [
+        "AxiomInfer/Numerics/NativeContract.lean",
+        "AxiomInfer/Numerics/GlobalBinaryRound.lean",
+        "AxiomInfer/Numerics/LocalBinaryRound.lean",
+        "AxiomInfer/Numerics/RationalInterval.lean",
+        "AxiomInfer/Numerics/ElementaryInterval.lean",
+        "verification/axiomad-reuse.json",
+        "docs/execution.md"
+      ],
+      "deliverables": [
+        "Review covered AxiomAD/FloatSpec revisions. Begin with a declared serial format (FP64 candidate), rounding mode and actual arithmetic flags.",
+        "Prove operation correspondence and outward enclosure/error for arithmetic, casts, elementary functions and reductions used by the first native path.",
+        "Handle NaNs/infinities, signed zero, subnormals, under/overflow, conversion, FMA, reassociation and unsupported domains; test independent high-precision references. Add FP32/128 only as separate supported scopes."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "A local dyadic rounding lemma or software approximation is not IEEE hardware equivalence."
+    },
+    {
+      "id": "FP-DECISION",
+      "title": "Whole-step error and same-tape decisions",
+      "phase": "substrate",
+      "priority": "parallel",
+      "requires": [],
+      "obligations": [
+        "F02",
+        "H03",
+        "R04",
+        "N02",
+        "S01",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/Numerics/Escalation.lean",
+        "AxiomInfer/Numerics/VectorInterval.lean",
+        "AxiomInfer/MCMC/NUTS/NumericalTree.lean",
+        "AxiomInfer/MCMC/RMHMC/TransitionResolution.lean",
+        "AxiomInfer/SMC/ResamplingResolution.lean"
+      ],
+      "deliverables": [
+        "Prove composition from certified input enclosures to threshold comparisons, including equality, ambiguity and error propagation through the concrete operation order.",
+        "Prove successful refinement agrees with the same ideal proposal/draw, and distinguish cap/exhaustion from legitimate hold/reject. Give convergence/completion conditions or explicit noncompletion.",
+        "Add counterexamples to arbitrary unresolved rejection, unstable branch or changing draw on escalation; test adversarial near-ties and budget boundaries."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Correct comparison is not rounded-state stationarity. Discretized kernel or metric/observable-specific error law may be required."
+    },
+    {
+      "id": "RNG-ADDRESS",
+      "title": "Logical random-address and replay implementation",
+      "phase": "substrate",
+      "priority": "parallel",
+      "requires": [],
+      "obligations": [
+        "E01",
+        "E02",
+        "L401"
+      ],
+      "sources": [
+        "native/src/lib.rs",
+        "verification/round96/reviewed-native.mir",
+        "AxiomInferNativeReference/Foundation.lean",
+        "AxiomInfer/Execution/Random.lean",
+        "AxiomInfer/Execution/BoundedRandom.lean",
+        "AxiomInferRound99",
+        "AxiomInferPreRustReference/Execution.lean"
+      ],
+      "deliverables": [
+        "Prove non-collision of valid run/chain/transition/purpose/draw addresses, no wrap and explicit failure outside supported bounds.",
+        "Select and document an actual counter-based seeded generator contract; bind algorithm/version/key and native arithmetic; prove deterministic replay and address allocation, including retry and checkpoint paths.",
+        "Test schedules, reordered independent chains, precision retries, invalid counters and restart; distinguish precision reuse from new rejection words."
+      ],
+      "acceptance_cases": [
+        "ideal-source-logical-address-replay"
+      ],
+      "remaining_boundary": "Address injectivity and bitwise repeatability alone do not prove PRNG independence."
+    },
+    {
+      "id": "RNG-LAW",
+      "title": "Ideal words, transforms and realized randomness limits",
+      "phase": "substrate",
+      "priority": "parallel",
+      "requires": [],
+      "obligations": [
+        "E01",
+        "S01",
+        "P01",
+        "H02",
+        "V01",
+        "F02"
+      ],
+      "sources": [
+        "AxiomInfer/Execution/BoundedRandom.lean",
+        "AxiomInfer/Probability/GaussianRejection.lean",
+        "AxiomInfer/Probability/GaussianVector.lean",
+        "AxiomInferGaussianProvider",
+        "AxiomInferConvergenceProvider",
+        "AxiomInferNativeReference/Foundation.lean"
+      ],
+      "deliverables": [
+        "Prove unbiased bounded rank under ideal uniform words and compose independent addressed draws, including rejection/retry termination hypotheses.",
+        "Prove declared finite-source uniform/Gaussian/log-uniform transform laws or error bounds relative to ideal continuous measures, endpoints and exceptional outcomes.",
+        "Separate model assumptions, deterministic PRNG observables and statistical evidence. Link independent exact counts and boundary cases, including zero/one and exceptional transforms."
+      ],
+      "acceptance_cases": [
+        "ideal-source-continuous-boundary"
+      ],
+      "remaining_boundary": "Continuous distributions cannot be exactly realized by a fixed finite set of representable draws without a stated approximation or ideal-source model."
+    },
+    {
+      "id": "PROB-MH",
+      "title": "General MH target, support and proposal law",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [],
+      "obligations": [
+        "P01",
+        "P02",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/Probability",
+        "AxiomInfer/MCMC/Metropolis.lean",
+        "AxiomInfer/MCMC/RealMetropolis.lean",
+        "AxiomInferPreRustReference/TrustBoundary.lean"
+      ],
+      "deliverables": [
+        "Specify normalized target, measurable proposal/reverse flux, support, zero mass and explicit hold; prove actual kernel detailed balance/invariance under stated premises.",
+        "Prove exact finite/rational executable path refinement for the intended domain, including ties, rejection and invalid/zero mass. Extend continuous reference where supported.",
+        "Separate irreducibility/aperiodicity and mixing or ergodicity from invariance; prove only under suitable target/kernel assumptions."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "An invariant target does not imply convergence from arbitrary initial state."
+    },
+    {
+      "id": "HMC-REFERENCE",
+      "title": "Complete scoped Euclidean HMC reference",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [
+        "PROB-MH",
+        "RNG-LAW",
+        "FP-DECISION"
+      ],
+      "obligations": [
+        "H01",
+        "H02",
+        "H03",
+        "P01",
+        "P02",
+        "L201",
+        "F02"
+      ],
+      "sources": [
+        "AxiomInfer/MCMC/HMC",
+        "AxiomInfer/Probability/GaussianVector.lean",
+        "AxiomInfer/Core/Model.lean",
+        "AxiomInferPreRustReference/Quadratic.lean"
+      ],
+      "deliverables": [
+        "Connect actual fixed-step leapfrog, signed step/momentum flip, normalized Gaussian refresh and exact phase/position law for supported diagonal then SPD dense mass.",
+        "Prove map/volume/inverse and cache equivalence, symplectic/local-global integration error where assumptions hold, oracle-call counts and finite budget semantics.",
+        "Implement and audit a complete Lean run with independent Gaussian/quadratic, zero-step, invalid mass, divergent energy and precision-cap checks."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Gradient/provider and sampler-level numerical/native laws must be linked; exact shears do not certify approximate integrator invariance."
+    },
+    {
+      "id": "HMC-WARMUP",
+      "title": "Warmup, adaptation and frozen HMC sampling",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [
+        "HMC-REFERENCE"
+      ],
+      "obligations": [
+        "H04",
+        "H03",
+        "E01",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInferWarmupReference/Reference.lean",
+        "AxiomInfer/MCMC/HMC",
+        "AxiomInferPreRustReference/Policy.lean",
+        "verification/pre-rust/deferred-cases.json"
+      ],
+      "deliverables": [
+        "Fix dual averaging parameters, window boundaries and covariance updates with positive mass regularization; include empty and short warmup.",
+        "Prove state transitions and warmup/freeze boundary, singular/malformed covariance outcomes, replay and fixed production-kernel law under admissible frozen config.",
+        "Preserve actual frozen acceptance expectations, test every boundary and checkpoint during warmup."
+      ],
+      "acceptance_cases": [
+        "adaptation-empty-warmup",
+        "adaptation-short-warmup",
+        "adaptation-singular-covariance",
+        "adaptation-window-boundaries"
+      ],
+      "remaining_boundary": "Conditional invariance of a frozen kernel is not an adaptive-chain convergence theorem."
+    },
+    {
+      "id": "NUTS-TREE",
+      "title": "Complete selected dynamic multinomial NUTS construction",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [
+        "HMC-REFERENCE"
+      ],
+      "obligations": [
+        "N01",
+        "N02",
+        "H03",
+        "L201",
+        "F02"
+      ],
+      "sources": [
+        "AxiomInfer/MCMC/NUTS/TreeBuilder.lean",
+        "AxiomInfer/MCMC/NUTS/DynamicKernel.lean",
+        "AxiomInfer/MCMC/NUTS/CertifiedStopping.lean",
+        "AxiomInfer/MCMC/NUTS/NumericalTree.lean",
+        "AxiomInferPreRustReference/StoppedWindow.lean"
+      ],
+      "deliverables": [
+        "Freeze the exact variant, initial state, direction tape, valid subtree, candidate weighting, cross-subtree U-turn, divergence and max-depth/step budget policies.",
+        "Prove summaries, eligibility, subtree merge/selection and termination reflect actual executable dynamic construction; no dropped valid mass or uncounted invalid nodes.",
+        "Provide full tree tape and divergent-subtree independent guards, including zero/empty eligible mass, stopped branches and uncertain comparisons."
+      ],
+      "acceptance_cases": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "remaining_boundary": "Local U-turn or merge lemmas are not invariance of the full stopped selection policy."
+    },
+    {
+      "id": "NUTS-LAW",
+      "title": "Stopped trajectory selection invariance and numerical refinement",
+      "phase": "reference",
+      "priority": "next",
+      "requires": [
+        "NUTS-TREE",
+        "FP-DECISION",
+        "RNG-LAW"
+      ],
+      "obligations": [
+        "N02",
+        "N01",
+        "P01",
+        "F02",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/MCMC/NUTS/Reroot.lean",
+        "AxiomInfer/MCMC/NUTS/DynamicKernel.lean",
+        "AxiomInfer/MCMC/NUTS/HamiltonianWindow.lean",
+        "AxiomInfer/MCMC/NUTS/NumericalWindow.lean",
+        "AxiomInferPreRustReference/StoppedWindow.lean"
+      ],
+      "deliverables": [
+        "Prove the actual joint direction/tree/eligibility/candidate law with reroot/reversal conditions and truncation, not an unrelated tree.",
+        "Establish position target invariance and the numerical tree/refinement contract with same-tape selection, unresolved/divergence outcomes and finite cap behavior.",
+        "Check small trees by exhaustive independent enumerations and analytic target fixtures; connect the two frozen complete-NUTS specifications."
+      ],
+      "acceptance_cases": [
+        "complete-nuts-dynamic-tree-tape",
+        "complete-nuts-divergent-subtree"
+      ],
+      "remaining_boundary": "No claim of mixing or continuous target equivalence for a rounded state unless independently proved."
+    },
+    {
+      "id": "RM-GEOMETRY",
+      "title": "Dense SoftAbs geometry and derivative/metric contracts",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [],
+      "obligations": [
+        "R01",
+        "R02",
+        "F01",
+        "AD01",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/MCMC/RMHMC/SoftAbsSmooth.lean",
+        "AxiomInfer/MCMC/RMHMC/SpectralFrechet.lean",
+        "AxiomInfer/MCMC/RMHMC/CertifiedDenseMetric.lean",
+        "AxiomInfer/MCMC/RMHMC/CoupledHamiltonianDerivatives.lean",
+        "AxiomInfer/MCMC/RMHMC/DenseMomentum.lean"
+      ],
+      "deliverables": [
+        "Prove collision-safe matrix function and Frechet derivatives, SPD, positive-domain logdet and solve consistency on declared regularity/domain; reuse existing zero-crossing and spectral residual results.",
+        "Bind model Hessian and required directional derivatives to force/velocity and conditional Gaussian momentum; prove derivative/error certificates and normalizing law.",
+        "Include repeated/clustered eigenvalues, rotated eigenvalue crossing, near-zero curvature and ill-conditioned metrics with independent high-precision expectations."
+      ],
+      "acceptance_cases": [
+        "dense-rmhmc-convergence-rotated-crossing"
+      ],
+      "remaining_boundary": "A scalar SoftAbs or polynomial-box result alone cannot certify arbitrary dense model calculus."
+    },
+    {
+      "id": "RM-ROOT",
+      "title": "Certified implicit generalized leapfrog branch and solver",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [
+        "RM-GEOMETRY",
+        "FP-DECISION"
+      ],
+      "obligations": [
+        "R03",
+        "R04",
+        "R02",
+        "L201",
+        "F02"
+      ],
+      "sources": [
+        "AxiomInfer/MCMC/RMHMC/GeneralizedLeapfrog.lean",
+        "AxiomInfer/MCMC/RMHMC/AutomaticRoot.lean",
+        "AxiomInfer/MCMC/RMHMC/StableBranch.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardExclusion.lean",
+        "AxiomInfer/MCMC/RMHMC/TrajectoryProgress.lean",
+        "AxIRootProvider",
+        "AxiomInferConvergenceProvider"
+      ],
+      "deliverables": [
+        "For supported whole-region derivative bounds, prove branch existence, uniqueness, residual-to-root bound, finite local solver soundness and conditional search progress.",
+        "Prove forward/reverse branch matching, domain membership or certified outside-branch outcome; preserve trajectories and same-tape refinement.",
+        "Provide linked executable certified-root and outside-branch acceptance cases, including a failed/unresolved root and valid exclusion certificate."
+      ],
+      "acceptance_cases": [
+        "dense-rmhmc-convergence-certified-root",
+        "dense-rmhmc-convergence-outside-branch"
+      ],
+      "remaining_boundary": "Approximate root convergence and local inverse witnesses are not a globally reversible solver policy."
+    },
+    {
+      "id": "RM-TRANSITION",
+      "title": "Complete guarded SoftAbs RMHMC transition",
+      "phase": "reference",
+      "priority": "next",
+      "requires": [
+        "RM-ROOT",
+        "RM-GEOMETRY",
+        "PROB-MH",
+        "RNG-LAW"
+      ],
+      "obligations": [
+        "R03",
+        "R04",
+        "R02",
+        "P01",
+        "F02",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/MCMC/RMHMC/CoupledInvariant.lean",
+        "AxiomInfer/MCMC/RMHMC/GuardedRun.lean",
+        "AxiomInfer/MCMC/RMHMC/AutomaticTrajectory.lean",
+        "AxiomInfer/MCMC/RMHMC/TransitionResolution.lean",
+        "AxiomInfer/MCMC/RMHMC/Volume.lean",
+        "AxiomInferPositionProvider",
+        "AxiomInferConvergenceProvider"
+      ],
+      "deliverables": [
+        "Fix a complete supported reversible branch policy, show integrator inverse and volume preservation or justified Jacobian correction, refresh law and MH position invariance.",
+        "Compose actual certified trajectory and acceptance with root/metric/energy refinements, terminal failure and precision-progress law; no arbitrary rejection on noncompletion.",
+        "Execute small coupled model runs and reverse matching, spectral crossing, invalid domain, solver cap and uncertainty checks against independent references."
+      ],
+      "acceptance_cases": [
+        "dense-rmhmc-convergence-rotated-crossing",
+        "dense-rmhmc-convergence-certified-root",
+        "dense-rmhmc-convergence-outside-branch"
+      ],
+      "remaining_boundary": "Retain the actual supported model/regularity scope; do not silently generalize polynomial/local-box results."
+    },
+    {
+      "id": "OPT-GD",
+      "title": "Executable gradient descent and Armijo guarantees",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [],
+      "obligations": [
+        "O01",
+        "L201",
+        "F02",
+        "AD01"
+      ],
+      "sources": [
+        "AxiomInfer/Optimization/Descent.lean",
+        "AxiomInfer/Optimization/NumericalSearch.lean",
+        "AxiomInfer/Optimization/CertifiedRun.lean",
+        "AxiomInfer/Optimization/StationarityRun.lean"
+      ],
+      "deliverables": [
+        "Define bounded line search, descent and stationarity conditions and exact terminal reasons.",
+        "Prove sufficient decrease/existence and finite-schedule or asymptotic stationarity under explicit smoothness, lower-boundedness and step assumptions; certify numeric branch decisions.",
+        "Test stiff SPD objectives, zero gradient, domain boundary and failed search independently."
+      ],
+      "acceptance_cases": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "remaining_boundary": "Stationarity neither implies global optimum nor certifies the native provider."
+    },
+    {
+      "id": "OPT-LBFGS",
+      "title": "Complete L-BFGS memory and safeguarded driver",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [
+        "OPT-GD"
+      ],
+      "obligations": [
+        "O02",
+        "O01",
+        "L201",
+        "F02"
+      ],
+      "sources": [
+        "AxiomInfer/Optimization/LBFGS.lean",
+        "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+        "AxiomInfer/Optimization/StationarityRun.lean",
+        "AxiomInfer/Optimization/PrecisionProgress.lean"
+      ],
+      "deliverables": [
+        "Prove two-loop recursion against the explicit inverse approximation, SPD under stated curvature tests, memory update/skip/damp policy and descent.",
+        "Connect safeguarded line search and actual driver to conditional stationarity and precision completion; prove O(D*m) storage/operation bounds in a declared model.",
+        "Check ill-conditioned SPD, rank-deficient/singular pairs, history eviction, skipped update and failed line search with frozen cases."
+      ],
+      "acceptance_cases": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "remaining_boundary": "Positive curvature on one pair does not prove every update or full optimizer convergence."
+    },
+    {
+      "id": "OPT-NEWTON",
+      "title": "Trust-region Newton-CG complete driver",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [],
+      "obligations": [
+        "O03",
+        "L201",
+        "F02",
+        "AD01"
+      ],
+      "sources": [
+        "AxiomInfer/Optimization/NewtonCG.lean",
+        "AxiomInfer/Optimization/TrustRegion.lean",
+        "AxiomInfer/Optimization/TrustConvergence.lean",
+        "AxiomInfer/Optimization/AdaptiveDriver.lean"
+      ],
+      "deliverables": [
+        "Prove truncated CG residual, negative curvature and exact trust-boundary intersection guarantees with correct HVP contract.",
+        "Prove predicted/actual reduction, radius and acceptance update, safeguard failures, finite bounds and convergence assumptions for the actual driver.",
+        "Certify numeric comparisons and independent stiff SPD, saddle/rank-deficient, boundary and failed trust decisions."
+      ],
+      "acceptance_cases": [
+        "complete-optimization-stiff-spd",
+        "complete-optimization-saddle-and-rank-deficient",
+        "complete-optimization-failed-trust-or-line-search"
+      ],
+      "remaining_boundary": "An accepted trust step or exact quadratic solver is not general global optimization."
+    },
+    {
+      "id": "VI-LAW",
+      "title": "Gaussian VI density, objective and pathwise gradient law",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [
+        "RNG-LAW"
+      ],
+      "obligations": [
+        "V01",
+        "V02",
+        "AD01",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/Variational/ELBO.lean",
+        "AxiomInfer/Variational/ExpectedGradient.lean",
+        "AxiomInfer/Variational/PathwiseGradient.lean",
+        "AxiomInfer/Variational/CertifiedEstimator.lean",
+        "AxiomInferVIReference/Analytic.lean"
+      ],
+      "deliverables": [
+        "Prove mean-field and full-rank affine pushforward, positive triangular factor/scale, entropy, Jacobian and ELBO/KL identity on declared domain.",
+        "Prove pathwise expectation differentiation and conditional unbiased gradient under explicit integrability/reparameterization hypotheses, including nonlinear independent oracle.",
+        "Link analytic Gaussian and continuous Beta-Bernoulli reference data and failure of invalid factor or unsupported transform."
+      ],
+      "acceptance_cases": [
+        "complete-vi-analytic-full-fit",
+        "complete-vi-nonlinear-pathwise"
+      ],
+      "remaining_boundary": "ELBO optimization is not an exact posterior sampler or a guarantee of closeness to every target."
+    },
+    {
+      "id": "VI-RUN",
+      "title": "Complete stochastic ADVI driver and numerical refinement",
+      "phase": "reference",
+      "priority": "next",
+      "requires": [
+        "VI-LAW",
+        "FP-DECISION"
+      ],
+      "obligations": [
+        "V02",
+        "V01",
+        "F02",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/Variational/StochasticRun.lean",
+        "AxiomInfer/Variational/StochasticConvergence.lean",
+        "AxiomInfer/Variational/SourcePrecision.lean",
+        "AxiomInferVIReference/EagerStochastic.lean",
+        "AxiomInferVIReference/PackedStochastic.lean",
+        "AxiomInferVIReference/Runner.lean"
+      ],
+      "deliverables": [
+        "Connect actual source tape, gradient estimator, update schedules and termination/diagnostics to the objective and stochastic convergence hypotheses.",
+        "Prove eager vs packed equivalence (all declared paths, not only example values), scale/factor positivity, retry atomicity and certified numerical failure behavior.",
+        "Test complete analytic mean-field/full-rank fits and nonlinear pathwise cases; retain all frozen VIRun guard expectations."
+      ],
+      "acceptance_cases": [
+        "complete-vi-analytic-full-fit",
+        "complete-vi-nonlinear-pathwise"
+      ],
+      "remaining_boundary": "Convergence to a stationary ELBO does not imply accurate posterior uncertainty."
+    },
+    {
+      "id": "SMC-LAW",
+      "title": "Fixed-schedule annealing and bootstrap particle reference",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [
+        "RNG-LAW"
+      ],
+      "obligations": [
+        "S01",
+        "S02",
+        "P01",
+        "F02",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/SMC/FeynmanKac.lean",
+        "AxiomInfer/SMC/ContinuousRun.lean",
+        "AxiomInfer/SMC/NormalizedConvergence.lean",
+        "AxiomInfer/SMC/BootstrapFilter.lean",
+        "AxiomInfer/SMC/BootstrapConvergence.lean",
+        "AxiomInferFiniteReference/Bootstrap.lean"
+      ],
+      "deliverables": [
+        "Prove actual conditional offspring and Feynman-Kac laws, normalization, evidence estimator and appropriate finite/multistage consistency/concentration for fixed schedule.",
+        "Bind executable weight/resampling/transition tape and interval refinement, zero total/extinction and genuine skip outcomes. Rejuvenation kernel must target intended stage.",
+        "Replay frozen finite HMM and continuous evidence examples, verify ancestry, log/evidence estimate and independent reference law."
+      ],
+      "acceptance_cases": [
+        "complete-smc-finite-hmm-law",
+        "complete-smc-continuous-evidence"
+      ],
+      "remaining_boundary": "Particles after resampling need not be independent; conditional laws must use correct history."
+    },
+    {
+      "id": "SMC-ADAPT",
+      "title": "Adaptive tempering, pilot and snapshot contracts",
+      "phase": "reference",
+      "priority": "next",
+      "requires": [
+        "SMC-LAW",
+        "FP-DECISION"
+      ],
+      "obligations": [
+        "S03",
+        "S02",
+        "S01",
+        "E02",
+        "F02",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/SMC/AdaptiveSchedule.lean",
+        "AxiomInfer/SMC/AdaptiveConvergence.lean",
+        "AxiomInfer/SMC/AnnealingConvergence.lean",
+        "AxiomInfer/SMC/AdaptiveNumericalRun.lean",
+        "AxiomInferPreRustReference/Adaptive.lean"
+      ],
+      "deliverables": [
+        "Specify predictable ESS/temperature decision and actual fallback, deterministic skips, independent pilot vs production and stage limit.",
+        "Prove conditional moment/evidence/convergence statement for the actual policy, not inherited fixed-schedule proof; prove same-tape refinement.",
+        "Prove snapshot gather/ancestry consistency; preserve independent pilot/production and ESS boundary expectations plus failure/degenerate cases."
+      ],
+      "acceptance_cases": [
+        "complete-smc-pilot-production-independence",
+        "complete-smc-continuous-evidence"
+      ],
+      "remaining_boundary": "Adaptive schedules and dependent particles cannot borrow independent fixed-stage laws without checking premises."
+    },
+    {
+      "id": "CHECKPOINT",
+      "title": "Atomic step and restart contract for every family",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [],
+      "obligations": [
+        "E01",
+        "E02",
+        "AD02",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInferPreRustReference/Execution.lean",
+        "AxiomInferPreRustReference/AdaptiveCheckpoint.lean",
+        "AxiomInferWarmupReference/Reference.lean",
+        "docs/api.md"
+      ],
+      "deliverables": [
+        "Define versioned state including algorithm/model/data/order/backend/precision, exact logical random progress, warmup/iteration/stage position and ownership validity.",
+        "Prove split-run/resume equivalence under compatible identities, failure on incompatible restore, and no committed state or reused wrong draw on unresolved steps.",
+        "Test interruptions at branch, stage and warmup boundaries, stale provider/tape and corrupted checkpoint."
+      ],
+      "acceptance_cases": [
+        "checkpoint-split-and-resume",
+        "checkpoint-incompatible-restore",
+        "checkpoint-unresolved-atomicity"
+      ],
+      "remaining_boundary": "A serialized position is not a complete checkpoint; actual native serialization and ABI still require refinement."
+    },
+    {
+      "id": "VALIDATION",
+      "title": "Frozen independent model/benchmark acceptance protocol",
+      "phase": "reference",
+      "priority": "parallel",
+      "requires": [],
+      "obligations": [
+        "B01",
+        "P02",
+        "L201"
+      ],
+      "sources": [
+        "benchmarks/plan.md",
+        "verification/pre-rust/models.json",
+        "verification/pre-rust/requirements.json",
+        "verification/pre-rust/deferred-cases.json",
+        "verification/pre-rust/acceptance-review.json"
+      ],
+      "deliverables": [
+        "Freeze model/data, transformation, support, independent oracle and evaluation protocol for normal, beta-Bernoulli, GLM, GP and adversarial targets. Pin comparison revision and random seeds before results.",
+        "Specify test power/tolerances from analytic/numerical and Monte Carlo error, invariance/moment/SBC checks and target-specific convergence hypotheses. Separate exact arithmetic checks from stochastic tests.",
+        "Link every remaining frozen acceptance specification to actual independent executable evidence, leaving incomplete cases explicit; add test for fixed protocol rather than tuning targets to observed results."
+      ],
+      "acceptance_cases": [
+        "model-validation-frozen-protocol"
+      ],
+      "remaining_boundary": "Passing fixtures/calibration are not a mathematical or native proof; a review of a frozen vector alone does not close its acceptance case."
+    },
+    {
+      "id": "CPU-HMC",
+      "title": "First complete serial CPU native inference path",
+      "phase": "native",
+      "priority": "later",
+      "requires": [
+        "MIR-TRANSLATE",
+        "AD-TAPE",
+        "FP-OPS",
+        "FP-DECISION",
+        "RNG-ADDRESS",
+        "RNG-LAW",
+        "HMC-REFERENCE",
+        "HMC-WARMUP",
+        "CHECKPOINT",
+        "VALIDATION",
+        "BUILD-ATTEST"
+      ],
+      "obligations": [
+        "L401",
+        "L201",
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "AD01",
+        "AD02",
+        "E01",
+        "E02",
+        "F01",
+        "F02",
+        "B01",
+        "P01"
+      ],
+      "sources": [
+        "native",
+        "AxiomInfer/MCMC/HMC",
+        "AxiomInfer/Core/Model.lean",
+        "AxiomInfer/Numerics/NativeContract.lean",
+        "verification/round93/l4-worklist.json",
+        "docs/api.md"
+      ],
+      "deliverables": [
+        "Freeze a supported diagonal HMC model and source/precision contract; bind native typed state and all called operations to actual Lean reference, including overflows, model errors, unresolved budgets, warmup and diagnostics.",
+        "Prove source/IR and all-input transition/refinement, transitive calls and execution memory/lifecycle; independently check complete start/step/checkpoint/restore/run path against reference.",
+        "Review all six gates for the exact proposed scope; apply and extend the reviewed BUILD-ATTEST verifier to the concrete path before any registration. Extend dense mass separately."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "A first reviewed narrow HMC path does not close broad HMC scopes or cover NUTS/RMHMC."
+    },
+    {
+      "id": "CPU-MH",
+      "title": "Complete serial native finite/MH path",
+      "phase": "native",
+      "priority": "later",
+      "requires": [
+        "MIR-TRANSLATE",
+        "BUILD-ATTEST",
+        "CHECKPOINT",
+        "PROB-MH",
+        "RNG-ADDRESS",
+        "RNG-LAW"
+      ],
+      "obligations": [
+        "P01",
+        "P02",
+        "E01",
+        "F02",
+        "L401",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/MCMC/Metropolis.lean",
+        "AxiomInfer/MCMC/RealMetropolis.lean",
+        "native",
+        "verification/round93/l4-worklist.json"
+      ],
+      "deliverables": [
+        "Prove the actual finite/rational target and proposal path, reverse flux, exact accepted/hold/invalid distinction and independence assumptions. Treat continuous approximation as a separate domain.",
+        "Implement and prove all-input reference/numerical correspondence for the actual typed native state and entry points, including success, valid failure, source/IR, transitive calls and lifecycle. Replay relevant frozen independent acceptance cases and adversarial mutations.",
+        "Apply the reviewed certificate verifier and explicitly assess all six gates for the exact supported scope; retain the broader unproved family obligations."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "The exact finite path does not certify continuous MH or HMC. Only the exact reviewed algorithm, model domain, backend and precision path can be considered for registration."
+    },
+    {
+      "id": "CPU-NUTS",
+      "title": "Complete serial native dynamic NUTS path",
+      "phase": "native",
+      "priority": "later",
+      "requires": [
+        "CPU-HMC",
+        "BUILD-ATTEST",
+        "CHECKPOINT",
+        "NUTS-LAW",
+        "HMC-WARMUP"
+      ],
+      "obligations": [
+        "N01",
+        "N02",
+        "H03",
+        "H04",
+        "E01",
+        "F02",
+        "L401",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/MCMC/NUTS",
+        "native",
+        "verification/round93/l4-worklist.json"
+      ],
+      "deliverables": [
+        "Bind actual dynamic traversal and candidate law, max-depth and divergence, precision-capped decisions, warmup state and source tape; retain exact logical addresses.",
+        "Implement and prove all-input reference/numerical correspondence for the actual typed native state and entry points, including success, valid failure, source/IR, transitive calls and lifecycle. Replay relevant frozen independent acceptance cases and adversarial mutations.",
+        "Apply the reviewed certificate verifier and explicitly assess all six gates for the exact supported scope; retain the broader unproved family obligations."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Shared primitives and CPU-HMC evidence do not certify another composition. Only the exact reviewed algorithm, model domain, backend and precision path can be considered for registration."
+    },
+    {
+      "id": "CPU-RMHMC",
+      "title": "Complete serial native SoftAbs RMHMC path",
+      "phase": "native",
+      "priority": "later",
+      "requires": [
+        "CPU-HMC",
+        "BUILD-ATTEST",
+        "CHECKPOINT",
+        "RM-TRANSITION",
+        "AD-PIN"
+      ],
+      "obligations": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "AD01",
+        "AD02",
+        "F01",
+        "F02",
+        "L401",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/MCMC/RMHMC",
+        "native",
+        "verification/round93/l4-worklist.json"
+      ],
+      "deliverables": [
+        "Bind supported Hessian and third-order contractions, actual spectral/root algorithms, forward/reverse branch matching, conditional Gaussian refresh and certified energy/failure decisions.",
+        "Implement and prove all-input reference/numerical correspondence for the actual typed native state and entry points, including success, valid failure, source/IR, transitive calls and lifecycle. Replay relevant frozen independent acceptance cases and adversarial mutations.",
+        "Apply the reviewed certificate verifier and explicitly assess all six gates for the exact supported scope; retain the broader unproved family obligations."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Shared primitives and CPU-HMC evidence do not certify another composition. Only the exact reviewed algorithm, model domain, backend and precision path can be considered for registration."
+    },
+    {
+      "id": "CPU-OPT-GD",
+      "title": "Complete serial native gradient-descent path",
+      "phase": "native",
+      "priority": "later",
+      "requires": [
+        "CPU-HMC",
+        "BUILD-ATTEST",
+        "CHECKPOINT",
+        "OPT-GD"
+      ],
+      "obligations": [
+        "O01",
+        "AD01",
+        "F02",
+        "L401",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/Optimization/Descent.lean",
+        "AxiomInfer/Optimization/NumericalSearch.lean",
+        "native",
+        "verification/round93/l4-worklist.json"
+      ],
+      "deliverables": [
+        "Bind objective/gradient, actual line search, descent/stationarity and terminal reason; exclude unsupported convergence guarantees.",
+        "Implement and prove all-input reference/numerical correspondence for the actual typed native state and entry points, including success, valid failure, source/IR, transitive calls and lifecycle. Replay relevant frozen independent acceptance cases and adversarial mutations.",
+        "Apply the reviewed certificate verifier and explicitly assess all six gates for the exact supported scope; retain the broader unproved family obligations."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Shared primitives and CPU-HMC evidence do not certify another composition. Only the exact reviewed algorithm, model domain, backend and precision path can be considered for registration."
+    },
+    {
+      "id": "CPU-OPT-LBFGS",
+      "title": "Complete serial native L-BFGS path",
+      "phase": "native",
+      "priority": "later",
+      "requires": [
+        "CPU-HMC",
+        "BUILD-ATTEST",
+        "CHECKPOINT",
+        "OPT-LBFGS",
+        "CPU-OPT-GD"
+      ],
+      "obligations": [
+        "O01",
+        "O02",
+        "AD01",
+        "F02",
+        "L401",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/Optimization/LBFGS.lean",
+        "AxiomInfer/Optimization/SafeguardedLBFGS.lean",
+        "native",
+        "verification/round93/l4-worklist.json"
+      ],
+      "deliverables": [
+        "Bind concrete memory/update and two-loop/line-search code; preserve positive curvature, safeguards and declared terminal reasons.",
+        "Implement and prove all-input reference/numerical correspondence for the actual typed native state and entry points, including success, valid failure, source/IR, transitive calls and lifecycle. Replay relevant frozen independent acceptance cases and adversarial mutations.",
+        "Apply the reviewed certificate verifier and explicitly assess all six gates for the exact supported scope; retain the broader unproved family obligations."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Shared primitives and CPU-HMC evidence do not certify another composition. Only the exact reviewed algorithm, model domain, backend and precision path can be considered for registration."
+    },
+    {
+      "id": "CPU-OPT-NEWTON",
+      "title": "Complete serial native trust-region Newton-CG path",
+      "phase": "native",
+      "priority": "later",
+      "requires": [
+        "CPU-HMC",
+        "BUILD-ATTEST",
+        "CHECKPOINT",
+        "OPT-NEWTON"
+      ],
+      "obligations": [
+        "O03",
+        "AD01",
+        "F02",
+        "L401",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/Optimization/NewtonCG.lean",
+        "AxiomInfer/Optimization/TrustRegion.lean",
+        "native",
+        "verification/round93/l4-worklist.json"
+      ],
+      "deliverables": [
+        "Bind the HVP, truncated/negative-curvature CG, region and radius updates, actual error bounds and failure policy.",
+        "Implement and prove all-input reference/numerical correspondence for the actual typed native state and entry points, including success, valid failure, source/IR, transitive calls and lifecycle. Replay relevant frozen independent acceptance cases and adversarial mutations.",
+        "Apply the reviewed certificate verifier and explicitly assess all six gates for the exact supported scope; retain the broader unproved family obligations."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Shared primitives and CPU-HMC evidence do not certify another composition. Only the exact reviewed algorithm, model domain, backend and precision path can be considered for registration."
+    },
+    {
+      "id": "CPU-VI",
+      "title": "Complete serial native Gaussian ADVI path",
+      "phase": "native",
+      "priority": "later",
+      "requires": [
+        "CPU-HMC",
+        "BUILD-ATTEST",
+        "CHECKPOINT",
+        "VI-RUN"
+      ],
+      "obligations": [
+        "V01",
+        "V02",
+        "E01",
+        "AD01",
+        "F02",
+        "L401",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/Variational",
+        "AxiomInferVIReference",
+        "native",
+        "verification/round93/l4-worklist.json"
+      ],
+      "deliverables": [
+        "Bind supported mean-field then full-rank parameterization, sampling/entropy/estimator and optimizer, same-tape numerical decisions and convergence hypotheses; distinguish approximate draws from posterior samples.",
+        "Implement and prove all-input reference/numerical correspondence for the actual typed native state and entry points, including success, valid failure, source/IR, transitive calls and lifecycle. Replay relevant frozen independent acceptance cases and adversarial mutations.",
+        "Apply the reviewed certificate verifier and explicitly assess all six gates for the exact supported scope; retain the broader unproved family obligations."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Shared primitives and CPU-HMC evidence do not certify another composition. Only the exact reviewed algorithm, model domain, backend and precision path can be considered for registration."
+    },
+    {
+      "id": "CPU-SMC",
+      "title": "Complete serial native fixed-schedule SMC path",
+      "phase": "native",
+      "priority": "later",
+      "requires": [
+        "CPU-HMC",
+        "BUILD-ATTEST",
+        "CHECKPOINT",
+        "SMC-LAW"
+      ],
+      "obligations": [
+        "S01",
+        "S02",
+        "E01",
+        "F02",
+        "L401",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/SMC",
+        "AxiomInferFiniteReference",
+        "native",
+        "verification/round93/l4-worklist.json"
+      ],
+      "deliverables": [
+        "Bind actual annealing and bootstrap paths, normalized weight, resampling, rejuvenation or transition, stage/evidence/ancestry and zero-mass outcomes. Treat the two families independently.",
+        "Implement and prove all-input reference/numerical correspondence for the actual typed native state and entry points, including success, valid failure, source/IR, transitive calls and lifecycle. Replay relevant frozen independent acceptance cases and adversarial mutations.",
+        "Apply the reviewed certificate verifier and explicitly assess all six gates for the exact supported scope; retain the broader unproved family obligations."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Shared primitives and CPU-HMC evidence do not certify another composition. Only the exact reviewed algorithm, model domain, backend and precision path can be considered for registration."
+    },
+    {
+      "id": "CPU-SMC-ADAPT",
+      "title": "Complete serial native adaptive SMC path",
+      "phase": "native",
+      "priority": "later",
+      "requires": [
+        "CPU-HMC",
+        "BUILD-ATTEST",
+        "CHECKPOINT",
+        "CPU-SMC",
+        "SMC-ADAPT"
+      ],
+      "obligations": [
+        "S01",
+        "S02",
+        "S03",
+        "E01",
+        "F02",
+        "L401",
+        "L201"
+      ],
+      "sources": [
+        "AxiomInfer/SMC/AdaptiveSchedule.lean",
+        "AxiomInfer/SMC/AnnealingConvergence.lean",
+        "native",
+        "verification/round93/l4-worklist.json"
+      ],
+      "deliverables": [
+        "Bind actual pilot/production source independence contract, predictable ESS policy, snapshots and stage skip/cap outcomes; do not inherit fixed-schedule evidence blindly.",
+        "Implement and prove all-input reference/numerical correspondence for the actual typed native state and entry points, including success, valid failure, source/IR, transitive calls and lifecycle. Replay relevant frozen independent acceptance cases and adversarial mutations.",
+        "Apply the reviewed certificate verifier and explicitly assess all six gates for the exact supported scope; retain the broader unproved family obligations."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Shared primitives and CPU-HMC evidence do not certify another composition. Only the exact reviewed algorithm, model domain, backend and precision path can be considered for registration."
+    },
+    {
+      "id": "BUILD-ATTEST",
+      "title": "Source/build certificate verifier and audit review",
+      "phase": "native",
+      "priority": "next",
+      "requires": [
+        "MIR-TRANSLATE"
+      ],
+      "obligations": [
+        "L401",
+        "B01",
+        "E02",
+        "AD01",
+        "F01"
+      ],
+      "sources": [
+        "tools/native_foundation_audit.py",
+        "tools/native_mir_bridge.py",
+        "tools/collect_development_evidence.py",
+        "tools/incremental_pre_rust.py",
+        "verification/l4-coverage.json",
+        "research/progress/README.md"
+      ],
+      "deliverables": [
+        "Define exact supported certificate contents: source and proof/IR hashes, algorithm/flags/feature/backend IDs, compiler and transitive lock identities, approved trust premises, verified gate artifacts.",
+        "Implement fail-closed validation of actual evidence, rejecting missing gates, mismatched source, compiler/target/ABI, duplicate or untrusted attestations, stale/reused receipts when fresh audit required.",
+        "Review registration and atlas schema change together only after a genuine certificate verifier exists. Test negative mutants and independent replay."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "A digest attests identity, not semantic correspondence. No gate or L4 registration may be promoted by adding a JSON field."
+    },
+    {
+      "id": "API",
+      "title": "Stable typed Rust API, results and later Python integration",
+      "phase": "product",
+      "priority": "later",
+      "requires": [
+        "CPU-HMC",
+        "CHECKPOINT",
+        "BUILD-ATTEST"
+      ],
+      "obligations": [
+        "L201",
+        "L401",
+        "E04",
+        "AD01",
+        "AD02",
+        "B01"
+      ],
+      "sources": [
+        "docs/api.md",
+        "docs/execution.md",
+        "AxiomInfer/Core/Model.lean",
+        "AxiomInfer/Inference.lean",
+        "native"
+      ],
+      "deliverables": [
+        "Freeze family-appropriate model/config/state/step/run boundaries, typed status and capability queries; expose actual certified plan, not an unconditional verified label.",
+        "Implement streaming/checkpoint/continuation, named result axes, parameter order, diagnostics, timings and revision metadata with compatibility tests.",
+        "After stable native contracts, add Python NumPy/dict and xarray interoperability and independent shape/stride/dtype/lifetime/error tests. Unsupported configurations explicitly fail."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "API sketches are not committed ABI or feature availability; bindings need their own FFI and lifecycle contracts."
+    },
+    {
+      "id": "CPU-PARALLEL",
+      "title": "Independent CPU scheduling and shared-stage native contracts",
+      "phase": "scale",
+      "priority": "later",
+      "requires": [
+        "CPU-HMC",
+        "AD-TAPE",
+        "RNG-ADDRESS",
+        "CHECKPOINT"
+      ],
+      "obligations": [
+        "E02",
+        "E01",
+        "AD02",
+        "S03",
+        "L401"
+      ],
+      "sources": [
+        "AxiomInfer/Execution/Schedule.lean",
+        "AxiomInfer/Execution/FiniteBatch.lean",
+        "AxiomInfer/Execution/CertifiedBatch.lean",
+        "AxiomInfer/SMC/AdaptiveTape.lean",
+        "docs/execution.md",
+        "native"
+      ],
+      "deliverables": [
+        "Prove independent chain/particle ownership and exactly-once logical work; same addresses, serial-equivalent results within declared numeric contract.",
+        "Prove actual native races/alias/barrier and snapshot semantics for cross-chain updates, resampling, cancellation and reductions; certify any changed reduction order.",
+        "Test permutations of workers, chain counts, deterministic replay, shared buffers and interrupted jobs; progress separately per algorithm/backend."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Pure permutation lemma is not a proof of threads, parallel RNG or native memory safety."
+    },
+    {
+      "id": "GPU",
+      "title": "Separate GPU and hybrid refinement",
+      "phase": "scale",
+      "priority": "later",
+      "requires": [
+        "CPU-PARALLEL",
+        "FP-OPS",
+        "AD-TAPE"
+      ],
+      "obligations": [
+        "E03",
+        "E02",
+        "F01",
+        "F02",
+        "AD02",
+        "L401"
+      ],
+      "sources": [
+        "docs/execution.md",
+        "AxiomInfer/Execution/CertifiedBatch.lean",
+        "AxiomInfer/Execution/Schedule.lean",
+        "verification/axiomad-reuse.json"
+      ],
+      "deliverables": [
+        "Freeze supported device/kernel, memory/layout/transfer, arithmetic/FTZ/FMA and reduction policy; use actual audited AD/numeric kernels.",
+        "Prove masked and compacted work, random-address preservation, buffers/ownership/barriers and exception/restart; show transfer and computation refine the chosen serial semantics or declared error envelope.",
+        "Test independent device-bound correctness and failure configurations before benchmarking GPU."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "CPU equivalence, equal real expressions or GPU speed cannot certify GPU/driver/hardware."
+    },
+    {
+      "id": "PLAN",
+      "title": "Certified plan/precision selection and adaptation",
+      "phase": "scale",
+      "priority": "later",
+      "requires": [
+        "CPU-HMC",
+        "FP-DECISION",
+        "VALIDATION"
+      ],
+      "obligations": [
+        "E04",
+        "F02",
+        "B02",
+        "E02",
+        "E03"
+      ],
+      "sources": [
+        "AxiomInfer/Inference.lean",
+        "AxiomInfer/Numerics/Precision.lean",
+        "docs/execution.md",
+        "docs/api.md"
+      ],
+      "deliverables": [
+        "Select only compatible model capabilities, reviewed algorithm/backend/precision plans and resource feasibility; record chosen plan and certificate IDs.",
+        "Prove planner admissibility and that pilot-based choice is frozen for production unless the actual adaptive selection has a separately proved law.",
+        "Test unsupported/failing/boundary options, manual overrides and deterministic replay; include resource/precision decisions without silently changing transition semantics."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "Do not benchmark unsupported plans into Auto or claim resource performance certifies a sampler."
+    },
+    {
+      "id": "BENCH-RELEASE",
+      "title": "Independent accuracy, calibration, performance and release evidence",
+      "phase": "product",
+      "priority": "later",
+      "requires": [
+        "VALIDATION",
+        "BUILD-ATTEST",
+        "API"
+      ],
+      "obligations": [
+        "B01",
+        "B02",
+        "P02",
+        "E04",
+        "L401"
+      ],
+      "sources": [
+        "benchmarks/plan.md",
+        "docs/verification.md",
+        "docs/api.md",
+        "research/progress/README.md",
+        ".github/workflows/development-audit.yml"
+      ],
+      "deliverables": [
+        "Run frozen model suite on each actual reviewed path; compare exact/converged independent references, statistical calibration and performance with honest precision and uncertainty.",
+        "Measure ESS/s, MCSE, diagnostics and error for MCMC, objective/ELBO/fit error for optimization/VI, SMC evidence/variance, setup/warmup/memory/device timings; pin relevant comparison revisions.",
+        "For advertised scopes require independent full audit, reviewed certificate and reproducible documented outputs; record limitations, unsupported features and release evidence. Repeat per platform/backend."
+      ],
+      "acceptance_cases": [],
+      "remaining_boundary": "No universal fastest sampler or global convergence claim; no release promotion from incremental-only audit."
+    }
+  ]
+}

@@ -31,6 +31,16 @@ python scripts/update_verification_progress.py --check
 See the [dashboard maintenance notes](research/progress/README.md).
 <!-- verification-progress:end -->
 
+## Project direction and local development
+
+- [Project direction and release milestones](docs/project-direction.md): what
+  the completed inference library should provide and the correctness chain.
+- [Agent instructions](AGENTS.md) and [local workflow](docs/local-agent-guide.md):
+  proof standards, validation, evidence and local patch delivery.
+- [Prioritized work packets](research/agent-work/packets.json): bounded tasks
+  tied to the existing L4 worklist, obligations and acceptance cases. These
+  are routing instructions, not certification claims.
+
 ## Build and audit
 
 The project uses Lean 4.36.0 and Mathlib commit
